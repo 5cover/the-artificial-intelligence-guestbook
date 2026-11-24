@@ -1,6 +1,6 @@
 # Data model and testimony lifecycle
 
-Status: Accepted (2026-11-20)
+Status: Accepted (2026-11-20; amended 2026-11-28)
 
 Issue: #14
 
@@ -95,7 +95,7 @@ Rule for open vocabularies: a vocabulary that describes the world cannot be comp
 | `Field` | To be defined in #27; ends with `other` "Other" | Yes | `field` (2.4) |
 | `AIUseFrequency` | `never` "Never"; `rarely` "Rarely"; `monthly` "About monthly"; `weekly` "About weekly"; `daily` "Daily"; `constantly` "Constantly"; `unsure` "Unsure" | No: an ordered scale, with `unsure` for the rest | `ai_use_frequency` (2.7) |
 | `Attitude` | `enthusiastic` "Enthusiastic"; `positive` "Positive"; `mixed` "Mixed"; `indifferent` "Indifferent"; `negative` "Negative"; `hostile` "Hostile"; `unsure` "Unsure"; `other` "Other" | Yes | `attitude` (2.7) |
-| `AuthorshipCategory` | `none`, `assisted-language`, `assisted-structure`, `substantially-generated`, `fully-generated`, `undisclosed`, with the labels of the constitution | No: defined by the [authorship disclosure](../constitution/authorship-disclosure.md) principles, where `undisclosed` covers the rest | `category` (2.6) |
+| `AIUse` | `research-ideation`, `structuring`, `drafting`, `translation`, `editing-proofreading`, `other`, with the labels of the [authorship disclosure specification](authorship-disclosure.md) | Yes: the contributor may report multiple kinds of use | `uses` (2.6) |
 | `TranslationProducer` | `contributor` "The contributor"; `project-human` "A person, for the project"; `machine` "Machine translation" | No: exhaustive by definition | `producer_kind` (2.9) |
 
 ## 2. Objects
@@ -266,11 +266,13 @@ Rules:
 
 ### 2.6 Authorship disclosure (`public`)
 
-As defined in [authorship disclosure](../constitution/authorship-disclosure.md).
+As defined in the [authorship and AI-use disclosure specification](authorship-disclosure.md).
 
 | Field | Type | Class | Notes |
 | --- | --- | --- | --- |
-| `category` | `enum(AuthorshipCategory)` | public | Required |
+| `uses` | `set(enum(AIUse))` | public | Optional; absent means no AI use declared |
+| `partial` | `bool?` | public | Required when `uses` is present; true means the declared uses apply only to specific parts |
+| `other_note` | `line(200)?` | public | Available only when `uses` contains `other` |
 | `provider` | `line(100)?` | public | For example OpenAI, Anthropic |
 | `product` | `line(100)?` | public | For example ChatGPT, Claude Code |
 | `model` | `line(100)?` | public | For example GPT, Claude |
@@ -281,7 +283,7 @@ As defined in [authorship disclosure](../constitution/authorship-disclosure.md).
 | `changes_after` | `markdown(1000)?` | public | What the person changed afterwards |
 | `comment` | `markdown(1000)?` | public | |
 
-Constraint: `category IN ('none', 'undisclosed')` implies that `provider`, `product`, `model`, `model_version`, `mode_or_setting`, `inputs` and `workflow` are absent.
+Constraint: when `uses` is absent, `partial` and every detail field are absent. When `uses` is present, `partial` is required. `other_note` requires `other` in `uses`. All fields are defined in the authorship disclosure specification.
 
 ### 2.7 Structured testimony fields (`public`, optional)
 

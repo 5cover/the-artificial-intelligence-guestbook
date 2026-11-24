@@ -17,8 +17,7 @@
     "body_format",
     "body",
     "revisions",
-    "identity",
-    "authorship"
+    "identity"
   ],
   "properties": {
     "format_version": { "const": 0 },
@@ -158,18 +157,25 @@
     "authorship": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["category"],
+      "required": ["uses", "partial"],
       "properties": {
-        "category": {
-          "enum": [
-            "none",
-            "assisted-language",
-            "assisted-structure",
-            "substantially-generated",
-            "fully-generated",
-            "undisclosed"
-          ]
+        "uses": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "research-ideation",
+              "structuring",
+              "drafting",
+              "translation",
+              "editing-proofreading",
+              "other"
+            ]
+          }
         },
+        "partial": { "type": "boolean" },
+        "other_note": { "type": "string", "minLength": 1, "maxLength": 200 },
         "provider": { "type": "string", "minLength": 1, "maxLength": 100 },
         "product": { "type": "string", "minLength": 1, "maxLength": 100 },
         "model": { "type": "string", "minLength": 1, "maxLength": 100 },
@@ -187,7 +193,17 @@
           "maxLength": 1000
         },
         "comment": { "type": "string", "minLength": 1, "maxLength": 1000 }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "uses": { "contains": { "const": "other" } } },
+            "required": ["uses"]
+          },
+          "then": {},
+          "else": { "not": { "required": ["other_note"] } }
+        }
+      ]
     },
     "structured": {
       "type": "object",

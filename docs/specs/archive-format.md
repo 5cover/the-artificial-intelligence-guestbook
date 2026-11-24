@@ -166,7 +166,8 @@ One JSON object per testimony, `data/testimonies/<public-id>.json`. Field names 
     "relationship_to_ai": ["user"]
   },
   "authorship": {
-    "category": "assisted-language",
+    "uses": ["editing-proofreading", "translation"],
+    "partial": false,
     "provider": "...",
     "product": "..."
   },
@@ -207,7 +208,7 @@ Language: fr
 By: Anonymous
 Age range: 35-44
 Country: FR
-AI involvement: AI used for proofreading or translation (assisted-language)
+AI use: Editing and proofreading; translation (applies to the whole testimony)
 Licence: CC BY 4.0
 
 ----

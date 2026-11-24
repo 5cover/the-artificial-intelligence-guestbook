@@ -1,0 +1,45 @@
+# Project status
+
+Status: Living record (last updated 2026-11-28)
+
+## Current position
+
+The project has an accepted constitution, architecture and product specifications, plus a generated but not yet reproducibly runnable Django prototype in `app/`. The prototype is an interpretation to audit, not the authority for product behavior. It is neither discarded nor accepted wholesale.
+
+The prototype was started before all product and architecture decisions had been closed. Work is now proceeding in this order:
+
+1. Make outstanding product and architecture decisions explicit and resolve them.
+2. Audit the soundness of the specifications, including security, privacy, consistency and contradictions.
+3. Make the prototype reproducibly runnable and explain its setup.
+4. Audit the prototype against the settled specifications and decide what to retain, change or replace.
+
+Do not begin deployment or visual design as a substitute for these steps. The accepted no-CSS, server-rendered MVP constraint remains the current implementation baseline, not a final visual design.
+
+## Decisions made for the current design pass
+
+- Keep Django and PostgreSQL as the chosen application stack unless the specification audit finds a concrete mismatch ([ADR 0010](decisions/0010-stack-django-postgresql.md)).
+- Keep the application replaceable and the canonical archive independent of the operational database ([ADR 0006](decisions/0006-archive-first-replaceable-application.md)).
+- Treat PostgreSQL as a persistence adapter for operational workflows, not as the definition of the domain. Keep domain rules independent of ORM and SQL details. Do not build a JSON-file runtime database without a concrete use case; JSON remains the archive interchange format.
+- AI-use disclosure is a multi-select list of kinds of use, with no explicit `none` or `undisclosed` choice. No selected uses means no AI use is declared. A separate boolean says whether the selected use applies only to part of the testimony. Details are available only when at least one use is selected.
+- AI-generated spans may be identified in the testimony text itself. The data model will not split testimony content into parts solely to locate AI-generated text.
+
+## Outstanding decisions
+
+The owner decision queue in [proposals/README.md](proposals/README.md) remains the working list. In particular, these areas need resolution before the specification audit can be considered complete:
+
+- Contribution vocabulary, including the `Field` values.
+- Withdrawal tombstone metadata and where the erase-on-restore list is kept.
+- Moderation review handles, lifting legal holds, moderator second factor and destructive-action audit log.
+- Edition scope and rehearsal cutoff.
+- Final consent and privacy texts, and who reviews them.
+- Context pages and reference shelf content/selection rules.
+
+These decisions are separate from setup choices such as type checking, Linux support, Docker Compose, database initialization and developer commands. Those belong to the reproducibility work in step 3 unless the architecture audit shows they affect domain boundaries.
+
+## Documentation policy
+
+Use this status page to keep the current phase, settled direction and remaining decisions visible. Use chat or the question tool to develop proposals and ask for decisions. Do not add or commit proposal documents unless the owner asks for a durable proposal document. Record accepted architecture and policy decisions in ADRs, retaining the decision and material rationale, not every explored alternative. Update binding specifications when a decision changes them. The repository history preserves prior versions.
+
+## Next action
+
+Continue step 1: resolve the remaining owner decisions in the decision queue, then capture accepted architecture or policy outcomes in the appropriate ADR/spec and remove resolved items from the queue. Do not treat a recommendation as an accepted decision until the owner accepts it.

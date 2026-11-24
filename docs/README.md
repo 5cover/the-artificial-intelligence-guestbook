@@ -2,6 +2,8 @@
 
 Index of the project's documentation. Conventions for maintaining it are in [AGENTS.md](../AGENTS.md). Precedence when documents conflict: constitution, accepted decisions, specifications, code.
 
+See [project status](status.md) for the current phase, settled direction and next work.
+
 ## Plan
 
 - [Founding plan](plans/main.md): what the MVP must accomplish and under which constraints.
@@ -76,6 +78,7 @@ Open decisions are gathered in the [decision queue](proposals/README.md).
 - [Retention schedule](specs/retention.md) (#18)
 - [Browsing, search and filters](specs/browsing-and-filters.md) (#27)
 - [Reports](specs/reports.md): how reports of published testimonies are received, prioritized, limited and decided, and how impersonation is handled.
+- [Authorship and AI-use disclosure](specs/authorship-disclosure.md): multi-select disclosure categories, scope and optional provenance details.
 
 ## Operations
 

@@ -22,6 +22,7 @@ Do not begin deployment or visual design as a substitute for these steps. The ac
 - Treat PostgreSQL as a persistence adapter for operational workflows, not as the definition of the domain. Keep domain rules independent of ORM and SQL details. Do not build a JSON-file runtime database without a concrete use case; JSON remains the archive interchange format.
 - AI-use disclosure is a multi-select list of kinds of use, with no explicit `none` or `undisclosed` choice. No selected uses means no AI use is declared. A separate boolean says whether the selected use applies only to part of the testimony. Details are available only when at least one use is selected.
 - AI-generated spans may be identified in the testimony text itself. The data model will not split testimony content into parts solely to locate AI-generated text.
+- Context page design is settled ([ADR 0019](decisions/0019-context-pages.md)). Selecting and writing the initial pages (#36) is later editorial work; the prototype can use stubs.
 
 ## Outstanding decisions
 
@@ -32,7 +33,7 @@ The owner decision queue in [proposals/README.md](proposals/README.md) remains t
 - Moderation review handles, lifting legal holds, moderator second factor and destructive-action audit log.
 - Edition scope and rehearsal cutoff.
 - Final consent and privacy texts, and who reviews them.
-- Context pages and reference shelf content/selection rules.
+- Reference shelf content and selection rules.
 
 These decisions are separate from setup choices such as type checking, Linux support, Docker Compose, database initialization and developer commands. Those belong to the reproducibility work in step 3 unless the architecture audit shows they affect domain boundaries.
 
@@ -42,4 +43,4 @@ Use this status page to keep the current phase, settled direction and remaining 
 
 ## Next action
 
-Continue step 1: resolve the remaining owner decisions in the decision queue, then capture accepted architecture or policy outcomes in the appropriate ADR/spec and remove resolved items from the queue. Do not treat a recommendation as an accepted decision until the owner accepts it.
+Continue step 1 with the [reference shelf decisions (#37)](proposals/README.md#reference-shelf-37), then work through the rest of the decision queue. Record accepted outcomes in the appropriate ADR or specification and remove resolved items from the queue.

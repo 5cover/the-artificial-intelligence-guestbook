@@ -2,7 +2,7 @@
 
 Status: Living index (2026-11-15)
 
-Proposals present options for an owner decision. Once decided, a proposal stays here as the record of the reasoning, and an ADR in [docs/decisions/](../decisions/) records the outcome ([AGENTS.md](../../AGENTS.md)).
+This index tracks open decisions and durable proposals. Discuss new proposals in chat unless the owner requests a durable document. Record accepted outcomes and material rationale in [ADRs](../decisions/) and remove resolved items from the decision queue ([AGENTS.md](../../AGENTS.md)).
 
 ## Proposals
 
@@ -12,16 +12,11 @@ Proposals present options for an owner decision. Once decided, a proposal stays 
 | [Legal bases, retention duty and minors](legal-bases-and-minors.md) | #12, #17, #18 | Concluded: [ADR 0013](../decisions/0013-legal-bases-and-minors.md) |
 | [Licences for the project's own material and for editions](project-licensing.md) | #43 | Concluded: [ADR 0016](../decisions/0016-project-licensing.md) |
 | [Infrastructure](infrastructure.md) | #9, #10, #31 | Concluded: [ADR 0014](../decisions/0014-provisional-vps-ovhcloud.md), [ADR 0015](../decisions/0015-backups-and-transactional-email.md) |
-| [Context pages](context-pages.md) | #36 | Awaiting review: editorial rules and first set |
 | [Reference shelf](reference-shelf.md) | #37 | Awaiting review: record format, selection criteria, 22 verified records |
 
 ## Decision queue
 
 Decisions waiting for the owner, grouped by the work they unblock. The recommendation, where there is one, is in the linked section. Decisions that block nothing before launch are listed separately at the end, so that they are neither forgotten nor mistaken for blockers.
-
-### Context (#36)
-
-1. Editorial rules, first set of pages and who writes them ([context pages](context-pages.md)).
 
 ### Reference shelf (#37)
 

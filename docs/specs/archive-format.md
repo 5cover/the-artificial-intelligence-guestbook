@@ -64,6 +64,8 @@ the-ai-guestbook-2027.0/
     provenance.json                   how this package was built (section 8)
 ```
 
+Freeze the context pages reviewed for the edition's period, including their bibliographies, dates and any AI-use disclosures. The HTML and plain-text renderings include that information and can be read without the live site ([ADR 0019](../decisions/0019-context-pages.md)).
+
 Encoding rules for every file the project writes:
 
 - UTF-8 without a byte-order mark, Unicode NFC, LF line endings, a final newline;

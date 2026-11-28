@@ -411,7 +411,7 @@ Nothing else is shown or exported: no text, identity, language, country, edition
 
 ### 2.14 Context document and reference record (`public`, project-authored)
 
-Context documents (plan section 16): `slug` (`line(100)`), `language` (`lang`), `title` (`line(200)`), `body` (Markdown in the repository; ADR 0010 follow-up), `published_on` (`date`), `updated_on` (`date?`), `sources` (`list(text(1000))`). Each language version is a separate document linked by `slug`.
+Context documents (plan section 16; [ADR 0019](../decisions/0019-context-pages.md)): `slug` (`line(100)`), `language` (`lang`), `title` (`line(200)`), `body` (Markdown in the repository), `published_on` (`date`), `updated_on` (`date?`, last revision), `reviewed_on` (`date?`, last review even if no changes were needed), `sources` (`list(text(1000))`, full bibliography entries in citation-number order), and optional `authorship` (the owner's [AI-use disclosure](authorship-disclosure.md), shown with the page and preserved in the edition when present). Each language version is a separate document linked by `slug`.
 
 Reference records (plan section 18): `slug`, `name`, `role`, `homepage` (`url`), `resource_url` (`url?`), `description`, `verified_on` (`date`), `local_snapshot` (path and checksum in the edition, if lawful), `licence`, `notes`.
 

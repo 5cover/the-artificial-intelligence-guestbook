@@ -1,6 +1,6 @@
 # Moderation principles
 
-Status: Ratified (2026-11-20)
+Status: Ratified (2026-11-20; amended 2026-11-28)
 
 ## Purpose
 
@@ -26,7 +26,7 @@ Moderation is not editorial or ideological gatekeeping. A testimony is not rejec
 2. Prefer the least intrusive action. The moderator never alters a contributor's text: when a passage cannot be published, for example a third party's name or a leaked credential, the testimony is returned to its contributor with the reason and guidance on what to change, and is published once edited. Returning is an ordinary outcome, not a sanction; most returns concern accidents made in good faith.
 3. Every published text is the contributor's own words. There are no moderator redactions and no redaction notes, so no testimony carries a permanent mark of moderation. Text that a contributor replaces is kept only until its review is complete.
 4. Every decision records who decided, when and why, in a private moderation record.
-5. The contributor is told the outcome and, when a testimony is returned or removed, the rule applied.
+5. The contributor is told the outcome. When moderation restricts a testimony or account, give a direct reason and cite the applicable publishing rule. For a return, explain what the contributor can change; use more detail when it helps them revise. For a serious violation, keep the explanation as brief as possible while still making the reason clear. Do not repeat the offending content or include private moderation notes in the message.
 6. Moderation applies the same rules regardless of the contributor's views or identity, including when a testimony criticizes the project or its operator.
 7. The moderator's attention is a resource to protect. Tooling and anti-abuse measures should make spam cheap to clear so that real testimonies get careful review.
 

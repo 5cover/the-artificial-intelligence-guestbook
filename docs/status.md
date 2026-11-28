@@ -26,8 +26,8 @@ Do not begin deployment or visual design as a substitute for these steps. The ac
 - Reference shelf design is settled ([ADR 0020](decisions/0020-reference-shelf.md)). Records follow concrete reader needs (#37); example links suffice for the prototype.
 - The optional activity domain vocabulary and form guidance are settled ([data model](specs/data-model.md#151-activity-domains), #27).
 - The under-16 publication restrictions include organization type and its accompanying note ([ADR 0013](decisions/0013-legal-bases-and-minors.md), D5).
-- State-dependent field presence is defined by matrices. The testimony matrix resolves the tombstone conflicts: withdrawal clears publication time as well as language, receipt time and edition period ([data model](specs/data-model.md#23-testimony)).
-- Ordinary moderation hides unsafe published text in `awaiting-edit`. The testimony's optional [active legal hold reference](specs/data-model.md#233-active-legal-hold-operational) blocks access independently of lifecycle state. The action for ending a manually opened hold is still open.
+- State-dependent field presence is defined by matrices. The testimony matrix resolves the tombstone conflicts: withdrawal clears publication time as well as language, receipt time and edition period ([data model](specs/data-model/Testimony.md)).
+- Ordinary moderation hides unsafe published text in `awaiting-edit`. The testimony's optional [active legal hold reference](specs/data-model/Testimony.md#233-active-legal-hold-operational) blocks access independently of lifecycle state. The action for ending a manually opened hold is still open.
 
 ## Outstanding decisions
 

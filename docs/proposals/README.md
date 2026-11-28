@@ -28,7 +28,7 @@ Decisions waiting for the owner, grouped by the work they unblock. The recommend
 
 ### Moderation and parental consent (#24, #41)
 
-1. Lifting a legal hold. The [hold model](../specs/data-model.md#233-active-legal-hold-operational) separates ending a hold from changing the testimony's state. The action for ending a manually opened hold is still open: add a `lift-hold` moderation decision with a rule and a note (recommended), or resolve those holds by hand. Blocks ending a hold the custodian sets.
+1. Lifting a legal hold. The [hold model](../specs/data-model/Testimony.md#233-active-legal-hold-operational) separates ending a hold from changing the testimony's state. The action for ending a manually opened hold is still open: add a `lift-hold` moderation decision with a rule and a note (recommended), or resolve those holds by hand. Blocks ending a hold the custodian sets.
 2. The lifetime of parental confirmation links. They last 15 minutes, the token lifetime of the [threat model](../specs/threat-model.md), section 3.1. Options: keep 15 minutes, and allow a new request (3 per parent address per day; current, recommended); or give parental links a longer lifetime, which amends the threat model ([ADR 0018](../decisions/0018-implementation-choices-of-the-mvp.md), "Contribution and consent").
 
 ### Launch controls (#20, #34)

@@ -1,0 +1,124 @@
+# Testimony
+
+Status: Accepted (2026-11-20; amended 2026-11-28)
+
+The primary object. **One testimony per account** (owner decision, 2026-11-19). A contributor who has more to say edits their testimony (section 2.5) rather than adding another, so the guestbook does not turn into a blogging platform, and the number of testimonies tracks the number of people who took part. Signing in with another address remains possible, so the count is an indicator, not a proof.
+
+| Field | Type | Class | Notes |
+| --- | --- | --- | --- |
+| `internal_id` | `unique id` | private | Assigned at draft creation; stable for the object's whole life ([identifiers](../identifiers.md), section 1) |
+| `public_id` | `unique public_id?` | public | Assigned at first publication; never reused ([identifiers](../identifiers.md), section 1.1) |
+| `account` | `unique ref(Account)?` | private | Never public, never exported |
+| `state` | `enum(draft, submitted, published, awaiting-edit, withdrawn)` | operational | See section 2.3.2 |
+| `active_legal_hold` | `ref(ModerationRecord)?` | operational | Points to the moderation record that opened the current hold (section 2.3.3) |
+| `public_revision` | `ref(Revision)?` | public | The revision shown when public access is permitted (sections 2.5 and 3) |
+| `archived_revision` | `ref(Revision)?` | public | The last approved revision, which editions export (section 2.5, rule 8) |
+| `language` | `lang?` | public | Of the original text, declared by the contributor. |
+| `body` | derived | public | The body of `public_revision`; not stored on the testimony |
+| `received_at` | `instant?` | private | First submission. Decides the edition period (section 5). |
+| `published_at` | `instant?` | public as a date | First publication. Published and exported as its UTC date only, to limit correlation with events (threat model, section 3.3). |
+| `withdrawn_at` | `instant?` | private | Kept privately to schedule privacy revisions and prune the erase-on-restore list. Never public. |
+| `edition_period` | `year?` | public | The cutoff year of the period the testimony belongs to (section 5) |
+| `licence` | `enum(CC-BY-4.0)?` | public | Stored per testimony so a future change does not rewrite history (ADR 0009) |
+| `withdrawal_code_hash` | `hash?` | private | Keyed hash of the withdrawal code issued when the account is closed and the testimony kept ([deletion lifecycle](../deletion-lifecycle.md), section 1) |
+| `closed_account_email_hmac` | `hash?` | private | Keyed HMAC of the former account email, to verify control of that mailbox; never reversible into the address (section 2.16) |
+
+Controlled values are the named enumerations of section 1.5.
+
+Attribution is not a stored string. It is derived from the selected revision's public identity (section 2.4): `identity_mode` and, for named and pseudonymous testimonies, `display_name`. An anonymous testimony has no attribution value at all, and interfaces and citations render it with the localized label "Anonymous" or "Anonyme". A pseudonymous contributor who calls themselves "Anonymous" therefore stays distinguishable from an anonymous testimony in the data. The rendered attribution string of ADR 0009 is produced from these fields at display and export time.
+
+| Field | Draft | Submitted | Published | Awaiting edit | Withdrawn |
+| --- | --- | --- | --- | --- | --- |
+| `public_id` | Absent | Absent | Required | Required | Required |
+| `account` | Required | Required | Optional | Optional | Absent |
+| `active_legal_hold` | Absent | Optional | Optional | Optional | Absent |
+| `public_revision` | Absent | Absent | Required | Absent | Absent |
+| `archived_revision` | Absent | Absent | Required | Required | Absent |
+| `language` | Optional | Required | Required | Required | Absent |
+| `received_at`, `edition_period` | Absent | Required | Required | Required | Absent |
+| `published_at` | Absent | Absent | Required | Required | Absent |
+| `withdrawn_at` | Absent | Absent | Absent | Absent | Required |
+| `licence` | Required | Required | Required | Required | Absent |
+| `withdrawal_code_hash`, `closed_account_email_hmac` | Absent | Absent | Optional if unlinked | Optional if unlinked | Absent |
+
+"Unlinked" means the testimony is no longer linked to an account.
+
+Constraints:
+
+1. when present, `edition_period` equals the UTC year of `received_at` (section 5).
+2. `prediction_hizon IS NOT NULL` implies `prediction IS NOT NULL`.
+
+## 2.3.1 Text format
+
+The body is CommonMark 0.31.2 source text, of type `markdown(50000)` (owner decision, 2026-11-19). The maximum of 50,000 characters stops abuse without constraining a long essay, and is reviewed if real testimonies approach it. The body is trimmed and has at least one non-whitespace character.
+
+1. Only CommonMark is accepted, with no extensions (no tables, footnotes or task lists).
+2. Raw HTML is never rendered: the renderer runs with HTML disabled, so any HTML in the source shows as literal text.
+3. Images are never rendered. Image syntax is shown as its alternative text, or as a plain link.
+4. Links are rendered only for `https` and `http` URLs, with `rel="ugc nofollow noopener"`. Any other scheme is shown as text.
+5. Rendering uses a maintained CommonMark library, for example markdown-it-py (4.3.0 on PyPI on 2026-11-19), and the HTML output is passed through an allow-list sanitizer, for example nh3 (0.3.8), as a second barrier. The Content-Security-Policy of the threat model still applies.
+6. The editor offers "Write" and "Preview" tabs. Editing opens on "Write"; reading a testimony shows the rendered text. The rendered form looks like the markup, which keeps the interpretability burden close to plain text's.
+7. The search vector is built from the rendered text, not from the markup.
+8. Headings are rebased when rendered, so that a testimony never repeats the page's `h1`. A heading of level `n` in the source is rendered at level `n + b`, where `b` is the base level configured for the context (for example the testimony page, a listing or an edition's HTML). A level above 6 is rendered as a `div` with `role="heading"` and `aria-level` set to the computed level. The source text is not changed. Styling is decided in the frontend phase.
+
+In editions, the source text is the canonical body. It is valid UTF-8 plain text and readable as such; the HTML rendering is derived (archive format, section 3).
+
+## 2.3.2 State transitions
+
+Review applies to revisions (section 2.5). Returning an edit does not change the testimony's state when the previous public version is still safe.
+
+```mermaid
+stateDiagram-v2
+    state "Awaiting edit" as awaiting_edit
+    [*] --> draft: create
+    draft --> [*]: discard or expire
+    draft --> submitted: submit
+    submitted --> submitted: edit or return
+    submitted --> published: first approval
+    submitted --> [*]: expire after return or remove under protocol
+    published --> published: edit, approval or return to safe version
+    published --> awaiting_edit: hide for ordinary moderation
+    published --> withdrawn: withdrawal or removal
+    awaiting_edit --> awaiting_edit: edit or return correction
+    awaiting_edit --> published: approve correction or clear mistaken hiding
+    awaiting_edit --> withdrawn: withdrawal or removal
+    withdrawn --> [*]
+```
+
+| From | To | Who | Effect |
+| --- | --- | --- | --- |
+| none | `draft` | contributor | Assign `internal_id`. |
+| `draft` | `submitted` | contributor | Write consent and record language, receipt time and edition period. The first revision is pending. |
+| `submitted` | `submitted` | contributor or moderator | An edit adds a pending revision; a return leaves the testimony unpublished. |
+| `submitted` | `published` | moderator | Approve a revision, assign `public_id` and `published_at`, and update search and static renderings. |
+| `published` | `published` | contributor or moderator | An edit goes live as a pending revision where permitted; approval confirms it; a return restores the previous version if it is safe (section 2.5). |
+| `published` | `awaiting-edit` | moderator | Hide the testimony for an ordinary correction or pending impersonation review. Clear the public revision pointer and retain the archived revision, public ID and original publication time. |
+| `awaiting-edit` | `awaiting-edit` | contributor or moderator | The contributor submits a correction, or the moderator returns it for another edit. Nothing becomes public. |
+| `awaiting-edit` | `published` | moderator | Approve a correction, or explicitly restore the approved version if it was hidden in error and no correction remains necessary. Keep the public ID and original publication time. |
+| `published` or `awaiting-edit` | `withdrawn` | contributor or moderator | On verified withdrawal or a removal decision, run the deletion lifecycle and leave a tombstone. |
+| `draft` | deleted | contributor or system | Discard or expire an abandoned draft. No public ID ever existed. |
+| `submitted` | deleted | system | Only if the latest revision was returned and the contributor did not edit it within the [retention period](../retention.md). |
+| `submitted` | deleted | moderator | Remove a never-published testimony only when authorized under the illegal-content protocol. No public ID is assigned. |
+
+Invariants:
+
+1. A testimony has a `public_id` if and only if it has been published at least once.
+2. **Public access rule:** testimony content is eligible only when its `state` is `published` and no active legal hold exists. Apply this same rule to public pages, data endpoints, translations, indexes, search, caches, static renderings and selection for new editions. Ineligible testimonies answer the same 404 at their URLs, except `withdrawn`, which answers 410 with the permanent tombstone ([identifiers](identifiers.md), section 3).
+3. No path leads from `withdrawn` back to `published`. A contributor who changes their mind submits a new testimony, which gets a new `public_id`; the withdrawn one no longer counts against the one-testimony rule because its account link is cleared.
+4. A withdrawal request on a testimony under legal hold is recorded and answered within the deadline, but executed only once the hold ends. Without a hold, withdrawal proceeds normally, including in `awaiting-edit`. Process a pending verified withdrawal before allowing public access again. Erasure can be limited where the data is needed for legal claims or a legal obligation (GDPR art. 17(3); to be confirmed in #41's open items).
+5. The consent record of the submission that led to publication is kept while the testimony is published.
+
+## 2.3.3 Active legal hold (operational)
+
+A testimony is quarantined when its `active_legal_hold` field is present. Quarantine is an access restriction under the [illegal-content protocol](../../operations/illegal-content.md), not a lifecycle state or a separate object. Each testimony has zero or one active hold and may have many moderation records over time. The active reference must point to a `quarantine` decision whose existing `testimony` reference points back to the same testimony.
+
+1. A moderator may open a hold on a `submitted`, `published` or `awaiting-edit` testimony. The system may open one only under the [automatic hiding rules](../reports.md#3-what-a-report-triggers). Starting an additional notice review does not create a second hold or replace the first record.
+2. Opening the hold writes the moderation record and sets the reference together. It keeps the lifecycle state, publication identity, revision pointers and revision contents intact. It blocks public and contributor access to the content and ordinary edits, reviews and expiry. The moderation interface shows metadata by default; access to the text follows the illegal-content protocol. Known project-controlled caches and static renderings are invalidated as part of hiding.
+3. An authorized release clears the reference, not the opening moderation record, without itself changing state or revisions. An unfounded report therefore does not turn a submission into a publication or expose a testimony already awaiting an edit. If a correction or removal is required, apply the authorized outcome before release or atomically with it, so there is no window in which the unsafe version is public. Only the protocol may authorize disposal during a hold: leave a tombstone if previously published, otherwise delete without assigning a public ID.
+4. Keep the opening moderation record while it is referenced by an active hold. Record the disposition under the moderation and evidence retention rules.
+
+## 2.3.4 Tombstone
+
+What remains publicly of a withdrawn or removed testimony: its `public_id` and the fact that it was withdrawn. It is not a separate object: the testimony row is reduced to the Withdrawn column of section 2.3, including its internal key and private `withdrawn_at` for deletion operations.
+
+Nothing else is shown or exported: no text, identity, language, country, edition labels, cause or date. Contributor withdrawal and moderation removal look the same publicly, so a tombstone never says "removed for illegal content". The cause stays in the operational records for as long as they are retained. The withdrawal date is not shown either, even coarsened to the month, because no reader or mirror needs it and each published detail narrows who withdrew and when (owner decision, 2026-11-19).

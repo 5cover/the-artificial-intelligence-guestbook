@@ -19,7 +19,7 @@ Every testimony may carry an AI-use disclosure chosen by the contributor. It is 
 
 The contributor may select more than one use. The disclosure separately states whether the selected uses apply only to specific parts of the testimony. When that is the case, the contributor may identify those parts in the text; the archive does not formalize content spans.
 
-When at least one use is selected, the contributor may optionally add details such as the provider, product or model, version when known, mode or setting when relevant, inputs or workflow, what they changed afterward, and any other comment. Categories and fields are defined in the [authorship and AI-use disclosure specification](../specs/authorship-disclosure.md).
+When at least one use is selected, the contributor may optionally add details such as the provider, product or model, version when known, mode or setting when relevant, inputs or workflow, what they changed afterward, and any other comment. Categories and fields are defined in the [authorship and AI-use disclosure specification](../specs/data-model/AuthorshipDisclosure.md).
 
 ## Rules
 

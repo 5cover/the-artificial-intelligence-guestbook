@@ -79,7 +79,7 @@ Open decisions are gathered in the [decision queue](proposals/README.md).
 - [Retention schedule](specs/retention.md) (#18)
 - [Browsing, search and filters](specs/browsing-and-filters.md) (#27)
 - [Reports](specs/reports.md): how reports of published testimonies are received, prioritized, limited and decided, and how impersonation is handled.
-- [Authorship and AI-use disclosure](specs/authorship-disclosure.md): multi-select disclosure categories, scope and optional provenance details.
+- [Authorship and AI-use disclosure](specs/data-model/AuthorshipDisclosure.md): multi-select disclosure categories, scope and optional provenance details.
 
 ## Operations
 

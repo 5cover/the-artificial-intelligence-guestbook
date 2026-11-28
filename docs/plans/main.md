@@ -222,7 +222,7 @@ Fully AI-generated testimony is permitted if its provenance is disclosed.
 
 The project is interested in how people choose to communicate during the AI era, including their use of AI to communicate about AI.
 
-Each submission should therefore record an AI-use disclosure. Contributors may choose more than one kind of AI use, and may state whether those uses apply to the whole testimony or only specific parts. No selected kind means no AI use is declared. The disclosure vocabulary and fields are defined in the [authorship and AI-use disclosure specification](../specs/authorship-disclosure.md).
+Each submission should therefore record an AI-use disclosure. Contributors may choose more than one kind of AI use, and may state whether those uses apply to the whole testimony or only specific parts. No selected kind means no AI use is declared. The disclosure vocabulary and fields are defined in the [authorship and AI-use disclosure specification](../specs/data-model/AuthorshipDisclosure.md).
 
 At minimum, contributors should be able to select any combination of:
 

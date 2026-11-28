@@ -12,16 +12,11 @@ This index tracks open decisions and durable proposals. Discuss new proposals in
 | [Legal bases, retention duty and minors](legal-bases-and-minors.md) | #12, #17, #18 | Concluded: [ADR 0013](../decisions/0013-legal-bases-and-minors.md) |
 | [Licences for the project's own material and for editions](project-licensing.md) | #43 | Concluded: [ADR 0016](../decisions/0016-project-licensing.md) |
 | [Infrastructure](infrastructure.md) | #9, #10, #31 | Concluded: [ADR 0014](../decisions/0014-provisional-vps-ovhcloud.md), [ADR 0015](../decisions/0015-backups-and-transactional-email.md) |
-| [Reference shelf](reference-shelf.md) | #37 | Inclusion trigger agreed; record format and remaining selection rules awaiting review. Researched records are candidates only. |
+| [Reference shelf](reference-shelf.md) | #37 | Concluded: [ADR 0020](../decisions/0020-reference-shelf.md). Researched records are candidates only. |
 
 ## Decision queue
 
 Decisions waiting for the owner, grouped by the work they unblock. The recommendation, where there is one, is in the linked section. Decisions that block nothing before launch are listed separately at the end, so that they are neither forgotten nor mistaken for blockers.
-
-### Reference shelf (#37)
-
-1. The record format, including the five added fields and naming against plan section 18 ([reference shelf](reference-shelf.md), section 7).
-2. Whether all-rights-reserved resources are listed as metadata only, and whether sources run by individuals are allowed ([reference shelf](reference-shelf.md), section 7).
 
 ### Contribution form (#23, #27)
 

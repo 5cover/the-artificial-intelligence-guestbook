@@ -46,6 +46,7 @@ Authoritative principles. See [constitution/README.md](constitution/README.md).
 - [0017. Development environment, and an unstyled MVP with minimal JavaScript](decisions/0017-development-environment-and-unstyled-mvp.md)
 - [0018. Implementation choices of the local MVP (draft, awaiting acceptance)](decisions/0018-implementation-choices-of-the-mvp.md)
 - [0019. Context pages orient readers without becoming a knowledge archive](decisions/0019-context-pages.md) (#36)
+- [0020. Build the reference shelf from reader needs](decisions/0020-reference-shelf.md) (#37)
 
 ## Proposals
 
@@ -55,7 +56,7 @@ Open decisions are gathered in the [decision queue](proposals/README.md).
 - [Legal bases, retention duty and minors](proposals/legal-bases-and-minors.md): seven owner decisions on GDPR bases, decree 2021-1362, the DSA, age thresholds, parental consent, explicit consent and the DPIA (#12, #17, #18).
 - [Licences for the project's own material and for editions](proposals/project-licensing.md) (#43).
 - [Infrastructure](proposals/infrastructure.md): VPS, encrypted immutable backups at a second provider, transactional email without tracking, cost, and lessons from real incidents (#9, #10, #31).
-- [Reference shelf](proposals/reference-shelf.md): record format, selection criteria and 22 verified external resources (#37).
+- [Reference shelf](proposals/reference-shelf.md), concluded by ADR 0020: research on candidate resources, not a launch list (#37).
 
 ## Research
 

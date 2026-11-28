@@ -53,7 +53,7 @@ The custodial obligation as a calendar. Each duty names its trigger, what "done"
 | Deletion drill on production with a test testimony | With the restore drill | Every place in the inventory verified |
 | Edition drill: restore an edition from one copy and read it with the independent reader | With the edition | Read successfully, with time recorded |
 | Retention audit: compare the schedule with live systems and the privacy notice | Any | Mismatches fixed |
-| Verify the reference shelf: dead links, changed operators or licences | Any | Records updated, snapshots taken where lawful |
+| Verify the reference shelf: dead links, changed operators or licences | Before freezing the annual edition | Records updated; any snapshots satisfy the edition's licence ([ADR 0020](../decisions/0020-reference-shelf.md)) |
 | Review context pages | Before freezing the annual edition | Each included page is reviewed for the edition's period; review dates and any revisions are recorded ([ADR 0019](../decisions/0019-context-pages.md)) |
 | Domain: expiry, auto-renew, card, DNSSEC, registrar 2FA | Before the anniversary (2027-11-15) | Checked ([domain procedure](../procedures/register-and-configure-domain.md), section 9) |
 | Support windows: Django, Python, PostgreSQL, OS | Any | Next upgrade scheduled before end of support (Django 5.2: April 2028, ADR 0010) |

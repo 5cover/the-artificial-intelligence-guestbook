@@ -57,7 +57,7 @@ the-ai-guestbook-2027.0/
     references/
       <slug>.json                     reference shelf records
     snapshots/
-      <slug>/...                      local snapshots of references, only where redistribution is lawful
+      <slug>/...                      optional reference snapshots compatible with the edition licence
     html/
       index.html                      static rendering, no JavaScript, relative links
       testimonies/<public-id>.html
@@ -275,6 +275,8 @@ Nothing else is listed: no text, identity or reason ([deletion lifecycle](deleti
 - the licence of the compilation, the context material and the project's translations (CC BY 4.0, ADR 0016);
 - that the project's name and logo are not licensed;
 - that withdrawn testimonies are listed in `withdrawals.json`, and that mirror operators are asked to apply that list.
+
+Include a reference snapshot only if its redistribution under the edition's CC BY 4.0 licence is permitted, with any required attribution. Otherwise include only the reference record ([ADR 0020](../decisions/0020-reference-shelf.md)).
 
 ## 8. Provenance
 

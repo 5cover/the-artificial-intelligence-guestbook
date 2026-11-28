@@ -1,6 +1,6 @@
 # Reference shelf: format, selection and first records
 
-Status: Proposal - awaiting owner review (2026-11-15)
+Status: Concluded by [ADR 0020](../decisions/0020-reference-shelf.md) (2026-11-28)
 
 Issue: #37
 
@@ -8,19 +8,18 @@ Research date: 2026-11-15. Source tags: [fetched] means the page was opened with
 
 ## 1. Summary
 
-1. The record format follows the constitution's list of required fields and data model section 2.14, with five additions: operator, category, last known status, licence source and snapshot eligibility (section 2).
+1. The accepted record format is in [data model section 2.14](../specs/data-model.md), including the external work's available languages.
 2. Twenty-two candidates were researched on 2026-11-15. They are not a launch list or a coverage target. Three are only partly read (Eurobarometer, Reuters Institute, Internet Archive).
-3. Weak coverage: model databases (no verified record; Epoch AI could not be read), labour studies (one), education studies (one), generated-media and misinformation trackers (one), and oral-history projects about technology (one AI-specific, one general).
-4. Only four records have a licence that clearly allows a local snapshot of their content: the State of AI Report (CC BY 4.0), the EU legal texts on EUR-Lex (reuse policy), the licensed collections of the AI Incident Database (CC BY-SA 4.0), and arXiv metadata (CC0). Most other resources are all rights reserved, or have terms that bar republication. For those, the shelf keeps metadata and dated capture links, not copies.
-5. Decisions needed from the owner are listed in section 7.
+3. Epoch AI's model database was verified on 2026-11-28. The other candidates retain their original research dates.
+4. The candidates are research notes, not a set of production records. Licence notes describe the source terms; they do not authorize a snapshot under the edition's single licence.
 
 ## 2. Record format
 
-The fields below are the ones proposed for each reference record. Core fields come from the [constitution](../constitution/external-archives.md) (principle 3) and [data model section 2.14](../specs/data-model.md). Field names follow the data model and [identifiers section 5](../specs/identifiers.md).
+The table explains the fields used in the candidate research. The [data model section 2.14](../specs/data-model.md) defines the binding format.
 
 | Field | Meaning | Basis |
 | --- | --- | --- |
-| `slug` | Lowercase ASCII identifier, matching `[a-z0-9]+(-[a-z0-9]+)*`, permanent once published. | Identifiers section 5. Plan section 18 calls it `id`; see question 1. |
+| `slug` | Lowercase ASCII identifier, matching `[a-z0-9]+(-[a-z0-9]+)*`, permanent once published. | Identifiers section 5 and plan section 18. |
 | `name` | The resource's name as it appears on its own pages. | Constitution principle 3. |
 | `role` | What the resource is for, in one phrase. | Plan section 18. |
 | `category` | One of the categories in section 4. Used to group the shelf and to show gaps. | Added. |
@@ -28,11 +27,12 @@ The fields below are the ones proposed for each reference record. Core fields co
 | `homepage` | The landing page of the resource or its project. | Constitution principle 3. |
 | `resource_url` | The URL of the specific resource described. | Constitution principle 3. |
 | `description` | Two or three sentences on what the resource contains, with facts taken from the page. | Constitution principle 3. |
+| `languages` | Known available languages of the external work, as BCP 47 tags. Omitted when unknown. | Data model section 2.14. |
 | `verified_on` | Date of the last successful read of `resource_url`. | Data model section 2.14 and constitution principle 3 ("date verified"). |
 | `last_known_status` | `live`, `live, partly read` or `unverified`, plus any fact a later reader needs, such as a closing date. | Added, as the brief asks. |
 | `licence` | The licence or terms that govern the content, quoted or closely paraphrased, or "not stated". | Data model section 2.14. |
 | `licence_source` | The URL where the licence statement was read. | Added. A licence without its source cannot be checked again. |
-| `snapshot_eligible` | `yes`, `no` or `unknown`: whether a local copy would be lawful under the stated licence. `unknown` means no licence was read. | Added, as the brief asks. |
+| `snapshot_eligible` | In published records, `yes`, `no` or `unknown`: whether the copy can be distributed under the edition's licence. Older candidate notes discuss the source's own terms, not that compatibility. | Data model section 2.14. |
 | `local_snapshot` | Path and checksum in an edition, or `null`. | Data model section 2.14. This proposal makes no snapshots, so every record is `null`. |
 | `notes` | Caveats, access limits, conflicts between sources and what was not read. | Constitution principle 3. |
 
@@ -50,20 +50,21 @@ Numbered test, applied in this order:
 
 1. Does a future reader need this to understand the testimonies and their world? Plan sections [16](../plans/main.md) and [17](../plans/main.md) set this test: the shelf points to specialist work and keeps the social record. Plan section 37 gives a higher bar to anything that would make the project a "comprehensive AI database" [fetched](../plans/main.md).
 2. Is it specialist work the Guestbook should not duplicate? Model databases, incident databases, software archives and web archives fall in this class. Plan section 2.3 and constitution principle 1 say to record them, not to build rivals [fetched](../constitution/external-archives.md).
-3. Is it run by an institution with a track record? Institutions are preferred. An individual-led or beta project is allowed when it is the best available, and the record flags it.
-4. Is it likely to last? Signs are a named operator, an archive mandate or a funder, and a funding term that runs beyond the next year. Beta projects, funded phases that end soon and temporary exhibitions count against a resource.
-5. Is the licence open? An open licence is preferred because it allows snapshots (constitution principle 4). A closed licence does not exclude a resource, because the metadata record is still kept (constitution principle 4).
-6. Can it be read and checked now? A resource that cannot be read is not presented as verified. It appears in section 5 as unverified.
+3. Who runs it, and is it likely to last? Record who is responsible and any continuity caveats. Assess individual-led projects, temporary exhibitions and general-purpose collections case by case. Language is not an eligibility criterion.
+4. Can it be included as metadata only, or is a copy actually needed? A closed licence does not exclude a record. Copy only when the edition's CC BY 4.0 terms are compatible with the resource's confirmed permissions.
+5. Can it be read and checked now? A resource that cannot be read is not presented as verified. It appears in section 5 as unverified.
 
-Excluded: link hubs with no records of their own, such as the EU DisinfoLab AI disinfo hub, which collects links to news, events and research and does not record incidents or data [fetched](https://www.disinfo.eu/ai-disinfo-hub/); exhibitions that close and have no lasting archive, which are recorded only through their institution; and resources whose main purpose is product marketing.
+Do not add an intermediate link hub or a marketing page just to fill a category. The resource must give readers a useful next step.
 
 ## 4. Candidate records
 
-Each record below was verified on 2026-11-15. Claims about the operator, description and status come from the record's `resource_url` or `homepage`. Licence claims come from `licence_source`, unless a field gives another URL. Tags sit next to the claims they support.
+Except where dated otherwise, research below is from 2026-11-15. Claims about the operator, description and status come from the record's `resource_url` or `homepage`. Licence claims come from `licence_source`, unless a field gives another URL. Tags sit next to the claims they support.
 
 ### 4.1 Model databases
 
-No verified record. Epoch AI's notable AI models dataset is the obvious candidate. A search result reports it as CC BY 4.0 [search](https://epoch.ai/data/ai-models), but every fetch of the site returned HTTP 403 (section 5). Plan section 37 means the Guestbook should point to such a database, not build one, so this gap should be filled by a pointer once the page can be read.
+#### epoch-ai-models
+
+Verified 2026-11-28. [Epoch AI's Data on AI models](https://epoch.ai/data/ai-models) is an English-language database and explorer for comparing models over time by release date, training compute, and other characteristics. Its Citations section identifies the dataset's licence as [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This is a candidate for a context page that sends readers to compare models; no dataset was copied.
 
 ### 4.2 Incident databases
 
@@ -549,7 +550,6 @@ It shows how other projects hold first-person interviews under rights management
 
 These are not counted in the 22 records.
 
-- Epoch AI, notable AI models dataset and models database, <https://epoch.ai/data/ai-models>. The models page and the data hub returned HTTP 403, the llms.txt file returned a connection reset, and the CSV returned HTTP 403. A search result reports the notable models dataset as CC BY 4.0 [search] <https://epoch.ai/data/ai-models>, and an Epoch post says its work is under CC BY [search] <https://x.com/EpochAIResearch/status/1976668882162372986>. Excluded until a fetch succeeds.
 - OECD Digital Education Outlook 2026, <https://www.oecd.org/en/publications/oecd-digital-education-outlook-2026_062a7394-en.html>. HTTP 403. A search result gives the title and a publication date of 19 January 2026 [search]. The DOI route redirected to a third-party blog and was not followed.
 - Eurofound, algorithmic management in European workplaces, <https://www.eurofound.europa.eu/en/publications/all/algorithmic-management-in-european-workplaces>. Connection reset. Search only [search].
 - Charles Babbage Institute oral histories, <https://conservancy.umn.edu/handle/11299/107544>. HTTP 403. Search results list interviews with Saul Amarel, Allen Newell, George Heilmeier and Lawrence Roberts on ARPA and AI [search]. This would be the strongest early-AI testimony candidate, once readable.
@@ -569,34 +569,11 @@ Risks:
 4. Funding and beta status. The second funded phase of Oral-History.Digital ends in 2026 [fetched] <https://www.oral-history.digital/en/projekt/index.html>. The OECD monitor and the PDID are labelled Beta [fetched] <https://oecd.ai/en/incidents> and <https://www.grail-lab.org/pdid/>.
 5. Temporary exhibitions. The ZKM AI exhibition closes on 7 February 2027 [fetched] <https://zkm.de/en/exhibitions>.
 
-Verification cadence, proposed:
+Review the published shelf each year before freezing the edition. Check the resource and its licence source where available, update `verified_on` after a successful check, and record relevant changes, redirects or failures in the record. A link-check script may support this work when the shelf is implemented; the prototype only needs example links.
 
-1. Full check of every record once a year, in November, with the `verified_on` date updated for each record read.
-2. An extra check of the relevant annual report within a month of each new edition (Stanford AI Index, State of AI Report, Ipsos AI Monitor).
-3. Each check reads `resource_url` and `licence_source`. Any change to the licence text, a redirect, or a 403 or 404 response is logged in `notes` and reviewed before the record is changed.
-4. A script to do this check is proposed, for example a PowerShell or Node script under `scripts/` that reads the shelf files, requests each URL, records the status and a hash of the licence text, and reports changes. AGENTS.md asks for repeated operations to be scripted; this is not written here.
+Do not schedule snapshots by resource category. Keep metadata and, when useful, a dated capture link. Make a copy only when it serves a preservation need and the resource can be distributed under the edition's single licence.
 
-What to snapshot first, if the owner approves:
-
-1. The State of AI Report PDF of each edition, which is CC BY 4.0, with its checksum and date.
-2. The AI Incident Database licensed collections, from the published download, under CC BY-SA 4.0, with attribution and share-alike.
-3. The Official Journal text of the AI Act on EUR-Lex, with its ELI and date.
-4. arXiv metadata for papers on the shelf (CC0), and the paper itself only where its per-paper licence is open.
-5. Nothing else. For all-rights-reserved resources, keep the metadata and a dated capture link, and decide any private preservation copy only after the legal review under [project licensing](project-licensing.md) (issue #43).
-
-## 7. Open questions for the owner
-
-1. Field names. Plan section 18 uses `id`, `accessed_or_verified` and `license`. Data model section 2.14 and the identifier specification use `slug`, `verified_on` and `licence`. This proposal follows the data model. Should the plan's example be amended to match? That is a plan change.
-2. Institutional preference. The State of AI Report is produced by an individual with a firm. Is an individual-led source acceptable as an exception?
-3. Metadata-only records. May all-rights-reserved resources be kept as metadata-only records? Should a private preservation copy be permitted, subject to the legal review under issue #43?
-4. Exhibitions. Are temporary exhibitions in scope, or only an institution's AI programme and archive?
-5. Model databases. Should Epoch AI be added on search evidence, or wait until a fetch succeeds? If the owner can open it from another network, a check would take minutes.
-6. Scope. Are arXiv and Common Crawl in scope, although they sit outside the listed categories?
-7. Language. The public shelf must be in French and English (AGENTS.md). The descriptions here are in English only. Who writes and checks the French?
-8. Cadence and script. Is a yearly check acceptable, and should the script in section 6 be written?
-9. Index. Should this proposal be indexed in docs/README.md once the owner has reviewed it? It has not been added there in this pass.
-
-## 8. Sources
+## 7. Sources
 
 Fetched on 2026-11-15:
 

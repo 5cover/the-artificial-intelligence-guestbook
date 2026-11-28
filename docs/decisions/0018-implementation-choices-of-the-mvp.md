@@ -39,7 +39,7 @@ Paths are relative to `app/`. Each choice states what the code does.
 - Approval assigns the public ID and the publication date on first publication, numbers the revision, and makes it both public and archived (`moderation/services.py`).
 - A revision that is none of public, archived, pending or the latest returned loses its content, and its identity becomes anonymous (`testimonies/revisions.py`, `release_superseded_text`).
 - Returning a live edit restores the archived revision. Returned revisions keep their numbers and leave the timeline.
-- Returning with quarantine hides the testimony, keeps the archived text, and clears the public revision.
+- The prototype's return with quarantine hides the testimony, keeps the archived text, and clears the public revision. The owner separated this into `awaiting-edit` on 2026-11-28, reserving quarantine for legal holds ([data model](../specs/data-model.md#232-state-transitions)).
 - A legal hold is lifted only by approving the testimony or by dismissing the reports that caused an automatic hiding. The data model has no decision that ends a hold. (queue)
 - The review token is a keyed digest of the internal ID, truncated to 32 hexadecimal characters. Lookup compares digests across the testimonies (`moderation/keys.py`). (queue)
 - The queue lists testimonies with pending revisions or open reports. Urgent reports come first, then the earliest edition period, then the date of receipt (`moderation/views.py`).

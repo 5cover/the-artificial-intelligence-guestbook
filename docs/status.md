@@ -27,6 +27,7 @@ Do not begin deployment or visual design as a substitute for these steps. The ac
 - The optional activity domain vocabulary and form guidance are settled ([data model](specs/data-model.md#151-activity-domains), #27).
 - The under-16 publication restrictions include organization type and its accompanying note ([ADR 0013](decisions/0013-legal-bases-and-minors.md), D5).
 - State-dependent field presence is defined by matrices. The testimony matrix resolves the tombstone conflicts: withdrawal clears publication time as well as language, receipt time and edition period ([data model](specs/data-model.md#23-testimony)).
+- Ordinary moderation hides unsafe published text in `awaiting-edit`; `quarantined` is reserved for legal holds ([state transitions](specs/data-model.md#232-state-transitions)). The action that ends a hold is still open.
 
 ## Outstanding decisions
 

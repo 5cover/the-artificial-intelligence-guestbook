@@ -77,7 +77,7 @@ The aim is that invalid states cannot be stored, not merely that the application
 
 1. **Within one object:** state-dependent field presence is defined by its presence matrix (section 1.4.1). Other invariants are listed as "Constraints". Implementing these rules as database constraints belongs to the persistence adapter; the specification does not prescribe their SQL expressions or how many checks implement them.
 2. **Across rows:** uniqueness, "exactly one current revision" and similar rules are unique or partial unique indexes. References are foreign keys.
-3. **Across objects, and transitions:** rules that span several objects (for example "a minor's testimony publishes no display name", which joins the consent record) and the permitted state transitions (section 3) are enforced in the domain layer, not by triggers. Triggers would duplicate the domain logic in a second language for little extra safety.
+3. **Across objects, and transitions:** rules that span several objects (for example "a minor's testimony publishes no display name", which joins the consent record) and the permitted testimony transitions (section 2.3.2) are enforced in the domain layer, not by triggers. Triggers would duplicate the domain logic in a second language for little extra safety.
 4. Every constraint, at every level, has a test that tries to create the invalid state and expects a failure.
 
 #### 1.4.1 State and field presence
@@ -179,8 +179,7 @@ The primary object. **One testimony per account** (owner decision, 2026-11-19). 
 | `internal_id` | `id` | private | Assigned at draft creation; stable for the object's whole life ([identifiers](identifiers.md), section 1) |
 | `public_id` | `public_id?` | public | Assigned at first publication; never reused ([identifiers](identifiers.md), section 1.1). Unique. |
 | `account` | `ref(Account)?` | private | Never public, never exported. Unique: one testimony per account. |
-| `state` | `enum(draft, submitted, published, quarantined, withdrawn)` | operational | See section 3 |
-| `quarantine_reason` | `enum(awaiting-edit, legal-hold)?` | operational | Section 2.5, rule 6, and the [illegal-content protocol](../operations/illegal-content.md) |
+| `state` | `enum(draft, submitted, published, awaiting-edit, quarantined, withdrawn)` | operational | See section 2.3.2 |
 | `public_revision` | `ref(Revision)?` | public | The revision shown on the site and at the data URL (section 2.5, rule 4) |
 | `archived_revision` | `ref(Revision)?` | public | The last approved revision, which editions export (section 2.5, rule 8) |
 | `language` | `lang?` | public | Of the original text, declared by the contributor. |
@@ -195,21 +194,20 @@ The primary object. **One testimony per account** (owner decision, 2026-11-19). 
 
 Attribution is not a stored string. It is derived from the public identity (section 2.4): `identity_mode` and, for named and pseudonymous testimonies, `display_name`. An anonymous testimony has no attribution value at all, and interfaces and citations render it with the localized label "Anonymous" or "Anonyme". A pseudonymous contributor who calls themselves "Anonymous" therefore stays distinguishable from an anonymous testimony in the data. The rendered attribution string of ADR 0009 is produced from these fields at display and export time.
 
-| Field | Draft | Submitted | Published | Quarantined before first publication | Quarantined after first publication | Withdrawn |
-| --- | --- | --- | --- | --- | --- | --- |
-| `public_id` | Absent | Absent | Required | Absent | Required | Required |
-| `account` | Required | Required | Optional | Required | Optional | Absent |
-| `quarantine_reason` | Absent | Absent | Absent | Required | Required | Absent |
-| `public_revision` | Absent | Absent | Required | Absent | Absent | Absent |
-| `archived_revision` | Absent | Absent | Required | Absent | Required | Absent |
-| `language` | Optional | Required | Required | Required | Required | Absent |
-| `received_at`, `edition_period` | Absent | Required | Required | Required | Required | Absent |
-| `published_at` | Absent | Absent | Required | Absent | Required | Absent |
-| `withdrawn_at` | Absent | Absent | Absent | Absent | Absent | Required |
-| `licence` | Required | Required | Required | Required | Required | Absent |
-| `withdrawal_code_hash`, `closed_account_email_hmac` | Absent | Absent | Optional if unlinked | Absent | Optional if unlinked | Absent |
+| Field | Draft | Submitted | Published | Awaiting edit | Quarantined before first publication | Quarantined after first publication | Withdrawn |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `public_id` | Absent | Absent | Required | Required | Absent | Required | Required |
+| `account` | Required | Required | Optional | Optional | Required | Optional | Absent |
+| `public_revision` | Absent | Absent | Required | Absent | Absent | Absent | Absent |
+| `archived_revision` | Absent | Absent | Required | Required | Absent | Required | Absent |
+| `language` | Optional | Required | Required | Required | Required | Required | Absent |
+| `received_at`, `edition_period` | Absent | Required | Required | Required | Required | Required | Absent |
+| `published_at` | Absent | Absent | Required | Required | Absent | Required | Absent |
+| `withdrawn_at` | Absent | Absent | Absent | Absent | Absent | Absent | Required |
+| `licence` | Required | Required | Required | Required | Required | Required | Absent |
+| `withdrawal_code_hash`, `closed_account_email_hmac` | Absent | Absent | Optional if unlinked | Optional if unlinked | Absent | Optional if unlinked | Absent |
 
-"Unlinked" means the testimony is no longer linked to an account. Quarantine before first publication is only for `legal-hold`; after first publication, the reason can also be `awaiting-edit`.
+"Unlinked" means the testimony is no longer linked to an account. `quarantined` is reserved for a legal hold under the [illegal-content protocol](../operations/illegal-content.md).
 
 Constraints: `public_id` and `account` are each unique among testimonies with a value for that field. When present, `edition_period` equals the UTC year of `received_at` (section 5).
 
@@ -227,6 +225,55 @@ The body is CommonMark 0.31.2 source text, of type `markdown(50000)` (owner deci
 8. Headings are rebased when rendered, so that a testimony never repeats the page's `h1`. A heading of level `n` in the source is rendered at level `n + b`, where `b` is the base level configured for the context (for example the testimony page, a listing or an edition's HTML). A level above 6 is rendered as a `div` with `role="heading"` and `aria-level` set to the computed level. The source text is not changed. Styling is decided in the frontend phase.
 
 In editions, the source text is the canonical body. It is valid UTF-8 plain text and readable as such; the HTML rendering is derived (archive format, section 3).
+
+#### 2.3.2 State transitions
+
+Review applies to revisions (section 2.5). Returning an edit does not change the testimony's state when the previous public version is still safe.
+
+```mermaid
+stateDiagram-v2
+    state "Awaiting edit" as awaiting_edit
+    [*] --> draft: create
+    draft --> [*]: discard or expire
+    draft --> submitted: submit
+    submitted --> submitted: edit or return
+    submitted --> published: first approval
+    submitted --> [*]: expire after return
+    submitted --> quarantined: legal hold
+    published --> published: edit, approval or return to safe version
+    published --> awaiting_edit: hide for ordinary moderation
+    published --> quarantined: legal hold
+    published --> withdrawn: withdrawal or removal
+    awaiting_edit --> awaiting_edit: edit or return correction
+    awaiting_edit --> published: approve correction or clear mistaken hiding
+    awaiting_edit --> quarantined: legal hold
+    awaiting_edit --> withdrawn: withdrawal or removal
+    quarantined --> submitted: lift pre-publication hold without approval
+    quarantined --> published: first approval or authorized restoration
+    quarantined --> awaiting_edit: lift hold but correction still needed
+    quarantined --> withdrawn: remove previously published testimony
+    quarantined --> [*]: delete never-published testimony
+    withdrawn --> [*]
+```
+
+| From | To | Who | Effect |
+| --- | --- | --- | --- |
+| none | `draft` | contributor | Assign `internal_id`. |
+| `draft` | `submitted` | contributor | Write consent and record language, receipt time and edition period. The first revision is pending. |
+| `submitted` | `submitted` | contributor or moderator | An edit adds a pending revision; a return leaves the testimony unpublished. |
+| `submitted` | `published` | moderator | Approve a revision, assign `public_id` and `published_at`, and update search and static renderings. |
+| `published` | `published` | contributor or moderator | An edit goes live as a pending revision where permitted; approval confirms it; a return restores the previous version if it is safe (section 2.5). |
+| `published` | `awaiting-edit` | moderator | Hide the testimony for an ordinary correction or pending impersonation review. Clear the public revision pointer and retain the archived revision, public ID and original publication time. |
+| `awaiting-edit` | `awaiting-edit` | contributor or moderator | The contributor submits a correction, or the moderator returns it for another edit. Nothing becomes public. |
+| `awaiting-edit` | `published` | moderator | Approve a correction, or explicitly restore the approved version if it was hidden in error and no correction remains necessary. Keep the public ID and original publication time. |
+| `submitted`, `published` or `awaiting-edit` | `quarantined` | moderator, or system when the [report rules](reports.md#3-what-a-report-triggers) permit automatic hiding | Start a legal hold. Record the prior state in the moderation record. Clear any public revision pointer and retain any archived revision. The moderation interface shows only metadata by default. |
+| `quarantined` | `submitted` | moderator | An authorized lift ends a hold on a never-published testimony without approving it. It returns to review, not to public view. |
+| `quarantined` | `published` | moderator | Follow the illegal-content protocol. First publication requires explicit approval and assigns the ID and publication time. Restoration keeps those values and requires a previously published testimony that was not awaiting an edit when the hold began and does not need a correction now. |
+| `quarantined` | `awaiting-edit` | moderator | End the hold on a previously published testimony that was already awaiting an edit or now needs one. Do not restore public access. |
+| `quarantined` | `withdrawn` or deleted | moderator | Only as the protocol and authorities' instructions allow. Leave a tombstone if already published; otherwise delete without assigning a public ID. Record the result. |
+| `published` or `awaiting-edit` | `withdrawn` | contributor or moderator | On verified withdrawal or a removal decision, run the deletion lifecycle and leave a tombstone. |
+| `draft` | deleted | contributor or system | Discard or expire an abandoned draft. No public ID ever existed. |
+| `submitted` | deleted | system | Only if the latest revision was returned and the contributor did not edit it within the [retention period](retention.md). |
 
 ### 2.4 Public identity (all optional)
 
@@ -298,9 +345,9 @@ Rules:
 5. **Returning** marks the pending revisions `returned`, with the rule, the reason and guidance on what to change, sent to the contributor in one email. The latest returned text stays available to the contributor, who edits it; the edit is a new pending revision. Returned revisions are never public. Returning is an ordinary outcome, and its wording must not suggest a sanction: most returns are about accidents made in good faith, such as a colleague's name or a phone number.
 6. **Returning on a published testimony** leaves the moderator two options:
    1. keep the previous version: `public_revision` goes back to `archived_revision`, and the testimony stays published. The returned revisions leave the public timeline, and their numbers are not reused;
-   2. quarantine: when the previously approved text itself must not stay public, for example personal data reported after approval, the testimony becomes `quarantined` with reason `awaiting-edit`, and is hidden until its contributor submits an edit and that edit is approved. It stays hidden indefinitely if no edit comes, so that the project does not have to choose a deletion policy for it (owner decision, 2026-11-19). Quarantine for suspected illegal content uses reason `legal-hold` and follows the illegal-content protocol.
+   2. hide for correction: when the previously approved text itself must not stay public, for example because it contains personal data reported after approval, move the testimony to `awaiting-edit`. It stays hidden until the contributor's edit is approved or the testimony is withdrawn. If no edit comes, it stays hidden indefinitely (owner decision, 2026-11-19).
 7. **Bodies kept.** A revision keeps its body while it is the `public_revision`, the `archived_revision`, pending, or the latest returned revision of its testimony. Its body is deleted as soon as it is none of these, so reviewed and superseded text does not accumulate.
-8. **Editions export `archived_revision`,** never unreviewed text. An edition keeps the revision it captured; a contributor who wants text removed from hosted editions asks for it, and a privacy revision follows (deletion lifecycle, section 1).
+8. **Editions export `archived_revision` only for published testimonies,** never unreviewed text or testimony in `awaiting-edit` or `quarantined`. An edition keeps the revision it captured; a contributor who wants text removed from hosted editions asks for it, and a privacy revision follows (deletion lifecycle, section 1).
 9. **There is no moderator redaction.** The moderator never changes a contributor's text, so the public record never carries a "redacted" mark.
 10. **The public page** shows a short timeline, folded by default: one line per day, with the date and the summaries of that day's public revisions, ordered by `live_at`.
 11. Identity and structured fields are edited with the same flow and appear in the timeline as "details updated", without their old values.
@@ -396,7 +443,8 @@ Only published testimonies may be machine-translated, and only through an EU pro
 | --- | --- | --- | --- |
 | `testimony` | `ref(Testimony)?` | operational | Cleared at withdrawal unless a legal hold applies (deletion lifecycle, section 3) |
 | `revision` | `ref(Revision)?` | operational | The latest revision of the review decided (section 2.5, rule 1) |
-| `decision` | `enum(approve, return, return-and-quarantine, remove, quarantine, restrict-account)` | operational | `return` keeps the previous version public; `return-and-quarantine` hides the testimony until an edit is approved (section 2.5, rules 5 and 6); `quarantine` is the legal hold |
+| `decision` | `enum(approve, return, return-and-hide, remove, quarantine, restrict-account)` | operational | `return` keeps a safe previous version public; `return-and-hide` moves the testimony to `awaiting-edit`; `quarantine` starts a legal hold |
+| `state_before_hold` | `enum(submitted, published, awaiting-edit)?` | operational | Recorded when a legal hold begins, including automatic hiding, so ending a hold cannot bypass an outstanding correction. |
 | `guidance` | `text(2000)?` | operational | For returns: what to change, written for the contributor and sent with the statement of reasons |
 | `rule` | `line(50)?` | operational | Identifier of the publishing rule applied (moderation principles, "Practice" 1) |
 | `note` | `text(5000)?` | operational | Private moderator note. Must not copy the offending content (#41). |
@@ -404,7 +452,7 @@ Only published testimonies may be machine-translated, and only through an EU pro
 | `decided_at` | `instant` | operational | |
 | `statement_sent_at` | `instant?` | operational | Statement of reasons to the contributor (DSA art. 17, legal research section 5) |
 
-Constraints: `decision IN ('return', 'return-and-quarantine', 'remove', 'restrict-account')` implies `rule IS NOT NULL`; `decision IN ('return', 'return-and-quarantine')` implies `guidance IS NOT NULL`.
+Constraints: `decision IN ('return', 'return-and-hide', 'remove', 'restrict-account')` implies `rule IS NOT NULL`; `decision IN ('return', 'return-and-hide')` implies `guidance IS NOT NULL`. Only a `quarantine` decision has `state_before_hold`, and it is required for that decision.
 
 ### 2.11 Notice (`operational`)
 
@@ -488,54 +536,14 @@ Field presence does not vary by edition state.
 - **Admin audit log:** actor, action, object reference and time, append-only (threat model, section 3.2). Never contains testimony text or emails.
 - **Sessions:** framework-managed, server-side and revocable.
 
-## 3. Testimony states
+## 3. Testimony visibility and lifecycle rules
 
-The testimony's state describes its place in the archive. Review happens on revisions (section 2.5), so a returned edit does not change the state of a published testimony.
-
-```mermaid
-stateDiagram-v2
-    [*] --> draft: create
-    draft --> [*]: discard, or abandoned
-    draft --> submitted: submit
-    submitted --> submitted: edit, or revision returned
-    submitted --> published: revision approved
-    submitted --> [*]: deleted after the retention period, if the latest revision was returned and never edited
-    published --> published: edit, approval, or return keeping the previous version
-    published --> quarantined: awaiting edit, or legal hold
-    submitted --> quarantined: legal hold
-    quarantined --> submitted: pre-publication hold lifted without approval
-    quarantined --> published: revision approved, or previously published hold lifted
-    quarantined --> withdrawn: previously published, as the protocol allows
-    quarantined --> [*]: never published, deleted as the protocol allows
-    published --> withdrawn: withdrawal or removal
-    withdrawn --> [*]
-```
-
-A withdrawn testimony's tombstone is permanent (section 2.13).
-
-| From | To | Who | Effect |
-| --- | --- | --- | --- |
-| none | `draft` | contributor | `internal_id` assigned |
-| `draft` | `submitted` | contributor | Consent record written. Language, receipt time and edition period recorded. The first revision is pending. |
-| `submitted` | `submitted` | contributor or moderator | An edit adds a pending revision; a review that returns the revisions leaves the testimony unpublished |
-| `submitted` | `published` | moderator | A revision is approved (section 2.5, rule 2). `public_id` and `published_at` set, search index and static renderings updated. |
-| `published` | `published` | contributor or moderator | An edit goes live as a pending revision; approval confirms it; a return restores the previous version (section 2.5, rules 3 to 6) |
-| `published` | `quarantined` | moderator | Reason `awaiting-edit` (section 2.5, rule 6) or `legal-hold` (illegal-content protocol). Clear the public revision pointer and retain the archive pointer. Hidden everywhere, excluded from exports, search and caches. Under `legal-hold`, the moderation interface shows metadata only, never the text, unless the custodian deliberately opens it. |
-| `submitted` | `quarantined` | moderator | Reason `legal-hold` only |
-| `quarantined` | `submitted` | moderator | The hold on a never-published testimony ends without first approval. The testimony returns to review, not to public view. |
-| `quarantined` | `published` | moderator | Under `awaiting-edit`, approve the contributor's edit. Under `legal-hold`, follow the protocol for approval or restoration. First publication requires approval and assigns the ID and publication time; restoration keeps them and sets the public revision pointer. |
-| `quarantined` | `withdrawn` or deleted | moderator | Only as the protocol and the authorities' instructions allow, recorded in the moderation record. Leave a tombstone if already published; otherwise delete without assigning a public ID. |
-| `published` | `withdrawn` | contributor | Withdrawal request verified. Deletion lifecycle runs and a tombstone remains. |
-| `published` | `withdrawn` | moderator | Removal after a notice or a later finding, for content that editing cannot fix. Same public effect, cause recorded privately. |
-| `draft` | deleted | contributor or system | Discarded, or abandoned after the inactivity period. No public ID ever existed. |
-| `submitted` | deleted | system | Only if the latest revision was returned and the contributor did not edit it within the retention period ([retention schedule](retention.md)) |
-
-Lifecycle and visibility rules (the presence matrix in section 2.3 describes the resulting row):
+Invariants for the [state transitions](#232-state-transitions):
 
 1. A testimony has a `public_id` if and only if it has been published at least once.
-2. Only `published` testimonies are rendered at their URL. Every other state, including deleted and quarantined, answers the same 404, except withdrawn, which answers 410 with the tombstone ([identifiers](identifiers.md), section 3). A quarantined testimony answers 404 rather than 410 because quarantine can be lifted, and 410 means gone for good.
+2. Only `published` testimonies are rendered publicly, indexed, cached or selected for a new edition. Other states answer the same 404 at the testimony URL, except `withdrawn`, which answers 410 with the permanent tombstone ([identifiers](identifiers.md), section 3).
 3. No path leads from `withdrawn` back to `published`. A contributor who changes their mind submits a new testimony, which gets a new `public_id`; the withdrawn one no longer counts against the one-testimony rule because its account link is cleared.
-4. A withdrawal request on a testimony quarantined for `legal-hold` is recorded and answered within the deadline, but executed only once the hold ends; under `awaiting-edit` it is executed normally. Erasure can be limited where the data is needed for legal claims or a legal obligation (GDPR art. 17(3); to be confirmed in #41's open items).
+4. A withdrawal request on a `quarantined` testimony is recorded and answered within the deadline, but executed only once the legal hold ends; under `awaiting-edit` it is executed normally. Erasure can be limited where the data is needed for legal claims or a legal obligation (GDPR art. 17(3); to be confirmed in #41's open items).
 5. The consent record of the submission that led to publication is kept while the testimony is published.
 
 ## 4. Relationships and linkability
@@ -579,4 +587,4 @@ Full-text search uses PostgreSQL per-language configurations: `french` and `engl
 4. [x] The maximum lengths in section 2 are accepted, and the authorship fields were extended by the owner (sections 2.6 and 2.7, 2026-11-19).
 5. [x] Moot: there are no redaction notes (section 2.5, rule 9).
 6. [x] Moved: filters belong to the [browsing and filters](browsing-and-filters.md) spec, which has no threshold (2026-11-19).
-7. [x] A published testimony quarantined `awaiting-edit` stays hidden, with one email to the contributor carrying the moderator's message (section 2.5, rule 6, 2026-11-19). Its retention, and that of never-published returned submissions, is in the [retention schedule](retention.md), rows 9 and 31, for review with the rest of the schedule.
+7. [x] A previously published testimony in `awaiting-edit` stays hidden, with one email to the contributor carrying the moderator's message (section 2.5, rule 6, 2026-11-19; state clarified 2026-11-28). Its retention, and that of never-published returned submissions, is in the [retention schedule](retention.md), rows 9 and 31.

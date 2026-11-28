@@ -9,7 +9,7 @@ The Digital Services Act duties in arts. 16 to 18 are assumed to apply to the ar
 ## 1. Principles
 
 1. Report, do not investigate. The custodian stops publication, keeps what the authorities need without copying it, and reports [inference](../research/moderation-failures.md).
-2. Use the least intrusive action first: return the testimony to its contributor to remove a third party's identifier rather than remove the testimony, unless the whole testimony is unlawful ([moderation principles](../constitution/moderation-principles.md), practice 2). Returning either restores the previous version or, when the approved text itself is at fault, quarantines the testimony until an edit is approved ([data model](../specs/data-model.md), section 2.5, rules 5 and 6).
+2. Use the least intrusive action first: return the testimony to its contributor to remove a third party's identifier rather than remove the testimony, unless the whole testimony is unlawful ([moderation principles](../constitution/moderation-principles.md), practice 2). Returning either restores a safe previous version or, when the approved text itself is at fault, hides the testimony in `awaiting-edit` until an edit is approved ([data model](../specs/data-model.md), section 2.5, rules 5 and 6). Quarantine is reserved for a legal hold.
 3. View the minimum. Decide suspected child sexual abuse material from text and metadata; never open a file that may be such material ([inference](../research/moderation-failures.md), section 2.4).
 4. Do not delete suspected illegal material as a first step; quarantine it. The hotline's guide for hosts says the same ([fetched](https://www.pointdecontact.net/wp-content/uploads/2023/10/2014-04-guide_pedopornographie.pdf), section "Le traitement"). Deletion may also fall under Code pénal art. 434-4 ([search](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006418608/2021-08-26)).
 5. Never let one person carry a suspected child abuse case alone (section 8).
@@ -65,7 +65,7 @@ The Digital Services Act duties in arts. 16 to 18 are assumed to apply to the ar
 
 1. Identify the third-party data: a name with an address, workplace, telephone number, email address, photograph, account or other detail that identifies or locates a person ([threat model](../specs/threat-model.md), section 3.3).
 2. If the disclosure is meant to expose the person, or their family, to a direct risk of harm, it may be an offence under Code pénal art. 223-1-1 ([fetched, summarised](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043974282)). If there is an immediate threat, follow section 3.2. If not, report to PHAROS, which lists "endangering people" and threats among its categories ([fetched](https://www.police-nationale.interieur.gouv.fr/actualite/contenus-illicites-sur-internet-comment-fonctionne-portail-officiel-pharos)).
-3. Where there is no direct risk, return the testimony with guidance to remove the identifiers, as the least intrusive action. If the identifiers are in the approved text, the testimony is quarantined until an edit is approved. Record the decision and its reason, without copying the identifiers ([moderation principles](../constitution/moderation-principles.md), practice 2).
+3. Where there is no direct risk, return the testimony with guidance to remove the identifiers, as the least intrusive action. If the identifiers are in the approved text, hide the testimony in `awaiting-edit` until an edit is approved. Record the decision and its reason, without copying the identifiers ([moderation principles](../constitution/moderation-principles.md), practice 2).
 4. A private dispute between individuals, such as insults or harassment, goes to the local police station or gendarmerie rather than to PHAROS ([search](https://www.police-nationale.interieur.gouv.fr/actualite/contenus-illicites-sur-internet-comment-fonctionne-portail-officiel-pharos)).
 5. Do not inform the third party by default. If they contact the custodian, handle the message as a notice under section 3.5.
 6. Do not disclose the contributor's identity or the removed text to anyone.
@@ -87,7 +87,7 @@ The Digital Services Act duties in arts. 16 to 18 are assumed to apply to the ar
 What to record, in the private moderation record ([moderation principles](../constitution/moderation-principles.md), practice 4):
 
 - the item identifier, the time of receipt in UTC, and the scenario;
-- the rule number or legal basis relied on, the decider, the decision time, and the action taken (quarantine, return, return with quarantine, removal, account suspension);
+- the rule number or legal basis relied on, the decider, the decision time, and the action taken (legal hold, return, return and hide for correction, removal, account suspension);
 - for a notice: the notifier type (anonymous or named), the notice identifier, the acknowledgement date and the decision date;
 - for a report: the recipient, the date, the reference number and the name of any contact;
 - for the contributor: whether they were informed, when, with which template, or why the message was withheld (section 7);

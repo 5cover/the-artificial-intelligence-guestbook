@@ -62,7 +62,7 @@ The reverse proxy and the application are configured to log no raw IP address. A
 | 28 | Erase-on-restore list (internal IDs only) | The backup window plus 7 days | Withdrawal | Scheduled job | Deletion lifecycle |
 | 29 | Hosted editions | As published; superseded revisions deleted when a privacy revision is published | | Privacy revision | Consent; archival model |
 | 30 | Mirror-operator contacts | While they ask to be notified | Registration | On request | Legitimate interest |
-| 31 | Published testimonies quarantined awaiting an edit | Indefinitely, hidden, until the contributor's edit is approved or the testimony is withdrawn (data model, section 2.5, rule 6) | Quarantine | Deletion lifecycle on withdrawal | Consent (6(1)(a)); the contributor can still edit or withdraw |
+| 31 | Previously published testimonies in `awaiting-edit` | Indefinitely while hidden for a required correction, until an edit is approved or the testimony is withdrawn (data model, section 2.5, rule 6) | Hidden for correction | Deletion lifecycle on withdrawal | Consent (6(1)(a)); the contributor can still edit or withdraw |
 | 32 | Withdrawal code hash and former-email HMAC of a detached testimony | While the testimony is published | Account closure | Deletion lifecycle on withdrawal | Enabling withdrawal (GDPR art. 17) |
 
 ## 3. Scheduled jobs

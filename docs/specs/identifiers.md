@@ -95,7 +95,7 @@ Rules:
 
 | State | Response at the testimony URL |
 | --- | --- |
-| Never existed, draft, submitted and not yet published, quarantined | `404 Not Found`, identical in every case, so that state cannot be probed. Quarantine answers 404, not 410, because it can be lifted. |
+| Never existed, draft, submitted, awaiting edit, quarantined | `404 Not Found`, identical in every case, so that state cannot be probed. A hidden testimony may become public again, so it does not answer 410. |
 | Published | `200 OK` |
 | Withdrawn | `410 Gone`, with a content-free tombstone page: the ID, the fact of withdrawal, and nothing that identifies the contributor or the content |
 

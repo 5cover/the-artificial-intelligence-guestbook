@@ -46,7 +46,7 @@ The form asks for the reasons, the exact passage where relevant, and a statement
 4. One exception, for the urgent reasons only. A confirmed report for child sexual abuse material, a threat or doxxing hides the testimony at once, as a temporary quarantine with reason `legal-hold`, until the custodian reviews it. To bound abuse:
    - at most one automatic hiding per reporter per 30 days;
    - at most 3 automatic hidings across the whole site per day; beyond that, urgent reports are queued without hiding and the custodian is alerted;
-   - an automatic hiding is reversed as soon as the custodian finds the report unfounded, and the testimony returns with nothing lost.
+   - an automatic hiding is reversed as soon as the custodian finds the report unfounded, following the [state transitions](data-model.md#232-state-transitions). Ending the hold does not override a separate correction requirement.
    The worst case of mass reporting is therefore three testimonies hidden for one night, not the guestbook.
 5. The custodian is alerted at once for urgent reports, and by a daily summary otherwise. A sudden rise in reports also triggers an alert, since it usually means a campaign.
 
@@ -54,7 +54,7 @@ The form asks for the reasons, the exact passage where relevant, and a statement
 
 1. Possible outcomes:
    - no action;
-   - return the revision: keep the previous version, or quarantine the testimony until an edit is approved (data model, section 2.5, rule 6);
+   - return the revision: keep a safe previous version, or hide the testimony as `awaiting-edit` until a correction is approved (data model, section 2.5, rule 6);
    - removal (moderator withdrawal), for content that editing cannot fix;
    - quarantine with `legal-hold` and a report to the authorities, per the [illegal-content protocol](../operations/illegal-content.md).
 2. Target deadlines, published with the publishing rules: urgent reports within 24 hours, high within 3 days, normal within 7 days, low within 30 days. Statutory deadlines, such as 24 hours for a removal order from the OCLCTIC, override these targets.
@@ -65,7 +65,7 @@ The form asks for the reasons, the exact passage where relevant, and a statement
 
 1. A display name is given by the contributor and never verified. The methodology page, a discreet note on named testimonies ("name given by the contributor") and each edition's README say so, so that a citation cannot claim more.
 2. During review, a display name that obviously belongs to a public figure or another recognizable real person is returned, asking the contributor to choose a pseudonym or anonymous mode. If the contributor says they are that person, the moderator may ask for a confirmation through a channel publicly tied to that person, such as an official site or a verified account. Ordinary names are not questioned.
-3. A report from someone saying a testimony impersonates them is high priority. If the report is plausible, the testimony is quarantined with reason `awaiting-edit` while the custodian checks, rather than staying up during the dispute.
+3. A report from someone saying a testimony impersonates them is high priority. If the report is plausible, hide the testimony in `awaiting-edit` while the custodian checks. If the report is unfounded and no other correction is needed, the moderator may explicitly restore the approved version. This temporary hiding is not a legal hold.
 4. An impersonation found after an edition was built is removed from hosted editions by a privacy revision, as for a withdrawal.
 5. Using another person's identity to harm their honour or reputation may be an offence under French law (Code pénal art. 226-4-1, recollection, to verify), and attributing invented statements to a real person may be defamatory.
 

@@ -29,7 +29,7 @@ Rules:
 
 ### 1.2 Conceptual types
 
-Every field has one of these types. The type fixes its values, its PostgreSQL representation and its form in editions, so that no type is chosen ad hoc during implementation.
+Every field has one of these types or a named structured value defined in the specification. A named structured value contains its own fields; unlike `ref(Object)`, it is not a reference to a separate record. The type fixes the allowed values and their form in editions.
 
 | Type | Values | PostgreSQL | In editions (JSON) |
 | --- | --- | --- | --- |
@@ -56,6 +56,8 @@ Every field has one of these types. The type fixes its values, its PostgreSQL re
 | `hash` | A keyed hash or digest, as bytes | `bytea` | Lowercase hexadecimal, where exported |
 
 A type followed by `?` is optional: the value may be absent. In PostgreSQL an absent value is `NULL`. In editions it is omitted, never written as `null` (archive format, section 3). A type without `?` is required (`NOT NULL`).
+
+`text`, `line` and `markdown` without a `(max)` use the same format rules but specify no field-specific length limit.
 
 Lengths in `text(max)`, `line(max)` and `markdown(max)` count Unicode code points, not bytes, so that scripts outside ASCII are not penalized. The storage cost of the worst case is bounded anyway: at most 4 bytes per code point, 200 KB for a 50,000-code-point body. A user-perceived character made of several code points (some emoji and combined accents) counts as several.
 
@@ -353,7 +355,7 @@ Rules:
 
 ### 2.6 Authorship disclosure (`public`)
 
-As defined in the [authorship and AI-use disclosure specification](authorship-disclosure.md).
+`AuthorshipDisclosure` is the structured value defined in the [authorship and AI-use disclosure specification](authorship-disclosure.md).
 
 | Field | Type | Class | Notes |
 | --- | --- | --- | --- |
@@ -500,9 +502,51 @@ Nothing else is shown or exported: no text, identity, language, country, edition
 
 ### 2.14 Context document and reference record (`public`, project-authored)
 
-Context documents (plan section 16; [ADR 0019](../decisions/0019-context-pages.md)): `slug` (`line(100)`), `language` (`lang`), `title` (`line(200)`), `body` (Markdown in the repository), `published_on` (`date`), `updated_on` (`date?`, last revision), `reviewed_on` (`date?`, last review even if no changes were needed), `sources` (`list(text(1000))`, full bibliography entries in citation-number order), and optional `authorship` (the owner's [AI-use disclosure](authorship-disclosure.md), shown with the page and preserved in the edition when present). Each language version is a separate document linked by `slug`.
+#### 2.14.1 Context document
 
-Reference records (plan section 18; [ADR 0020](../decisions/0020-reference-shelf.md)): `slug`, `name`, `role`, `category` (grouping label), `operator` (responsible person or organization), `homepage` (`url`), `resource_url` (`url?`), `description`, `languages` (`list(lang)?`, see below), `verified_on` (`date`, last successful verification), `last_known_status` (availability and any caveats), `licence` (resource licence or "not stated"), `licence_source` (`url?`), `snapshot_eligible` (`enum(yes, no, unknown)`, whether a copy may be distributed under the edition's licence), `local_snapshot` (optional path and checksum in the edition), and `notes`. A snapshot is optional even when eligible and is absent unless actually included.
+Defined by plan section 16 and [ADR 0019](../decisions/0019-context-pages.md). Each language version is a separate document linked by `slug`.
+
+| Field | Type | Class | Notes |
+| --- | --- | --- | --- |
+| `slug` | `line(100)` | public | [Identifiers](identifiers.md), section 5 |
+| `language` | `lang` | public | Language of this version |
+| `title` | `line(200)` | public | |
+| `body` | `markdown` | public | Source in the repository |
+| `published_on` | `date` | public | First publication |
+| `updated_on` | `date?` | public | Last revision |
+| `reviewed_on` | `date?` | public | Last review, even if no changes were needed |
+| `sources` | `list(text(1000))` | public | Full bibliography entries in citation-number order |
+| `authorship` | `AuthorshipDisclosure?` | public | The owner's [AI-use disclosure](#26-authorship-disclosure-public), shown with the page and preserved in the edition when present |
+
+#### 2.14.2 Reference record
+
+Defined by plan section 18 and [ADR 0020](../decisions/0020-reference-shelf.md).
+
+| Field | Type | Class | Notes |
+| --- | --- | --- | --- |
+| `slug` | `line` | public | [Identifiers](identifiers.md), section 5 |
+| `name` | `line` | public | Resource name |
+| `role` | `line` | public | What the resource is for |
+| `category` | `line` | public | Grouping label |
+| `operator` | `line` | public | Responsible person or organization |
+| `homepage` | `url` | public | |
+| `resource_url` | `url?` | public | Address of the specific resource |
+| `description` | `text` | public | What the resource contains |
+| `languages` | `list(lang)?` | public | Known languages of the external work |
+| `verified_on` | `date` | public | Last successful verification |
+| `last_known_status` | `text` | public | Availability and any caveats |
+| `licence` | `text` | public | Resource licence or "not stated" |
+| `licence_source` | `url?` | public | Source for the licence information |
+| `snapshot_eligible` | `enum(yes, no, unknown)` | public | Whether a copy may be distributed under the edition's licence |
+| `local_snapshot` | `LocalSnapshot?` | public | Optional even when eligible; present only when a snapshot is included |
+| `notes` | `text` | public | Additional caveats or notes |
+
+`LocalSnapshot` is a structured value:
+
+| Field | Type | Class | Notes |
+| --- | --- | --- | --- |
+| `path` | `line` | public | Path within the edition |
+| `checksum` | `hash` | public | Digest of the snapshot |
 
 `languages` describes the external work, not the language of the shelf interface or description. List known available languages as distinct BCP 47 tags; omit the field if none are known. Language does not restrict inclusion.
 

@@ -20,8 +20,7 @@ Decisions waiting for the owner, grouped by the work they unblock. The recommend
 
 ### Contribution form (#23, #27)
 
-1. The `Field` enumeration has only "other". The data model defers its values to #27, and no document lists them, so the form offers no field choice. Options: the owner supplies the list; or a provisional list is drafted for approval. Blocks the contribution form before launch ([ADR 0018](../decisions/0018-implementation-choices-of-the-mvp.md), "Contribution and consent").
-2. Under 16, organization type is refused as well as the four fields the data model lists. Options: keep organization type refused (current, since it also reveals a sector of employment); or follow the data model exactly ([ADR 0018](../decisions/0018-implementation-choices-of-the-mvp.md), "Contribution and consent").
+1. Under 16, organization type is refused as well as the four fields the data model lists. Options: keep organization type refused (current, since it also reveals a sector of employment); or follow the data model exactly ([ADR 0018](../decisions/0018-implementation-choices-of-the-mvp.md), "Contribution and consent").
 
 ### Withdrawal and closure (#16, #33)
 

@@ -159,7 +159,7 @@ Possible fields include:
 - country;
 - region;
 - language;
-- profession or field;
+- profession or activity domain;
 - organization or type of organization;
 - relationship to AI;
 - personal website or other public link.
@@ -394,7 +394,7 @@ Useful filters may include:
 - language;
 - country;
 - region where appropriate;
-- profession or field;
+- profession or activity domain;
 - relationship to AI;
 - frequency of AI use;
 - AI tools used;

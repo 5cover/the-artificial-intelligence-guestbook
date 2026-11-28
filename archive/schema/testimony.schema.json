@@ -108,7 +108,24 @@
           "uniqueItems": true
         },
         "profession": { "type": "string", "minLength": 1 },
-        "field": { "type": "string", "minLength": 1 },
+        "activity_domain": {
+          "enum": [
+            "education",
+            "health-care",
+            "science",
+            "technology",
+            "engineering",
+            "construction",
+            "agriculture-environment",
+            "transport-infrastructure",
+            "arts-media",
+            "commerce-services",
+            "business-finance",
+            "law-public-service",
+            "community",
+            "other"
+          ]
+        },
         "organization": { "type": "string", "minLength": 1 },
         "organization_type": {
           "enum": [
@@ -131,7 +148,11 @@
           "minLength": 1,
           "maxLength": 200
         },
-        "field_note": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "activity_domain_note": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
         "relationship_to_ai": {
           "type": "array",
           "uniqueItems": true,

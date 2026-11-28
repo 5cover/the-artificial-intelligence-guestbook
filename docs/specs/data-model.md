@@ -92,11 +92,32 @@ Rule for open vocabularies: a vocabulary that describes the world cannot be comp
 | `AgeRange` | `18-24`, `25-34`, `35-44`, `45-54`, `55-64`, `65-74`, `75-plus` "75 and over" | No: a partition of ages (section 2.4.1) | `age_range` (2.4) |
 | `OrganizationType` | `none` "No organization"; `self-employed` "Self-employed"; `company` "Company"; `public-sector` "Public sector"; `education` "Education or research"; `non-profit` "Non-profit"; `other` "Other" | Yes | `organization_type` (2.4) |
 | `RelationshipToAI` | `user` "I use AI"; `non-user` "I don't use AI"; `refuser` "I refuse to use AI"; `builder` "I build AI"; `researcher` "I study AI"; `affected-by` "I am affected by AI"; `unsure` "Unsure"; `other` "Other" | Yes | `relationship_to_ai` (2.4) |
-| `Field` | To be defined in #27; ends with `other` "Other" | Yes | `field` (2.4) |
+| `ActivityDomain` | See section 1.5.1 | Yes | `activity_domain` (2.4) |
 | `AIUseFrequency` | `never` "Never"; `rarely` "Rarely"; `monthly` "About monthly"; `weekly` "About weekly"; `daily` "Daily"; `constantly` "Constantly"; `unsure` "Unsure" | No: an ordered scale, with `unsure` for the rest | `ai_use_frequency` (2.7) |
 | `Attitude` | `enthusiastic` "Enthusiastic"; `positive` "Positive"; `mixed` "Mixed"; `indifferent` "Indifferent"; `negative` "Negative"; `hostile` "Hostile"; `unsure` "Unsure"; `other` "Other" | Yes | `attitude` (2.7) |
 | `AIUse` | `research-ideation`, `structuring`, `drafting`, `translation`, `editing-proofreading`, `other`, with the labels of the [authorship disclosure specification](authorship-disclosure.md) | Yes: the contributor may report multiple kinds of use | `uses` (2.6) |
 | `TranslationProducer` | `contributor` "The contributor"; `project-human` "A person, for the project"; `machine` "Machine translation" | No: exhaustive by definition | `producer_kind` (2.9) |
+
+#### 1.5.1 Activity domains
+
+A broad, self-described category for the contributor's principal activity, whether paid or unpaid. It describes what the contributor does, not their employer's industry, employment status or the testimony's topic. Preserve these stable codes and definitions in the edition's schema documentation. New codes must not change the meaning of existing ones.
+
+| Code | English label | Meaning |
+| --- | --- | --- |
+| `education` | Education and learning | Teaching, training, studying or supporting people who learn. |
+| `health-care` | Health and care | Providing health services or caring for people, including unpaid caregiving. |
+| `science` | Natural and social sciences | Studying the natural world or human societies through scientific inquiry. |
+| `technology` | Computing and technology | Developing or operating software, computing systems or digital services. |
+| `engineering` | Engineering and manufacturing | Designing or making physical products, equipment and production systems. |
+| `construction` | Construction and maintenance | Building, repairing or maintaining buildings and other physical structures. |
+| `agriculture-environment` | Agriculture, food production and the environment | Growing or raising food, managing land or caring for the natural environment. |
+| `transport-infrastructure` | Transport, energy and infrastructure | Moving people or goods, providing energy or operating essential infrastructure. |
+| `arts-media` | Arts, culture and media | Creating, producing or sharing artistic, cultural or journalistic work. |
+| `commerce-services` | Trade, hospitality and customer services | Selling goods or providing hospitality and other customer-facing services. |
+| `business-finance` | Business, finance and administration | Managing organizations or carrying out financial or administrative work. |
+| `law-public-service` | Law, government and public service | Practising law, working in government or delivering public services. |
+| `community` | Community and social services | Organizing community activity or providing social support. |
+| `other` | Other | The activity does not fit a listed category. |
 
 ## 2. Objects
 
@@ -205,8 +226,8 @@ Every field is optional and published only if the contributor fills it in. Becau
 | `region` | `line(100)?` | public | Shown on the testimony page as given; not a filter ([browsing and filters](browsing-and-filters.md), section 3.1) |
 | `languages` | `list(lang)?` | public | The languages the contributor lives in, distinct from the testimony's language. No duplicates. |
 | `profession` | `line(100)?` | public | |
-| `field` | `enum(Field)?` | public | Controlled list for browsing, optional alongside the free-text `profession` |
-| `field_note` | `line(200)?` | public | Section 1.5 |
+| `activity_domain` | `enum(ActivityDomain)?` | public | Optional single choice for browsing, independent of the free-text `profession` |
+| `activity_domain_note` | `line(200)?` | public | Section 1.5 |
 | `organization` | `line(200)?` | public | |
 | `organization_type` | `enum(OrganizationType)?` | public | |
 | `organization_type_note` | `line(200)?` | public | Section 1.5 |
@@ -218,6 +239,8 @@ Constraints:
 
 1. `(identity_mode = 'anonymous') = (display_name IS NULL)`.
 2. Domain layer, because it joins the consent record: a testimony whose consent record has `declared_age_band = 'under-16'` has `identity_mode` `anonymous` or `pseudonymous`, and no `age_range`, `link`, `organization` or `region` (ADR 0013, D5). A display name that looks like a real name is a moderator check, not a constraint.
+
+The contribution form shows this guidance beside the activity domain selector: "Choose the category that most specifically describes your principal activity. For example, if you are a software engineer, choose Computing and technology rather than Engineering and manufacturing." A blank selection means the contributor has not provided a category; it is distinct from Other.
 
 #### 2.4.1 Age ranges
 
@@ -388,7 +411,7 @@ Constraint: `(outcome IS NULL) = (outcome_at IS NULL)`.
 | Field | Type | Class | Notes |
 | --- | --- | --- | --- |
 | `scope` | `enum(testimony, field, earlier-text, account)` | operational | The testimony; one public-identity field; superseded text still present in hosted editions (section 2.5, rule 8); or the testimony and the account |
-| `field_name` | `enum(display_name, age_range, country, region, languages, profession, field, field_note, organization, organization_type, organization_type_note, relationship_to_ai, relationship_to_ai_note, link)?` | operational | For `scope = 'field'` only |
+| `field_name` | `enum(display_name, age_range, country, region, languages, profession, activity_domain, activity_domain_note, organization, organization_type, organization_type_note, relationship_to_ai, relationship_to_ai_note, link)?` | operational | For `scope = 'field'` only |
 | `testimony` | `ref(Testimony)?` | operational | Cleared when the request completes |
 | `requested_at` | `instant` | operational | |
 | `verified_at` | `instant?` | operational | Verification by magic link to the account email |
@@ -526,7 +549,7 @@ Full-text search uses PostgreSQL per-language configurations: `french` and `engl
 
 ## 8. Open questions
 
-1. [x] Vocabulary structure: named enumerations with `other` and free text for open vocabularies (section 1.5, 2026-11-19). Still to do in #27: wording and translation review of the labels, and the `Field` list.
+1. [x] Vocabulary structure: named enumerations with `other` and free text for open vocabularies (section 1.5, 2026-11-19). The activity domain list is settled (section 1.5.1, 2026-11-28); wording and translation review of labels remains part of #27.
 2. [x] Contributors edit their pending submission freely; there is no "request changes" step, and pending revisions are reviewed together (section 2.5, 2026-11-19).
 3. [x] Moot: there are no moderator redactions (section 2.5, rule 9).
 4. [x] The maximum lengths in section 2 are accepted, and the authorship fields were extended by the owner (sections 2.6 and 2.7, 2026-11-19).

@@ -28,7 +28,7 @@ Paths are relative to `app/`. Each choice states what the code does.
 - A draft is one revision row, overwritten on each save. Its `submitted_at` is the time of the last save, and drafts keep no history (`testimonies/services.py`).
 - Editing a submitted testimony adds a pending revision. Editing a published testimony adds a revision that goes live at once, unless the contributor is under 16, in which case the revision stays private until a moderator approves it (`testimonies/revisions.py`).
 - Every correction repeats the publication statement and writes a consent record. The parental fields of the original record are copied to it.
-- Under 16, the fields age range, region, link, organization and organization type are refused. The data model lists the first four. Organization type is added because it also reveals a sector of employment. (queue)
+- Under 16, the prototype refuses age range, region, link, organization and organization type. The owner accepted the organization type restriction on 2026-11-28; the binding rule, including the accompanying note, is in [ADR 0013](0013-legal-bases-and-minors.md), D5, and the [data model](../specs/data-model.md), section 2.4.
 - Text fields refuse tabs and other control characters. Line feeds are allowed only in multi-line fields (`testimonies/forms.py`).
 - Language tags are canonicalised: lowercase language, uppercase two-letter region, title-case four-letter script.
 - The consent versions are the placeholder `draft-2026-11-20` for the licence grant, the terms and the privacy notice. The publication statement is the sentence of [ADR 0013](0013-legal-bases-and-minors.md), D6. The honest-limit texts on the submission page are drafts. All of them await legal review (#19). (queue)

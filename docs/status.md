@@ -25,12 +25,12 @@ Do not begin deployment or visual design as a substitute for these steps. The ac
 - Context page design is settled ([ADR 0019](decisions/0019-context-pages.md)). Selecting and writing the initial pages (#36) is later editorial work; the prototype can use stubs.
 - Reference shelf design is settled ([ADR 0020](decisions/0020-reference-shelf.md)). Records follow concrete reader needs (#37); example links suffice for the prototype.
 - The optional activity domain vocabulary and form guidance are settled ([data model](specs/data-model.md#151-activity-domains), #27).
+- The under-16 publication restrictions include organization type and its accompanying note ([ADR 0013](decisions/0013-legal-bases-and-minors.md), D5).
 
 ## Outstanding decisions
 
 The owner decision queue in [proposals/README.md](proposals/README.md) remains the working list. In particular, these areas need resolution before the specification audit can be considered complete:
 
-- Whether under-16 contributors can provide their organization type.
 - Withdrawal tombstone metadata and where the erase-on-restore list is kept.
 - Moderation review handles, lifting legal holds, moderator second factor and destructive-action audit log.
 - Edition scope and rehearsal cutoff.
@@ -44,4 +44,4 @@ Use this status page to keep the current phase, settled direction and remaining 
 
 ## Next action
 
-Continue step 1 with the [under-16 organization type decision](proposals/README.md#contribution-form-23-27), then work through the rest of the decision queue. Record accepted outcomes in the appropriate ADR or specification and remove resolved items from the queue.
+Continue step 1 with the [withdrawal and closure decisions](proposals/README.md#withdrawal-and-closure-16-33), then work through the rest of the decision queue. Record accepted outcomes in the appropriate ADR or specification and remove resolved items from the queue.

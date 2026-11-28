@@ -53,7 +53,7 @@ The interface cannot protect a combination of fields that the archive publishes.
 
 - every identity field is optional, and empty by default;
 - the consent text explains that each detail makes identification easier (privacy research, section 5);
-- minors' testimonies publish no age, link, organization or region ([data model](data-model.md), section 2.4);
+- under-16 contributors' testimonies publish no age, link, organization, organization type or accompanying note, or region ([data model](data-model.md), section 2.4);
 - a field too identifying to publish should not be public at all; hiding it from filters would not help.
 
 ## 5. Editions

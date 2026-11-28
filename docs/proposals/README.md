@@ -18,10 +18,6 @@ This index tracks open decisions and durable proposals. Discuss new proposals in
 
 Decisions waiting for the owner, grouped by the work they unblock. The recommendation, where there is one, is in the linked section. Decisions that block nothing before launch are listed separately at the end, so that they are neither forgotten nor mistaken for blockers.
 
-### Contribution form (#23, #27)
-
-1. Under 16, organization type is refused as well as the four fields the data model lists. Options: keep organization type refused (current, since it also reveals a sector of employment); or follow the data model exactly ([ADR 0018](../decisions/0018-implementation-choices-of-the-mvp.md), "Contribution and consent").
-
 ### Withdrawal and closure (#16, #33)
 
 1. The tombstone rule conflicts with constraint 5. Constraint 5 of [data model](../specs/data-model.md), section 2.3, requires language, received date and edition period on every non-draft testimony. Section 2.13 says a tombstone keeps only the public ID and the withdrawal. Options: amend constraint 5 so that withdrawn rows may clear these three columns (recommended: none of them is shown on a tombstone, and the received date is private); or keep them on withdrawn rows, as built, and say so in section 2.13 ([ADR 0018](../decisions/0018-implementation-choices-of-the-mvp.md), "Withdrawal and closure").

@@ -238,7 +238,7 @@ Every field is optional and published only if the contributor fills it in. Becau
 Constraints:
 
 1. `(identity_mode = 'anonymous') = (display_name IS NULL)`.
-2. Domain layer, because it joins the consent record: a testimony whose consent record has `declared_age_band = 'under-16'` has `identity_mode` `anonymous` or `pseudonymous`, and no `age_range`, `link`, `organization` or `region` (ADR 0013, D5). A display name that looks like a real name is a moderator check, not a constraint.
+2. Domain layer, because it joins the consent record: a testimony whose consent record has `declared_age_band = 'under-16'` has `identity_mode` `anonymous` or `pseudonymous`, and no `age_range`, `link`, `organization`, `organization_type`, `organization_type_note` or `region` (ADR 0013, D5). A display name that looks like a real name is a moderator check, not a constraint.
 
 The contribution form shows this guidance beside the activity domain selector: "Choose the category that most specifically describes your principal activity. For example, if you are a software engineer, choose Computing and technology rather than Engineering and manufacturing." A blank selection means the contributor has not provided a category; it is distinct from Other.
 

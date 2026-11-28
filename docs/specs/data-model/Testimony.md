@@ -17,7 +17,7 @@ The primary object. **One testimony per account** (owner decision, 2026-11-19). 
 | `body` | derived | public | The body of `public_revision`; not stored on the testimony |
 | `received_at` | `instant?` | private | First submission. Decides the edition period (section 5). |
 | `published_at` | `instant?` | public as a date | First publication. Published and exported as its UTC date only, to limit correlation with events (threat model, section 3.3). |
-| `withdrawn_at` | `instant?` | private | Kept privately to schedule privacy revisions and prune the erase-on-restore list. Never public. |
+| `withdrawn_at` | `instant?` | private | Kept privately to schedule privacy revisions. Never public. |
 | `edition_period` | `year?` | public | The cutoff year of the period the testimony belongs to (section 5) |
 | `licence` | `enum(CC-BY-4.0)?` | public | Stored per testimony so a future change does not rewrite history (ADR 0009) |
 | `withdrawal_code_hash` | `hash?` | private | Keyed hash of the withdrawal code issued when the account is closed and the testimony kept ([deletion lifecycle](../deletion-lifecycle.md), section 1) |

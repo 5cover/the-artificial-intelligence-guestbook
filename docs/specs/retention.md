@@ -46,7 +46,7 @@ The reverse proxy and the application are configured to log no raw IP address. A
 | 12 | Consent and age evidence | While the testimony is published, then a minimal record (public ID, dates, text versions accepted, consent path) for 5 years | Withdrawal | Scheduled job | Showing lawful processing; 5 years matches the general limitation period of French civil law (Code civil art. 2224) |
 | 13 | Parental verification data (parent email, confirmation link) | Until the consent is recorded | Request | Deleted at once | CNIL Recommendation 7 |
 | 14 | Moderation records (ordinary) | 12 months | Decision | Scheduled job | Accountability |
-| 15 | Moderation records and notices about illegal content | As required by the illegal-content protocol (#41) | Decision | Manual, per the protocol | Legal obligation where it applies |
+| 15 | Moderation records and notices about illegal content | No routine retention after the case and any applicable review period end; selected evidence only for a specific legal duty or concrete claim | Case closure, or end of applicable review period if later | Delete at closure or review-period end; delete held evidence when the basis ends | [ADR 0022](../decisions/0022-restore-journal-and-closed-case-deletion.md) |
 | 16 | Third-party notices (other) | 12 months | Outcome | Scheduled job | Accountability |
 | 17 | Withdrawal requests in progress | Until completion | Request | Deletion lifecycle | |
 | 18 | Withdrawal evidence (public ID, completion date, minor flag) | 5 years, then deleted. The public tombstone stays: it holds no personal data. | Completion | Scheduled job | Showing compliance |
@@ -59,7 +59,7 @@ The reverse proxy and the application are configured to log no raw IP address. A
 | 25 | Project mailbox: correspondence about a request | Until the request is complete | | Manual, part of the deletion procedure | |
 | 26 | Project mailbox: other correspondence | 12 months | Receipt | Manual, yearly review | |
 | 27 | Backups | 30 days, equal to the object-lock period ([ADR 0015](../decisions/0015-backups-and-transactional-email.md)) | Backup | Lock expiry and rotation, plus erase-on-restore | Recovery (deletion lifecycle, section 6) |
-| 28 | Erase-on-restore list (internal IDs only) | The backup window plus 7 days | Withdrawal | Scheduled job | Deletion lifecycle |
+| 28 | Encrypted off-server erase-on-restore journal | Until no restorable backup can reintroduce the erased data | Erasure instruction recorded | Scheduled job | Deletion lifecycle |
 | 29 | Hosted editions | As published; superseded revisions deleted when a privacy revision is published | | Privacy revision | Consent; archival model |
 | 30 | Mirror-operator contacts | While they ask to be notified | Registration | On request | Legitimate interest |
 | 31 | Previously published testimonies in `awaiting-edit` | Indefinitely while hidden for a required correction, until an edit is approved or the testimony is withdrawn (data model, section 2.5, rule 6) | Hidden for correction | Deletion lifecycle on withdrawal | Consent (6(1)(a)); the contributor can still edit or withdraw |

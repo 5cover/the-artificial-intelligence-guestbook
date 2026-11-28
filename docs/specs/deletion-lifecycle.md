@@ -55,27 +55,28 @@ Deadline: without undue delay and within one month of receipt (GDPR art. 12(3), 
 | 13 | Search engines | Cached copies and snippets | No | The 410 response, plus removal requests through the engines' own tools | Days to weeks, not guaranteed |
 | 14 | Web archives (Internet Archive, BnF dépôt légal) | Captures of published pages | No | Exclusion request where the archive offers one. The BnF's handling of erasure is unverified (domain research, section 3.7). | Not guaranteed |
 | 15 | Third-party mirrors and downloads of editions | Full editions | No | The withdrawal list, and notification of known mirrors (section 5) | Not guaranteed |
+| 16 | Off-server erase-on-restore journal | Stable target identifiers and replay metadata | Yes | Pruning after affected backups expire (section 6) | Until no restorable backup can undo the erasure |
 
 Places 13 to 15 are outside the project's control. Contributors are told so before they submit (deletion philosophy, principle 6), using the wording drafted in the legal research (section 10).
 
 ## 3. Testimony withdrawal procedure
 
-The deletion job runs these steps in order, in one transaction where the steps touch the database, and records each step in the withdrawal request (data model, section 2.12).
+After persisting the replay instruction (section 6), the deletion job runs these steps in order, in one transaction where the steps touch the database, and records each step in the withdrawal request (data model, section 2.12).
 
 1. Set the testimony to `withdrawn` and create the tombstone. From this moment the URL answers 410 with the tombstone, and no listing, search or feed includes the testimony.
-2. Delete the text versions, public identity, authorship disclosure, structured fields, translations and consent record. Clear the testimony row's fields according to the Withdrawn column in [data model](data-model.md), section 2.3. Then delete moderation records and notices about the testimony, unless a legal claim or an authority's request requires keeping them (#41).
+2. Delete the text versions, public identity, authorship disclosure, structured fields, translations and consent record. Clear the testimony row's fields according to the Withdrawn column in [data model](data-model.md), section 2.3. Delete moderation records and notices about the testimony, subject to the case-closure and preservation rules in the [retention schedule](retention.md), row 15.
 3. Run `VACUUM` on the affected tables.
 4. Purge the reverse-proxy cache for the testimony URL in every locale, and for the listing and search pages.
 5. Regenerate the static renderings affected.
 6. Add the public ID to the withdrawal list, with the editions that contain it.
 7. Schedule the privacy revision of every hosted edition containing the testimony (section 4).
-8. Add the internal ID to the erase-on-restore list (section 6).
+8. Verify that the erase-on-restore instruction recorded before the erasure is durable (section 6).
 9. File removal requests with major search engines for the URL if it was indexed, and with the Internet Archive if it holds captures. These are manual steps for the custodian, listed in the job's output.
 10. Notify known mirror operators (section 5).
 11. Confirm completion to the contributor, including what could not be guaranteed (places 13 to 15). Then delete the correspondence (place 11).
 12. Keep the evidence record: `public_id`, `completed_at` and `minor_at_collection`, with no account link (data model, section 2.12).
 
-Field-level withdrawal follows steps 4 to 7, 10 and 11, with a new public version in place of steps 1 and 2.
+Field-level withdrawal follows steps 4 to 8, 10 and 11, with a new public version in place of steps 1 and 2. Persist replay instructions for field-level withdrawal, superseded-text removal and account closure under section 6.
 
 Account closure withdraws the testimony unless the contributor chooses to keep it detached ([retention schedule](retention.md), section 5). Preserve the legally required identification data in the restricted store before deleting the active account. The account email expires five years after closure; the other covered categories follow their own clocks ([ADR 0021](../decisions/0021-hosting-identification-data-retention.md)). The closure and erasure confirmations explain what was deleted, what was retained, and why. The restricted data must not be used for sign-in, moderation or withdrawal verification.
 
@@ -96,9 +97,11 @@ Account closure withdraws the testimony unless the contributor chooses to keep i
 ## 6. Backups
 
 1. Backups rotate (ADR 0015) so that no backup older than 30 days is kept. A withdrawn testimony disappears from all backups at most 30 days after withdrawal. The window equals the 30-day compliance-mode object lock proposed in the [infrastructure proposal](../proposals/infrastructure.md), section 4.4. Each daily backup is immutable for 30 days, even against a compromised server, and expires when its lock ends. The window is published in the privacy notice. The tradeoff is recovery depth (60 or 90 days would allow later detection of corruption) against how long withdrawn data persists.
-2. Erase-on-restore: the erase-on-restore list holds internal IDs only, never content. It is kept outside the database backups. After any restore, the deletion job is re-run for every ID on the list before the service is reopened. The list is pruned when an ID is older than the backup window.
+2. Erase-on-restore: keep the current encrypted journal with the backup provider, separate from snapshots ([ADR 0022](../decisions/0022-restore-journal-and-closed-case-deletion.md)). Store only stable target identifiers, operation, scope and replay metadata such as the effective time or revision boundary; never store erased values. Cover full testimony withdrawals, identity-field withdrawals, removal of superseded text from hosted editions, account closure (including closure that leaves a testimony published), and deletion of closed illegal-content files.
+   1. Persist a replayable instruction before committing an erasure that would otherwise lose the information needed to recover it. Record success only after the durable instruction and erasure are in place; failed or interrupted work must be safe to retry.
+   2. Restore in isolation. Load and verify the current journal independently of the restored snapshot and replay it before reopening access, including to hosted artifacts. Replay is idempotent and must not undo later lawful edits or relink detached testimonies. If a required correction cannot be rebuilt without erased content, keep the affected artifact unavailable. If the journal is missing, unverified or fails to replay, keep the restored service offline.
+   3. Prune only once no remaining restorable backup can reintroduce the erased data. Keep the journal keys and recovery access available without the original server.
 3. Backups are encrypted client-side (threat model, section 3.7). Their keys are part of the succession arrangements (#33).
-
 4. Before reopening after a restore, verify that closed accounts are not reactivated and that required identification records remain available in the restricted store until their original deadlines. Delete expired records recovered from backup without resetting their clocks.
 
 ## 7. Testing and drills
@@ -110,10 +113,4 @@ Account closure withdraws the testimony unless the contributor chooses to keep i
    - the cache and static files no longer contain it;
    - the withdrawal list contains it;
    - the next edition build excludes it.
-2. A deletion drill is run before launch and then yearly, on the production system with a test testimony. It includes a restore from backup followed by erase-on-restore (deletion philosophy, principle 9). The result is recorded in `docs/operations/`.
-
-## 8. Open questions
-
-- The privacy-revision cadence (monthly, within 30 days, proposed). The backup window is 30 days (ADR 0015).
-- How long moderation records and notices are kept after a removal that involved illegal content (#41, #18).
-- The BnF's position on erasure requests for collected material (domain research, section 3.7).
+2. A deletion drill is run before launch and then yearly, on the production system with a test testimony. It simulates total server loss and includes restoring a snapshot taken before the erasures, recovering the current journal independently, replaying each supported operation and verifying that failure to load the journal prevents reopening (deletion philosophy, principle 9). The result is recorded in `docs/operations/`.

@@ -93,6 +93,8 @@ What to record, in the private moderation record ([moderation principles](../con
 - for the contributor: whether they were informed, when, with which template, or why the message was withheld (section 7);
 - the identification data required under LCEN art. 6(V)(A), kept apart from the content (section 3.1, step 9).
 
+After the case and any applicable review period end, delete the notice and moderation file, including copies in the mailbox. Keep only selected evidence if a specific legal preservation duty or concrete claim requires it. Document the basis, permitted access and review or expiry date, and delete the evidence when no longer needed ([retention schedule](../specs/retention.md), row 15). This does not change an active legal hold or the separate statutory identification-data schedule.
+
 What never to keep:
 
 - any image, video or file suspected to be child sexual abuse material, or any copy, screenshot, print, download or extract of it;
@@ -100,7 +102,7 @@ What never to keep:
 - notes that reproduce suspected child abuse material or describe it beyond what the report needs;
 - hashes or fingerprints of suspected child abuse material, unless the authority asks for them [inference];
 - identity documents of the contributor or the notifier;
-- third-party identifiers beyond what the report needs, once the case is closed (the period belongs in the retention schedule, issue #18);
+- third-party identifiers beyond what the report needs, once the case is closed, subject to the preservation exception above;
 - testimony text, emails or full IP addresses in application logs ([threat model](../specs/threat-model.md), section 3.6).
 
 ## 5. Whom to report to

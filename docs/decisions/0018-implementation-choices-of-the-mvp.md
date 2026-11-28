@@ -72,7 +72,7 @@ Paths are relative to `app/`. Each choice states what the code does.
 - Withdrawing a display name makes the testimony anonymous in every revision. Withdrawing any other field clears it in every revision.
 - A legal hold postpones a withdrawal. The request is kept, with the single step `held-by-legal-hold`.
 - Keeping a testimony without an account requires a published testimony. Making it anonymous at the same time is not built. (queue)
-- The erase-on-restore list is a file named by `GUESTBOOK_ERASE_ON_RESTORE_FILE`. It holds testimony IDs, and is not written unless the variable is set. (queue)
+- The erase-on-restore list is a file named by `GUESTBOOK_ERASE_ON_RESTORE_FILE`. It holds testimony IDs, and is not written unless the variable is set. This is prototype-only; [ADR 0022](0022-restore-journal-and-closed-case-deletion.md) defines the deployment journal.
 
 ### Export
 

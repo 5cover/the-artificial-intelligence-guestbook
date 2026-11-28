@@ -18,10 +18,6 @@ This index tracks open decisions and durable proposals. Discuss new proposals in
 
 Decisions waiting for the owner, grouped by the work they unblock. The recommendation, where there is one, is in the linked section. Decisions that block nothing before launch are listed separately at the end, so that they are neither forgotten nor mistaken for blockers.
 
-### Withdrawal and closure (#16, #33)
-
-1. Where the erase-on-restore list is kept in deployment. It must sit outside the database backups ([deletion lifecycle](../specs/deletion-lifecycle.md), section 6). Options: a file on the server, excluded from the backup set, which is the current design through `GUESTBOOK_ERASE_ON_RESTORE_FILE`; or an encrypted store held with the backup provider. Blocks the deployment and the first restore drill (#33).
-
 ### Identifiers and review (#15, #24)
 
 1. The handle for unpublished testimonies in review URLs. The [identifiers](../specs/identifiers.md) specification forbids internal IDs in any URL and names no key for unpublished testimonies. The current handle is a keyed digest of the internal ID, which cannot be reversed without the application secret. Options: accept the digest, and name it in the identifiers specification as the moderation handle (recommended, since it adds no field); or add a random review key as an operational field, which changes the data model. Needed before launch ([ADR 0018](../decisions/0018-implementation-choices-of-the-mvp.md), "Revisions and review").

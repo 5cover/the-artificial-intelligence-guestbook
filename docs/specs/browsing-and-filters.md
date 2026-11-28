@@ -10,7 +10,7 @@ Visitors choose what to look for: chronological browsing, full-text search and f
 
 ## 1. Browsing
 
-1. The default listing shows published testimonies newest first. Each item shows:
+1. The default listing shows testimonies eligible under the [public access rule](data-model.md#3-testimony-visibility-and-lifecycle-rules), newest first. Each item shows:
    - an excerpt;
    - the original language;
    - the publication date, to the day (owner decision, 2026-11-19; the testimony page shows the day anyway, so a coarser listing date protected nothing);

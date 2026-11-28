@@ -73,8 +73,8 @@ Every public resource has a machine-readable form at a URL separate from the int
 Rules:
 
 1. The data layer stops at the resource. There are no URLs into individual fields and no query language. A program reads the record and takes what it needs.
-2. Data URLs serve only `public` fields, through the same allow-list and exporter as the editions ([data model](data-model.md), section 1.1). They are static files, regenerated with the static renderings when a testimony is published, edited or withdrawn ([deletion lifecycle](deletion-lifecycle.md), place 5).
-3. A withdrawn testimony's data URL answers `410 Gone` with `{"public_id": "<public-id>", "status": "withdrawn"}`. Every other non-published state answers the same `404` as the interface (section 3).
+2. Data URLs serve only `public` fields, through the same allow-list and exporter as the editions ([data model](data-model.md), section 1.1). Static files are regenerated or invalidated when the content or its public eligibility changes ([deletion lifecycle](deletion-lifecycle.md), place 5).
+3. A withdrawn testimony's data URL answers `410 Gone` with `{"public_id": "<public-id>", "status": "withdrawn"}`. Other testimonies that are ineligible for public access answer the same `404` as the interface (section 3).
 4. Data URLs carry no version in the path. The format version is inside each document (`format_version`); a new format version publishes new schemas at a new schema URL.
 5. Data URLs send `Access-Control-Allow-Origin: *`, so that browser-based tools can read them.
 6. Interface pages point to their data form with `<link rel="alternate">` elements (`application/json` and `text/markdown`).
@@ -95,8 +95,8 @@ Rules:
 
 | State | Response at the testimony URL |
 | --- | --- |
-| Never existed, draft, submitted, awaiting edit, quarantined | `404 Not Found`, identical in every case, so that state cannot be probed. A hidden testimony may become public again, so it does not answer 410. |
-| Published | `200 OK` |
+| Never existed, draft, submitted, awaiting edit, or under active legal hold | `404 Not Found`, identical in every case, so that state or hold cannot be probed. A hidden testimony may become public again, so it does not answer 410. |
+| Published with no active legal hold | `200 OK` under the [public access rule](data-model.md#3-testimony-visibility-and-lifecycle-rules) |
 | Withdrawn | `410 Gone`, with a content-free tombstone page: the ID, the fact of withdrawal, and nothing that identifies the contributor or the content |
 
 Private views of a contributor's own unpublished testimonies are reachable only when authenticated, at URLs that use neither the internal ID nor a public ID.

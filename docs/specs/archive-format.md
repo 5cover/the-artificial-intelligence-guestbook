@@ -292,7 +292,7 @@ It never records who moderated what.
 
 ## 9. Building and validating
 
-1. The exporter reads only through the domain layer and the public allow-list (ADR 0006; data model, section 1). It refuses to run while a testimony of the period has a pending revision (data model, section 5).
+1. The exporter reads only through the domain layer and the public allow-list (ADR 0006; data model, section 1). New edition selection uses the [public access rule](data-model.md#3-testimony-visibility-and-lifecycle-rules). It refuses to run while a testimony of the period has a pending revision (data model, section 5).
 2. Every record is validated against the schema. Any failure stops the build.
 3. The bag is validated with an independent BagIt implementation, not only the project's own code, for example the Library of Congress `bagit-python` library.
 4. Round-trip test: the edition is imported into an empty database and re-exported. The two packages must be identical apart from `Bagging-Date` and the signature.

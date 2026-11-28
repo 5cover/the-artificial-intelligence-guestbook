@@ -43,10 +43,10 @@ The form asks for the reasons, the exact passage where relevant, and a statement
 1. A notice record is created (data model, section 2.11) and the reporter receives an automatic acknowledgement (DSA art. 16(4)).
 2. The testimony enters the moderation queue at the report's priority, ahead of ordinary reviews of the same priority. Its current public revision, and any pending revisions, are reviewed against the reason given.
 3. **The testimony stays up** while it is reviewed. A report does not hide it.
-4. One exception, for the urgent reasons only. A confirmed report for child sexual abuse material, a threat or doxxing hides the testimony at once, as a temporary quarantine with reason `legal-hold`, until the custodian reviews it. To bound abuse:
+4. One exception, for the urgent reasons only. A confirmed report for child sexual abuse material, a threat or doxxing opens an [active legal hold](data-model.md#233-active-legal-hold-operational) at once, subject to the caps below, until the custodian reviews it. A child sexual abuse material report permitted to proceed anonymously under section 2 does not wait for email confirmation. The hold hides the testimony without changing its lifecycle state. To bound abuse:
    - at most one automatic hiding per reporter per 30 days;
    - at most 3 automatic hidings across the whole site per day; beyond that, urgent reports are queued without hiding and the custodian is alerted;
-   - an automatic hiding is reversed as soon as the custodian finds the report unfounded, following the [state transitions](data-model.md#232-state-transitions). Ending the hold does not override a separate correction requirement.
+   - reverse automatic hiding as soon as the custodian finds the report unfounded and no independent basis for the hold remains. Ending the hold does not override a separate correction requirement.
    The worst case of mass reporting is therefore three testimonies hidden for one night, not the guestbook.
 5. The custodian is alerted at once for urgent reports, and by a daily summary otherwise. A sudden rise in reports also triggers an alert, since it usually means a campaign.
 
@@ -56,7 +56,7 @@ The form asks for the reasons, the exact passage where relevant, and a statement
    - no action;
    - return the revision: keep a safe previous version, or hide the testimony as `awaiting-edit` until a correction is approved (data model, section 2.5, rule 6);
    - removal (moderator withdrawal), for content that editing cannot fix;
-   - quarantine with `legal-hold` and a report to the authorities, per the [illegal-content protocol](../operations/illegal-content.md).
+   - open or maintain a legal hold and report to the authorities, per the [illegal-content protocol](../operations/illegal-content.md).
 2. Target deadlines, published with the publishing rules: urgent reports within 24 hours, high within 3 days, normal within 7 days, low within 30 days. Statutory deadlines, such as 24 hours for a removal order from the OCLCTIC, override these targets.
 3. The reporter is told the outcome and how to seek redress (DSA art. 16(5)). The contributor receives a statement of reasons when their testimony is restricted (DSA art. 17). Neither learns the other's identity.
 4. Either side can ask for a review of the decision within 30 days ([publishing rules](../legal/publishing-rules.md), "Asking for a review").

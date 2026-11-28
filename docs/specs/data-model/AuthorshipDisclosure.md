@@ -27,7 +27,7 @@ The disclosure is optional. When present, it contains one or more selected categ
 | --- | --- | --- | --- |
 | `uses` | `set(enum(AIUse))` | public | Non-empty set of selected uses |
 | `partial` | `bool` | public | Whether the selected uses apply only to specific parts of the content |
-| `other_note` | `line(200)?` | public | What the `other` use was |
+| `uses_note` | `line(200)?` | public | Precision about the usage, or what the `other` use was |
 | `provider` | `line(100)?` | public | Provider, for example OpenAI or Anthropic |
 | `product` | `line(100)?` | public | Product, for example ChatGPT or Claude Code |
 | `model` | `line(100)?` | public | Model name |
@@ -43,9 +43,8 @@ Rules:
 1. When no AI-use category is selected, the disclosure is absent. The `partial` flag and all detail fields are absent as well.
 2. When one or more categories are selected, `partial` is required. `false` means the declared uses apply across the whole work; `true` means they apply only to specific parts. The contributor identifies those parts in the content itself when useful. The system does not store or infer spans.
 3. Detail fields are available only when at least one category is selected. Every detail is optional; contributors are not required to identify a provider, model, prompt or workflow.
-4. `other_note` is available only when `other` is selected. Selecting `other` does not require a note.
-5. A published disclosure is the contributor's statement. The project does not verify, override or infer AI use and does not run AI-detection tools.
-6. A translation has its own translation provenance under the [multilingual principles](../../constitution/multilingual-principles.md). Translation provenance does not add an AI-use category to the source testimony automatically.
+4. A published disclosure is the contributor's statement. The project does not verify, override or infer AI use and does not run AI-detection tools.
+5. A translation has its own translation provenance under the [multilingual principles](../../constitution/multilingual-principles.md). Translation provenance does not add an AI-use category to the source testimony automatically.
 
 ## Reuse
 

@@ -14,16 +14,14 @@ Status: Accepted (2026-11-20; amended 2026-11-28)
 | `languages` | `list(lang)?` | public | The languages the contributor lives in, distinct from the testimony's language. No duplicates. |
 | `profession` | `line(100)?` | public | |
 | `activity_domain` | `enum(ActivityDomain)?` | public | Optional single choice for browsing, independent of the free-text `profession` |
-| `activity_domain_note` | `line(200)?` | public | Section 1.5 |
 | `organization` | `line(200)?` | public | |
 | `organization_type` | `enum(OrganizationType)?` | public | |
-| `organization_type_note` | `line(200)?` | public | Section 1.5 |
 | `link` | `url?` | public | Rendered `rel="ugc nofollow noopener"` (ADR 0003) |
 
 Constraints:
 
 1. `(identity_mode = 'anonymous') = (display_name IS NULL)`.
-2. Domain layer, because it joins the consent record: a testimony whose consent record has `declared_age_band = 'under-16'` has `identity_mode` `anonymous` or `pseudonymous`, and no `age_range`, `link`, `organization`, `organization_type`, `organization_type_note` or `region` (ADR 0013, D5). A display name that looks like a real name is a moderator check, not a constraint.
+2. Domain layer, because it joins the consent record: a testimony whose consent record has `declared_age_band = 'under-16'` has `identity_mode` `anonymous` or `pseudonymous`, and no `age_range`, `link`, `organization`, `organization_type`, or `region` (ADR 0013, D5). A display name that looks like a real name is a moderator check, not a constraint.
 
 A minor's testimony shows no age and no age range at all. An "under-18" label would itself mark the contributor as a minor, which makes them a target ([privacy research](../../research/privacy-failures.md), R17.2; legal research, section 4). A minor who wants to say they are young can say so in the text.
 

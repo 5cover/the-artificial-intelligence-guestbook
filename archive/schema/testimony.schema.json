@@ -138,21 +138,6 @@
             "other"
           ]
         },
-        "organization_type_note": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 200
-        },
-        "relationship_to_ai_note": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 200
-        },
-        "activity_domain_note": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 200
-        },
         "relationship_to_ai": {
           "type": "array",
           "uniqueItems": true,
@@ -196,7 +181,7 @@
           }
         },
         "partial": { "type": "boolean" },
-        "other_note": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "uses_note": { "type": "string", "minLength": 1, "maxLength": 200 },
         "provider": { "type": "string", "minLength": 1, "maxLength": 100 },
         "product": { "type": "string", "minLength": 1, "maxLength": 100 },
         "model": { "type": "string", "minLength": 1, "maxLength": 100 },
@@ -222,7 +207,7 @@
             "required": ["uses"]
           },
           "then": {},
-          "else": { "not": { "required": ["other_note"] } }
+          "else": { "not": { "required": ["uses_note"] } }
         }
       ]
     },
@@ -257,7 +242,6 @@
             "other"
           ]
         },
-        "attitude_note": { "type": "string", "minLength": 1, "maxLength": 200 },
         "prediction": { "type": "string", "minLength": 1 },
         "prediction_horizon": { "type": "integer", "minimum": 2026 }
       }

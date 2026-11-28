@@ -19,10 +19,8 @@ A testimony can be edited freely, anywhere in the text: a typo, a sentence in th
 | `reviewed_at` | `instant?` | operational | |
 | `review_record` | `ref(ModerationRecord)?` | operational | For a returned revision: the record with rule, reason and guidance |
 | `relationship_to_ai` | `set(enum(RelationshipToAI))?` | public | Must not invite sensitive disclosure (legal research, section 3) |
-| `relationship_to_ai_note` | `line(200)?` | public | Section 1.5 |
 | `ai_use_frequency` | `enum(AIUseFrequency)?` | public | Optional self-description, not measured usage. Ask "What best describes your use of AI?" Use the enum labels without numeric thresholds. Leaving it blank is distinct from answering `unsure`. |
 | `attitude` | `enum(Attitude)?`, self-described | public | Structured field. |
-| `attitude_note` | `line(200)?` (section 1.5) | public | Structured field. |
 | `tools_used` | `list(line(100))?` | public | Structured field. |
 | `prediction` | `text(2000)?`, free text "to leave on record" | public | Structured field. |
 | `prediction_horizon` | `year?` | public | Structured field. |

@@ -98,7 +98,7 @@ The matrix is the sole definition of state-dependent presence for that object. D
 
 Descriptive vocabularies, the ones contributors choose from to describe themselves or their testimony, are named enumerations: defined once in the model, with stable codes and proposed English labels, and referred to by name (owner decision, 2026-11-19). Labels are reviewed and translated in the frontend work (#27); codes do not change once published. Lifecycle values such as states and statuses stay inline `enum(...)` lists on their objects.
 
-Rule for open vocabularies: a vocabulary that describes the world cannot be complete, so it ends with `other`. The field using it has a companion `<field>_note` of type `line(200)?`, an optional free-text comment, independent of the value chosen: a contributor may choose `other` without a note, or any value with one. Vocabularies that are closed by definition (a numeric scale, or categories defined by the constitution) have no `other`, and say why.
+Rule for open vocabularies: a vocabulary that describes the world cannot be complete, so it ends with `other`. The field using may have a companion `<field>_note` of type `line(200)?`, an optional free-text comment, independent of the value chosen: a contributor may choose `other` without a note, or any value with one to add precision. Only include it when the information to convey important enough that "other" warrants explanation and additional detail is useful. Vocabularies that are closed by definition (a numeric scale, or categories defined by the constitution) have no `other`, and say why.
 
 | Enumeration | Codes and proposed labels | Open |
 | --- | --- | --- |

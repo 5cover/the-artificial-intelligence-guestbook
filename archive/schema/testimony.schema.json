@@ -233,11 +233,11 @@
         "ai_use_frequency": {
           "enum": [
             "never",
+            "tried",
             "rarely",
-            "monthly",
-            "weekly",
-            "daily",
-            "constantly",
+            "sometimes",
+            "often",
+            "almost_always",
             "unsure"
           ]
         },

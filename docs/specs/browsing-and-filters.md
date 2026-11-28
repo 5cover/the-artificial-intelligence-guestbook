@@ -34,7 +34,7 @@ Filters are a convenience, not a privacy control (owner decision, 2026-11-19). E
 
 ### 3.1 Filters offered
 
-Every public field with a controlled vocabulary is a filter: original language, translation language, country, activity domain, relationship to AI, organization type, age range, frequency of AI use, self-described attitude, AI-use disclosure categories, and edition period. Free-text fields (profession, organization, region, and the `_note` fields) are reached through full-text search, not filters.
+Every public field with a controlled vocabulary is a filter: original language, translation language, country, activity domain, relationship to AI, organization type, age range, self-described AI use, self-described attitude, AI-use disclosure categories, and edition period. Free-text fields (profession, organization, region, and the `_note` fields) are reached through full-text search, not filters.
 
 1. A filter value with no matching testimony is not offered. There is no other threshold.
 2. Filters combine freely with each other and with a search query.

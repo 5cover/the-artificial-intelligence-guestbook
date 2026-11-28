@@ -174,7 +174,7 @@ One JSON object per testimony, `data/testimonies/<public-id>.json`. Field names 
     "product": "..."
   },
   "structured": {
-    "ai_use_frequency": "weekly",
+    "ai_use_frequency": "often",
     "attitude": "mixed"
   },
   "translations": [

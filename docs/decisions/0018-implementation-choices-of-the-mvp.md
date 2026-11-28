@@ -68,7 +68,7 @@ Paths are relative to `app/`. Each choice states what the code does.
 - A withdrawal waits for a link to the account email. The link confirms only when the page is submitted, never on GET (`testimonies/withdrawal_views.py`).
 - An anonymous contributor can withdraw with the withdrawal code, or with the former account email. The former address receives a link only if its keyed digest matches the one stored at closure.
 - The withdrawal code has 16 Crockford symbols in four groups. It is stored as a keyed digest. It is shown once when the account is closed and sent to the account email at the same time.
-- The prototype's tombstone keeps language, receipt time and edition period under the original constraint 5. The owner settled the conflict on 2026-11-28: [data model](../specs/data-model.md) sections 2.3 and 2.13 now exempt withdrawn rows from that requirement and require withdrawal to clear those fields.
+- The prototype's tombstone keeps language, receipt time and edition period under the original constraint 5, and publication time under the original constraint 2. The Withdrawn column in the accepted [data model](../specs/data-model.md), section 2.3, clears all four.
 - Withdrawing a display name makes the testimony anonymous in every revision. Withdrawing any other field clears it in every revision.
 - A legal hold postpones a withdrawal. The request is kept, with the single step `held-by-legal-hold`.
 - Keeping a testimony without an account requires a published testimony. Making it anonymous at the same time is not built. (queue)

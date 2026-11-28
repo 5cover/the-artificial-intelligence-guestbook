@@ -63,7 +63,7 @@ Places 13 to 15 are outside the project's control. Contributors are told so befo
 The deletion job runs these steps in order, in one transaction where the steps touch the database, and records each step in the withdrawal request (data model, section 2.12).
 
 1. Set the testimony to `withdrawn` and create the tombstone. From this moment the URL answers 410 with the tombstone, and no listing, search or feed includes the testimony.
-2. Delete the text versions, public identity, authorship disclosure, structured fields, translations and consent record. Then delete moderation records and notices about the testimony, unless a legal claim or an authority's request requires keeping them (#41). Delete the account link.
+2. Delete the text versions, public identity, authorship disclosure, structured fields, translations and consent record. Clear language, receipt time and edition period on the testimony row. Then delete moderation records and notices about the testimony, unless a legal claim or an authority's request requires keeping them (#41). Delete the account link.
 3. Run `VACUUM` on the affected tables.
 4. Purge the reverse-proxy cache for the testimony URL in every locale, and for the listing and search pages.
 5. Regenerate the static renderings affected.

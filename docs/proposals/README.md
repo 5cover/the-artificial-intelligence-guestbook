@@ -20,8 +20,7 @@ Decisions waiting for the owner, grouped by the work they unblock. The recommend
 
 ### Withdrawal and closure (#16, #33)
 
-1. The tombstone rule conflicts with constraint 5. Constraint 5 of [data model](../specs/data-model.md), section 2.3, requires language, received date and edition period on every non-draft testimony. Section 2.13 says a tombstone keeps only the public ID and the withdrawal. Options: amend constraint 5 so that withdrawn rows may clear these three columns (recommended: none of them is shown on a tombstone, and the received date is private); or keep them on withdrawn rows, as built, and say so in section 2.13 ([ADR 0018](../decisions/0018-implementation-choices-of-the-mvp.md), "Withdrawal and closure").
-2. Where the erase-on-restore list is kept in deployment. It must sit outside the database backups ([deletion lifecycle](../specs/deletion-lifecycle.md), section 6). Options: a file on the server, excluded from the backup set, which is the current design through `GUESTBOOK_ERASE_ON_RESTORE_FILE`; or an encrypted store held with the backup provider. Blocks the deployment and the first restore drill (#33).
+1. Where the erase-on-restore list is kept in deployment. It must sit outside the database backups ([deletion lifecycle](../specs/deletion-lifecycle.md), section 6). Options: a file on the server, excluded from the backup set, which is the current design through `GUESTBOOK_ERASE_ON_RESTORE_FILE`; or an encrypted store held with the backup provider. Blocks the deployment and the first restore drill (#33).
 
 ### Identifiers and review (#15, #24)
 

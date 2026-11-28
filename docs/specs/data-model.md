@@ -191,8 +191,8 @@ Constraints:
 2. `(public_id IS NULL) = (published_at IS NULL)`.
 3. `state IN ('published', 'withdrawn')` implies `public_id IS NOT NULL`.
 4. `(state = 'withdrawn') = (withdrawn_at IS NOT NULL)`.
-5. `state <> 'draft'` implies `received_at IS NOT NULL`, `language IS NOT NULL` and `edition_period IS NOT NULL`.
-6. `edition_period` equals the UTC year of `received_at` (section 5).
+5. `state NOT IN ('draft', 'withdrawn')` implies `received_at IS NOT NULL`, `language IS NOT NULL` and `edition_period IS NOT NULL`.
+6. When `received_at` and `edition_period` are present, `edition_period` equals the UTC year of `received_at` (section 5).
 7. `state = 'withdrawn'` implies `account IS NULL`.
 8. `(state = 'quarantined') = (quarantine_reason IS NOT NULL)`.
 9. `state = 'published'` implies `public_revision IS NOT NULL` and `archived_revision IS NOT NULL`.
@@ -429,6 +429,8 @@ Constraints:
 ### 2.13 Tombstone (`public`)
 
 What remains publicly of a withdrawn or removed testimony: its `public_id` and the fact that it was withdrawn. It is not a separate object. It is the testimony row in state `withdrawn`, with everything else deleted except the private `withdrawn_at`.
+
+Withdrawal clears `received_at`, `language` and `edition_period`. Constraint 5 in section 2.3 does not require those fields on a withdrawn row.
 
 Nothing else is shown or exported: no text, identity, language, country, edition labels, cause or date. Contributor withdrawal and moderation removal look the same publicly, so a tombstone never says "removed for illegal content". The cause stays in the operational records for as long as they are retained. The withdrawal date is not shown either, even coarsened to the month, because no reader or mirror needs it and each published detail narrows who withdrew and when (owner decision, 2026-11-19).
 

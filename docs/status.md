@@ -26,17 +26,20 @@ Do not begin deployment or visual design as a substitute for these steps. The ac
 - Reference shelf design is settled ([ADR 0020](decisions/0020-reference-shelf.md)). Records follow concrete reader needs (#37); example links suffice for the prototype.
 - The optional activity domain vocabulary and form guidance are settled ([data model](specs/data-model.md#151-activity-domains), #27).
 - The under-16 publication restrictions include organization type and its accompanying note ([ADR 0013](decisions/0013-legal-bases-and-minors.md), D5).
+- Withdrawal clears language, receipt time and edition period; withdrawn rows are exempt from the presence requirement ([data model](specs/data-model.md#23-testimony)).
 
 ## Outstanding decisions
 
 The owner decision queue in [proposals/README.md](proposals/README.md) remains the working list. In particular, these areas need resolution before the specification audit can be considered complete:
 
-- Withdrawal tombstone metadata and where the erase-on-restore list is kept.
+- Where the erase-on-restore list is kept.
 - Moderation review handles, lifting legal holds, moderator second factor and destructive-action audit log.
 - Edition scope and rehearsal cutoff.
 - Final consent and privacy texts, and who reviews them.
 
 These decisions are separate from setup choices such as type checking, Linux support, Docker Compose, database initialization and developer commands. Those belong to the reproducibility work in step 3 unless the architecture audit shows they affect domain boundaries.
+
+For the specification audit, check the testimony constraints together against each state and transition, including absent values. In particular, constraint 2 still requires `published_at` on a row with a `public_id`, while the tombstone rule calls for clearing other fields.
 
 ## Documentation policy
 

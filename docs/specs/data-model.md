@@ -57,6 +57,8 @@ Every field has one of these types or a named structured value defined in the sp
 
 A type followed by `?` is optional: the value may be absent. In PostgreSQL an absent value is `NULL`. In editions it is omitted, never written as `null` (archive format, section 3). A type without `?` is required (`NOT NULL`).
 
+Prefix a type with `unique` followed by a space when no two records of the same object type may have the same value for that field. On an optional type, such as `unique ref(Account)?`, uniqueness applies only to present values; any number of records may omit the field. Do not repeat single-field uniqueness in notes or constraints. Keep uniqueness of a combination of fields in the constraints, since it does not make any member individually unique.
+
 `text`, `line` and `markdown` without a `(max)` use the same format rules but specify no field-specific length limit.
 
 Lengths in `text(max)`, `line(max)` and `markdown(max)` count Unicode code points, not bytes, so that scripts outside ASCII are not penalized. The storage cost of the worst case is bounded anyway: at most 4 bytes per code point, 200 KB for a 50,000-code-point body. A user-perceived character made of several code points (some emoji and combined accents) counts as several.
@@ -139,8 +141,8 @@ The private identity behind contributions ([privacy assumptions](../constitution
 
 | Field | Type | Class | Notes |
 | --- | --- | --- | --- |
-| `internal_id` | `id` | private | Never exposed |
-| `email` | `email` | private | Unique. The only contact and withdrawal channel. |
+| `internal_id` | `unique id` | private | Never exposed |
+| `email` | `unique email` | private | The only contact and withdrawal channel |
 | `email_verified_at` | `instant?` | private | Set by the first successful magic-link sign-in |
 | `created_at` | `instant` | private | |
 | `last_sign_in_at` | `instant?` | private | |
@@ -154,7 +156,7 @@ The private identity behind contributions ([privacy assumptions](../constitution
 | `restriction_reason` | Absent | Required | Absent |
 | `closed_at` | Absent | Absent | Required |
 
-Constraints: `email` is unique; `email_verified_at`, `last_sign_in_at` and `closed_at`, when present, are not earlier than `created_at`.
+Constraint: `email_verified_at`, `last_sign_in_at` and `closed_at`, when present, are not earlier than `created_at`.
 
 No names, photos, phone numbers, postal addresses or identity-provider data are collected.
 
@@ -162,7 +164,7 @@ No names, photos, phone numbers, postal addresses or identity-provider data are 
 
 | Field | Type | Class | Notes |
 | --- | --- | --- | --- |
-| `token_hash` | `hash` | operational | Hash of a single-use random token. The token itself is never stored. Unique. |
+| `token_hash` | `unique hash` | operational | Hash of a single-use random token. The token itself is never stored. |
 | `email` | `email` | operational | The address it was sent to |
 | `created_at` | `instant` | operational | |
 | `expires_at` | `instant` | operational | 15 minutes after creation (threat model, section 3.1) |
@@ -178,9 +180,9 @@ The primary object. **One testimony per account** (owner decision, 2026-11-19). 
 
 | Field | Type | Class | Notes |
 | --- | --- | --- | --- |
-| `internal_id` | `id` | private | Assigned at draft creation; stable for the object's whole life ([identifiers](identifiers.md), section 1) |
-| `public_id` | `public_id?` | public | Assigned at first publication; never reused ([identifiers](identifiers.md), section 1.1). Unique. |
-| `account` | `ref(Account)?` | private | Never public, never exported. Unique: one testimony per account. |
+| `internal_id` | `unique id` | private | Assigned at draft creation; stable for the object's whole life ([identifiers](identifiers.md), section 1) |
+| `public_id` | `unique public_id?` | public | Assigned at first publication; never reused ([identifiers](identifiers.md), section 1.1) |
+| `account` | `unique ref(Account)?` | private | Never public, never exported |
 | `state` | `enum(draft, submitted, published, awaiting-edit, withdrawn)` | operational | See section 2.3.2 |
 | `active_legal_hold` | `ref(ModerationRecord)?` | operational | Points to the moderation record that opened the current hold (section 2.3.3) |
 | `public_revision` | `ref(Revision)?` | public | The revision shown when public access is permitted (sections 2.5 and 3) |
@@ -213,7 +215,7 @@ Attribution is not a stored string. It is derived from the public identity (sect
 
 "Unlinked" means the testimony is no longer linked to an account.
 
-Constraints: `public_id` and `account` are each unique among testimonies with a value for that field. When present, `edition_period` equals the UTC year of `received_at` (section 5).
+Constraint: when present, `edition_period` equals the UTC year of `received_at` (section 5).
 
 #### 2.3.1 Text format
 
@@ -422,7 +424,7 @@ As required by the [multilingual principles](../constitution/multilingual-princi
 | Field | Type | Class | Notes |
 | --- | --- | --- | --- |
 | `testimony` | `ref(Testimony)` | operational | |
-| `translation_id` | `line(16)`, lowercase letters and digits | public | Unique within the testimony. Several translations per language are allowed, for example machine and human. |
+| `translation_id` | `line(16)`, lowercase letters and digits | public | Several translations per language are allowed, for example machine and human. |
 | `language` | `lang` | public | Differs from the testimony's language |
 | `body` | `text(100000)` | public | |
 | `source_revision` | `pos` | public | Which revision was translated. A translation of an older revision is flagged as possibly outdated. |
@@ -518,13 +520,15 @@ Defined by plan section 16 and [ADR 0019](../decisions/0019-context-pages.md). E
 | `sources` | `list(text(1000))` | public | Full bibliography entries in citation-number order |
 | `authorship` | `AuthorshipDisclosure?` | public | The owner's [AI-use disclosure](#26-authorship-disclosure-public), shown with the page and preserved in the edition when present |
 
+Constraint: `(slug, language)` is unique.
+
 #### 2.14.2 Reference record
 
 Defined by plan section 18 and [ADR 0020](../decisions/0020-reference-shelf.md).
 
 | Field | Type | Class | Notes |
 | --- | --- | --- | --- |
-| `slug` | `line` | public | [Identifiers](identifiers.md), section 5 |
+| `slug` | `unique line` | public | [Identifiers](identifiers.md), section 5 |
 | `name` | `line` | public | Resource name |
 | `role` | `line` | public | What the resource is for |
 | `category` | `line` | public | Grouping label |
@@ -558,7 +562,7 @@ Both are project material, licensed CC BY 4.0 ([ADR 0016](../decisions/0016-proj
 
 | Field | Type | Class | Notes |
 | --- | --- | --- | --- |
-| `edition_id` | `line(30)`, pattern `<cutoff-year>.<revision>` or `<year>-rehearsal.<n>` | public | [Identifiers](identifiers.md), section 4. Unique. |
+| `edition_id` | `unique line(30)`, pattern `<cutoff-year>.<revision>` or `<year>-rehearsal.<n>` | public | [Identifiers](identifiers.md), section 4 |
 | `cutoff` | `date` | public | Last `received_at` date included |
 | `built_at` | `instant` | public as a date | |
 | `supersedes` | `line(30)?` | public | The previous revision, if any |

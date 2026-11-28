@@ -27,6 +27,8 @@ Recommendation: adopt the table as written.
 
 ## D2. Decree 2021-1362 (retention of identification data by hosts)
 
+Historical options below. [ADR 0021](../decisions/0021-hosting-identification-data-retention.md) supersedes option C and corrects the email and connection-data interpretations.
+
 Whether a non-professional operator hosting submitted testimonies is a "fournisseur de services d'hébergement" under the decree is uncertain and decisive (legal research, section 6). If it is, the decree requires keeping:
 
 - account identifiers for one year after closure (art. 3);

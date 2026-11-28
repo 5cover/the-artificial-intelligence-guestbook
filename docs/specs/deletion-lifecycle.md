@@ -77,7 +77,7 @@ The deletion job runs these steps in order, in one transaction where the steps t
 
 Field-level withdrawal follows steps 4 to 7, 10 and 11, with a new public version in place of steps 1 and 2.
 
-Account closure withdraws the account's testimony, then deletes the account. If decree 2021-1362 applies, the account email is retained for one year in a restricted store and used for nothing else (legal research, section 6). This is an open legal question in #12.
+Account closure withdraws the testimony unless the contributor chooses to keep it detached ([retention schedule](retention.md), section 5). Preserve the legally required identification data in the restricted store before deleting the active account. The account email expires five years after closure; the other covered categories follow their own clocks ([ADR 0021](../decisions/0021-hosting-identification-data-retention.md)). The closure and erasure confirmations explain what was deleted, what was retained, and why. The restricted data must not be used for sign-in, moderation or withdrawal verification.
 
 ## 4. Privacy revisions of editions
 
@@ -99,6 +99,8 @@ Account closure withdraws the account's testimony, then deletes the account. If 
 2. Erase-on-restore: the erase-on-restore list holds internal IDs only, never content. It is kept outside the database backups. After any restore, the deletion job is re-run for every ID on the list before the service is reopened. The list is pruned when an ID is older than the backup window.
 3. Backups are encrypted client-side (threat model, section 3.7). Their keys are part of the succession arrangements (#33).
 
+4. Before reopening after a restore, verify that closed accounts are not reactivated and that required identification records remain available in the restricted store until their original deadlines. Delete expired records recovered from backup without resetting their clocks.
+
 ## 7. Testing and drills
 
 1. Automated tests withdraw a fixture testimony and assert, for each place under project control (places 1 to 9):
@@ -113,6 +115,5 @@ Account closure withdraws the account's testimony, then deletes the account. If 
 ## 8. Open questions
 
 - The privacy-revision cadence (monthly, within 30 days, proposed). The backup window is 30 days (ADR 0015).
-- Whether decree 2021-1362 retention applies to the account email after closure (#12).
 - How long moderation records and notices are kept after a removal that involved illegal content (#41, #18).
 - The BnF's position on erasure requests for collected material (domain research, section 3.7).

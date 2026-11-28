@@ -47,6 +47,7 @@ Authoritative principles. See [constitution/README.md](constitution/README.md).
 - [0018. Implementation choices of the local MVP (draft, awaiting acceptance)](decisions/0018-implementation-choices-of-the-mvp.md)
 - [0019. Context pages orient readers without becoming a knowledge archive](decisions/0019-context-pages.md) (#36)
 - [0020. Build the reference shelf from reader needs](decisions/0020-reference-shelf.md) (#37)
+- [0021. Retain identification data required of hosting services](decisions/0021-hosting-identification-data-retention.md) (#12, #18, #19)
 
 ## Proposals
 
@@ -90,6 +91,7 @@ Open decisions are gathered in the [decision queue](proposals/README.md).
 
 ## Legal drafts
 
+- [Privacy notice](legal/privacy-notice.md) and [processing register](legal/processing-register.md): draft identification-data retention sections (#19).
 - [Publishing rules](legal/publishing-rules.md): the closed list of moderation grounds with stable codes, review and reporting (#19).
 
 ## Procedures

@@ -35,7 +35,7 @@ The Digital Services Act duties in arts. 16 to 18 are assumed to apply to the ar
 6. Ask the hotline or PHAROS how to preserve the stored item without keeping a copy beyond the quarantine. Until they answer, keep it quarantined and reachable only by the custodian. Uncertain: the sources read do not say how a host must hold an item it may neither view nor copy nor delete. This is the most urgent open point ([inference](../research/moderation-failures.md), section 4.7).
 7. If the content suggests a child is at risk now, also follow section 3.2 at once.
 8. Record the reference number given by the authority, the date, and the decision. Do not inform the contributor before section 7 has been applied.
-9. Keep the identification data that the law requires separately from the content, for the period the decree sets, if the decree applies. Uncertain: the decree's applicability to the operator is open ([legal landscape research](../research/legal-landscape.md), section 6; the legal basis is LCEN art. 6 V A, [fetched, summarised](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000801164)).
+9. Keep the identification data required by [ADR 0021](../decisions/0021-hosting-identification-data-retention.md) separately from the content and on its own statutory clocks.
 10. Arrange the wellbeing step in section 8 the same day.
 
 ### 3.2 Threat to life or safety
@@ -91,7 +91,7 @@ What to record, in the private moderation record ([moderation principles](../con
 - for a notice: the notifier type (anonymous or named), the notice identifier, the acknowledgement date and the decision date;
 - for a report: the recipient, the date, the reference number and the name of any contact;
 - for the contributor: whether they were informed, when, with which template, or why the message was withheld (section 7);
-- the identification data that LCEN art. 6 V A may require, kept apart from the content (section 3.1, step 9).
+- the identification data required under LCEN art. 6(V)(A), kept apart from the content (section 3.1, step 9).
 
 What never to keep:
 
@@ -172,7 +172,7 @@ The harm is documented. Gonzalez and Matias list anxiety, nightmares, fatigue an
 3. Legifrance: confirm the verbatim text of LCEN art. 6 IV A and art. 6-1, including the penalty status of art. 6-1 (sections 3.5 and 6).
 4. Legifrance: confirm the scope of Code pénal arts. 223-6, 434-1, 434-3 and 434-4 (sections 3.1 and 3.2).
 5. Lawyer: the tipping-off question under DSA art. 17 (section 7).
-6. Lawyer: whether decree 2021-1362 applies to the operator, and so whether identification data must be kept (section 3.1, step 9).
+6. Lawyer: review uncertain mappings between collected fields and decree 2021-1362 (section 3.1, step 9).
 7. Resolved (2026-11-20): the confidential outside contact for wellbeing is arranged, with its details kept outside the repository; qualification help comes from Point de Contact (section 8, items 3 and 4).
 8. Read the current Point de Contact terms before adding any link to its form ([fetched](https://www.pointdecontact.net/wp-content/uploads/2023/10/2014-04-guide_pedopornographie.pdf), section "Le signalement").
 9. Re-read every [fetched, summarised] text verbatim on Legifrance or EUR-Lex before publication.

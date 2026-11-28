@@ -1,6 +1,6 @@
 # Retention schedule
 
-Status: Accepted (2026-11-20). Follows [ADR 0013](../decisions/0013-legal-bases-and-minors.md), in particular option C of D2.
+Status: Accepted (2026-11-20). Follows [ADR 0013](../decisions/0013-legal-bases-and-minors.md), with D2 superseded by [ADR 0021](../decisions/0021-hosting-identification-data-retention.md).
 
 Issue: #18
 
@@ -26,7 +26,7 @@ It does not collect, and does not log:
 - analytics or tracking identifiers;
 - raw IP addresses in any persistent store.
 
-The reverse proxy and the application are configured to log no raw IP address. Anti-abuse uses keyed hashes with a salt rotated at least daily (data model, section 2.16; legal bases proposal, D2).
+The reverse proxy and the application are configured to log no raw IP address. Anti-abuse uses keyed hashes with a salt rotated at least daily (data model, section 2.16; ADR 0021).
 
 ## 2. Schedule
 
@@ -36,7 +36,7 @@ The reverse proxy and the application are configured to log no raw IP address. A
 | 2 | Contributor sessions | 30 days of inactivity | Last use | Session expiry | Service (6(1)(b)) |
 | 3 | Admin sessions | 12 hours | Sign-in | Session expiry | Security |
 | 4 | Account email of an active account | While the account exists | | Account closure | Service, and the withdrawal channel |
-| 5 | Account email after closure | 1 year in a restricted store, then deleted | Closure | Scheduled job | Decree 2021-1362 art. 3, if applicable (D2, option C) |
+| 5 | Account email after closure | 5 years in a restricted store, then deleted | End of user contract at closure | Scheduled job | Decree 2021-1362 art. 2 |
 | 6 | Accounts with nothing submitted | Deleted after 12 months without sign-in, after a notice email 30 days before | Last sign-in | Scheduled job | Storage limitation |
 | 7 | Drafts never submitted | 90 days | Last edit | Scheduled job, after a reminder email at 60 days | Storage limitation |
 | 8 | Submitted, unmoderated testimonies | Until a decision | Submission | Moderation | Consent |
@@ -64,17 +64,18 @@ The reverse proxy and the application are configured to log no raw IP address. A
 | 30 | Mirror-operator contacts | While they ask to be notified | Registration | On request | Legitimate interest |
 | 31 | Previously published testimonies in `awaiting-edit` | Indefinitely while hidden for a required correction, until an edit is approved or the testimony is withdrawn (data model, section 2.5, rule 6) | Hidden for correction | Deletion lifecycle on withdrawal | Consent (6(1)(a)); the contributor can still edit or withdraw |
 | 32 | Withdrawal code hash and former-email HMAC of a detached testimony | While the testimony is published | Account closure | Deletion lifecycle on withdrawal | Enabling withdrawal (GDPR art. 17) |
+| 33 | Other collected account data covered by Article 3 | 1 year in a restricted store | Contract end or account closure, as applicable | Scheduled job | Decree 2021-1362 art. 3 |
+| 34 | Collected hosting connection data covered by Article 5 | 1 year in a restricted store | Each covered creation, edit or deletion | Scheduled job | Decree 2021-1362 arts. 5, 7 and 8 |
 
 ## 3. Scheduled jobs
 
-One daily job applies rows 1, 5, 6, 7, 9, 12, 14, 16, 18, 19, 23 and 28. It reports to the custodian what it deleted, as counts, never as content. A job failure is an operational alert (#32). Log rotation (rows 20 to 22) and backup rotation (row 27) are configured in the server and the backup tool, and checked in the yearly drill (deletion lifecycle, section 7).
+One daily job applies rows 1, 5, 6, 7, 9, 12, 14, 16, 18, 19, 23 28, 33 and 34. It reports to the custodian what it deleted, as counts, never as content. A job failure is an operational alert (#32). Log rotation (rows 20 to 22) and backup rotation (row 27) are configured in the server and the backup tool, and checked in the yearly drill (deletion lifecycle, section 7).
 
 ## 4. Open questions
 
-1. [x] Row 5 is kept as written: the account email is held for one year after closure (owner decision, 2026-11-19, following ADR 0013, D2).
+1. [ ] Map the data actually collected by the application, proxy and processors to the decree before launch, especially account identifiers and originating-connection data (rows 33 and 34). Verify routine logs can expire without removing required evidence.
 2. [x] A contributor may close their account and keep their testimony published, detached, with a withdrawal code (section 5; owner decision, 2026-11-19).
 3. [x] The 5-year periods in rows 12 and 18 rest on Code civil art. 2224, checked on Légifrance on 2026-11-19: "Les actions personnelles ou mobilières se prescrivent par cinq ans à compter du jour où le titulaire d'un droit a connu ou aurait dû connaître les faits lui permettant de l'exercer." Accepted by the owner.
-4. [x] All proposed periods are accepted (owner decision, 2026-11-19).
 
 ## 5. Closing an account while keeping the testimony
 
@@ -83,7 +84,7 @@ Forums often keep posts after account deletion and show them as written by a "de
 1. Removing the account link does not make the testimony anonymous data. The text, and any display name, can still identify its author, so it stays personal data. Its publication still rests on the consent given at submission (ADR 0013, D1), which remains valid until withdrawn. Detaching is therefore lawful, but GDPR keeps applying.
 2. The author keeps the right to withdraw. Without an account, authorship is proved by a withdrawal code issued at closure, or by control of the original mailbox, checked against a keyed HMAC kept with the testimony. If neither is available, the request cannot be verified, and the custodian does not try to judge it ([deletion lifecycle](deletion-lifecycle.md), section 1).
 3. Detaching never removes the identity the author chose. A contributor who wants their name gone as well asks for the identity fields to be withdrawn, which changes the testimony to anonymous and triggers a privacy revision of the editions that contain the name.
-4. The account email still goes to the restricted store for one year (row 5).
+4. The legal retention rules apply whether or not the testimony stays published (rows 5, 33 and 34). The restricted email is not used as a withdrawal channel.
 
 At account closure, the contributor chooses, with neither option preselected (owner decision, 2026-11-19):
 

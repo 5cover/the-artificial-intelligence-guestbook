@@ -226,6 +226,8 @@ Member state thresholds (secondary; verify each against national law before use)
 
 ## 6. French identification-data retention (decree 2021-1362 and LCEN art. 6 V A)
 
+Update (2026-11-29): [ADR 0021](../decisions/0021-hosting-identification-data-retention.md) records the current position and corrects the original research below: email is covered by Article 2, not Article 3, and the hosting connection-data list is distinct from the access-provider list.
+
 ### What the law says
 
 - LCEN art. 6 V A (post-SREN; formerly art. 6 II): access and hosting providers must keep data allowing identification of anyone who contributed to the creation of content, under conditions set by decree in Conseil d'Etat, after CNIL opinion, under CPCE art. L34-1 II bis to III bis [F].

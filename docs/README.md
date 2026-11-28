@@ -86,7 +86,7 @@ Open decisions are gathered in the [decision queue](proposals/README.md).
 - [Domain](operations/domain.md): non-secret record of the domain's registration and configuration.
 - [Local development environment](operations/local-development.md): how the development machine runs PostgreSQL 18 and uv without administrator rights.
 - [Illegal content, threats and third-party notices](operations/illegal-content.md): draft custodian protocol (#41).
-- [Recurring duties](operations/recurring-duties.md): the custodial obligation as a calendar, from daily checks to yearly drills (#33).
+- [Recurring duties](operations/recurring-duties.md): when to run each custodial procedure, from daily checks to yearly drills (#33).
 
 ## Legal drafts
 
@@ -94,10 +94,7 @@ Open decisions are gathered in the [decision queue](proposals/README.md).
 
 ## Procedures
 
-Step-by-step guides. See [procedures/README.md](procedures/README.md).
-
-- [Register and configure the domain](procedures/register-and-configure-domain.md) (#8)
-- [Use the project mailbox and read DMARC reports](procedures/project-mailbox-and-dmarc.md) (#46)
+See the [procedures index](procedures/README.md) for recurring workflows and repeatable setups, with inputs, steps, outputs and success criteria.
 
 ## Planned
 

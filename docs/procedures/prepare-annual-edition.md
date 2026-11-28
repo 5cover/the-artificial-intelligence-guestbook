@@ -1,0 +1,29 @@
+# Prepare the annual edition
+
+Status: Draft (2026-11-28). Based on repository specifications; no external provider instructions checked.
+
+## Inputs
+
+The edition period and cutoff, its moderation queue, the current context pages and reference shelf, the edition registry and copy inventory, the archive build and validation tools, and the offline signing key.
+
+## Steps
+
+1. Before the edition, run the [recovery and deletion drill](rehearse-recovery-and-deletion.md). Clear every pending review for the edition's period before building.
+2. Review each included context page for the edition's period, even if its text does not change. Record the review date and any revisions. Review the published reference shelf for dead links, changed operators or licences, and check that any included snapshots satisfy the edition licence. Freeze the reviewed material with its dates, bibliographies and disclosures ([ADR 0019](../decisions/0019-context-pages.md), [ADR 0020](../decisions/0020-reference-shelf.md)).
+3. Build the unsigned public-data bag on the server. On the custodian's machine, follow the [archive build and validation specification](../specs/archive-format.md#9-building-and-validating), including schema, privacy, round-trip and offline readability checks. After validation, compress and sign with the offline key.
+4. Publish and register the edition, and place the required copies at the three sites. [Check edition copies](#check-edition-copies).
+5. Restore one edition from one copy into an empty directory, verify it, and read it with the independent reader. Record the result and elapsed time.
+
+## Outputs and success
+
+The reviewed edition is validated, signed, published, copied and registered. All copies match their published digests. Record fixity results and the edition drill result and time in `docs/operations/`.
+
+## Check edition copies
+
+1. For the annual check, use the inventory of every copy of every edition. After a migration, use the inventory of the migrated copies. Use the published digests in both cases.
+2. Compare each copy to its published digests. Repair any damaged copy only from a matching copy; never change the manifest to fit the damaged copy.
+3. Record the results and any repairs in `docs/operations/`. The check succeeds when all copies checked match.
+
+## Sources
+
+[Archive format](../specs/archive-format.md), sections 6, 7 and 9; [data model](../specs/data-model.md), section 5; [ADR 0019](../decisions/0019-context-pages.md); [ADR 0020](../decisions/0020-reference-shelf.md).

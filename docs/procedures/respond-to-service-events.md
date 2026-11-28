@@ -1,0 +1,26 @@
+# Respond to service events
+
+Status: Draft (2026-11-28). Based on repository specifications; no external provider instructions checked.
+
+## Inputs
+
+The incoming submission, request, notice, report, advisory or alert; the relevant operational records; and the applicable protocol or specification.
+
+## Steps
+
+1. Identify the event and use the corresponding response below. Follow the linked protocol where one exists.
+2. Record the outcome in the indicated record. If the response is incomplete, keep the required follow-up visible there.
+
+| Event | Response and success criterion | Output |
+| --- | --- | --- |
+| New submission | Review the moderation queue and make a decision, with a statement of reasons where needed ([data model](../specs/data-model.md), section 2.5). | Moderation record |
+| Withdrawal or other data-subject request | Answer within one month and complete the applicable procedure in the [deletion lifecycle](../specs/deletion-lifecycle.md). | Withdrawal request record, where applicable |
+| Notice or suspected illegal content | Follow the [illegal-content protocol](../operations/illegal-content.md). | Moderation record |
+| Registrar or host abuse report | Answer the same day, within 24 hours at most. | Mailbox and domain record |
+| Security advisory for the OS, database, framework or a dependency | Apply the security update or document the mitigation. | Commit or operations log |
+| Operational alert, such as backup age, failed job, certificate or domain expiry, or error rate | Investigate and fix the cause. | Operations log |
+| Suspected personal data breach | Follow the breach response for #19, including CNIL notification within 72 hours where required and informing contributors where required. | Breach record |
+
+## Sources
+
+[Data model](../specs/data-model.md), [deletion lifecycle](../specs/deletion-lifecycle.md), [illegal-content protocol](../operations/illegal-content.md), and [threat model](../specs/threat-model.md).

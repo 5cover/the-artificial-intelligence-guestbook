@@ -55,8 +55,10 @@ The agent working on the project is the primary custodian of the organization of
 | `docs/research/` | Findings with sources. Dated. | Informative only. |
 | `docs/specs/` | Specifications: archive format, data model, lifecycle, threat model. | Binding for implementation. |
 | `docs/legal/` | Drafts of privacy notice, register, DPIA, mentions légales, consent texts. | Binding once published. |
-| `docs/operations/` | What exists and when it must be done: inventory of services, recurring duties calendar, incident runbooks, recovery, succession. | Binding for the custodian. |
-| `docs/procedures/` | Repeatable step-by-step guides: how to do one-time setups that may need redoing and occasional tasks. Each states when its external facts were last checked. | Binding when run. |
+| `docs/operations/` | Service inventory, recurring duties calendar, incident protocols, succession arrangements and procedure results. | Binding for the custodian. |
+| `docs/procedures/` | How to run recurring duties, respond to events and repeat setups. State inputs, ordered steps, outputs and success criteria. State when any external facts were checked. | Binding when run. |
+
+Keep the [recurring duties calendar](docs/operations/recurring-duties.md) focused on triggers, cadence and links to procedures. Put the sequence and handoffs in the procedure, and update the calendar when its timing or links change.
 
 Precedence when documents conflict: constitution, then accepted ADRs, then specs, then code. A conflict is resolved by amending the lower document or, with owner approval, the higher one. Never resolve it silently in code.
 

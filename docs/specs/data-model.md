@@ -202,7 +202,7 @@ The primary object. **One testimony per account** (owner decision, 2026-11-19). 
 | `withdrawal_code_hash` | `hash?` | private | Keyed hash of the withdrawal code issued when the account is closed and the testimony kept ([deletion lifecycle](deletion-lifecycle.md), section 1) |
 | `closed_account_email_hmac` | `hash?` | private | Keyed HMAC of the former account email, to verify control of that mailbox; never reversible into the address (section 2.16) |
 
-Attribution is not a stored string. It is derived from the public identity (section 2.4): `identity_mode` and, for named and pseudonymous testimonies, `display_name`. An anonymous testimony has no attribution value at all, and interfaces and citations render it with the localized label "Anonymous" or "Anonyme". A pseudonymous contributor who calls themselves "Anonymous" therefore stays distinguishable from an anonymous testimony in the data. The rendered attribution string of ADR 0009 is produced from these fields at display and export time.
+Attribution is not a stored string. It is derived from the selected revision's public identity (section 2.4): `identity_mode` and, for named and pseudonymous testimonies, `display_name`. An anonymous testimony has no attribution value at all, and interfaces and citations render it with the localized label "Anonymous" or "Anonyme". A pseudonymous contributor who calls themselves "Anonymous" therefore stays distinguishable from an anonymous testimony in the data. The rendered attribution string of ADR 0009 is produced from these fields at display and export time.
 
 | Field | Draft | Submitted | Published | Awaiting edit | Withdrawn |
 | --- | --- | --- | --- | --- | --- |
@@ -285,9 +285,9 @@ A testimony is quarantined when its `active_legal_hold` field is present. Quaran
 3. An authorized release clears the reference, not the opening moderation record, without itself changing state or revisions. An unfounded report therefore does not turn a submission into a publication or expose a testimony already awaiting an edit. If a correction or removal is required, apply the authorized outcome before release or atomically with it, so there is no window in which the unsafe version is public. Only the protocol may authorize disposal during a hold: leave a tombstone if previously published, otherwise delete without assigning a public ID.
 4. Keep the opening moderation record while it is referenced by an active hold. Record the disposition under the moderation and evidence retention rules.
 
-### 2.4 Public identity (all optional)
+### 2.4 Public identity
 
-Every field is optional and published only if the contributor fills it in. Because there is one testimony per account, the identity is in effect the account's public identity, but it is stored with the testimony and never linked publicly to the account. A contributor can change any field by editing; changes to identity fields follow section 2.5 like text changes.
+`PublicIdentity` is a structured value on a testimony revision, not a public account profile. `identity_mode` is required while the value is present; other fields are optional subject to the constraints below. Identity changes follow the same review and publication flow as text changes. The site uses the identity on the public revision, and editions use the identity on the archived revision.
 
 | Field | Type | Class | Notes |
 | --- | --- | --- | --- |
@@ -329,6 +329,7 @@ A testimony can be edited freely, anywhere in the text: a typo, a sentence in th
 | `revision_number` | `pos?` | public | Assigned when the revision first becomes public, in order; never reused, because citations name it (identifiers, section 6) |
 | `state` | `enum(pending, approved, returned)` | operational | Review state, independent of the testimony state |
 | `body` | `markdown(50000)?` | public while shown, private otherwise | Kept only while needed (rule 7) |
+| `identity` | `PublicIdentity?` | public while shown, private otherwise | Section 2.4; kept with the body |
 | `summary` | `line(200)?` | public | Optional "what changed" line written by the contributor |
 | `submitted_at` | `instant` | private | |
 | `live_at` | `instant?` | public as a date | When the revision became public, if it did |
@@ -345,6 +346,7 @@ Constraints:
 1. `(testimony, sequence)` and `(testimony, revision_number)` are unique.
 2. `(revision_number IS NULL) = (live_at IS NULL)`.
 3. Domain layer: the testimony's `public_revision` and `archived_revision` have a body, and `archived_revision` is `approved`.
+4. A revision keeps its identity when it keeps its body. When the body is deleted under rule 7, clear the identity as well.
 
 Rules:
 

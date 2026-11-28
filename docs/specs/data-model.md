@@ -156,7 +156,9 @@ The private identity behind contributions ([privacy assumptions](../constitution
 | `restriction_reason` | Absent | Required | Absent |
 | `closed_at` | Absent | Absent | Required |
 
-Constraint: `email_verified_at`, `last_sign_in_at` and `closed_at`, when present, are not earlier than `created_at`.
+Constraints:
+
+1. `email_verified_at`, `last_sign_in_at` and `closed_at`, when present, are not earlier than `created_at`.
 
 No names, photos, phone numbers, postal addresses or identity-provider data are collected.
 
@@ -170,7 +172,10 @@ No names, photos, phone numbers, postal addresses or identity-provider data are 
 | `expires_at` | `instant` | operational | 15 minutes after creation (threat model, section 3.1) |
 | `used_at` | `instant?` | operational | |
 
-Constraints: `expires_at > created_at`; `used_at`, when present, lies between `created_at` and `expires_at`.
+Constraints:
+
+1. `expires_at > created_at`
+2. `used_at`, when present, lies between `created_at` and `expires_at`.
 
 Deleted once used or expired, after at most 24 hours.
 
@@ -215,7 +220,9 @@ Attribution is not a stored string. It is derived from the public identity (sect
 
 "Unlinked" means the testimony is no longer linked to an account.
 
-Constraint: when present, `edition_period` equals the UTC year of `received_at` (section 5).
+Constraints:
+
+1. when present, `edition_period` equals the UTC year of `received_at` (section 5).
 
 #### 2.3.1 Text format
 
@@ -374,7 +381,9 @@ Rules:
 | `changes_after` | `markdown(1000)?` | public | What the person changed afterwards |
 | `comment` | `markdown(1000)?` | public | |
 
-Constraint: when `uses` is absent, `partial` and every detail field are absent. When `uses` is present, `partial` is required. `other_note` requires `other` in `uses`. All fields are defined in the authorship disclosure specification.
+Constraint
+
+1. when `uses` is absent, `partial` and every detail field are absent. When `uses` is present, `partial` is required. `other_note` requires `other` in `uses`. All fields are defined in the authorship disclosure specification.
 
 ### 2.7 Structured testimony fields (`public`, optional)
 
@@ -389,7 +398,9 @@ A deliberately short set, to keep the form from feeling like a survey (editorial
 | `prediction` | `text(2000)?`, free text "to leave on record" |
 | `prediction_horizon` | `year?` |
 
-Constraint: `prediction_horizon IS NOT NULL` implies `prediction IS NOT NULL`.
+Constraints:
+
+1. `prediction_horizon IS NOT NULL` implies `prediction IS NOT NULL`.
 
 Controlled values are the named enumerations of section 1.5.
 
@@ -434,7 +445,10 @@ As required by the [multilingual principles](../constitution/multilingual-princi
 | `reviewed_at` | `instant?` | public as a date | Present if a person reviewed it. Editions also carry a derived `reviewed` boolean for readability. |
 | `state` | `enum(draft, published, retracted)` | operational | |
 
-Constraints: `(testimony, translation_id)` is unique; `reviewed_at`, when present, is not earlier than `created_at`.
+Constraints:
+
+1. `(testimony, translation_id)` is unique
+2. `reviewed_at`, when present, is not earlier than `created_at`.
 
 Field presence does not vary by translation state.
 
@@ -471,7 +485,9 @@ A third-party notice about published content (DSA art. 16, LCEN; #41).
 | `outcome` | `enum(no-action, returned, removed, quarantined, referred)?` | operational | |
 | `outcome_at` | `instant?` | operational | |
 
-Constraint: `(outcome IS NULL) = (outcome_at IS NULL)`.
+Constraints:
+
+1. `(outcome IS NULL) = (outcome_at IS NULL)`.
 
 ### 2.12 Withdrawal request (`operational`, then minimal `evidence`)
 
@@ -517,7 +533,9 @@ Defined by plan section 16 and [ADR 0019](../decisions/0019-context-pages.md). E
 | `sources` | `list(text(1000))` | public | Full bibliography entries in citation-number order |
 | `authorship` | `AuthorshipDisclosure?` | public | The owner's [AI-use disclosure](#26-authorship-disclosure-public), shown with the page and preserved in the edition when present |
 
-Constraint: `(slug, language)` is unique.
+Constraints:
+
+1. `(slug, language)` is unique.
 
 #### 2.14.2 Reference record
 
@@ -567,7 +585,9 @@ Both are project material, licensed CC BY 4.0 ([ADR 0016](../decisions/0016-proj
 | `manifest_digest` | `hash` | public | Defined by the archive format (#13) |
 | `signature` | `text(10000)?` | public | Defined by the archive format (#13) |
 
-Constraint: the UTC date of `built_at` is later than `cutoff`.
+Constraints:
+
+1. the UTC date of `built_at` is later than `cutoff`.
 
 Field presence does not vary by edition state.
 

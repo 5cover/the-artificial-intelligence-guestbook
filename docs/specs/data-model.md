@@ -641,13 +641,3 @@ Retention periods are specified in the [retention schedule](retention.md). This 
 ## 7. Search
 
 Full-text search uses PostgreSQL per-language configurations: `french` and `english` for those languages, and `simple` for languages without a stemmer (ADR 0010). The search vector is derived from the current public version and updated when it changes. Index only testimonies eligible under the public access rule (section 3); an active hold excludes a testimony even when its revision pointer is unchanged.
-
-## 8. Open questions
-
-1. [x] Vocabulary structure: named enumerations with `other` and free text for open vocabularies (section 1.5, 2026-11-19). The activity domain list is settled (section 1.5.1, 2026-11-28); wording and translation review of labels remains part of #27.
-2. [x] Contributors edit their pending submission freely; there is no "request changes" step, and pending revisions are reviewed together (section 2.5, 2026-11-19).
-3. [x] Moot: there are no moderator redactions (section 2.5, rule 9).
-4. [x] The maximum lengths in section 2 are accepted, and the authorship fields were extended by the owner (sections 2.6 and 2.7, 2026-11-19).
-5. [x] Moot: there are no redaction notes (section 2.5, rule 9).
-6. [x] Moved: filters belong to the [browsing and filters](browsing-and-filters.md) spec, which has no threshold (2026-11-19).
-7. [x] A previously published testimony in `awaiting-edit` stays hidden, with one email to the contributor carrying the moderator's message (section 2.5, rule 6, 2026-11-19; state clarified 2026-11-28). Its retention, and that of never-published returned submissions, is in the [retention schedule](retention.md), rows 9 and 31.

@@ -12,14 +12,18 @@ The archive is the primary deliverable, not the website. The web application is 
 
 Operator and publisher: Raphaël Bardini, a private individual in France. GDPR applies to everything.
 
-## Current state
+## Design and delivery workflow
 
-Local MVP under implementation, following [the MVP plan](docs/plans/mvp-implementation.md). Nothing is deployed. Phase A is complete: the constitution was ratified on 2026-11-20. Phase B (data and privacy design) is nearly complete.
+Read [project status](docs/status.md) before starting work. It is the living record of the current phase, what is settled, what is still open, and what comes next. Update it in the same commit when a decision opens, closes or is deferred, or when the phase, a blocker or the next action changes. Link to the decision queue, ADRs and specifications rather than duplicating their details.
 
-- Stack: Django 5.2 LTS on PostgreSQL 18 ([ADR 0010](docs/decisions/0010-stack-django-postgresql.md)). The archive specification (#13) comes before the application scaffold (#21), as the RFP recommends.
-- Domain: `theaiguestbook.org`, registered at OVHcloud on 2026-11-15, with DNSSEC, and the project mailbox `contact@theaiguestbook.org` (SPF, DKIM, DMARC in monitoring mode) ([ADR 0008](docs/decisions/0008-canonical-domain.md), [ADR 0012](docs/decisions/0012-project-mailbox.md), [docs/operations/domain.md](docs/operations/domain.md)).
-- Server: OVHcloud VPS-1, provisionally, backups at Hetzner Object Storage, email through Scaleway TEM ([ADR 0014](docs/decisions/0014-provisional-vps-ovhcloud.md), [ADR 0015](docs/decisions/0015-backups-and-transactional-email.md)). Nothing ordered yet.
-- Legal positions: [ADR 0013](docs/decisions/0013-legal-bases-and-minors.md) (legal bases, decree 2021-1362, DSA, a single age threshold of 16, parental path).
+Use this sequence for the current design pass:
+
+1. Make outstanding product and architecture decisions explicit and close them before moving on. Keep setup, tooling and visual presentation separate from product behavior and architecture.
+2. Audit the specifications independently of the prototype for soundness, including security, privacy, gaps and contradictions. Surface any decisions the audit reopens.
+3. Make the existing prototype reproducibly runnable and document how to run it.
+4. Audit the prototype against the settled specifications and decide what to retain, change or replace.
+
+Treat `app/` as an interpretation to evaluate, not a source of requirements. The [original MVP plan](docs/plans/mvp-implementation.md) describes the prototype effort; it does not set the current work order. Model the domain and archive contracts independently of the database. Keep business rules free of Django ORM and SQL concerns; PostgreSQL is the operational persistence adapter, not the definition of the domain.
 
 ## Development
 
@@ -30,13 +34,12 @@ Local MVP under implementation, following [the MVP plan](docs/plans/mvp-implemen
 
 ## Knowledge lives in the repository
 
-Session transcripts, chat logs and agent memories are dispensable. Anything worth keeping must be written into `docs/`:
+Documentation records the project's current state, binding decisions and specifications, and the knowledge needed to operate and preserve the archive. It is not a transcript of deliberation. Keep durable outcomes in the repository; use version control for history rather than keeping every draft or explored alternative in the live docs.
 
-- findings from research go to `docs/research/`;
-- options for an owner decision go to `docs/proposals/`, and stay there once decided;
-- open decisions are listed in the decision queue of [docs/proposals/README.md](docs/proposals/README.md); decisions that block nothing before launch go to its "Deferred until after launch" table, each with the trigger that reopens it;
-- decisions go to `docs/decisions/` as ADRs;
-- issue threads may hold discussion, but the conclusion must be copied into a document.
+- Discuss proposals in chat or through the question tool. Do not add or commit proposal documents unless the owner asks for a durable artifact, such as a stabilized RFP.
+- List outstanding decisions in the [decision queue](docs/proposals/README.md) with what they block. Keep decisions deferred until after launch separate, each with a trigger for reopening it. Remove resolved items once their outcomes are recorded.
+- Record accepted architecture and policy decisions in ADRs under `docs/decisions/`. Keep the rationale and important rejected alternatives when they explain the outcome. Do not record a recommendation as accepted without the owner's decision.
+- Update the binding specifications when decisions change required behavior. Record durable research findings in `docs/research/`. Issue threads can hold discussion; put the durable outcome in the appropriate document.
 
 The agent working on the project is the primary custodian of the organization of `docs/`: keep the hierarchy coherent, keep [docs/README.md](docs/README.md) indexed, merge or split documents when that helps a future reader, and fix broken internal links. Moving a document requires updating every link to it.
 
@@ -45,9 +48,10 @@ The agent working on the project is the primary custodian of the organization of
 | Path | Contents | Authority |
 | --- | --- | --- |
 | `docs/plans/main.md` | Founding plan. Requirements source. | Owner |
+| `docs/status.md` | Current phase, decision status, blockers and next action. | Informative only. |
 | `docs/constitution/` | Short authoritative principles (Phase A). | Highest. Changes need explicit owner approval. |
 | `docs/decisions/` | Architecture and policy decision records (ADRs). | Binding once Accepted. |
-| `docs/proposals/` | RFPs and options, awaiting or reached. Decided proposals stay as the record of the reasoning. | None; the concluding ADR is binding. |
+| `docs/proposals/` | Decision queue and owner-requested proposal artifacts, such as RFPs. | None; the concluding ADR is binding. |
 | `docs/research/` | Findings with sources. Dated. | Informative only. |
 | `docs/specs/` | Specifications: archive format, data model, lifecycle, threat model. | Binding for implementation. |
 | `docs/legal/` | Drafts of privacy notice, register, DPIA, mentions légales, consent texts. | Binding once published. |
@@ -90,8 +94,6 @@ Run `pnpm lint:md` before committing documentation; `pnpm fix:md` applies the me
 The individual contribution is a **testimony** (plural "testimonies"; French "témoignage") everywhere: interface, code, URLs, identifiers and documentation ([ADR 0011](docs/decisions/0011-testimony-in-the-interface.md)). "Voices" and "entry" were earlier wordings and must not reappear. Other terms: "contributor", "archival record", "edition" (public: "time capsule"), "context", "reference shelf".
 
 Public interface copy stays plain: "sign the guestbook", "leave a testimony", "read the guestbook", "time capsule". Methodology terms such as "corpus", "archival record" or "Zeitzeugnis" belong in methodology pages and internal documentation.
-
-Decided proposals stay in `docs/proposals/` as the record of how a decision was reached, with a status line pointing to the ADR that concluded them.
 
 Dated research documents in `docs/research/` keep the wording of their date and are not rewritten for terminology. Data model names should be consistent with [docs/specs/](docs/specs/).
 

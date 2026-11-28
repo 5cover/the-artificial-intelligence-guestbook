@@ -12,7 +12,7 @@ This index tracks open decisions and durable proposals. Discuss new proposals in
 | [Legal bases, retention duty and minors](legal-bases-and-minors.md) | #12, #17, #18 | Concluded: [ADR 0013](../decisions/0013-legal-bases-and-minors.md) |
 | [Licences for the project's own material and for editions](project-licensing.md) | #43 | Concluded: [ADR 0016](../decisions/0016-project-licensing.md) |
 | [Infrastructure](infrastructure.md) | #9, #10, #31 | Concluded: [ADR 0014](../decisions/0014-provisional-vps-ovhcloud.md), [ADR 0015](../decisions/0015-backups-and-transactional-email.md) |
-| [Reference shelf](reference-shelf.md) | #37 | Awaiting review: record format, selection criteria, 22 verified records |
+| [Reference shelf](reference-shelf.md) | #37 | Inclusion trigger agreed; record format and remaining selection rules awaiting review. Researched records are candidates only. |
 
 ## Decision queue
 

@@ -9,7 +9,7 @@ Research date: 2026-11-15. Source tags: [fetched] means the page was opened with
 ## 1. Summary
 
 1. The record format follows the constitution's list of required fields and data model section 2.14, with five additions: operator, category, last known status, licence source and snapshot eligibility (section 2).
-2. Twenty-two records are proposed, each verified with WebFetch on 2026-11-15. Three are only partly read (Eurobarometer, Reuters Institute, Internet Archive).
+2. Twenty-two candidates were researched on 2026-11-15. They are not a launch list or a coverage target. Three are only partly read (Eurobarometer, Reuters Institute, Internet Archive).
 3. Weak coverage: model databases (no verified record; Epoch AI could not be read), labour studies (one), education studies (one), generated-media and misinformation trackers (one), and oral-history projects about technology (one AI-specific, one general).
 4. Only four records have a licence that clearly allows a local snapshot of their content: the State of AI Report (CC BY 4.0), the EU legal texts on EUR-Lex (reuse policy), the licensed collections of the AI Incident Database (CC BY-SA 4.0), and arXiv metadata (CC0). Most other resources are all rights reserved, or have terms that bar republication. For those, the shelf keeps metadata and dated capture links, not copies.
 5. Decisions needed from the owner are listed in section 7.
@@ -37,6 +37,14 @@ The fields below are the ones proposed for each reference record. Core fields co
 | `notes` | Caveats, access limits, conflicts between sources and what was not read. | Constitution principle 3. |
 
 ## 3. Selection criteria
+
+### When to add a record
+
+The normal trigger is writing or reviewing a context page and finding a reader question that the page should not try to answer in full. Add a record when a specific external collection or resource is a useful next step for that reader. Put a short "go here for this" link to the shelf record on the relevant context page, and use the same explanation in the shelf itself. The shelf remains independently browsable on the site and in editions. Testimonies do not need to reference it, and no structured relationship between context pages and shelf records is required.
+
+Before adding a record, finish the sentence: "A reader of this context page who wants to understand X can use this resource to find Y." If the resource only supports a factual claim, cite the specific source in that page's bibliography, not the shelf. For example, a particular AI Index report can support a claim about adoption; the series belongs on the shelf only if the page sends readers there to compare adoption over time. Do not add records just because a resource is prominent or a category is empty.
+
+### How to choose the resource
 
 Numbered test, applied in this order:
 

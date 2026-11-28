@@ -415,6 +415,8 @@ Context documents (plan section 16; [ADR 0019](../decisions/0019-context-pages.m
 
 Reference records (plan section 18): `slug`, `name`, `role`, `homepage` (`url`), `resource_url` (`url?`), `description`, `verified_on` (`date`), `local_snapshot` (path and checksum in the edition, if lawful), `licence`, `notes`.
 
+The reference shelf is a shared Further Reading section for context pages. Multiple pages can point readers to the same record, which explains what they can find in the external resource. Each context page's bibliography remains separate: it identifies the sources that support specific claims on that page.
+
 Both are project material, licensed CC BY 4.0 ([ADR 0016](../decisions/0016-project-licensing.md)).
 
 ### 2.15 Edition (`public`)

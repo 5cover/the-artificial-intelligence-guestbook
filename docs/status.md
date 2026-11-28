@@ -33,7 +33,7 @@ The owner decision queue in [proposals/README.md](proposals/README.md) remains t
 - Moderation review handles, lifting legal holds, moderator second factor and destructive-action audit log.
 - Edition scope and rehearsal cutoff.
 - Final consent and privacy texts, and who reviews them.
-- Reference shelf content and selection rules.
+- Reference shelf record format and remaining selection rules. Add records for a concrete reader need identified in context work, not to fill a catalogue ([reference shelf proposal](proposals/reference-shelf.md#when-to-add-a-record)).
 
 These decisions are separate from setup choices such as type checking, Linux support, Docker Compose, database initialization and developer commands. Those belong to the reproducibility work in step 3 unless the architecture audit shows they affect domain boundaries.
 

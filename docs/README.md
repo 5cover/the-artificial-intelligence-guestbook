@@ -50,6 +50,7 @@ Authoritative principles. See [constitution/README.md](constitution/README.md).
 - [0021. Retain identification data required of hosting services](decisions/0021-hosting-identification-data-retention.md) (#12, #18, #19)
 - [0022. Keep the erasure journal off-server and delete closed illegal-content files](decisions/0022-restore-journal-and-closed-case-deletion.md) (#16, #18, #33, #41)
 - [0023. Assign sequential public testimony IDs at first publication](decisions/0023-sequential-public-testimony-identifiers.md) (#15, #24)
+- [0024. Record the end of a legal hold, and keep 15-minute parental links](decisions/0024-lift-hold-decision-and-parental-link-lifetime.md) (#24, #41)
 
 ## Proposals
 

@@ -32,7 +32,7 @@ Paths are relative to `app/`. Each choice states what the code does.
 - Text fields refuse tabs and other control characters. Line feeds are allowed only in multi-line fields (`testimonies/forms.py`).
 - Language tags are canonicalised: lowercase language, uppercase two-letter region, title-case four-letter script.
 - The consent versions are the placeholder `draft-2026-11-20` for the licence grant, the terms and the privacy notice. The publication statement is the sentence of [ADR 0013](0013-legal-bases-and-minors.md), D6. The honest-limit texts on the submission page are drafts. All of them await legal review (#19). (queue)
-- Parental requests are limited to 3 per parent address per day. The parent's address is deleted when consent is recorded (`testimonies/views.py`).
+- Parental requests are limited to 3 per parent address per day. The parent's address is deleted when consent is recorded (`testimonies/views.py`). The owner kept the 15-minute lifetime for parental links ([ADR 0024](0024-lift-hold-decision-and-parental-link-lifetime.md), item 4).
 
 ### Revisions and review
 
@@ -40,7 +40,7 @@ Paths are relative to `app/`. Each choice states what the code does.
 - A revision that is none of public, archived, pending or the latest returned loses its content, and its identity becomes anonymous (`testimonies/revisions.py`, `release_superseded_text`).
 - Returning a live edit restores the archived revision. Returned revisions keep their numbers and leave the timeline.
 - The prototype's return with quarantine hides the testimony, keeps the archived text, and clears the public revision. The owner adopted `awaiting-edit` for ordinary corrections and an [independent legal hold](../specs/data-model/Testimony.md#233-active-legal-hold-operational) for quarantine. A hold preserves the lifecycle state and both revision pointers.
-- A legal hold is lifted only by approving the testimony or by dismissing the reports that caused an automatic hiding. The data model has no decision that ends a hold. (queue)
+- A legal hold is lifted only by approving the testimony or by dismissing the reports that caused an automatic hiding. [ADR 0024](0024-lift-hold-decision-and-parental-link-lifetime.md) adds the `lift-hold` decision that ends a hold; the prototype does not write it yet.
 - The review token is a keyed digest of the internal ID, truncated to 32 hexadecimal characters. Lookup compares digests across the testimonies (`moderation/keys.py`). [ADR 0023](0023-sequential-public-testimony-identifiers.md) accepts the keyed handle, not the lookup implementation.
 - The queue lists testimonies with pending revisions or open reports. Urgent reports come first, then the earliest edition period, then the date of receipt (`moderation/views.py`).
 - Removal is a moderation decision. Its withdrawal keeps the moderation record, so that the cause stays on file (`moderation/services.py`, `remove_testimony`).
@@ -90,4 +90,4 @@ Paths are relative to `app/`. Each choice states what the code does.
 
 - Accepting this record makes its choices binding for the code. A choice that the owner changes needs a code change, and this record must be updated to match.
 - The items marked "queue" are decided in the [decision queue](../proposals/README.md). Their outcome is written into this record when it is accepted.
-- Not built, recorded so that the gaps are not forgotten: proof-of-work on testimony submission ([ADR 0017](0017-development-environment-and-unstyled-mvp.md), item 8); retention rows 5, 6, 7 and 9 of the [retention schedule](../specs/retention.md), since the purge command covers only rows 1 and 19; restoring a restricted account; a decision that ends a legal hold; the admin audit log and the admin second factor; signing and compression of editions; the round-trip test of the archive format; localised URLs and the French interface; live preview in the editor.
+- Not built, recorded so that the gaps are not forgotten: proof-of-work on testimony submission ([ADR 0017](0017-development-environment-and-unstyled-mvp.md), item 8); retention rows 5, 6, 7 and 9 of the [retention schedule](../specs/retention.md), since the purge command covers only rows 1 and 19; restoring a restricted account; the `lift-hold` decision of ADR 0024; the admin audit log and the admin second factor; signing and compression of editions; the round-trip test of the archive format; localised URLs and the French interface; live preview in the editor.

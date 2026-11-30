@@ -31,13 +31,14 @@ Do not begin deployment or visual design as a substitute for these steps. The ac
 - Public testimony IDs are sequential from publication and matched exactly. Authors use an ID-free account route; staff review uses an authorized keyed handle ([ADR 0023](decisions/0023-sequential-public-testimony-identifiers.md)).
 - The under-16 publication restrictions include organization type and its accompanying note ([ADR 0013](decisions/0013-legal-bases-and-minors.md), D5).
 - State-dependent field presence is defined by matrices. The testimony matrix resolves the tombstone conflicts: withdrawal clears publication time as well as language, receipt time and edition period ([data model](specs/data-model/Testimony.md)).
-- Ordinary moderation hides unsafe published text in `awaiting-edit`. The testimony's optional [active legal hold reference](specs/data-model/Testimony.md#233-active-legal-hold-operational) blocks access independently of lifecycle state. The action for ending a manually opened hold is still open.
+- Ordinary moderation hides unsafe published text in `awaiting-edit`. The testimony's optional [active legal hold reference](specs/data-model/Testimony.md#233-active-legal-hold-operational) blocks access independently of lifecycle state. Ending a hold writes a `lift-hold` moderation record ([ADR 0024](decisions/0024-lift-hold-decision-and-parental-link-lifetime.md)).
+- Parental confirmation links keep the 15-minute magic-link lifetime ([ADR 0024](decisions/0024-lift-hold-decision-and-parental-link-lifetime.md)).
 
 ## Outstanding decisions
 
 The owner decision queue in [proposals/README.md](proposals/README.md) remains the working list. In particular, these areas need resolution before the specification audit can be considered complete:
 
-- Lifting legal holds, moderator second factor and destructive-action audit log.
+- Moderator second factor and destructive-action audit log.
 - Edition scope and rehearsal cutoff.
 - Final consent and privacy texts, and who reviews them.
 

@@ -148,13 +148,13 @@ One JSON object per testimony, `data/testimonies/<public-id>.json`. Field names 
 {
   "format_version": 0,
   "edition_id": "2027.0",
-  "public_id": "7q4km2xd",
-  "url": "https://theaiguestbook.org/testimonies/7q4km2xd",
+  "public_id": "184",
+  "url": "https://theaiguestbook.org/testimonies/184",
   "language": "fr",
   "published_on": "2027-03-14",
   "edition_period": 2027,
   "licence": "CC-BY-4.0",
-  "citation": "Anonymous, testimony 7q4km2xd, revision 2, The Artificial Intelligence Guestbook, 2027-05-02. https://theaiguestbook.org/testimonies/7q4km2xd Time capsule 2027.0.",
+  "citation": "Anonymous, testimony 184, revision 2, The Artificial Intelligence Guestbook, 2027-05-02. https://theaiguestbook.org/testimonies/184 Time capsule 2027.0.",
   "body_format": "commonmark-0.31.2",
   "body": "Texte du témoignage...\n\nDeuxième paragraphe.",
   "revisions": [
@@ -201,8 +201,8 @@ The JSON Schema in `data/schema/testimony.schema.json` is normative. The example
 
 ```text
 The Artificial Intelligence Guestbook
-Testimony 7q4km2xd
-https://theaiguestbook.org/testimonies/7q4km2xd
+Testimony 184
+https://theaiguestbook.org/testimonies/184
 
 Published: 2027-03-14
 Revised: 2027-05-02 (Corrected a date)
@@ -239,7 +239,7 @@ Labels in the plain-text and HTML renderings are in English, with the stable cod
   "format_version": 0,
   "generated_on": "2028-02-01",
   "withdrawals": [
-    { "public_id": "9xk3m2pa", "editions": ["2026-rehearsal.1"] }
+    { "public_id": "137", "editions": ["2026-rehearsal.1"] }
   ]
 }
 ```

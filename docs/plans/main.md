@@ -359,7 +359,7 @@ Every published testimony must have a stable identifier and a permanent deep lin
 Example conceptually:
 
 ```text
-/testimonies/7q4km2xd
+/testimonies/184
 ```
 
 The exact URL convention is not prescribed.

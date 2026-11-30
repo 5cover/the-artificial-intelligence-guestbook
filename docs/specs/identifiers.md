@@ -19,22 +19,14 @@ Every testimony has two identifiers.
 
 ### 1.1 Public ID syntax
 
-- 8 symbols from the Crockford base32 alphabet (`0123456789abcdefghjkmnpqrstvwxyz`), giving 40 bits.
-- Canonical form: lowercase, no separators, for example `7q4km2xd`.
-- Generated from a cryptographically secure random source. A candidate that collides with any existing or tombstoned ID is discarded and regenerated.
-- Carries no meaning: no year, no sequence, no language and no information about the contributor.
-- Never reused, never changed, never reassigned, including after withdrawal.
+- Allocate a positive decimal number in one sequence when a testimony is first published. Allocate atomically so concurrent publications never assign the same ID. Gaps are allowed; an ID is not a count of testimonies or submissions.
+- The canonical spelling is ASCII digits matching `[1-9][0-9]*` in full, for example `184`. Serialize it as a string in the archive.
+- Never reuse, change or reassign a public ID, including after withdrawal. A restore or reimplementation must not reassign any previously published ID.
+- The number can reveal allocation order but does not encode the date, language or contributor. Drafts and rejected submissions do not get a public ID. Access checks, not ID entropy, protect non-public content ([ADR 0023](../decisions/0023-sequential-public-testimony-identifiers.md)).
 
-Rationale:
+### 1.2 Exact matching
 
-- Assigning at publication means rejected or never-published submissions have no public ID. Nothing about moderation outcomes or submission volume can be inferred from IDs (research section 3.8).
-- Dates live in metadata. A year in the ID would be ambiguous between submission, publication and edition years, because late submissions join later editions (plan section 19).
-- 40 bits is short enough to cite in print and large enough that random guessing is pointless at any plausible archive size. Guessing only ever finds published testimonies, which are public anyway.
-- This replaces the plan's original illustrative `VOICE-2027-000184`, which the plan did not prescribe (section 12). "Voice" was a terminology mistake; the object is a testimony.
-
-### 1.2 Input tolerance
-
-Readers copy IDs by hand. Lookups normalize input before matching: case-insensitive; hyphens and spaces ignored; `i` and `l` read as `1`, `o` read as `0` (Crockford decoding rules). A non-canonical form permanently redirects (301) to the canonical URL.
+Accept only canonical ID spellings. Do not normalize or redirect variants such as `0184`, `+184` or `18-4`.
 
 ## 2. URLs
 
@@ -99,7 +91,10 @@ Rules:
 | Published with no active legal hold | `200 OK` under the [public access rule](data-model.md#3-testimony-visibility-and-lifecycle-rules) |
 | Withdrawn | `410 Gone`, with a content-free tombstone page: the ID, the fact of withdrawal, and nothing that identifies the contributor or the content |
 
-Private views of a contributor's own unpublished testimonies are reachable only when authenticated, at URLs that use neither the internal ID nor a public ID.
+### 3.1 Private author and moderation routes
+
+- `/account/testimony/` resolves the testimony from the authenticated contributor's account, not from a URL identifier. This is the route for drafting, following moderation and editing after publication. Access remains subject to the testimony's state and any active legal hold.
+- `/moderation/review/<handle>/` resolves the testimony from the keyed digest of its internal ID used by the prototype. Review and decision requests require moderator authorization every time. The handle is a locator, not a credential, and does not belong in public exports or citations.
 
 ## 4. Edition identifiers
 

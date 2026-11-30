@@ -41,7 +41,7 @@ Paths are relative to `app/`. Each choice states what the code does.
 - Returning a live edit restores the archived revision. Returned revisions keep their numbers and leave the timeline.
 - The prototype's return with quarantine hides the testimony, keeps the archived text, and clears the public revision. The owner adopted `awaiting-edit` for ordinary corrections and an [independent legal hold](../specs/data-model/Testimony.md#233-active-legal-hold-operational) for quarantine. A hold preserves the lifecycle state and both revision pointers.
 - A legal hold is lifted only by approving the testimony or by dismissing the reports that caused an automatic hiding. The data model has no decision that ends a hold. (queue)
-- The review token is a keyed digest of the internal ID, truncated to 32 hexadecimal characters. Lookup compares digests across the testimonies (`moderation/keys.py`). (queue)
+- The review token is a keyed digest of the internal ID, truncated to 32 hexadecimal characters. Lookup compares digests across the testimonies (`moderation/keys.py`). [ADR 0023](0023-sequential-public-testimony-identifiers.md) accepts the keyed handle, not the lookup implementation.
 - The queue lists testimonies with pending revisions or open reports. Urgent reports come first, then the earliest edition period, then the date of receipt (`moderation/views.py`).
 - Removal is a moderation decision. Its withdrawal keeps the moderation record, so that the cause stays on file (`moderation/services.py`, `remove_testimony`).
 - Moderators are the accounts listed in `GUESTBOOK_MODERATOR_EMAILS`. There is no second factor and no audit log yet. (queue)
@@ -84,7 +84,7 @@ Paths are relative to `app/`. Each choice states what the code does.
 ### Storage and identifiers
 
 - The uniqueness check on `relationship_to_ai` uses the SQL function `guestbook_is_distinct`, which the first testimony migration creates.
-- Public IDs are 8 Crockford symbols drawn with `secrets.choice`, and drawn again if already used.
+- Public IDs are 8 Crockford symbols drawn with `secrets.choice`, and drawn again if already used. Prototype only; [ADR 0023](0023-sequential-public-testimony-identifiers.md) specifies sequential public IDs.
 
 ## Consequences
 

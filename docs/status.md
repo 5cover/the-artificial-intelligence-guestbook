@@ -1,6 +1,6 @@
 # Project status
 
-Status: Living record (last updated 2026-11-28)
+Status: Living record (last updated 2026-11-30)
 
 ## Current position
 
@@ -28,6 +28,7 @@ Do not begin deployment or visual design as a substitute for these steps. The ac
 - AI use is an optional self-description, distinguishing past experimentation from rare ongoing use without numeric thresholds ([Revision](specs/data-model/Revision.md)).
 - Decree 2021-1362 applies for design; the one-year account-email rule is superseded. The remaining pre-launch work is mapping actual collected fields to the statutory categories ([ADR 0021](decisions/0021-hosting-identification-data-retention.md)).
 - The erase-on-restore journal lives with the backup provider, not in Git or a database table. Closed illegal-content case files have no routine retention ([ADR 0022](decisions/0022-restore-journal-and-closed-case-deletion.md)).
+- Public testimony IDs are sequential from publication and matched exactly. Authors use an ID-free account route; staff review uses an authorized keyed handle ([ADR 0023](decisions/0023-sequential-public-testimony-identifiers.md)).
 - The under-16 publication restrictions include organization type and its accompanying note ([ADR 0013](decisions/0013-legal-bases-and-minors.md), D5).
 - State-dependent field presence is defined by matrices. The testimony matrix resolves the tombstone conflicts: withdrawal clears publication time as well as language, receipt time and edition period ([data model](specs/data-model/Testimony.md)).
 - Ordinary moderation hides unsafe published text in `awaiting-edit`. The testimony's optional [active legal hold reference](specs/data-model/Testimony.md#233-active-legal-hold-operational) blocks access independently of lifecycle state. The action for ending a manually opened hold is still open.
@@ -36,7 +37,7 @@ Do not begin deployment or visual design as a substitute for these steps. The ac
 
 The owner decision queue in [proposals/README.md](proposals/README.md) remains the working list. In particular, these areas need resolution before the specification audit can be considered complete:
 
-- Moderation review handles, lifting legal holds, moderator second factor and destructive-action audit log.
+- Lifting legal holds, moderator second factor and destructive-action audit log.
 - Edition scope and rehearsal cutoff.
 - Final consent and privacy texts, and who reviews them.
 

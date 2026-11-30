@@ -49,6 +49,7 @@ Authoritative principles. See [constitution/README.md](constitution/README.md).
 - [0020. Build the reference shelf from reader needs](decisions/0020-reference-shelf.md) (#37)
 - [0021. Retain identification data required of hosting services](decisions/0021-hosting-identification-data-retention.md) (#12, #18, #19)
 - [0022. Keep the erasure journal off-server and delete closed illegal-content files](decisions/0022-restore-journal-and-closed-case-deletion.md) (#16, #18, #33, #41)
+- [0023. Assign sequential public testimony IDs at first publication](decisions/0023-sequential-public-testimony-identifiers.md) (#15, #24)
 
 ## Proposals
 

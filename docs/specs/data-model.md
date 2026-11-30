@@ -35,7 +35,7 @@ Every field has one of these types or a named structured value defined in the sp
 | --- | --- | --- | --- |
 | `id` | Opaque internal identifier, a positive integer | `bigint` identity | Never exported |
 | `ref(Object)` | Reference to another object's `id` | `bigint` foreign key | Never exported |
-| `public_id` | 8 lowercase Crockford base32 symbols ([identifiers](identifiers.md), section 1.1) | `text`, with a pattern check | String |
+| `public_id` | Canonical positive decimal identifier ([identifiers](identifiers.md), section 1.1) | `text`, with a pattern check | String |
 | `text(max)` | Unicode text in NFC, line feeds allowed, no other control characters, 1 to `max` code points | `text`, with length and character checks | String |
 | `line(max)` | As `text(max)`, but without line feeds and without leading or trailing whitespace | `text`, with checks | String |
 | `markdown(max)` | As `text(max)`, interpreted as CommonMark 0.31.2 (section 2.3.1). The stored value is the source text. | `text`, with checks | String, the source text |
@@ -168,7 +168,7 @@ The filename is the model name used in `ref(...)` or in a named structured type.
 ## 3.2. Relationships and linkability
 
 - Account to testimony is private, and one-to-one (section 2.3). No public page, export, URL or identifier reveals the account.
-- Public IDs are random and assigned at publication, so publication order does not reveal account grouping.
+- Public IDs are assigned in one sequence at first publication. They reveal allocation order but do not encode account identity or account-specific numbering.
 - Moderators see the account link only where needed: restriction and withdrawal verification.
 
 ## 3.3. Edition periods

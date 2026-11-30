@@ -18,10 +18,6 @@ This index tracks open decisions and durable proposals. Discuss new proposals in
 
 Decisions waiting for the owner, grouped by the work they unblock. The recommendation, where there is one, is in the linked section. Decisions that block nothing before launch are listed separately at the end, so that they are neither forgotten nor mistaken for blockers.
 
-### Identifiers and review (#15, #24)
-
-1. The handle for unpublished testimonies in review URLs. The [identifiers](../specs/identifiers.md) specification forbids internal IDs in any URL and names no key for unpublished testimonies. The current handle is a keyed digest of the internal ID, which cannot be reversed without the application secret. Options: accept the digest, and name it in the identifiers specification as the moderation handle (recommended, since it adds no field); or add a random review key as an operational field, which changes the data model. Needed before launch ([ADR 0018](../decisions/0018-implementation-choices-of-the-mvp.md), "Revisions and review").
-
 ### Moderation and parental consent (#24, #41)
 
 1. Lifting a legal hold. The [hold model](../specs/data-model/Testimony.md#233-active-legal-hold-operational) separates ending a hold from changing the testimony's state. The action for ending a manually opened hold is still open: add a `lift-hold` moderation decision with a rule and a note (recommended), or resolve those holds by hand. Blocks ending a hold the custodian sets.

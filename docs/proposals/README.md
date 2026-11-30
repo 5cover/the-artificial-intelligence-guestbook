@@ -18,10 +18,6 @@ This index tracks open decisions and durable proposals. Discuss new proposals in
 
 Decisions waiting for the owner, grouped by the work they unblock. The recommendation, where there is one, is in the linked section. Decisions that block nothing before launch are listed separately at the end, so that they are neither forgotten nor mistaken for blockers.
 
-### Environments and test data (#47)
-
-1. How environments and test data are separated: seed data, staging, keeping test data out of production and editions, and where the rehearsal runs. Rehearsals are never published or served (ADR 0026, item 6). Not yet framed. Blocks the rehearsal before launch ([ADR 0026](../decisions/0026-cumulative-editions-and-rehearsal-cutoff.md)).
-
 ### Legal texts (#19)
 
 1. The consent texts and the honest-limit texts are drafts ([ADR 0018](../decisions/0018-implementation-choices-of-the-mvp.md), "Contribution and consent"). The licence grant, the terms and the privacy notice carry the placeholder version "draft-2026-11-20". Decide who approves the final texts, and when, before the first real submission. Blocks launch.

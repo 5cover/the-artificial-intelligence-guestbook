@@ -21,4 +21,5 @@ This calendar says when to run each procedure. The linked [procedures](../proced
 - Extend the domain registration to at least 5 years ([ADR 0008](../decisions/0008-canonical-domain.md)).
 - Establish succession arrangements (#33).
 - Run the [recovery and deletion drill](../procedures/rehearse-recovery-and-deletion.md).
-- Produce a rehearsal edition (#38).
+- Produce a rehearsal edition locally ([environments and test data](../specs/environments-and-test-data.md), section 4).
+- Reset production to empty, after the drill and before opening ([environments and test data](../specs/environments-and-test-data.md), section 5).

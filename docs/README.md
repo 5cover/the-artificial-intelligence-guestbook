@@ -53,6 +53,7 @@ Authoritative principles. See [constitution/README.md](constitution/README.md).
 - [0024. Record the end of a legal hold, and keep 15-minute parental links](decisions/0024-lift-hold-decision-and-parental-link-lifetime.md) (#24, #41)
 - [0025. TOTP for moderators, and destructive actions recorded where they happen](decisions/0025-moderator-totp-and-recorded-destructive-actions.md) (#20, #34)
 - [0026. Cumulative editions, and a cutoff chosen for each rehearsal](decisions/0026-cumulative-editions-and-rehearsal-cutoff.md) (#38)
+- [0027. Two environments, invented test data, and an empty production at launch](decisions/0027-environments-and-test-data.md) (#47)
 
 ## Proposals
 
@@ -86,6 +87,7 @@ Open decisions are gathered in the [decision queue](proposals/README.md).
 - [Browsing, search and filters](specs/browsing-and-filters.md) (#27)
 - [Reports](specs/reports.md): how reports of published testimonies are received, prioritized, limited and decided, and how impersonation is handled.
 - [Authorship and AI-use disclosure](specs/data-model/AuthorshipDisclosure.md): multi-select disclosure categories, scope and optional provenance details.
+- [Environments and test data](specs/environments-and-test-data.md) (#47)
 
 ## Operations
 

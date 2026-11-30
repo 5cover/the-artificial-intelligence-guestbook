@@ -20,7 +20,7 @@ Decisions waiting for the owner, grouped by the work they unblock. The recommend
 
 ### Environments and test data (#47)
 
-1. How environments and test data are separated: seed data, staging, keeping test data out of production and editions, where the rehearsal edition runs, and whether rehearsals of invented testimonies are published. Not yet framed. Blocks the rehearsal before launch ([ADR 0026](../decisions/0026-cumulative-editions-and-rehearsal-cutoff.md)).
+1. How environments and test data are separated: seed data, staging, keeping test data out of production and editions, and where the rehearsal runs. Rehearsals are never published or served (ADR 0026, item 6). Not yet framed. Blocks the rehearsal before launch ([ADR 0026](../decisions/0026-cumulative-editions-and-rehearsal-cutoff.md)).
 
 ### Legal texts (#19)
 

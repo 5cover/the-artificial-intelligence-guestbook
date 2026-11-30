@@ -15,8 +15,9 @@ The specifications did not say whether an edition holds every testimony so far o
 3. A regular edition's cutoff is 31 December of the year in its identifier. It is not configurable.
 4. A rehearsal's cutoff is given when it is built and may be any date before the build date. Its identifier uses the cutoff's year, for example `2026-rehearsal.1`.
 5. Edition selection takes the cutoff as a parameter, so tests can build editions at any cutoff from testimonies with chosen `received_at` instants.
+6. A rehearsal is a test run of the archive builder at an arbitrary cutoff, to check that it works correctly. It is never published, served, registered or cited, and it produces no Edition record. Its identifier exists only inside its own bag.
 
-Where rehearsals run, what data they use and whether rehearsals of invented testimonies are published are left to #47.
+Where rehearsals run and what data they use are left to #47.
 
 ## Consequences
 

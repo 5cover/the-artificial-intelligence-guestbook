@@ -239,7 +239,7 @@ Labels in the plain-text and HTML renderings are in English, with the stable cod
   "format_version": 0,
   "generated_on": "2028-02-01",
   "withdrawals": [
-    { "public_id": "137", "editions": ["2026-rehearsal.1"] }
+    { "public_id": "137", "editions": ["2027.0"] }
   ]
 }
 ```

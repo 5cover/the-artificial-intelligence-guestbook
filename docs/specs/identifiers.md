@@ -100,7 +100,7 @@ Rules:
 
 - Format: `<cutoff-year>.<revision>`, for example `2027.0` for the first edition with a cutoff of 2027-12-31, and `2027.1` for its first privacy revision.
 - Revision `0` is the original release. Each later revision supersedes the earlier one for the copies the project controls.
-- Rehearsal editions use the suffix `-rehearsal.<n>`, for example `2026-rehearsal.1`, and are never confused with real editions. A rehearsal's cutoff is chosen at build time, any date before the build, and its year is the year in the identifier ([ADR 0026](../decisions/0026-cumulative-editions-and-rehearsal-cutoff.md)).
+- A rehearsal build uses the suffix `-rehearsal.<n>` inside its bag, for example `2026-rehearsal.1`, with the year of its cutoff, chosen at build time. A rehearsal is a test run of the builder: it is never published, served or registered, and its identifier is never cited ([ADR 0026](../decisions/0026-cumulative-editions-and-rehearsal-cutoff.md)).
 - External deposit identifiers (for example Internet Archive items) derive from the edition ID: `the-ai-guestbook-2027.0`. They are chosen once and never renamed (research section 3.6).
 
 ## 5. Context and reference identifiers

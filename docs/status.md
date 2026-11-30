@@ -34,12 +34,13 @@ Do not begin deployment or visual design as a substitute for these steps. The ac
 - Ordinary moderation hides unsafe published text in `awaiting-edit`. The testimony's optional [active legal hold reference](specs/data-model/Testimony.md#233-active-legal-hold-operational) blocks access independently of lifecycle state. Ending a hold writes a `lift-hold` moderation record ([ADR 0024](decisions/0024-lift-hold-decision-and-parental-link-lifetime.md)).
 - Parental confirmation links keep the 15-minute magic-link lifetime ([ADR 0024](decisions/0024-lift-hold-decision-and-parental-link-lifetime.md)).
 - Moderators sign in with a magic link and TOTP; destructive actions are recorded where they happen, with no separate audit log, and the admin is read-only for domain tables ([ADR 0025](decisions/0025-moderator-totp-and-recorded-destructive-actions.md)).
+- Editions are cumulative. Regular editions cut off on 31 December; rehearsals take a cutoff chosen at build time ([ADR 0026](decisions/0026-cumulative-editions-and-rehearsal-cutoff.md)). Environments and test data, including where rehearsals run, are open in #47.
 
 ## Outstanding decisions
 
 The owner decision queue in [proposals/README.md](proposals/README.md) remains the working list. In particular, these areas need resolution before the specification audit can be considered complete:
 
-- Edition scope and rehearsal cutoff.
+- Environments and test data, including where the rehearsal edition runs (#47).
 - Final consent and privacy texts, and who reviews them.
 
 These decisions are separate from setup choices such as type checking, Linux support, Docker Compose, database initialization and developer commands. Those belong to the reproducibility work in step 3 unless the architecture audit shows they affect domain boundaries.

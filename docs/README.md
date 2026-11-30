@@ -52,6 +52,7 @@ Authoritative principles. See [constitution/README.md](constitution/README.md).
 - [0023. Assign sequential public testimony IDs at first publication](decisions/0023-sequential-public-testimony-identifiers.md) (#15, #24)
 - [0024. Record the end of a legal hold, and keep 15-minute parental links](decisions/0024-lift-hold-decision-and-parental-link-lifetime.md) (#24, #41)
 - [0025. TOTP for moderators, and destructive actions recorded where they happen](decisions/0025-moderator-totp-and-recorded-destructive-actions.md) (#20, #34)
+- [0026. Cumulative editions, and a cutoff chosen for each rehearsal](decisions/0026-cumulative-editions-and-rehearsal-cutoff.md) (#38)
 
 ## Proposals
 

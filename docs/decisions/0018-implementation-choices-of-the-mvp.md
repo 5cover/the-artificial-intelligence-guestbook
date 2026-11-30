@@ -76,9 +76,9 @@ Paths are relative to `app/`. Each choice states what the code does.
 
 ### Export
 
-- Editions are cumulative: an edition includes every published testimony whose edition period is at or before its year. (queue)
+- Editions are cumulative: an edition includes every published testimony whose edition period is at or before its year, as [ADR 0026](0026-cumulative-editions-and-rehearsal-cutoff.md) confirms.
 - An edition holds each testimony's archived revision, never unreviewed text. Each record carries `edition_id`, and its citation ends with the edition.
-- A build refuses an identifier outside the archive format, a build dated on or before the cutoff of its year, an existing bag, and any testimony of its period with a pending revision. The cutoff rule also applies to rehearsals. (queue)
+- A build refuses an identifier outside the archive format, a build dated on or before the cutoff of its year, an existing bag, and any testimony of its period with a pending revision. The cutoff rule also applies to rehearsals; [ADR 0026](0026-cumulative-editions-and-rehearsal-cutoff.md) lets a rehearsal take any earlier cutoff, and checks pending revisions of every year.
 - Manifests are SHA-512 and SHA-256, written by the BagIt library. Files are written as UTF-8 with LF line endings and no byte-order mark.
 
 ### Storage and identifiers

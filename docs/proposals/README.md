@@ -18,10 +18,9 @@ This index tracks open decisions and durable proposals. Discuss new proposals in
 
 Decisions waiting for the owner, grouped by the work they unblock. The recommendation, where there is one, is in the linked section. Decisions that block nothing before launch are listed separately at the end, so that they are neither forgotten nor mistaken for blockers.
 
-### Edition (#38)
+### Environments and test data (#47)
 
-1. Edition period. Editions are cumulative in the current build: each one holds every published testimony up to its cutoff. Options: keep cumulative editions (current); or let each edition hold only the testimonies of its own period. [Data model](../specs/data-model.md), section 5, does not settle it. Blocks the contents of the rehearsal edition.
-2. Rehearsal cutoff. A build must come after its cutoff, which is 31 December of the year in the identifier, so a 2026 rehearsal cannot be built before 1 January 2027. Options: a cutoff date for rehearsals only, given by the owner (recommended); or wait for the calendar. Blocks the rehearsal before launch ([archive format](../specs/archive-format.md), section 9).
+1. How environments and test data are separated: seed data, staging, keeping test data out of production and editions, where the rehearsal edition runs, and whether rehearsals of invented testimonies are published. Not yet framed. Blocks the rehearsal before launch ([ADR 0026](../decisions/0026-cumulative-editions-and-rehearsal-cutoff.md)).
 
 ### Legal texts (#19)
 

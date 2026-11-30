@@ -1,6 +1,6 @@
 # Edition
 
-Status: Accepted (2026-11-20; amended 2026-11-28)
+Status: Accepted (2026-11-20; amended 2026-12-01)
 
 Public.
 
@@ -17,5 +17,6 @@ Public.
 Constraints:
 
 1. the UTC date of `built_at` is later than `cutoff`.
+2. a regular edition's `cutoff` is 31 December of the year in its `edition_id`; a rehearsal's is chosen at build time, and its year is the year in its `edition_id` ([ADR 0026](../../decisions/0026-cumulative-editions-and-rehearsal-cutoff.md)).
 
 Field presence does not vary by edition state.

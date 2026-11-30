@@ -1,14 +1,15 @@
 # ModerationRecord
 
-Status: Accepted (2026-11-20; amended 2026-11-28)
+Status: Accepted (2026-11-20; amended 2026-12-01)
 
 Operational.
 
 | Field | Type | Class | Notes |
 | --- | --- | --- | --- |
 | `testimony` | `ref(Testimony)?` | operational | Cleared at withdrawal unless a legal hold applies (deletion lifecycle, section 3) |
+| `account` | `ref(Account)?` | operational | Required for `restrict-account` and `lift-restriction`, absent otherwise. Cleared at account closure |
 | `revision` | `ref(Revision)?` | operational | The latest revision of the review decided (section 2.5, rule 1) |
-| `decision` | `enum(approve, return, return-and-hide, remove, quarantine, lift-hold, restrict-account)` | operational | `return` keeps a safe previous version public; `return-and-hide` moves the testimony to `awaiting-edit`; `quarantine` starts a legal hold; `lift-hold` ends it ([Testimony](Testimony.md), section 2.3.3, rule 3) |
+| `decision` | `enum(approve, return, return-and-hide, remove, quarantine, lift-hold, restrict-account, lift-restriction)` | operational | `return` keeps a safe previous version public; `return-and-hide` moves the testimony to `awaiting-edit`; `quarantine` starts a legal hold; `lift-hold` ends it ([Testimony](Testimony.md), section 2.3.3, rule 3); `restrict-account` and `lift-restriction` start and end an account restriction ([ADR 0025](../../decisions/0025-moderator-totp-and-recorded-destructive-actions.md)) |
 | `reason` | `text(1000)?` | operational | Contributor-facing explanation included in the statement of reasons. Cite the applicable publishing rule identifiers. Give actionable guidance on returns; for serious violations, use only the detail needed to explain the decision. |
 | `note` | `text(5000)?` | operational | Private moderator note. Must not copy the offending content (#41). |
 | `decided_by` | `line(100)` | operational | |

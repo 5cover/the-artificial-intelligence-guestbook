@@ -33,12 +33,12 @@ Do not begin deployment or visual design as a substitute for these steps. The ac
 - State-dependent field presence is defined by matrices. The testimony matrix resolves the tombstone conflicts: withdrawal clears publication time as well as language, receipt time and edition period ([data model](specs/data-model/Testimony.md)).
 - Ordinary moderation hides unsafe published text in `awaiting-edit`. The testimony's optional [active legal hold reference](specs/data-model/Testimony.md#233-active-legal-hold-operational) blocks access independently of lifecycle state. Ending a hold writes a `lift-hold` moderation record ([ADR 0024](decisions/0024-lift-hold-decision-and-parental-link-lifetime.md)).
 - Parental confirmation links keep the 15-minute magic-link lifetime ([ADR 0024](decisions/0024-lift-hold-decision-and-parental-link-lifetime.md)).
+- Moderators sign in with a magic link and TOTP; destructive actions are recorded where they happen, with no separate audit log, and the admin is read-only for domain tables ([ADR 0025](decisions/0025-moderator-totp-and-recorded-destructive-actions.md)).
 
 ## Outstanding decisions
 
 The owner decision queue in [proposals/README.md](proposals/README.md) remains the working list. In particular, these areas need resolution before the specification audit can be considered complete:
 
-- Moderator second factor and destructive-action audit log.
 - Edition scope and rehearsal cutoff.
 - Final consent and privacy texts, and who reviews them.
 

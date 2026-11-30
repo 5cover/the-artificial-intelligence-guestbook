@@ -18,11 +18,6 @@ This index tracks open decisions and durable proposals. Discuss new proposals in
 
 Decisions waiting for the owner, grouped by the work they unblock. The recommendation, where there is one, is in the linked section. Decisions that block nothing before launch are listed separately at the end, so that they are neither forgotten nor mistaken for blockers.
 
-### Launch controls (#20, #34)
-
-1. Moderator second factor. The [threat model](../specs/threat-model.md), section 3.2, requires a phishing-resistant second factor for administration. Moderators sign in by magic link only. Blocks launch. Options: build a passkey check before the moderation area; or amend section 3.2 with a stated reason for accepting magic links for moderators.
-2. Admin audit log. The [threat model](../specs/threat-model.md), section 3.2, asks for an append-only log of destructive actions. Only the moderation records exist. Blocks launch. Options: build a small append-only log of every destructive action; or accept the moderation records as the log, and amend section 3.2.
-
 ### Edition (#38)
 
 1. Edition period. Editions are cumulative in the current build: each one holds every published testimony up to its cutoff. Options: keep cumulative editions (current); or let each edition hold only the testimonies of its own period. [Data model](../specs/data-model.md), section 5, does not settle it. Blocks the contents of the rehearsal edition.

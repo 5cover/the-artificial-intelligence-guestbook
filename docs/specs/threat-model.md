@@ -45,9 +45,9 @@ Stack-independent. Controls marked **(required)** are launch requirements; the r
 
 ### 3.2 Administration
 
-- **Admin takeover through the custodian's mailbox.** A magic link alone is not enough for admin. Admin requires a phishing-resistant second factor (WebAuthn/passkey, hardware key preferred) **(required)**.
+- **Admin takeover through the custodian's mailbox.** A magic link alone is not enough for admin or moderation. They require a second factor that does not depend on the mailbox: TOTP with recovery codes, or a passkey **(required)**. TOTP is not phishing-resistant; this is accepted while the only moderator is the owner, who signs in directly at the known domain, and is revisited when a second moderator joins ([ADR 0025](../decisions/0025-moderator-totp-and-recorded-destructive-actions.md)).
 - **Exposed admin surface.** The admin interface is not reachable from the public internet: it is bound to localhost or a private interface and reached through an SSH tunnel or WireGuard **(recommended; strongly)**.
-- **Destructive mistakes.** Destructive actions (delete, bulk reject, purge) require confirmation, are logged in an append-only audit log, and deletion is recoverable from backups until the backup expiry window passes, which is consistent with the deletion lifecycle.
+- **Destructive mistakes.** Destructive actions (delete, bulk reject, purge) require confirmation and go only through paths that leave their own record: moderation records, withdrawal request records, purge job output and restore reports. The Django admin is read-only for domain tables. There is no separate audit log, because one would keep traces of erased testimonies ([ADR 0025](../decisions/0025-moderator-totp-and-recorded-destructive-actions.md)). Deletion is recoverable from backups until the backup expiry window passes, which is consistent with the deletion lifecycle.
 
 ### 3.3 Content
 

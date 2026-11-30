@@ -44,7 +44,7 @@ Paths are relative to `app/`. Each choice states what the code does.
 - The review token is a keyed digest of the internal ID, truncated to 32 hexadecimal characters. Lookup compares digests across the testimonies (`moderation/keys.py`). [ADR 0023](0023-sequential-public-testimony-identifiers.md) accepts the keyed handle, not the lookup implementation.
 - The queue lists testimonies with pending revisions or open reports. Urgent reports come first, then the earliest edition period, then the date of receipt (`moderation/views.py`).
 - Removal is a moderation decision. Its withdrawal keeps the moderation record, so that the cause stays on file (`moderation/services.py`, `remove_testimony`).
-- Moderators are the accounts listed in `GUESTBOOK_MODERATOR_EMAILS`. There is no second factor and no audit log yet. (queue)
+- Moderators are the accounts listed in `GUESTBOOK_MODERATOR_EMAILS`. There is no second factor, the admin is writable, and ModerationRecord has no `lift-restriction` decision or `account` reference. [ADR 0025](0025-moderator-totp-and-recorded-destructive-actions.md) requires all three.
 
 ### Reports
 
@@ -90,4 +90,4 @@ Paths are relative to `app/`. Each choice states what the code does.
 
 - Accepting this record makes its choices binding for the code. A choice that the owner changes needs a code change, and this record must be updated to match.
 - The items marked "queue" are decided in the [decision queue](../proposals/README.md). Their outcome is written into this record when it is accepted.
-- Not built, recorded so that the gaps are not forgotten: proof-of-work on testimony submission ([ADR 0017](0017-development-environment-and-unstyled-mvp.md), item 8); retention rows 5, 6, 7 and 9 of the [retention schedule](../specs/retention.md), since the purge command covers only rows 1 and 19; restoring a restricted account; the `lift-hold` decision of ADR 0024; the admin audit log and the admin second factor; signing and compression of editions; the round-trip test of the archive format; localised URLs and the French interface; live preview in the editor.
+- Not built, recorded so that the gaps are not forgotten: proof-of-work on testimony submission ([ADR 0017](0017-development-environment-and-unstyled-mvp.md), item 8); retention rows 5, 6, 7 and 9 of the [retention schedule](../specs/retention.md), since the purge command covers only rows 1 and 19; restoring a restricted account; the `lift-hold` decision of ADR 0024; the moderator second factor, read-only admin and `lift-restriction` decision of ADR 0025; signing and compression of editions; the round-trip test of the archive format; localised URLs and the French interface; live preview in the editor.

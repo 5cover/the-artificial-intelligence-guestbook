@@ -13,8 +13,9 @@ The incoming submission, request, notice, report, advisory or alert; the relevan
 
 | Event | Response and success criterion | Output |
 | --- | --- | --- |
-| New submission | Review the moderation queue and make a decision, with a statement of reasons where needed ([data model](../specs/data-model.md), section 2.5). | Moderation record |
+| New submission | Follow [moderate testimonies](moderate-testimonies.md) and give a statement of reasons where needed. | Moderation record |
 | Withdrawal or other data-subject request | Answer within one month and complete the applicable procedure in the [deletion lifecycle](../specs/deletion-lifecycle.md). | Withdrawal request record, where applicable |
+| Secret in a testimony or revision | Follow the [secret purge procedure](moderate-testimonies.md#a-testimony-contains-a-secret). | Moderation record and erase-on-restore journal |
 | Notice or suspected illegal content | Follow the [illegal-content protocol](../operations/illegal-content.md). | Moderation record |
 | Registrar or host abuse report | Answer the same day, within 24 hours at most. | Mailbox and domain record |
 | Security advisory for the OS, database, framework or a dependency | Apply the security update or document the mitigation. | Commit or operations log |

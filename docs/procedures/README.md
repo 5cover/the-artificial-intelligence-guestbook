@@ -12,6 +12,7 @@ Each procedure states its status, inputs, ordered steps, outputs and success cri
 | [Use the project mailbox and read DMARC reports](project-mailbox-and-dmarc.md) | Read `contact@` over IMAP or webmail without vendor lock-in, rules for the custodian's computer, the round-trip test, and reading and acting on DMARC reports |
 | [Check the live service](check-live-service.md) | Daily, weekly and monthly service checks |
 | [Respond to service events](respond-to-service-events.md) | Handle submissions, requests, notices, abuse reports, advisories and alerts |
+| [Moderate testimonies](moderate-testimonies.md) | Choose a moderation action and purge secret-bearing revisions and copies |
 | [Publish privacy revisions](publish-privacy-revisions.md) | Batch verified withdrawals and replace affected hosted editions |
 | [Prepare the annual edition](prepare-annual-edition.md) | Prepare, build, validate, publish and verify a time capsule |
 | [Rehearse database recovery and testimony deletion](rehearse-recovery-and-deletion.md) | Verify withdrawal and backup recovery with erase-on-restore |

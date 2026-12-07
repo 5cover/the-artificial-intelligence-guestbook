@@ -54,6 +54,7 @@ Authoritative principles. See [constitution/README.md](constitution/README.md).
 - [0025. TOTP for moderators, and destructive actions recorded where they happen](decisions/0025-moderator-totp-and-recorded-destructive-actions.md) (#20, #34)
 - [0026. Cumulative editions, and a cutoff chosen for each rehearsal](decisions/0026-cumulative-editions-and-rehearsal-cutoff.md) (#38)
 - [0027. Two environments, invented test data, and an empty production at launch](decisions/0027-environments-and-test-data.md) (#47)
+- [0028. Purge secret-bearing revisions separately from the review decision](decisions/0028-purge-secret-bearing-revisions.md) (#24)
 
 ## Proposals
 

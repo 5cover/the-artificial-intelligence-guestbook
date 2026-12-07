@@ -33,7 +33,7 @@ Attribution is not a stored string. It is derived from the selected revision's p
 | `account` | Required | Required | Optional | Optional | Absent |
 | `active_legal_hold` | Absent | Optional | Optional | Optional | Absent |
 | `public_revision` | Absent | Absent | Required | Absent | Absent |
-| `archived_revision` | Absent | Absent | Required | Required | Absent |
+| `archived_revision` | Absent | Absent | Required | Optional | Absent |
 | `language` | Optional | Required | Required | Required | Absent |
 | `received_at`, `edition_period` | Absent | Required | Required | Required | Absent |
 | `published_at` | Absent | Absent | Required | Required | Absent |
@@ -92,9 +92,9 @@ stateDiagram-v2
 | `submitted` | `submitted` | contributor or moderator | An edit adds a pending revision; a return leaves the testimony unpublished. |
 | `submitted` | `published` | moderator | Approve a revision, assign `public_id` and `published_at`, and update search and static renderings. |
 | `published` | `published` | contributor or moderator | An edit goes live as a pending revision where permitted; approval confirms it; a return restores the previous version if it is safe (section 2.5). |
-| `published` | `awaiting-edit` | moderator | Hide the testimony for an ordinary correction or pending impersonation review. Clear the public revision pointer and retain the archived revision, public ID and original publication time. |
+| `published` | `awaiting-edit` | moderator | Hide the testimony for an ordinary correction or pending impersonation review. Clear the public revision pointer and retain the public ID and original publication time, and retain the archived revision unless a secret purge makes it unusable. |
 | `awaiting-edit` | `awaiting-edit` | contributor or moderator | The contributor submits a correction, or the moderator returns it for another edit. Nothing becomes public. |
-| `awaiting-edit` | `published` | moderator | Approve a correction, or explicitly restore the approved version if it was hidden in error and no correction remains necessary. Keep the public ID and original publication time. |
+| `awaiting-edit` | `published` | moderator | Approve a correction, or explicitly restore a retained safe approved version if it was hidden in error and no correction remains necessary. Keep the public ID and original publication time. |
 | `published` or `awaiting-edit` | `withdrawn` | contributor or moderator | On verified withdrawal or a removal decision, run the deletion lifecycle and leave a tombstone. |
 | `draft` | deleted | contributor or system | Discard or expire an abandoned draft. No public ID ever existed. |
 | `submitted` | deleted | system | Only if the latest revision was returned and the contributor did not edit it within the [retention period](../retention.md). |

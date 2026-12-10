@@ -17,6 +17,8 @@ The archive is the primary deliverable. This format is specified independently o
 5. **Revisable for privacy.** An edition can be superseded by a privacy revision. Each revision is a complete, independent package.
 6. **Stable names.** File and field names come from the identifiers and the data model, and do not change between editions without a schema version change.
 
+There is no publication embargo for individual testimonies. Editions receive no DOI: persistent DOI records cannot be removed when an edition must be superseded for privacy ([domain and persistence research](../research/domain-and-persistence.md#persistent-identifiers-and-url-stability)).
+
 ## Package
 
 An edition revision is one BagIt bag (RFC 8493), named `the-ai-guestbook-<edition-id>`, for example `the-ai-guestbook-2027.0`.
@@ -45,6 +47,7 @@ the-ai-guestbook-2027.0/
       <public-id>.json                one record per testimony ([Testimony record](#testimony-record))
       <public-id>.txt                 plain-text rendering ([Plain-text rendering](#plain-text-rendering))
     all-testimonies.txt               every testimony's plain-text rendering in one file, in public-ID order ([Plain-text rendering](#plain-text-rendering))
+    all-testimonies.pdf               one PDF/A rendering of the whole edition ([Plain-text rendering](#plain-text-rendering))
     index.json                        list of testimonies with summary fields
     index.csv                         the same, for spreadsheets (RFC 4180)
     paths.csv                         every public ID ever published, with its path or "withdrawn"
@@ -84,16 +87,16 @@ Encoding rules for every file the project writes:
 
 ### Size
 
-Estimate, to watch rather than to engineer for [inference]. Assumptions: an average of 1.25 bytes per character in UTF-8; per testimony, the JSON record, the plain-text file, its share of `all-testimonies.txt` and the HTML page each carry the body once, plus about 4 KB of metadata and markup in total. Prose compresses about 3 to 1 with gzip.
+Estimate, to watch rather than to engineer for [inference]. The figures exclude the PDF/A rendering, whose size depends on the selected tooling and fonts. Assumptions: an average of 1.25 bytes per character in UTF-8; per testimony, the JSON record, the plain-text file, its share of `all-testimonies.txt` and the HTML page each carry the body once, plus about 4 KB of metadata and markup in total. Prose compresses about 3 to 1 with gzip.
 
-| Case | Testimonies | Average length | Unpacked | `tar.gz` | `tar.xz` (proposed) |
+| Case | Testimonies | Average length | Unpacked | `tar.gz` | `tar.xz` |
 | --- | --- | --- | --- | --- | --- |
 | Realistic first edition | 1,000 | 3,000 characters | about 20 MB | about 7 MB | about 2 to 3 MB |
 | Extreme | 10,000 | 50,000 characters (the maximum) | about 2.8 GB | about 1 GB | about 0.3 GB |
 
 1. With gzip, size grows linearly with the number of renderings: each rendering adds roughly its own compressed size, because copies of a testimony are further apart than the 32 KiB window except for short testimonies ([Serialization for download](#serialization-for-download)). With xz's large dictionary, an extra rendering of the same text costs mainly its markup, so most of the duplication disappears.
 2. The space needed to unpack equals the unpacked size, which stays reasonable even in the extreme case.
-3. Renderings that are already compressed internally, such as PDF with embedded fonts, do not benefit from either compressor. A per-testimony PDF would add tens of kilobytes per testimony and dominate the package (question 4 of [Open questions](#open-questions)).
+3. The whole-edition PDF/A embeds fonts once. A per-testimony PDF would repeat fonts for each testimony and dominate the package.
 4. The actual sizes are recorded in `provenance.json` and the editions registry, and reviewed at each edition.
 
 ### `bag-info.txt`
@@ -230,6 +233,8 @@ Labels in the plain-text and HTML renderings are in English, with the stable cod
 
 `data/all-testimonies.txt` concatenates the plain-text renderings of every testimony in the edition, in public-ID order, each preceded by a separator line, so that the whole edition can be read with nothing but a text viewer (owner decision, 2026-11-19).
 
+`data/all-testimonies.pdf` renders the whole edition as one searchable Unicode PDF/A file, with fonts embedded once. The PDF/A part is selected with the build tooling, documented in `data/schema/README.txt`, and validated during the edition build. It is a derived reading copy, not a replacement for the canonical plain-text and JSON records. No XML rendering is required.
+
 ## Withdrawal list
 
 `data/withdrawals.json` lists every testimony withdrawn from any earlier edition or revision, up to this package's build date. The live service publishes the current list at `https://theaiguestbook.org/data/withdrawals.json` ([identifiers](identifiers.md#data-urls)).
@@ -261,6 +266,8 @@ Nothing else is listed: no text, identity or reason ([deletion lifecycle](deleti
    - an offline copy on a drive kept by the custodian at home. Editions hold public data only, so this copy needs no encryption; it is replaced, like the others, when a privacy revision supersedes it.
 
    Deposit with an independent institution (#42) is added as a fourth copy and a second custody when an agreement exists. Copies are about retrievability in 50 years; the database backups (ADR 0015) are about restoring the service today, and are not edition copies.
+
+   An institutional deposit must permit privacy revisions and removal of superseded packages under a signed agreement. A revocable deposit is preferred to an irrevocable gift. Repositories retaining DOI records or withdrawn captures do not meet that requirement for editions with personal data ([institutional-custodians research](../research/institutional-custodians.md)).
 
    One copy is not preservation: MySpace lost a decade of uploads in a migration without a second copy (archive-failures research, lesson 1).
 2. Every copy is checked against the published digests yearly and after any migration (owner decision, 2026-11-19), and the result is logged in `docs/operations/`.
@@ -297,7 +304,7 @@ It never records who moderated what.
 3. The bag is validated with an independent BagIt implementation, not only the project's own code, for example the Library of Congress `bagit-python` library.
 4. Round-trip test: the edition is imported into an empty database and re-exported. The two packages must be identical apart from `Bagging-Date` and the signature.
 5. The test suite asserts that no `private`, `operational` or `evidence` field name appears anywhere in the package.
-6. The static HTML is checked to work from the file system with no network access.
+6. The static HTML is checked to work from the file system with no network access. The whole-edition PDF is checked against its declared PDF/A part and for searchable Unicode text.
 7. Independent reader: before publication, the edition is read by a separate program written from `data/schema/README.txt` alone, in a different language from the exporter. It must reconstruct every testimony and the withdrawal list. Since the exporter is Python (ADR 0010), the reader is written in another language, for example TypeScript. This proves that the documentation, not the application, is sufficient (archive-failures research, section 4.2).
 8. The build is run manually by the custodian once a year, in two steps (owner decision, 2026-11-19). On the server, a management command writes the unsigned bag, which contains public data only. On the custodian's own machine, the bag is validated (items 2 to 7), compressed ([Serialization for download](#serialization-for-download), which may take hours) and signed with the offline key ([Integrity and signature](#integrity-and-signature)). No private data reaches the custodian's machine, and the signing key never reaches the server.
 9. Yearly drill: one edition is restored from one copy into an empty directory, verified, and read by the independent reader. The elapsed time is recorded together with the result.
@@ -314,16 +321,3 @@ It never records who moderated what.
 1. `format_version` is an integer, present in `bag-info.txt` and in every JSON file.
 2. Version 0 is unstable and may change until the rehearsal edition (#38). Version 1 is frozen at the first real edition (2027.0).
 3. After version 1, adding an optional field is allowed within a version. Renaming, removing or changing the meaning of a field requires a new version, and `schema/README.txt` lists every change since version 1.
-
-## Open questions
-
-Resolved questions stay in the list, marked as such, so that their numbers remain stable.
-
-1. [x] `tar.gz` and an OpenPGP signature (sections 1.1 and 6). A second `tar.xz` serialization is decided in question 8.
-2. [x] editions include `all-testimonies.txt` ([Plain-text rendering](#plain-text-rendering)). Its size effect is in [Size](#size).
-3. [x] the live withdrawal list and the editions registry are at `/data/withdrawals.json` and `/data/time-capsules.json` ([identifiers](identifiers.md#data-urls)).
-4. [x] one PDF/A file for the whole edition, embedding fonts once; no XML rendering. The PDF/A part (for example PDF/A-2u, for searchable Unicode text) is chosen with the build tooling. Original question: whether canonical testimony bodies are also rendered as PDF/A or an XML format, which the Library of Congress lists as preferred, while plain text is only in its acceptable tier (archive-failures research, question 4). If PDF/A is adopted, one file for the whole edition, embedding fonts once, rather than one per testimony ([Size](#size), item 3).
-5. [x] no embargo. Original question: whether contributors may choose an embargo, publication after a dated delay, as oral-history archives offer. If so, each record needs an access field, and the consent text must say that an embargo may not hold against a court order (archive-failures research, section 4.4, the Belfast Project case).
-6. [x] Three copies at three sites ([Copies and fixity](#copies-and-fixity)), checked yearly and after any migration (2026-11-19). The institution for deposit is an infrastructure question, deferred to #42 until there are testimonies to deposit. The [institutional-custodians research](../research/institutional-custodians.md) finds that repositories which keep DOIs, records or captures after withdrawal (Zenodo, Nakala, Software Heritage, the Internet Archive) do not suit editions containing personal data; Zenodo fits documentation and schemas only. The realistic institutional custody is a public archive service (the Archives nationales or a departmental service), under a signed agreement that makes privacy revisions and the removal of superseded packages binding. A revocable deposit is preferable to a gift, which would transfer ownership.
-7. [x] no DOI for editions (domain research, section 3.3: DOI records survive deletion).
-8. [x] `tar.xz` is published alongside `tar.gz`, and the documentation explains the difference ([Serialization for download](#serialization-for-download), items 4 and 5).

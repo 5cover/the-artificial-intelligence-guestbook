@@ -4,7 +4,7 @@ Status: Ready (2026-11-20). Instructions for the implementing agent.
 
 You are implementing the first local MVP of The Artificial Intelligence Guestbook. The design work is done: the specifications are accepted and binding. Your job is to implement them faithfully, not to redesign them. Do not search the web. Every version and tool you need is given below or in the documents.
 
-## 1. Read first
+## Read first
 
 Read these in order, completely:
 
@@ -19,7 +19,7 @@ Read these in order, completely:
 
 Then read the rest of `docs/` broadly (constitution, legal drafts, operations) for context. Precedence when documents conflict is in AGENTS.md: constitution, accepted ADRs, specs, code.
 
-## 2. Scope
+## Scope
 
 Build the following, in this order. Each step ends with passing tests and one or more commits.
 
@@ -35,7 +35,7 @@ Build the following, in this order. Each step ends with passing tests and one or
 
 Out of scope: deployment and the VPS, a real email provider, any CSS, JavaScript beyond the uses listed in ADR 0017 item 8, French translation of the interface (wrap strings for translation, write English only), translations of testimonies (#29), context pages and reference shelf content (an empty placeholder page each is enough), final legal texts (placeholder pages marked as drafts), signing, compression, PDF/A and the independent reader of editions, monitoring, backups.
 
-## 3. Rules while working
+## Rules while working
 
 1. Follow AGENTS.md. Conventional Commits with descriptive bodies, referencing issues. Commit on the current branch. Never push. Amend unpushed commits for small fixes.
 2. Implement constraints at the level the data model assigns them (section 1.4), each with a test that attempts the invalid state.
@@ -45,7 +45,7 @@ Out of scope: deployment and the VPS, a real email provider, any CSS, JavaScript
 6. Prefer the simplest code that satisfies the spec. No features beyond the scope above.
 7. Every feature works with JavaScript disabled, and the tests cover that path.
 
-## 4. When to stop
+## When to stop
 
 Stop and report, without guessing, if:
 
@@ -55,7 +55,7 @@ Stop and report, without guessing, if:
 
 An implementation detail that no document addresses, and that does not affect what a contributor, reader or moderator experiences, is yours to decide: note it in the report.
 
-## 5. Report when done or stopped
+## Report when done or stopped
 
 Reply with:
 

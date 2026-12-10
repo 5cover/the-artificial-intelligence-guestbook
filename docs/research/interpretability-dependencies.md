@@ -8,7 +8,7 @@ What a future reader must already understand, or be able to recover, to interpre
 
 This report has no authority over the architecture. It recommends a change only where a significant interpretability burden can be avoided at minimal cost to the project. It is reviewed whenever the archive format changes, and with the yearly calendar review ([recurring duties](../operations/recurring-duties.md)).
 
-## 1. Dependencies, from the outside in
+## Dependencies, from the outside in
 
 Assessments are inference unless a source is given. "Carried in the edition" means the edition itself explains or contains what is needed.
 
@@ -33,7 +33,7 @@ Assessments are inference unless a source is given. "Carried in the edition" mea
 | 16 | Identifiers | Crockford base32 public IDs, `https` URLs, the domain | Citation, linking | IDs are self-contained; URLs depend on the domain surviving (ADR 0008) | The ID syntax is documented in the README |
 | 17 | Licence | CC BY 4.0 and the legal systems that give it effect | Lawful reuse | Widely adopted; legal interpretation can drift | The licence file states it; the legal code is linked, not included (see section 2, item 3) |
 
-## 2. Cheap mitigations, for consideration
+## Cheap mitigations, for consideration
 
 These are candidates, not decisions. Each would be decided in the archive format (#13).
 
@@ -43,7 +43,7 @@ These are candidates, not decisions. Each would be decided in the archive format
 4. **Include a code table** for every language and country code used in the edition, with English and French names, so that later code changes do not orphan old values.
 5. **A single plain-text file of all testimonies**: adopted (`all-testimonies.txt`, archive format, section 4). It removes the dependency on JSON and on file-system layout for the most important content.
 
-## 3. Not mitigated, and why
+## Not mitigated, and why
 
 - The medium, the package format and UTF-8 cannot be explained from inside the package that depends on them. Copies, migration and institutional deposits address them instead.
 - Natural language cannot be removed as a dependency. The editions are written in two widely documented languages.

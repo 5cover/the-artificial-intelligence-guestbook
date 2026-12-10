@@ -32,14 +32,26 @@
       "full": false,
       "collapsed": false,
       "shortcut": false,
-      "url_inline": false
+      "url_inline": false,
     },
     // Tables: leading and trailing pipes, one space of padding.
     "MD055": { "style": "leading_and_trailing" },
-    "MD060": { "style": "compact" }
+    "MD060": { "style": "compact" },
+    "search-replace": {
+      "rules": [
+        {
+          "name": "unnumbered-sections",
+          "message": "Use descriptive section headings without manual numbers.",
+          "searchPattern": "/^(#{2,6} )\\d+(?:\\.\\d+)*\\.? /gm",
+          "replace": "$1",
+          "searchScope": "text",
+        },
+      ],
+    },
   },
+  "customRules": ["markdownlint-rule-search-replace"],
   "globs": ["**/*.md"],
   // CLAUDE.md only holds Claude Code's `@AGENTS.md` import directive; it is not a document.
   "ignores": ["CLAUDE.md"],
-  "gitignore": true
+  "gitignore": true,
 }

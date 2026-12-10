@@ -8,7 +8,7 @@ Basis: plan sections 21, 25, 26, 30; [ADR 0002](../decisions/0002-single-eu-vps.
 
 Stack-independent. Controls marked **(required)** are launch requirements; the rest are recommended.
 
-## 1. Assets
+## Assets
 
 | Asset | Why it matters | Where it lives |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ Stack-independent. Controls marked **(required)** are launch requirements; the r
 | Published archive and editions | Integrity and availability; the project's purpose | Database, static files, mirrors |
 | The domain | Every permanent URL depends on it | Registrar, DNS |
 
-## 2. Adversaries
+## Adversaries
 
 1. Spammers and SEO abusers: automated, high volume, low sophistication.
 2. Harassers and doxxers: use testimonies to target third parties, or try to unmask anonymous contributors.
@@ -32,9 +32,9 @@ Stack-independent. Controls marked **(required)** are launch requirements; the r
 6. Insider error: the custodian making a destructive mistake, or an export leaking private fields.
 7. Providers and legal process: hosting, email or backup providers, and legal requests for data.
 
-## 3. Threats and controls
+## Threats and controls
 
-### 3.1 Authentication and accounts
+### Authentication and accounts
 
 - **Magic-link token theft or replay.** Tokens are single-use, expire within 15 minutes, are stored only as hashes, and are invalidated on use **(required)**.
 - **Email security scanners consuming links.** Corporate mail filters often prefetch links, which would burn single-use tokens or log in the scanner. Opening the link shows a confirmation page, and login happens only on an explicit POST from that page **(required)**. Offering a short one-time code as an alternative to the link is recommended.
@@ -43,13 +43,13 @@ Stack-independent. Controls marked **(required)** are launch requirements; the r
 - **Mass reporting.** Reports never hide, edit or remove a testimony by themselves, counts decide nothing, and the only automatic hiding is capped per reporter and per day ([reports](reports.md)).
 - **Disposable and mass accounts.** See ADR 0003: disposable-domain blocklist, MX check, proof-of-work, rate limits, pending caps.
 
-### 3.2 Administration
+### Administration
 
 - **Admin takeover through the custodian's mailbox.** A magic link alone is not enough for admin or moderation. They require a second factor that does not depend on the mailbox: TOTP with recovery codes, or a passkey **(required)**. TOTP is not phishing-resistant; this is accepted while the only moderator is the owner, who signs in directly at the known domain, and is revisited when a second moderator joins ([ADR 0025](../decisions/0025-moderator-totp-and-recorded-destructive-actions.md)).
 - **Exposed admin surface.** The admin interface is not reachable from the public internet: it is bound to localhost or a private interface and reached through an SSH tunnel or WireGuard **(recommended; strongly)**.
 - **Destructive mistakes.** Destructive actions (delete, bulk reject, purge) require confirmation and go only through paths that leave their own record: moderation records, withdrawal request records, purge job output and restore reports. The Django admin is read-only for domain tables. There is no separate audit log, because one would keep traces of erased testimonies ([ADR 0025](../decisions/0025-moderator-totp-and-recorded-destructive-actions.md)). Deletion is recoverable from backups until the backup expiry window passes, which is consistent with the deletion lifecycle.
 
-### 3.3 Content
+### Content
 
 - **Stored XSS through testimonies.** Testimonies are CommonMark source, rendered with raw HTML disabled, no images, links limited to `http` and `https`, and the output passed through an allow-list sanitizer ([data model](data-model.md), section 2.3.1) **(required)**. No user-supplied HTML is ever rendered **(required)**. A strict Content-Security-Policy with no inline scripts **(required)**.
 - **Link abuse and SEO spam.** Outbound links carry `rel="ugc nofollow noopener"` **(required)**. A per-testimony link count limit is enforced or flagged for moderation.
@@ -59,33 +59,33 @@ Stack-independent. Controls marked **(required)** are launch requirements; the r
 - **Re-identification of anonymous contributors.** No public account linkage; every identity field optional and empty by default, with a consent text that explains the risk of each detail (filters are not a control, because every public field is published: [browsing and filters](browsing-and-filters.md), section 4); no timestamps finer than the date on public pages, and no date at all on tombstones; no public age at all for minors ([data model](data-model.md), section 2.4.1). Exports apply the same rules.
 - **Identification by writing style.** Stylometry, increasingly assisted by language models, can attribute anonymous text to known authors ([privacy research](../research/privacy-failures.md), lesson 3). No technical control prevents it. The mitigation is honesty: the consent text and a warning to anonymous contributors say so before submission (legal-bases proposal, D6). The archive offers no "similar testimonies" or style statistics that would make it easier.
 
-### 3.4 Availability and abuse at scale
+### Availability and abuse at scale
 
 - **Flooding the moderation queue.** Pending caps per account, global intake throttle with an automatic "submissions paused" mode, and bulk moderation tools (ADR 0003).
 - **Denial of service.** Public pages are cacheable and served by the reverse proxy; dynamic endpoints are rate-limited per hashed IP. A CDN would add a processor and usually a non-EU one, so none by default. If attacks justify one, prefer an EU provider and record it as an ADR.
 
-### 3.5 Server and supply chain
+### Server and supply chain
 
 - **Server compromise.** SSH keys only, no root login, minimal open ports, automatic security updates, services running as unprivileged users, secrets outside the repository and readable only by the app user **(required)**.
 - **Compromised dependency.** Minimal dependency count is a stack selection criterion. Lockfiles committed, automated update PRs, updates applied on a fixed cadence and immediately for security advisories.
 - **Known vulnerabilities in the stack.** A supported framework version at all times; end-of-support dates go on the operations calendar.
 
-### 3.6 Data leaving the system
+### Data leaving the system
 
 - **Export leakage of private fields.** Exports are built from an explicit allow-list of public fields. Every field in the data model is classified (public, private, operational), and a test fails if an unclassified field exists or a private field appears in an export **(required)**.
 - **Logs.** Application logs do not contain testimony text, emails or full IP addresses. Reverse-proxy logs have short retention. Retention may be constrained by law (legal research, section 6); the final values go in the retention schedule (#18).
 - **Unpublished content sent to third parties.** Unpublished testimonies are never sent to external services, including machine translation or AI tools. Only published testimonies may be machine-translated, and only through an EU processor under a DPA or a self-hosted system **(required)**.
 - **Provider access and legal requests.** EU-controlled processors with DPAs. A documented procedure for answering legal requests, including the right to challenge them and to inform the contributor where lawful. Contributors are told before submitting that confidentiality holds only to the extent French and EU law allow: lawful requests can reach the account email the project holds. In the Belfast Project, oral-history confidentiality promises were overridden by subpoenas ([archive-failures research](../research/archive-failures.md)).
 - **Identity documents arriving by email.** People sometimes send identity documents unasked, for example with a withdrawal request. They are never requested by default, and are deleted on receipt under the request record ([deletion lifecycle](deletion-lifecycle.md), section 1).
-- **Suspected illegal content held by the project.** An [active legal hold](data-model/Testimony.md#233-active-legal-hold-operational) quarantines the content without deleting it or changing its lifecycle state. It keeps text out of the moderation interface by default and follows the [illegal-content protocol](../operations/illegal-content.md).
+- **Suspected illegal content held by the project.** An [active legal hold](data-model/Testimony.md#active-legal-hold-operational) quarantines the content without deleting it or changing its lifecycle state. It keeps text out of the moderation interface by default and follows the [illegal-content protocol](../operations/illegal-content.md).
 
-### 3.7 Backups and editions
+### Backups and editions
 
 - **Backup theft.** Backups are encrypted client-side before leaving the VPS **(required)**. Keys are held offline and in succession escrow.
 - **Ransomware or account compromise deleting backups.** The backup target is append-only or object-locked for the retention window, and held at a different provider with separate credentials **(required)**.
 - **Forged or tampered editions.** Editions ship with checksums (BagIt manifests) and a detached signature. The public key is published on the site, in the repository and in each edition. Key rotation and succession are documented.
 
-### 3.8 Custodian accounts and domain
+### Custodian accounts and domain
 
 - **Takeover of email, registrar, VPS, DNS, GitHub or backup accounts.** Hardware-key two-factor authentication on each, unique passwords in a password manager, recovery codes in escrow **(required)**.
 - **Domain hijack or lapse.** Registrar lock, DNSSEC, auto-renew, a registration extended to at least 5 years at launch, expiry monitoring, and a registrar separate from the VPS host ([ADR 0008](../decisions/0008-canonical-domain.md)).
@@ -93,15 +93,15 @@ Stack-independent. Controls marked **(required)** are launch requirements; the r
 - **Lockout of a provider account.** Providers have locked accounts after abuse reports, with disputed warnings ([infrastructure proposal](../proposals/infrastructure.md), section 6). Domain, VPS and backups sit with three different providers, so that no single lockout removes the archive. The recovery path never depends on one account.
 - **Email spoofing of the project.** SPF, DKIM and DMARC on the canonical domain; defensive domains parked with `p=reject`.
 
-### 3.9 Structural controls
+### Structural controls
 
 The absence of comments, messaging, profiles and follower graphs (plan section 15) is itself a security control. It removes the main channels for harassment, grooming and social engineering between users, including towards minors. New social features must be threat-modelled before they are proposed.
 
-## 4. Vulnerability disclosure
+## Vulnerability disclosure
 
 Before launch, the repository has a `SECURITY.md` with a private reporting channel (GitHub private vulnerability reporting plus an email address). Security issues are not discussed in public issues until they are fixed ([ADR 0005](../decisions/0005-public-tracking.md)).
 
-## 5. Residual risks accepted for the MVP
+## Residual risks accepted for the MVP
 
 - A single VPS is a single point of failure. Recovery relies on tested backups.
 - A determined, well-resourced spammer can still create accounts. Moderation is the final barrier, and its capacity is the binding constraint.

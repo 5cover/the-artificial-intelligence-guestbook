@@ -50,7 +50,7 @@ Constraints:
 1. when present, `edition_period` equals the UTC year of `received_at` (section 5).
 2. `prediction_hizon IS NOT NULL` implies `prediction IS NOT NULL`.
 
-## 2.3.1 Text format
+## Text format
 
 The body is CommonMark 0.31.2 source text, of type `markdown(50000)` (owner decision, 2026-11-19). The maximum of 50,000 characters stops abuse without constraining a long essay, and is reviewed if real testimonies approach it. The body is trimmed and has at least one non-whitespace character.
 
@@ -65,7 +65,7 @@ The body is CommonMark 0.31.2 source text, of type `markdown(50000)` (owner deci
 
 In editions, the source text is the canonical body. It is valid UTF-8 plain text and readable as such; the HTML rendering is derived (archive format, section 3).
 
-## 2.3.2 State transitions
+## State transitions
 
 Review applies to revisions (section 2.5). Returning an edit does not change the testimony's state when the previous public version is still safe.
 
@@ -110,22 +110,22 @@ Invariants:
 4. A withdrawal request on a testimony under legal hold is recorded and answered within the deadline, but executed only once the hold ends. Without a hold, withdrawal proceeds normally, including in `awaiting-edit`. Process a pending verified withdrawal before allowing public access again. Erasure can be limited where the data is needed for legal claims or a legal obligation (GDPR art. 17(3); to be confirmed in #41's open items).
 5. The consent record of the submission that led to publication is kept while the testimony is published.
 
-## 2.3.3 Active legal hold (operational)
+## Active legal hold (operational)
 
 A testimony is quarantined when its `active_legal_hold` field is present. Quarantine is an access restriction under the [illegal-content protocol](../../operations/illegal-content.md), not a lifecycle state or a separate object. Each testimony has zero or one active hold and may have many moderation records over time. The active reference must point to a `quarantine` decision whose existing `testimony` reference points back to the same testimony.
 
-1. A moderator may open a hold on a `submitted`, `published` or `awaiting-edit` testimony. The system may open one only under the [automatic hiding rules](../reports.md#3-what-a-report-triggers). Starting an additional notice review does not create a second hold or replace the first record.
+1. A moderator may open a hold on a `submitted`, `published` or `awaiting-edit` testimony. The system may open one only under the [automatic hiding rules](../reports.md#what-a-report-triggers). Starting an additional notice review does not create a second hold or replace the first record.
 2. Opening the hold writes the moderation record and sets the reference together. It keeps the lifecycle state, publication identity, revision pointers and revision contents intact. It blocks public and contributor access to the content and ordinary edits, reviews and expiry. The moderation interface shows metadata by default; access to the text follows the illegal-content protocol. Known project-controlled caches and static renderings are invalidated as part of hiding.
 3. An authorized release writes a `lift-hold` moderation record, citing the authorizing rule in `reason`, and clears the reference in the same transaction. It keeps the opening moderation record and does not itself change state or revisions. A hold is never cleared outside this decision ([ADR 0024](../../decisions/0024-lift-hold-decision-and-parental-link-lifetime.md)). An unfounded report therefore does not turn a submission into a publication or expose a testimony already awaiting an edit. If a correction or removal is required, apply the authorized outcome before release or atomically with it, so there is no window in which the unsafe version is public. Only the protocol may authorize disposal during a hold: leave a tombstone if previously published, otherwise delete without assigning a public ID.
 4. Keep the opening moderation record while it is referenced by an active hold, and keep it with its `lift-hold` record afterwards. Record the disposition under the moderation and evidence retention rules.
 
-## 2.3.4 Tombstone
+## Tombstone
 
 What remains publicly of a withdrawn or removed testimony: its `public_id` and the fact that it was withdrawn. It is not a separate object: the testimony row is reduced to the Withdrawn column of section 2.3, including its internal key and private `withdrawn_at` for deletion operations.
 
 Nothing else is shown or exported: no text, identity, language, country, edition labels, cause or date. Contributor withdrawal and moderation removal look the same publicly, so a tombstone never says "removed for illegal content". The cause stays in the operational records for as long as they are retained. The withdrawal date is not shown either, even coarsened to the month, because no reader or mirror needs it and each published detail narrows who withdrew and when (owner decision, 2026-11-19).
 
-## 2.3.5 Contributor hiding
+## Contributor hiding
 
 1. A signed-in owner can change hiding for a previously published testimony, including in `awaiting-edit`. Hiding immediately blocks public access and invalidates affected public output. It does not erase content or revise published editions. Hidden testimonies are excluded from new editions while hidden.
 2. The owner can hide manually at any time or choose "Hide until changes are approved" when submitting an edit or while an edit is pending. The submit-and-hide operation stores the pending edit and sets hiding together. A return or cancellation does not clear hiding. The owner can switch an existing hide to manual or clear it without waiting for review; clearing it never exposes unapproved text or overrides moderation or legal hold.

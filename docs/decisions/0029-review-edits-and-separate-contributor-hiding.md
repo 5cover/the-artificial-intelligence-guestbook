@@ -14,7 +14,7 @@ Approve all edits before publishing them. Let contributors hide a previously pub
 
 Use one public eligibility rule for live output and new editions. Hiding does not change editions already published. Retain revision bodies only for an active use or a preservation obligation, and notify affected users by email for every moderation decision where lawful and a contact channel exists.
 
-Define the rule in the domain and enforce it for PostgreSQL public reads through a filtered view and a restricted read role, as specified in the [public read boundary](../specs/data-model.md#36-public-read-boundary). Public reads cannot bypass the view to read private tables. Cache invalidation and generated-file handling remain separate obligations; a computed column is not an access boundary.
+Define the rule in the domain and enforce it for PostgreSQL public reads through a filtered view and a restricted read role, as specified in the [public read boundary](../specs/data-model.md#public-read-boundary). Public reads cannot bypass the view to read private tables. Cache invalidation and generated-file handling remain separate obligations; a computed column is not an access boundary.
 
 ## Consequences
 

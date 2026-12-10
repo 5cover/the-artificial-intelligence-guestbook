@@ -76,8 +76,8 @@ Directories that do not exist yet are created when their first document is writt
 
 All Markdown files are constrained to a tractable subset, enforced by markdownlint ([.markdownlint-cli2.jsonc](.markdownlint-cli2.jsonc)) locally, in the editor and in CI ([.github/workflows/markdownlint.yml](.github/workflows/markdownlint.yml)):
 
-- ATX headings (`#`), one top-level heading, first line a heading, no heading levels skipped;
-- `-` bullets indented by two spaces; ordered lists numbered `1.`, `2.`, `3.` from 1 in every list, so items are cited by section and number, not by a global number;
+- ATX headings (`#`), one top-level heading, first line a heading, no heading levels skipped; descriptive headings without manual section numbers, except numbered ADR titles;
+- `-` bullets indented by two spaces; ordered lists numbered `1.`, `2.`, `3.` from 1 in every list. Link to descriptive headings instead of citing section numbers in prose;
 - fenced code blocks with backticks and a language (`text` when nothing else applies);
 - `*emphasis*` and `**strong**` with asterisks;
 - inline links `[text](target)` or autolinks `<https://...>` only; no reference-style links, no bare URLs;

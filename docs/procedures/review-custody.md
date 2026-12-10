@@ -9,7 +9,7 @@ The retention schedule, privacy notice and live systems; the domain account and 
 ## Steps
 
 1. Compare actual data retention against the [retention schedule](../specs/retention.md) and the privacy notice. Fix mismatches.
-2. Before the registration anniversary, follow the [domain recurring checks](register-and-configure-domain.md#9-recurring-checks). Check expiry, auto-renewal, payment card, DNSSEC and registrar two-factor authentication.
+2. Before the registration anniversary, follow the [domain recurring checks](register-and-configure-domain.md#recurring-checks). Check expiry, auto-renewal, payment card, DNSSEC and registrar two-factor authentication.
 3. Check support windows for the OS, PostgreSQL, Django and Python. Schedule any necessary upgrade before support ends.
 4. Check the succession envelope and escrow, including that codes, keys and instructions are current. Update them where needed.
 5. Re-read the [recurring duties calendar](../operations/recurring-duties.md), its linked procedures and [AGENTS.md](../../AGENTS.md). Correct anything that no longer matches practice.

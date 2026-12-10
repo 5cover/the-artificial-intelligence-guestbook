@@ -10,7 +10,7 @@ Related: [plan](../plans/main.md), [ADR 0002](../decisions/0002-single-eu-vps.md
 
 Source tags such as [S12] refer to the numbered list in the Sources section. Anything not verified in this pass is labelled "not verified". Scores are judgements, not measurements.
 
-## 1. Summary
+## Summary
 
 The owner asked for a comparison of application stacks, not a build. Fourteen options are scored on the same scale:
 
@@ -29,7 +29,7 @@ The criteria were revised on 2026-11-15 after owner review (section 4.3): pass/f
 - **Churn does not decide the ranking.** Setting the cost-of-staying-supported weight to zero leaves the top three unchanged (section 7.2). Low scores for popular frameworks come from how little they provide first-party for a single custodian, not from their release cadence (section 7.3).
 - **Architecture is largely independent of the winner.** ADR 0006 makes the archive format the primary artefact, so the framework choice is less consequential than usual. This document recommends writing the archive specification (issue #13) before the application scaffold.
 
-## 2. Context and decided constraints
+## Context and decided constraints
 
 These are owner decisions already recorded in the repository or stated for this RFP. They are not reopened here.
 
@@ -42,7 +42,7 @@ These are owner decisions already recorded in the repository or stated for this 
 - Server-rendered, accessible HTML that works without JavaScript is preferred. French and English are first-class interface languages, and testimonies may be in any language ([plan sections 8 and 27](../plans/main.md)).
 - The owner is comfortable with TypeScript and values its type system for expressing complex data models (criterion 15). Local tooling is not a constraint: the owner can install whatever is needed and can develop on other machines, so missing tools are an immediate setup step, not a risk (owner clarification, 2026-11-15).
 
-## 3. Requirements derived from the plan
+## Requirements derived from the plan
 
 Each requirement is a condition the stack must satisfy or make practical. "Must" items are used for the scoring; the list is not exhaustive.
 
@@ -69,9 +69,9 @@ Each requirement is a condition the stack must satisfy or make practical. "Must"
 - R21. Editable context and reference-shelf records with translations, exportable with the archive (plan sections 16, 18, 24).
 - R22. Documentation a competent successor can follow: where data lives, how editions are built, how deletion works, how to restore (plan section 29).
 
-## 4. Gates, criteria and weights
+## Gates, criteria and weights
 
-### 4.1 Gates
+### Gates
 
 A weighted sum is compensatory: strength on one criterion pays for weakness on another. Some failures cannot be paid for. A stack scoring 5 everywhere except erasure would score about 95 while being unlawful to operate. The requirements below are therefore pass/fail and are checked before scoring. They apply to every candidate, and to anything added around the application later, such as a CDN, a translation service or a search engine.
 
@@ -92,7 +92,7 @@ Results (judgement, not verified per candidate):
 - Minimal TypeScript is conditional on G5, because five of its key libraries publish no security policy (section 6.13).
 - The reference anti-stack fails all five (section 6.14). It is scored only to mark the floor.
 
-### 4.2 Criteria and weights
+### Criteria and weights
 
 Weights sum to 100. Each criterion is scored 1 to 5 (5 is best) in section 7. A score of 1 on every criterion gives 20, the floor of the scale.
 
@@ -121,7 +121,7 @@ Criterion 15. The archive's core is a data model with real structure. A testimon
 
 The weight is 6 rather than higher because the canonical schema is specified independently of the application (ADR 0006, #13), for example as JSON Schema. Types can be generated from it in any language, and the export test validates against it whatever the stack.
 
-### 4.3 Revision of 2026-11-15
+### Revision of 2026-11-15
 
 The first version had 14 criteria, with "upgrade burden over 10+ years" at weight 9. On review, the owner pointed out two problems:
 
@@ -139,7 +139,7 @@ Changes made:
 
 The effect of each change is shown in section 7: the matrix keeps the original totals for comparison, and section 7.2 tests the weight of churn directly.
 
-## 5. Database choice: PostgreSQL, and the challenge to it
+## Database choice: PostgreSQL, and the challenge to it
 
 PostgreSQL is presumed. The challenge was asked for, so the tradeoff is stated here.
 
@@ -152,11 +152,11 @@ PostgreSQL is presumed. The challenge was asked for, so the tradeoff is stated h
 
 Recommendation for this section: keep PostgreSQL 18. Keep SQLite as a documented fallback only if the owner decides that the one-server simplicity outweighs French stemming. No candidate argued for SQLite in this pass.
 
-## 6. Candidates: verified facts, strengths and weaknesses
+## Candidates: verified facts, strengths and weaknesses
 
 Each candidate section lists facts that were checked in this pass with source tags, then strengths, then weaknesses. Items marked "not verified" were not checked and must be checked before any commitment.
 
-### 6.1 Django (Python)
+### Django (Python)
 
 Verified facts:
 
@@ -190,7 +190,7 @@ Weaknesses:
 - The admin is explicitly for internal use. That fits moderation, but the public site must be built separately, which is normal.
 - Admin change history stores object representations; the deletion design must cover it (section 9).
 
-### 6.2 Symfony (PHP)
+### Symfony (PHP)
 
 Verified facts:
 
@@ -220,7 +220,7 @@ Weaknesses:
 - The company-led governance model (Symfony SAS) needs a current check.
 - Full-text search needs raw SQL or a Doctrine extension (not verified in this pass).
 
-### 6.3 Laravel (PHP)
+### Laravel (PHP)
 
 Verified facts:
 
@@ -246,7 +246,7 @@ Weaknesses:
 - The i18n model is weaker for translator workflows than gettext or XLIFF (not verified beyond the docs page read).
 - Magic-link packages are numerous and of uneven maintenance; the owner would need to pick and audit one.
 
-### 6.4 Ruby on Rails
+### Ruby on Rails
 
 Verified facts:
 
@@ -273,7 +273,7 @@ Weaknesses:
 - Large gem dependency tree (not verified in this pass).
 - Less of the i18n and translator tooling is verified in this pass.
 
-### 6.5 Phoenix (Elixir)
+### Phoenix (Elixir)
 
 Verified facts:
 
@@ -297,7 +297,7 @@ Weaknesses:
 - No first-party admin.
 - The documentation for security policy and long-term support was not found.
 
-### 6.6 ASP.NET Core (C#)
+### ASP.NET Core (C#)
 
 Verified facts:
 
@@ -321,7 +321,7 @@ Weaknesses:
 - The .NET LTS cadence is a three-year window; the owner would need to track two-year STS releases if they wanted them, though LTS-only is an option.
 - Ecosystem and dependency footprint are larger than Go (judgement).
 
-### 6.7 Go (standard library plus minimal libraries)
+### Go (standard library plus minimal libraries)
 
 Verified facts:
 
@@ -346,7 +346,7 @@ Weaknesses:
 - The "minimal libraries" approach shifts maintenance from a framework to the operator's own code.
 - Talent pool is moderate and the code shape differs from most web-framework knowledge.
 
-### 6.8 TypeScript: SvelteKit with Drizzle and Paraglide (strongest TypeScript contender)
+### TypeScript: SvelteKit with Drizzle and Paraglide (strongest TypeScript contender)
 
 Verified facts:
 
@@ -369,7 +369,7 @@ Weaknesses:
 - Major-version churn: SvelteKit 3.x is the current line on the releases page [S47], and the official docs already document API changes between 2.x minor versions (for example PageProps was added in 2.16) [S47]. Upgrade effort between majors was not verified.
 - Drizzle is still pre-1.0 on its stable line in this check [S49].
 
-### 6.9 AdonisJS (TypeScript, full framework)
+### AdonisJS (TypeScript, full framework)
 
 Verified facts:
 
@@ -391,7 +391,7 @@ Weaknesses:
 
 Verdict: AdonisJS is a credible TypeScript option, but the verified gaps are on the critical path (magic link, background jobs) and the succession risk is not yet assessed. On verified evidence it is behind SvelteKit in the TypeScript comparison (section 7).
 
-### 6.10 WordPress (PHP CMS)
+### WordPress (PHP CMS)
 
 Added 2026-11-15 at the owner's request, evaluated on the same criteria as the frameworks above. WordPress is a content management system rather than a framework: the question is whether the testimony lifecycle can be built on it as plugins and a theme.
 
@@ -443,7 +443,7 @@ Weaknesses:
 
 Verdict: WordPress is strongest where the plan asks least (editing context pages, finding a successor) and weakest where the plan asks most: the privacy-separated data model, the archive export, multilingual testimonies, passwordless authentication and a small attack surface. Not recommended as the application. Using it only for Context pages would add a second system holding an admin login and personal data, contrary to [privacy assumption](../constitution/privacy-assumptions.md) 10.
 
-### 6.11 Next.js (TypeScript, React), and Vercel as a host
+### Next.js (TypeScript, React), and Vercel as a host
 
 Added 2026-11-15 at the owner's request. Next.js, the framework, is scored self-hosted on the VPS like every other candidate. Vercel, the hosting platform it is designed around, is tested separately against the gates (section 4.1) and ADR 0002.
 
@@ -485,7 +485,7 @@ Weaknesses:
 
 Verdict: the lowest score among the real candidates. Next.js solves problems this project does not have (rich client interactivity, edge rendering at scale) and adds churn and security surface where the project is most sensitive. Vercel is excluded by G3. Among TypeScript options, SvelteKit, and better still the minimal TypeScript stack of section 6.13, are stronger.
 
-### 6.12 Bare Node.js (no framework, no build step)
+### Bare Node.js (no framework, no build step)
 
 Added 2026-11-15 at the owner's request. The option: only Node.js. No framework, no runtime dependencies, nothing built in except what Node ships. No build step: plain JavaScript with types written as JSDoc comments.
 
@@ -558,7 +558,7 @@ What it teaches, for every candidate:
 
 Verdict: not recommended in its pure form, because one person would carry the whole security surface. Its defensible form is "Node plus a short allow-list of small, audited libraries": sessions or cookies, templating with auto-escaping, WebAuthn for admin, and optionally a PostgreSQL driver. That minimal TypeScript stack keeps most of this option's strengths and removes its worst weaknesses. It is evaluated in section 6.13.
 
-### 6.13 Minimal TypeScript (Node.js, TypeScript and key libraries)
+### Minimal TypeScript (Node.js, TypeScript and key libraries)
 
 Added 2026-11-15 at the owner's request. This is the practical form of section 6.12. The base is Node.js LTS, with source code in TypeScript run through Node's native type stripping (no build step) and checked by `tsc`. Security-sensitive and standards-defined concerns get a library. Everything else stays in the project's own code.
 
@@ -648,7 +648,7 @@ Weaknesses:
 
 Verdict: the strongest TypeScript-family option, and in a near-tie with ASP.NET Core and Go for third place. It trades Django's first-party admin, i18n workflow and single governance for full TypeScript and the best archive fit. It is the credible alternative if TypeScript matters to the owner as much as the custodial evidence suggests it might (section 10).
 
-### 6.14 Reference anti-stack (scale floor)
+### Reference anti-stack (scale floor)
 
 Added 2026-11-15 at the owner's request: the criteria applied in reverse, to design the worst possible stack. It is a deliberate composite of real categories, not a review of any particular product. It fails all five gates and is scored only to mark the floor of the scale (20).
 
@@ -693,20 +693,20 @@ What it teaches:
 
 These lessons are the origin of the gates in section 4.1.
 
-### 6.15 Astro (considered, not a primary candidate)
+### Astro (considered, not a primary candidate)
 
 - Astro's current major is 7 (astro@7.4.12 on 13 November in the GitHub releases page) [S46].
 - Built-in i18n routing: locale folders, prefixDefaultLocale, fallback and domain mapping [S46]. No message catalogs or pluralization are covered on that page [S46].
 - Astro is an excellent static-HTML generator. It fits the "static HTML for published testimonies and editions" idea (ADR 0006) well, but a dynamic app (magic links, admin, moderation queue) is not its centre of gravity. It is noted as a possible companion for Context and editions, not as the application.
 
-### 6.16 CMS-on-framework options for Context pages (optional, not mandatory)
+### CMS-on-framework options for Context pages (optional, not mandatory)
 
 - Wagtail (on Django): Wagtail 7.4 is LTS (released 4 May 2026) with security support until 2 November 2027; Wagtail 8.1 was released 2 November 2026 [S57]. A page-tree CMS would add an editor UI for Context pages. The cost is another dependency stream and another upgrade stream. Judgement: markdown files in the repository, rendered by the app, are simpler and more archive-friendly. Not required.
 - Filament (on Laravel): 5.11.3 active (13 November) [S23]. Relevant only if Laravel were chosen.
 - EasyAdmin (on Symfony): 5.10.1 active (14 November) [S29]. Relevant only if Symfony were chosen.
 - Statamic: not evaluated.
 
-## 7. Scoring matrix
+## Scoring matrix
 
 Scores are 1 to 5 (5 best). They are judgements based on the verified facts in section 6, and on general experience where marked "not verified". Weighted total = sum of (score times weight) divided by 5, so the maximum is 100 and the floor, a score of 1 everywhere, is 20. Columns are ordered by weighted total. The last row keeps the totals of the first version (14 criteria, original weights; section 4.3) for comparison.
 
@@ -748,7 +748,7 @@ Ranking:
 
 Next.js on Vercel is excluded by G3. The anti-stack fails every gate and appears only as the floor.
 
-### 7.1 Reading the matrix
+### Reading the matrix
 
 - Django's lead over Symfony comes mainly from admin (+2 points at weight 8), database and search, security process, longevity and successor-friendliness. Symfony leads on jobs, magic links and types.
 - Third to fifth place is a near-tie: ASP.NET Core 70.0, Go 69.0 and minimal TypeScript 68.8, within 1.2 points, which is less than the uncertainty of the judgements.
@@ -762,7 +762,7 @@ Next.js on Vercel is excluded by G3. The anti-stack fails every gate and appears
 - Next.js loses on cost of staying supported (1), security history (2), first-party completeness (admin 1, jobs 2) and dependency footprint (1). Its benefits, interactive client rendering and edge delivery, are not requirements here.
 - The scores are judgements. A 3 means "adequate with known gaps". Differences of about 2 points or less are within the range that different reasonable judgements could move. Django and Symfony are clearly separated from the rest; the order from third place down is not.
 
-### 7.2 Sensitivity: does churn decide the ranking?
+### Sensitivity: does churn decide the ranking?
 
 Totals with criterion 2 (cost of staying supported) at weight 0, at the adopted 7, and doubled to 14, with all other weights unchanged and totals renormalized to 100:
 
@@ -791,7 +791,7 @@ Removing the criterion entirely leaves the top three unchanged. Minimal TypeScri
 
 Even with churn ignored entirely, Next.js stays second to last and SvelteKit stays in the second half. Churn is not why these frameworks score low.
 
-### 7.3 Why popular frameworks score low, and why bare Node.js does not collapse
+### Why popular frameworks score low, and why bare Node.js does not collapse
 
 - **The criteria measure fit, not quality.** They describe one custodian keeping a privacy-sensitive archive alive for decades. Popularity enters only through successor-friendliness (weight 6). A framework can be excellent and still be a poor fit.
 - **About a third of the weight measures what the stack provides first-party for one person:** admin 8, i18n 8, magic links 6, database and search 6, jobs 4, which is 32 points. Next.js, SvelteKit and WordPress are popular for work where those pieces come from elsewhere: a team, hosted services or plugins. Here, every missing piece is assembled and maintained by one person.
@@ -799,7 +799,7 @@ Even with churn ignored entirely, Next.js stays second to last and SvelteKit sta
 - **Bare Node.js survives because the sum is compensatory.** Its fives on operations, dependencies and archive fit pay for its ones and twos on admin, magic links, database and security. The real cost of the second group is not linear. Hand-written sessions, CSRF protection, escaping and WebAuthn are a permanent security liability for one person, and a 2 out of 5 understates that. This is the limit of a weighted-sum method, and the reason for the gates.
 - **Option, declined by the owner (question 13):** a non-compensatory floor of 3 on security. It would exclude bare Node.js in its pure form, WordPress and Next.js, and leave the other ten candidates. Minimal TypeScript (section 6.13) scores 3 and clears it.
 
-## 8. Architecture sketch (applies to any winner)
+## Architecture sketch (applies to any winner)
 
 The architecture is the same whichever framework wins. Only the application container changes.
 
@@ -834,7 +834,7 @@ flowchart TD
     exporter --> edition["Edition package<br/>spec-defined, independent of the app,<br/>with withdrawal index, checksums and schema docs"]
 ```
 
-## 9. Operational and privacy notes that apply to all candidates
+## Operational and privacy notes that apply to all candidates
 
 - Deletion must reach admin history, sessions, logs and backups. Django's admin keeps an object history view [S6]; the other candidates have comparable admin or audit logs (not verified per framework). The design must decide what they store and for how long (R11).
 - Backups: a deleted testimony remains in backups until they expire. The plan requires a deletion lifecycle for backups (plan section 21, 30). The retention figure is a legal and operational decision, not a stack decision.
@@ -843,7 +843,7 @@ flowchart TD
 - The admin must not expose the export of unpublished submissions. Export builds read published testimonies only.
 - Deletion is never immediate at the storage layer. SQLite keeps deleted content in free pages unless `secure_delete` is on, and PostgreSQL keeps dead row versions until vacuum and in its write-ahead log. The deletion lifecycle (#16) must cover these remnants (section 6.12).
 
-## 10. Owner context (noted, not scored)
+## Owner context (noted, not scored)
 
 - Local tooling is not a constraint (owner clarification, 2026-11-15). Any runtime, PostgreSQL or Docker can be installed, and development can happen on other machines. Missing tools are a setup step, not a risk, and do not favour any candidate.
 - Python 3.12 is supported until 31 October 2028 [S45]. Node 26 is the current LTS line, released 5 May 2026, with active LTS support until 27 October 2027 and maintenance support until 30 April 2029 [S44].
@@ -851,7 +851,7 @@ flowchart TD
 - A hybrid is possible but has a cost: archive tooling (schema, validator, edition renderer) in TypeScript, and the operational app in Django. It gives the strongest types where the archive lives, at the price of two runtimes and two ecosystems for one person.
 - Because ADR 0006 makes the archive the primary deliverable, a later move between stacks is less costly than usual if the archive specification and exporter are done first. This is the strongest argument for making a provisional choice now, and recording it as an ADR that can be superseded.
 
-## 11. Recommendation
+## Recommendation
 
 Top recommendation: Django 6.x (or Django 5.2 LTS if the owner prefers the longer already-published LTS window to April 2028), with PostgreSQL 18. It scores 86.4, and was first under the original criteria as well.
 
@@ -885,7 +885,7 @@ Close behind: ASP.NET Core (70.0) and Go (69.0). Go suits an owner who values mi
 
 If the owner decides that TypeScript should dominate, the strongest direction is not a TypeScript framework. It is minimal TypeScript (section 6.13, 68.8): Node.js LTS with TypeScript source, Fastify and its first-party plugins for cookies, sessions, CSRF, headers and rate limits, Eta for auto-escaped templates, SimpleWebAuthn for admin, Kysely and pg for PostgreSQL, TypeBox for schemas, and FormatJS for messages. One TypeBox schema can serve as the archive JSON Schema, the request validator and the TypeScript type. That is the strongest archive fit in the matrix. Its costs are a hand-built moderation console, about 100 packages across many independent maintainers, and security that depends on composing those libraries correctly. Among frameworks, SvelteKit with Drizzle and Paraglide (62.4) is the strongest TypeScript option.
 
-## 12. Risks
+## Risks
 
 - Single operator: the decision is a one-person bet on a framework. Mitigation: the archive specification and exporter come first (ADR 0006), and an ADR records the choice so it can be superseded.
 - Magic-link library maintenance (Django and Laravel options): the community packages are of uneven and partly unverified maintenance. Mitigation: pick one only after checking its last release, open issues and tests; keep the token logic thin and tested.
@@ -901,7 +901,7 @@ If the owner decides that TypeScript should dominate, the strongest direction is
 - Governance records are dated for some candidates. Symfony's company structure is from a 2018 source [S30]. Rails Foundation details come from search results [S59]. These need refreshing before any final decision.
 - Verification gaps: several facts in sections 6.4 to 6.9 are marked not verified. They must be checked before a final decision.
 
-## 13. Questions for the owner
+## Questions for the owner
 
 1. Do you accept Python (Django) as the application language, given that you are comfortable with TypeScript?
 2. Do you confirm PostgreSQL 18 (not 14, which reaches its final release on 12 November 2026) or do you want SQLite with the French-stemming loss?
@@ -930,7 +930,7 @@ Owner answers (2026-11-15):
 - 12 no longer applies.
 - Questions 4 to 11 are implementation choices, carried as follow-ups in [ADR 0010](../decisions/0010-stack-django-postgresql.md). Question 11 is settled there too: the archive specification comes before the scaffold.
 
-## 14. Sources
+## Sources
 
 Numbered sources. "Fetched" means the page was read in this pass through a fetch tool, and the stated facts are the ones the summaries returned. "Search result" means only the search snippet or listing was read.
 

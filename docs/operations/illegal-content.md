@@ -6,7 +6,7 @@ This protocol is the custodian's procedure for content that may be illegal, thre
 
 The Digital Services Act duties in arts. 16 to 18 are assumed to apply to the archive, because the micro and small enterprise exemption in art. 19(1) reaches only Section 3 of the Regulation [fetched](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2065). Whether the archive is an information society service at all is uncertain; see the [legal landscape research](../research/legal-landscape.md), section 5.
 
-## 1. Principles
+## Principles
 
 1. Report, do not investigate. The custodian stops publication, keeps what the authorities need without copying it, and reports [inference](../research/moderation-failures.md).
 2. Use the least intrusive action first: return the testimony to its contributor to remove a third party's identifier rather than remove the testimony, unless the whole testimony is unlawful ([moderation principles](../constitution/moderation-principles.md), practice 2). Returning either restores a safe previous version or, when the approved text itself is at fault, hides the testimony in `awaiting-edit` until an edit is approved ([data model](../specs/data-model.md), section 2.5, rules 5 and 6). Quarantine is reserved for a legal hold.
@@ -14,18 +14,18 @@ The Digital Services Act duties in arts. 16 to 18 are assumed to apply to the ar
 4. Do not delete suspected illegal material as a first step; quarantine it. The hotline's guide for hosts says the same ([fetched](https://www.pointdecontact.net/wp-content/uploads/2023/10/2014-04-guide_pedopornographie.pdf), section "Le traitement"). Deletion may also fall under Code pénal art. 434-4 ([search](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006418608/2021-08-26)).
 5. Never let one person carry a suspected child abuse case alone (section 8).
 
-## 2. Triage for every flagged item
+## Triage for every flagged item
 
 1. Record the item identifier and the time of receipt in UTC in the private moderation record.
 2. Assign one scenario: suspected child sexual abuse material (section 3.1), threat to life or safety (section 3.2), other manifestly illegal content (section 3.3), doxxing (section 3.4), or notice from a third party (section 3.5). If in doubt, use the more serious scenario first.
-3. Open or maintain an [active legal hold](../specs/data-model/Testimony.md#233-active-legal-hold-operational). The item is quarantined: public and contributor access stop, previews are suppressed, and the content is preserved. The testimony's lifecycle state does not change ([fetched](https://www.pointdecontact.net/wp-content/uploads/2023/10/2014-04-guide_pedopornographie.pdf), section "Le traitement", for hiding without deletion).
+3. Open or maintain an [active legal hold](../specs/data-model/Testimony.md#active-legal-hold-operational). The item is quarantined: public and contributor access stop, previews are suppressed, and the content is preserved. The testimony's lifecycle state does not change ([fetched](https://www.pointdecontact.net/wp-content/uploads/2023/10/2014-04-guide_pedopornographie.pdf), section "Le traitement", for hiding without deletion).
 4. Do not screenshot, copy, print, forward or paste any part of the item into any other tool, including AI services. Unpublished testimonies are never sent to external services ([threat model](../specs/threat-model.md), section 3.6).
 5. If the scenario is still unclear after triage, consult the hotline (section 5) before deciding. If a life may be at risk, call 17 or 112 first.
 6. Edits remain private until approved. Identify the affected approved or pending revision and preserve material in scope of the hold. Do not approve a pending edit to bypass quarantine.
 
-## 3. Procedures
+## Procedures
 
-### 3.1 Suspected child sexual abuse material
+### Suspected child sexual abuse material
 
 1. Do not open any attached or linked image, video or file. Decide from the text and metadata. Treat the item as suspected child sexual abuse material if the text describes sexual conduct involving a minor, or an image or representation of a person who appears to be a minor. Uncertain: the reach of the offence to text is the hotline guide's reading of the law, not a court decision ([fetched](https://www.pointdecontact.net/wp-content/uploads/2023/10/2014-04-guide_pedopornographie.pdf), section "Le traitement"; [inference](../research/moderation-failures.md), section 4.5).
 2. Do not download, copy, screenshot, print, forward or send the item, even to a second person. Code pénal art. 227-23 punishes fixing, recording, transmitting, offering, distributing, acquiring and possessing such images ([fetched, summarised](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043409170)). The current penalty is five years and EUR 75,000 for the transmission and possession offences. The article has no exemption for people who handle such images for reporting ([fetched, summarised](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043409170)).
@@ -38,7 +38,7 @@ The Digital Services Act duties in arts. 16 to 18 are assumed to apply to the ar
 9. Keep the identification data required by [ADR 0021](../decisions/0021-hosting-identification-data-retention.md) separately from the content and on its own statutory clocks.
 10. Arrange the wellbeing step in section 8 the same day.
 
-### 3.2 Threat to life or safety
+### Threat to life or safety
 
 1. If the danger appears immediate, for example an attack announced now, a suicide in progress, or a child at risk now, call 17 (police) or 112 first. Do not wait for an online report to be processed. The police page says to call 17 for emergencies ([fetched](https://www.police-nationale.interieur.gouv.fr/actualite/contenus-illicites-sur-internet-comment-fonctionne-portail-officiel-pharos)). The European number 112 is free and available around the clock from a landline or mobile ([fetched](https://lannuaire.service-public.gouv.fr/centres-contact/R12069)).
 2. Quarantine the item. Give the authority the item identifier, the time, the public address if any, and the account identifier held for the contributor. Nothing else.
@@ -49,7 +49,7 @@ The Digital Services Act duties in arts. 16 to 18 are assumed to apply to the ar
 7. Keep the item quarantined. Do not delete it.
 8. Apply section 7 on the contributor; the authority may ask for a delay.
 
-### 3.3 Other manifestly illegal content (incitement, hate speech under French law)
+### Other manifestly illegal content (incitement, hate speech under French law)
 
 1. Decide whether the content is manifestly illegal or merely offensive, disagreeable or mistaken. Offensive or mistaken views are not moderated ([moderation principles](../constitution/moderation-principles.md), "Limits").
 2. Hate speech: provoking discrimination, hatred or violence against a person or group because of origin, ethnicity, nation, race or religion carries one year's imprisonment and/or EUR 45,000 under the seventh alinea of article 24 of the Loi du 29 juillet 1881 ([fetched, summarised](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000043982456)). Other grounds sit in other alineas, which were not read.
@@ -61,7 +61,7 @@ The Digital Services Act duties in arts. 16 to 18 are assumed to apply to the ar
 8. For a repeated violation, suspend the account under the published rules ([moderation principles](../constitution/moderation-principles.md), practice 1).
 9. Record the decision, the rule relied on, the decider and the date.
 
-### 3.4 Doxxing of a third party
+### Doxxing of a third party
 
 1. Identify the third-party data: a name with an address, workplace, telephone number, email address, photograph, account or other detail that identifies or locates a person ([threat model](../specs/threat-model.md), section 3.3).
 2. If the disclosure is meant to expose the person, or their family, to a direct risk of harm, it may be an offence under Code pénal art. 223-1-1 ([fetched, summarised](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043974282)). If there is an immediate threat, follow section 3.2. If not, report to PHAROS, which lists "endangering people" and threats among its categories ([fetched](https://www.police-nationale.interieur.gouv.fr/actualite/contenus-illicites-sur-internet-comment-fonctionne-portail-officiel-pharos)).
@@ -70,7 +70,7 @@ The Digital Services Act duties in arts. 16 to 18 are assumed to apply to the ar
 5. Do not inform the third party by default. If they contact the custodian, handle the message as a notice under section 3.5.
 6. Do not disclose the contributor's identity or the removed text to anyone.
 
-### 3.5 Notice received from a third party
+### Notice received from a third party
 
 1. Acknowledge receipt promptly if the notifier gave an email address ([fetched](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2065), DSA art. 16(4)).
 2. Check the notice against DSA art. 16(2): the reasons why the content is illegal, its exact location (a URL or testimony identifier), the notifier's name and email, and a statement of bona fide belief. The name requirement does not apply to certain child-abuse offences listed in Directive 2011/93/EU ([fetched](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2065)). If an element is missing, ask for it [inference].
@@ -82,7 +82,7 @@ The Digital Services Act duties in arts. 16 to 18 are assumed to apply to the ar
 8. A knowingly false notice, made to obtain removal, is punishable under LCEN art. 6 VII ([fetched, summarised](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000801164)). Record it; do not act on it without a check.
 9. A removal request from the OCLCTIC for child sexual abuse images must be complied with within 24 hours under LCEN art. 6-1 I ([fetched, summarised](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000801164)). Uncertain: the criminal penalty for missing that deadline is reported in secondary sources that disagree ([search](https://cms.law/fr/fra/news-information/censure-partielle-de-la-proposition-de-loi-sur-les-contenus-haineux-sur-internet)). Treat the deadline as binding.
 
-## 4. What to record, and what never to keep
+## What to record, and what never to keep
 
 What to record, in the private moderation record ([moderation principles](../constitution/moderation-principles.md), practice 4):
 
@@ -105,7 +105,7 @@ What never to keep:
 - third-party identifiers beyond what the report needs, once the case is closed, subject to the preservation exception above;
 - testimony text, emails or full IP addresses in application logs ([threat model](../specs/threat-model.md), section 3.6).
 
-## 5. Whom to report to
+## Whom to report to
 
 | Recipient | Use it for | Address | Verification |
 | --- | --- | --- | --- |
@@ -118,7 +118,7 @@ What never to keep:
 | Hosting provider abuse contact | Hosting-level abuse and outages | To be entered from the hosting provider's contract | [inference](../research/moderation-failures.md), section 2.1 |
 | Registrar abuse desk (OVHcloud) | Reports the registrar forwards about the domain. They must be answered quickly: an unanswered report can lead to the suspension of the domain, as happened to a Mastodon instance | Reports arrive at the registrar account's notification address ([domain record](domain.md)). That address must be read at least daily. | [inference](../research/moderation-failures.md) |
 
-## 6. Deadlines
+## Deadlines
 
 | Obligation | Deadline | Source |
 | --- | --- | --- |
@@ -133,7 +133,7 @@ What never to keep:
 | Appeal window offered to contributors | 30 days, proposed | Mastodon practice, [fetched](https://help.joinmastodon.org/article/20-moderation-decisions-and-appeals); the choice is a design decision [inference] |
 | Report to the hotline | Immediately after qualification | [fetched](https://www.pointdecontact.net/wp-content/uploads/2023/10/2014-04-guide_pedopornographie.pdf), section "Le traitement" |
 
-## 7. Informing the contributor, and when not to
+## Informing the contributor, and when not to
 
 By default, tell the contributor the outcome and the rule applied, with a statement of reasons ([moderation principles](../constitution/moderation-principles.md), practice 5; [fetched](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2065), DSA art. 17(1) and (3)). The statement must give the facts relied on, the scope and duration, the legal or contractual basis, and the redress available.
 
@@ -148,7 +148,7 @@ Uncertain: DSA art. 17 contains no exception for these cases, except for orders 
 
 Draft neutral wording, to be reviewed: "Your testimony has not been published because it contains content that may be unlawful under French law. You may ask for a review within 30 days by replying to this message."
 
-## 8. The custodian's wellbeing
+## The custodian's wellbeing
 
 1. View the minimum. Decide from text and metadata, and never open suspected child abuse media. Where media exists, use blurring or grayscale by default, as the Stanford report recommends ([fetched](https://stacks.stanford.edu/file/druid:vb515nd6874/20230724-fediverse-csam-report.pdf), section 5.3).
 2. Work the queue in fixed sessions with breaks. Do not review flagged material late at night or just before sleep [inference].
@@ -159,7 +159,7 @@ Draft neutral wording, to be reviewed: "Your testimony has not been published be
 
 The harm is documented. Gonzalez and Matias list anxiety, nightmares, fatigue and intrusive images among the reported symptoms ([fetched](https://arxiv.org/html/2502.00244)). A claim by more than 140 Kenyan content moderators reports PTSD diagnoses ([search](https://www.business-humanrights.org/en/latest-news/kenya-content-moderators-filed-a-lawsuit-against-meta-alleging-poor-working-conditions-including-insufficient-mental-health-support-and-low-pay/)).
 
-## 9. Related documents
+## Related documents
 
 - [Moderation principles](../constitution/moderation-principles.md)
 - [Threat model](../specs/threat-model.md), sections 3.3 and 3.6
@@ -167,7 +167,7 @@ The harm is documented. Gonzalez and Matias list anxiety, nightmares, fatigue an
 - [Legal landscape research](../research/legal-landscape.md), sections 5 and 6
 - [Moderation failures research](../research/moderation-failures.md)
 
-## 10. Open items to validate before launch
+## Open items to validate before launch
 
 1. Lawyer: the legal basis for holding a stored suspected child abuse item under the authority's instruction, and whether a report can be made without viewing (sections 3.1, steps 5 and 6). This is the most urgent item.
 2. Point de Contact and PHAROS: the accepted report route, the current PHAROS address, and whether a report without viewing is accepted (section 5).

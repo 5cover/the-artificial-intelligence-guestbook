@@ -8,9 +8,9 @@ Background: [domain research](../research/domain-and-persistence.md), section 1;
 
 The procedure has one part to do now (sections 1 to 7) and later phases to do when their dependency exists (section 8). Every permanent testimony URL will depend on this domain, so the priorities are: never lapse, never be hijacked, never be used to spoof the project.
 
-## 0. Registrar and offer
+## Registrar and offer
 
-### 0.1 Registrar: OVHcloud
+### Registrar: OVHcloud
 
 The owner chose OVHcloud: it is French, so ADR 0008's "EU registrar" applies as written, and it is the cheapest of the three to start with.
 
@@ -25,7 +25,7 @@ The owner chose OVHcloud: it is French, so ADR 0008's "EU registrar" applies as 
 
 Consequence: the VPS must not be at OVHcloud (ADR 0002, ADR 0008), so that one account lockout or outage cannot take down the domain, the mail and the site together. Choose Hetzner or Scaleway in #9.
 
-### 0.2 What to take from the OVHcloud offer
+### What to take from the OVHcloud offer
 
 | Item | Take? | Why |
 | --- | --- | --- |
@@ -40,7 +40,7 @@ None of these hosting plans can run the Guestbook application. Shared web hostin
 
 Prices change: confirm them in the cart before paying, and record what you actually paid in section 7.
 
-## 1. Prepare
+## Prepare
 
 1. **Registrar login email: use a mailbox outside the domain**, for example your personal address. Renewal warnings, transfer confirmations and account recovery go to this address. A mailbox on `theaiguestbook.org` would stop working exactly when the domain has a problem. This applies even though the project mailbox will be at OVHcloud too. This corrects the research note (section 1.7), which suggested a mailbox on the canonical domain.
 2. A password manager entry for the OVHcloud account, with a unique, generated password.
@@ -48,7 +48,7 @@ Prices change: confirm them in the cart before paying, and record what you actua
 4. A payment card whose expiry date is more than a year away, or note its expiry for a reminder (section 7).
 5. The registrant identity: your legal name, postal address, phone and email. Registrants must give accurate data; inaccurate registrant data can lead to suspension. This data is not published in the mentions légales, and registrars normally redact it from public registration data for individuals (checked in section 6).
 
-## 2. Check that the domain is still free
+## Check that the domain is still free
 
 PowerShell:
 
@@ -60,13 +60,13 @@ curl.exe -sL -o NUL -w "%{http_code}`n" https://rdap.org/domain/theaiguestbook.o
 
 Registration is first come, first served. Do not search for the name on random "availability checker" sites before buying.
 
-## 3. Create the OVHcloud account
+## Create the OVHcloud account
 
 1. Sign up with the email from step 1.1, as a private individual.
 2. Enable two-factor authentication immediately, before buying anything: click your initials at the top right, then "Sécurité" [6].
 3. OVHcloud then shows 10 single-use backup codes. Store them in the password manager **and** on paper in the succession envelope (section 7). Without a second factor or a code, regaining access requires proving your identity with documents [6].
 
-## 4. Register
+## Register
 
 1. Search `theaiguestbook.org` on ovhcloud.com and add it to the cart.
 2. **Period: 1 year, with auto-renew.** The permanence obligation starts when the first testimony URL is published, not before. Until launch, a lapse would cost the name but break no citation. At public launch, extend the registration to at least 5 years (section 8.4).
@@ -75,7 +75,7 @@ Registration is first come, first served. Do not search for the name on random "
 5. **DNS:** keep OVHcloud's own DNS servers, so OVHcloud manages DNSSEC and the mail records automatically.
 6. Pay, then keep the invoice.
 
-## 5. Secure the domain
+## Secure the domain
 
 In the OVHcloud control panel, under "Web Cloud", "Noms de domaine", then your domain:
 
@@ -85,9 +85,9 @@ In the OVHcloud control panel, under "Web Cloud", "Noms de domaine", then your d
 4. **Notifications:** make sure renewal, expiry and security notices go to the email from step 1.1.
 5. **Registry lock:** ask OVHcloud support whether a registry lock is available for `.org` and at what price. It is optional at this scale; record the answer.
 
-## 6. Mail and DNS records
+## Mail and DNS records
 
-### 6.1 Recommended: activate the project mailbox now
+### Recommended: activate the project mailbox now
 
 1. Activate the free hosting under "Web Cloud", "Noms de domaine", your domain. Let OVHcloud configure the MX records automatically [7].
 2. Create the mailbox. Suggested address: `contact@theaiguestbook.org`, which ADR 0004 requires to be published for contributors, privacy requests and legal notices. It is not the registrar login (step 1.1).
@@ -96,7 +96,7 @@ In the OVHcloud control panel, under "Web Cloud", "Noms de domaine", then your d
 5. Add a DMARC record: name `_dmarc`, type TXT, value `v=DMARC1; p=none; rua=mailto:contact@theaiguestbook.org`. After four to six weeks of clean reports, move to `p=quarantine`, then `p=reject` (research 1.8).
 6. Website, optional: OVHcloud may point the domain's `A` record at the free hosting. Either leave it serving a single static `index.html` (plain HTML, no forms, no scripts, no analytics) with a short description of the project, or remove the `A` record until the VPS exists. A placeholder gives the project an early public presence, which helps SEO, but it also makes the project public before its documents are ready. That is the owner's choice. Either way, the application goes on the VPS later (section 8.2).
 
-### 6.2 Alternative: no mailbox yet
+### Alternative: no mailbox yet
 
 If you do not want a mailbox yet, publish records that say "this domain sends no mail", so nobody can send convincing phishing as `@theaiguestbook.org`:
 
@@ -108,7 +108,7 @@ If you do not want a mailbox yet, publish records that say "this domain sends no
 
 `@` means the domain itself; some interfaces want an empty name instead. If the interface refuses `.` as an MX target, skip the null MX. These records are replaced when a mailbox is added.
 
-### 6.3 Verify
+### Verify
 
 PowerShell (results can take from minutes to a few hours to appear):
 
@@ -130,7 +130,7 @@ Check that:
 - the RDAP output does not show your name, address or phone. If it does, enable OVHcloud's contact-masking option.
 - Mail works both ways: send a message from the mailbox to a personal address and back. Then check that the received headers show `dkim=pass`, `spf=pass` and `dmarc=pass`.
 
-## 7. Record and remind
+## Record and remind
 
 1. **Repository, non-secret facts only.** Create `docs/operations/domain.md` with:
    - the domain, the registrar and the DNS host;
@@ -151,31 +151,31 @@ Check that:
 
 Beware of scam "renewal" invoices and "domain registration expiring" emails from companies that are not OVHcloud. They target newly registered domains. Renew only through the OVHcloud control panel.
 
-## 8. Later phases
+## Later phases
 
 Do each one when its dependency exists. Each one changes DNS, so re-run the checks in 6.3 afterwards.
 
-### 8.1 More mail addresses
+### More mail addresses
 
 The free plan has one mailbox. Role addresses such as `privacy@` and `security@` can come later, as redirections if the plan offers them (not verified) or through a paid mail plan. Until then, `contact@` serves all purposes.
 
-### 8.2 VPS and website (#26)
+### VPS and website (#26)
 
 1. Add `A` and `AAAA` records pointing to the VPS, replacing any placeholder `A` record.
 2. Add CAA records (RFC 8659) that allow only the certificate authorities the reverse proxy actually uses. Some proxies use more than one ACME issuer by default; check before restricting, or certificate renewal will fail.
 3. Optionally, `www` as a CNAME with a permanent redirect to the bare domain, or the reverse. Choose one canonical host and never change it ([identifiers](../specs/identifiers.md)).
 
-### 8.3 Transactional email (#10)
+### Transactional email (#10)
 
 Add the sending provider to SPF and publish its DKIM key alongside OVHcloud's. Check DMARC alignment: the From domain must match the DKIM or SPF domain.
 
-### 8.4 Public launch
+### Public launch
 
 1. **Extend the registration to at least 5 years.** From now on, citations depend on the domain.
 2. Add search-engine verification TXT records (SEO is an explicit goal, plan section 38).
 3. Submit the BnF legal-deposit suggestion (research 3.7).
 
-## 9. Recurring checks
+## Recurring checks
 
 These go into the operations calendar (#33):
 
@@ -185,7 +185,7 @@ These go into the operations calendar (#33):
 | Yearly | RDAP expiry date, auto-renew on (domain and free hosting), card valid, OVHcloud 2FA still works, DNSSEC passes on dnsviz.net |
 | On any registrar email about ownership, prices or terms | Re-evaluate the registrar choice |
 
-## 10. Troubleshooting
+## Troubleshooting
 
 - **The site or mail stops resolving for some users after a DNSSEC change:** validating resolvers reject broken signatures. Disable DNSSEC in the control panel, which removes the DS record, wait for it to propagate, fix the cause, then re-enable it.
 - **Locked out of the OVHcloud account:** use a backup code from the succession envelope. Without one, OVHcloud's identity-document procedure applies [6], which is slow.

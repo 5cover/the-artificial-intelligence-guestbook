@@ -6,7 +6,7 @@ Issue: #42
 
 Basis: [archival model](../constitution/archival-model.md), principle 6 and "Not yet decided"; [continuity](../constitution/continuity.md), "Beyond the founder" and "If the project ends"; [archive format](../specs/archive-format.md), sections 2, 6.1, 10 and 12; [deletion lifecycle](../specs/deletion-lifecycle.md), sections 2 and 4; [custodial research](custodial-indie-projects.md), lessons 5 and 9 and the reviewer's note on lesson 1; [domain and persistence research](domain-and-persistence.md), section 3.
 
-## 1. Scope and method
+## Scope and method
 
 Scope: institutions that could receive a deposit of the annual editions (the BagIt packages described in the archive format), or that could become a successor custodian of the Guestbook as a whole. France is weighted. Two EU examples outside France are included because they show the same problem in another legal system.
 
@@ -16,7 +16,7 @@ Two CNIL PDFs could not be read by WebFetch because their text is stored in comp
 
 No institution was contacted. Nothing here is legal advice. The legal points are for the legal review that the plan requires (#12, #19).
 
-## 2. Summary of candidates
+## Summary of candidates
 
 | Candidate | Accepts | Cost | GDPR withdrawal handling | Fit |
 | --- | --- | --- | --- | --- |
@@ -40,9 +40,9 @@ Key findings:
 2. The BnF has no procedure for a package, and it states that harvested web archives cannot be deleted. Its copy of a public page is outside the project's control. [inference] from section 3.1.
 3. DOI-based repositories keep the record and the DOI after withdrawal. Their files are versioned, so the superseded package stays unless the repository intervenes. This conflicts with the design in archive format section 10, which deletes superseded bags. [inference] from sections 3.6 and 3.11.
 
-## 3. Candidates
+## Candidates
 
-### 3.1 BnF, dépôt légal du web and online publications
+### BnF, dépôt légal du web and online publications
 
 Accepts. The BnF collects the French web under the legal deposit of the internet. The Code du patrimoine allows collection of freely accessible digital content, and the bodies may collect by automated procedures "dont ils informent les personnes" concernées, or agree the collection methods with those persons. [fetched] <https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006845522>
 
@@ -64,7 +64,7 @@ Fit. Useful as an independent copy of the public web pages, which the BnF would 
 
 Earlier research (domain and persistence, section 3.7) gives the eligibility rule for French sites: .fr domains and sites whose authors are domiciled in France. [fetched] in that earlier pass, not re-verified here.
 
-### 3.2 Archives nationales, Pierrefitte
+### Archives nationales, Pierrefitte
 
 Accepts. Any person or legal entity, French or foreign, may entrust private archives to the Archives nationales. Accepted holders include individuals, families, associations, companies and researchers. Accepted media include "tout type de support", with born-digital documents named. [fetched] <https://www.archives-nationales.culture.gouv.fr/particuliers-et-associations>
 
@@ -84,7 +84,7 @@ Fit. The strongest candidate for permanent custody if it accepts the edition pac
 
 The Archives nationales du monde du travail and the Archives nationales d'outre-mer have their own intake procedures, one with a committee. [search] <https://fr.wikipedia.org/wiki/Archives_nationales_de_France>
 
-### 3.3 Departmental and municipal archives
+### Departmental and municipal archives
 
 Accepts. Departmental and municipal archives are public archive services. The CNIL's archiving schema states that public archive services may accept the documents of private archive owners to keep them under better security conditions and to make them available to the public. The rules on conservation, on access for the original owner, and on public communication "sont formalisées dans un contrat". [fetched] <https://www.cnil.fr/sites/cnil/files/2024-01/schema_archivage_des_documents_presentant_un_interet_historique.pdf>
 
@@ -102,7 +102,7 @@ Needs to provide. Probably the same as 3.2, plus the format rules of each servic
 
 Fit. Good for a local, human-scale deposit and for a public face in the department. Each service decides for itself, so the owner would approach the service where the owner lives first. [inference]
 
-### 3.4 CNIL guidance on private archives
+### CNIL guidance on private archives
 
 The request was to read again the CNIL guide on definitive archiving, which an earlier pass could not read. Two CNIL PDFs were read this time, by text extraction.
 
@@ -114,7 +114,7 @@ The same guide says that private bodies entrusted with a public service mission 
 
 Implication. A private archive with personal data may be kept indefinitely only if its historical interest is justified, and that justification has to be written down. The archive's own explanation of its historical value (the coverage statement in the archive format, section 2.2) serves this purpose. [inference] The reviewer's note on lesson 1 of the custodial research still applies: the archiving exemptions need a basis in Union or Member State law, and a private deposit does not create one by itself. [inference]
 
-### 3.5 Oral-history and testimony collections
+### Oral-history and testimony collections
 
 La Contemporaine (Nanterre). Accepts donations and deposits from a researcher, an association or a private person. The donor and the interviewees sign a donation letter and rights-assignment contracts. The donor keeps moral rights. Online diffusion is excluded unless the donor and the interviewees agree in the letter and the contracts. [fetched] <https://www.collexpersee.eu/wp-content/uploads/2021/06/Guide-sur-les-archives-orales.pdf> This is a 2021 guide, not the institution's current terms.
 
@@ -128,7 +128,7 @@ Fondation pour la mémoire de la déportation. Deposits originals at the Archive
 
 Fit. The oral-archive model fits a testimony collection, with a donation letter and a withdrawal route. The online-diffusion exclusion of La Contemporaine conflicts with an open edition unless the donation letter allows it.
 
-### 3.6 Huma-Num and Nakala
+### Huma-Num and Nakala
 
 Accepts, from the documentation summaries. Deposit requires a HumanID account and an access request, which Huma-Num treats in about one week and up to three weeks in August. [search] <https://documentation.huma-num.fr/nakala/> Eligibility: the depositor must be attached to French higher education and research, or take part in a project led by such an institution. The data must be social-science and humanities research data. Administrative or pedagogical data is not accepted. [search] <https://www.univ-smb.fr/bu/en/science-ouverte/nakala/> [search] <https://cat.opidor.fr/index.php/Nakala>
 
@@ -144,7 +144,7 @@ Needs to provide. Metadata to Huma-Num's quality standard, and an academic link.
 
 Fit. Poor without an academic partner. Even with one, the DOI-plus-tombstone model would keep the record of each edition after a privacy revision. [inference]
 
-### 3.7 Recherche Data Gouv (INRAE)
+### Recherche Data Gouv (INRAE)
 
 Accepts. Datasets from account holders authorised by the platform. A contributor is anyone with an account who is authorised to deposit, documents or publishes a dataset. The generic space is not open to private companies or foreign institutions. [fetched] <https://recherche.data.gouv.fr/fr/page/conditions-generales-d-utilisation-de-la-plateforme-de-recherche-data-gouv>
 
@@ -156,7 +156,7 @@ Withdrawals. The administrators may remove content without notice, challenge or 
 
 Fit. Possible only through an academic partner, because the owner is a private individual. The personal-data rule (consent or legal provision) is the same constraint as the reviewer's note. [inference]
 
-### 3.8 University libraries and archives
+### University libraries and archives
 
 Accepts. Institutional repositories are generally for researchers and projects affiliated to the university. I found no source on external depositors who are not affiliated. [search] <https://sorbonne-alliance.pantheonsorbonne.fr/sites/default/files/2026-04/2026_up1_fiche-pratique-rgpd-donnees-personnelles_ouvrir-des-donnees-de-recherche-contenant-des-donnees-personnelles.pdf> The Paris 1 institutional space asks for an account created with the university's address. [search] <https://entrepot.recherche.data.gouv.fr/dataverse/univ-paris1>
 
@@ -164,7 +164,7 @@ Personal data and withdrawal. The Paris 1 guide says consent can be withdrawn at
 
 Fit. Through a partnership with a research unit only. The owner would need an academic project, and the project's own rules would then apply. [inference]
 
-### 3.9 Software Heritage
+### Software Heritage
 
 Accepts. The core mission is source code. Binaries are not filtered out. The archive collects everything publicly available, without preliminary tests. [fetched] <https://www.softwareheritage.org/software-heritage-faq/> Its content policy says it does not vet collected code. [fetched] <https://www.softwareheritage.org/legal/content-policy/>
 
@@ -178,7 +178,7 @@ Withdrawals. A removal request needs an online form, the date of the request, th
 
 Fit. For the code of the Guestbook and its schema tooling. Not for testimonies, which are not source code. The release SWHID is the recommended citation (domain and persistence research, section 3.5). [inference]
 
-### 3.10 Internet Archive
+### Internet Archive
 
 Accepts. Items uploaded by users and captures of public web pages by the Wayback Machine. [inference] The upload terms and the Wayback Machine collection policy were not read.
 
@@ -188,7 +188,7 @@ Personal information and exclusion. The official help article for non-consensual
 
 Fit. A mirror copy only. The owner would not control removal. Whether an owner can remove or replace an item they uploaded was not verified, because the help article was not opened. [inference]
 
-### 3.11 Zenodo
+### Zenodo
 
 Accepts. Research outputs and data files with DOIs. "Data files are versioned. Records are not versioned." Each record has a file size limit of 50 GB, with higher quotas on request. [fetched] <https://about.zenodo.org/policies/>
 
@@ -200,7 +200,7 @@ Withdrawals. If a record is less than 30 days old, the owner can delete it. [fet
 
 Fit. Good for the schema, documentation, the code citation and aggregate statistics. Not for editions containing testimonies with personal data until a legal review is complete. This is the same conclusion as the domain research (section 3.3). [inference]
 
-### 3.12 Association under loi 1901 as successor custodian
+### Association under loi 1901 as successor custodian
 
 Procedure, from the text of article 5 of the loi du 1er juillet 1901. The declaration is made at the prefecture or sub-prefecture of the seat. It states the title, the object, the seats of establishments, and the names, professions, domiciles and nationalities of those who administer it. A copy of the statutes is attached. A receipt is issued within five days. The association is made public only by insertion in the Journal officiel on production of the receipt. [fetched] <https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006294257/2014-08-02> The page shows a consolidated version in force from 2006 to 2015, so the current text should be checked before the declaration is made. The declaration may be filed online. [search] <https://associations.gouv.fr/lassociation-declaree-regie-par-la-loi-du-1er-juillet-1901> Associations with their seat in Bas-Rhin, Haut-Rhin or Moselle fall under local law. [search] <https://associations.gouv.fr/lassociation-declaree-regie-par-la-loi-du-1er-juillet-1901>
 
@@ -210,7 +210,7 @@ Digital-rights and digital-preservation associations were not researched beyond 
 
 Fit. An association gives the project a legal person that can hold domain, hosting and data, as the continuity note requires. It becomes a controller under GDPR for what it holds, with the same duties the project has now. It would not by itself give a public-interest basis for the data. [inference]
 
-## 4. Recommended path
+## Recommended path
 
 Before the first edition (cutoff 2027-12-31, with a rehearsal edition first, as in the archival model):
 
@@ -232,7 +232,7 @@ After the first edition:
 4. Once a year, check that the institution's contacts and terms are still current, and update this note.
 5. Keep the withdrawal list in the same form for every institution, because the list is the only mechanism that reaches mirrors that have no agreement. [inference] from archival model, principle 6.
 
-## 5. Implications for consent text, licences and the archive format
+## Implications for consent text, licences and the archive format
 
 Consent text. The text must say that editions may be deposited with public or institutional archives, which will keep copies outside the project's control. It must also say what withdrawal reaches: the project's copies, and deposited copies as far as the agreement allows. Copies already downloaded and captures by the BnF or the Internet Archive cannot be recalled. [inference] from sections 3.1 and 3.10 and the deletion lifecycle, section 2. The reviewer's note on lesson 1 applies: consent remains the workable basis until an institution with a public-interest mandate takes custody, at which point the basis should be reviewed. [inference]
 
@@ -244,7 +244,7 @@ Superseded packages. The archive format (section 10) deletes superseded bags fro
 
 DOI. Archive format section 12 asks whether editions receive a DOI. DOIs survive withdrawal in the repositories reviewed (sections 3.6 and 3.11), so a DOI should only be assigned to a package without personal data, or after the legal review. [inference]
 
-## 6. Open questions
+## Open questions
 
 1. Will the Archives nationales accept a born-digital edition package with a privacy-revision clause? The answer decides whether the rest of the plan needs a fallback. [inference]
 2. Which departmental archive covers the owner's place of residence, and does it accept born-digital packages? The owner should ask. [inference]
@@ -257,7 +257,7 @@ DOI. Archive format section 12 asks whether editions receive a DOI. DOIs survive
 9. Which digital-rights or digital-preservation associations would accept the Guestbook, and on what terms? [inference]
 10. What is the cost of the Nakala and Software Heritage deposit routes? The Nakala cost was not found, and the Software Heritage FAQ does not state one. [fetched] for the Software Heritage FAQ silence.
 
-## 7. Sources
+## Sources
 
 Repository documents read: `AGENTS.md`, `docs/constitution/continuity.md`, `docs/constitution/archival-model.md`, `docs/specs/archive-format.md`, `docs/specs/deletion-lifecycle.md`, `docs/research/custodial-indie-projects.md` (lesson 5, reviewer's note, sections 3.2 and 3.16), `docs/research/domain-and-persistence.md` (section 3).
 

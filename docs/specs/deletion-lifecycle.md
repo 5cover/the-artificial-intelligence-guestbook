@@ -8,7 +8,7 @@ Basis: [deletion philosophy](../constitution/deletion-philosophy.md); [archival 
 
 The goal is that deletion is a procedure, not an investigation (deletion philosophy, principle 3). This document lists every place personal data can live, what removes it from each, and how long that takes.
 
-## 1. Requests
+## Requests
 
 | Request | Who | Scope |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ Deadline: without undue delay and within one month of receipt (GDPR art. 12(3), 
 2. A person who contributed as a minor can withdraw alone. Their withdrawal prevails over a parent's earlier consent, and no adult's approval is asked ([privacy research](../research/privacy-failures.md), R17.5).
 3. Identity documents are never requested by default. Any that arrive anyway, in the mailbox or elsewhere, are deleted under the same request record (R16.7).
 
-## 2. Inventory of places
+## Inventory of places
 
 | # | Place | What it may hold | Under project control | Removed by | Delay |
 | --- | --- | --- | --- | --- | --- |
@@ -59,7 +59,7 @@ Deadline: without undue delay and within one month of receipt (GDPR art. 12(3), 
 
 Places 13 to 15 are outside the project's control. Contributors are told so before they submit (deletion philosophy, principle 6), using the wording drafted in the legal research (section 10).
 
-## 3. Testimony withdrawal procedure
+## Testimony withdrawal procedure
 
 After persisting the replay instruction (section 6), the deletion job runs these steps in order, in one transaction where the steps touch the database, and records each step in the withdrawal request (data model, section 2.12).
 
@@ -80,7 +80,7 @@ Field-level withdrawal follows steps 4 to 8, 10 and 11, with a new public versio
 
 Account closure withdraws the testimony unless the contributor chooses to keep it detached ([retention schedule](retention.md), section 5). Preserve the legally required identification data in the restricted store before deleting the active account. The account email expires five years after closure; the other covered categories follow their own clocks ([ADR 0021](../decisions/0021-hosting-identification-data-retention.md)). The closure and erasure confirmations explain what was deleted, what was retained, and why. The restricted data must not be used for sign-in, moderation or withdrawal verification.
 
-## 4. Privacy revisions of editions
+## Privacy revisions of editions
 
 1. A privacy revision of edition `Y.n` is edition `Y.(n+1)`: the same content minus the withdrawn testimonies, with tombstones in their place and a changelog entry stating the number of withdrawals, not their identities ([archival model](../constitution/archival-model.md), principle 7).
    - For a [secret purge](../procedures/moderate-testimonies.md#a-testimony-contains-a-secret), disable affected downloads immediately. Use a safe, approved contributor revision in the replacement where available; otherwise omit the testimony from that edition until a safe replacement can be included. Do not publish a withdrawal tombstone or withdrawal-list entry unless the testimony was actually withdrawn.
@@ -88,14 +88,14 @@ Account closure withdraws the testimony unless the contributor chooses to keep i
 3. The superseded package is deleted from project hosting when the revision is published. Its checksums stay listed, so mirrors can recognize which version they hold.
 4. Packaging details (BagIt, OCFL purge procedure) belong to the archive format (#13).
 
-## 5. Withdrawal list and mirrors
+## Withdrawal list and mirrors
 
 1. The project publishes a machine-readable withdrawal list at a permanent URL, with one entry per withdrawn testimony: `public_id` and the edition IDs that contained it. It contains nothing else (data model, section 2.13).
 2. The format is defined in the archive format (#13). It is also included in every edition, so that a mirror can apply it offline.
 3. Mirror operators may register a contact address with the project to be notified. The registry of mirrors is private operational data.
 4. The archive documentation and each edition's README ask mirror operators to apply the withdrawal list. The project does not claim it can enforce this (archival model, principle 9).
 
-## 6. Backups
+## Backups
 
 1. Backups rotate (ADR 0015) so that no backup older than 30 days is kept. A withdrawn testimony disappears from all backups at most 30 days after withdrawal. The window equals the 30-day compliance-mode object lock proposed in the [infrastructure proposal](../proposals/infrastructure.md), section 4.4. Each daily backup is immutable for 30 days, even against a compromised server, and expires when its lock ends. The window is published in the privacy notice. The tradeoff is recovery depth (60 or 90 days would allow later detection of corruption) against how long withdrawn data persists.
 2. Erase-on-restore: keep the current encrypted journal with the backup provider, separate from snapshots ([ADR 0022](../decisions/0022-restore-journal-and-closed-case-deletion.md)). Store only stable target identifiers, operation, scope and replay metadata such as the effective time or revision boundary; never store erased values. Cover full testimony withdrawals, identity-field withdrawals, removal of superseded text from hosted editions, account closure (including closure that leaves a testimony published), deletion of closed illegal-content files, and purges of secret-bearing revisions.
@@ -105,7 +105,7 @@ Account closure withdraws the testimony unless the contributor chooses to keep i
 3. Backups are encrypted client-side (threat model, section 3.7). Their keys are part of the succession arrangements (#33).
 4. Before reopening after a restore, verify that closed accounts are not reactivated and that required identification records remain available in the restricted store until their original deadlines. Delete expired records recovered from backup without resetting their clocks.
 
-## 7. Testing and drills
+## Testing and drills
 
 1. Automated tests withdraw a fixture testimony and assert, for each place under project control (places 1 to 9):
    - every row is gone;

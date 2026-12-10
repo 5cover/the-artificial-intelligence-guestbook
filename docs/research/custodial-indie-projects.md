@@ -1,6 +1,6 @@
 # Custodial independent projects: research notes for The Artificial Intelligence Guestbook
 
-## 1. Title, date, scope and method
+## Title, date, scope and method
 
 Date of research: 2026-11-15.
 
@@ -8,7 +8,7 @@ Scope: independent projects run by one private person or a tiny volunteer team t
 
 Method: WebSearch and WebFetch, run on 2026-11-15. Each factual claim is tagged. [fetched] means the page was opened and the cited statement was read there. [search] means the claim appears only in a search-result snippet or summary, which was not opened; treat it as lower confidence. [inference] means my reasoning from the sources. Where sources conflict, the conflict is stated. Legal points come from primary texts only where marked [fetched]; the French lawyer article and the CNIL guidance PDF are flagged because they could not be verified against primary texts. Nothing here is legal advice; the plan's own requirement for legal validation still applies.
 
-## 2. Summary of transferable lessons
+## Summary of transferable lessons
 
 Ranked by importance to this project. Case numbers refer to section 3.
 
@@ -28,9 +28,9 @@ Reviewer's note on lesson 1 (2026-11-15): read it together with [the legal resea
 
 The lead on "sebsauvage.net services closed because of abuse or legal burden" is only partly substantiated (case 3.1). The lead on "Pinboard essay: we're not going anywhere" was not found and should not be quoted.
 
-## 3. Case studies
+## Case studies
 
-### 3.1 sebsauvage.net and ZeroBin
+### sebsauvage.net and ZeroBin
 
 What it is. sebsauvage.net is the personal site of the French developer Sébastien Sauvage. ZeroBin is a client-side-encrypted pastebin he wrote, which was offered as a test service on his site [fetched].
 
@@ -46,7 +46,7 @@ Lesson for the Guestbook. Documenting how legal removals work, and how copies ar
 
 Sources: sebsauvage wiki (<https://sebsauvage.net/wiki/doku.php?id=php%3Azerobin>), GitHub README (<https://github.com/sebsauvage/ZeroBin>), PrivateBin project (<https://github.com/PrivateBin/PrivateBin>).
 
-### 3.2 Framasoft (Déframasoftisons Internet)
+### Framasoft (Déframasoftisons Internet)
 
 What it is. Framasoft is a French non-profit association that offers free-software online services. In 2019 it announced a plan to close most of its services because maintenance load had outgrown the team [fetched via Next.ink].
 
@@ -62,7 +62,7 @@ Lesson for the Guestbook. Give a published capacity argument early. Keep a list 
 
 Sources: Next.ink article (<https://next.ink/6608/108225-deframatisons-internet-framasoft-fermera-progressivement-30-services/>), Framablog 2019 post (<https://framablog.org/2019/09/24/deframasoftisons-internet/>, not opened because fetches timed out), Framablog 2025 numbers (<https://framablog.org/2025/12/23/framasoft-in-numbers-2025-edition/>, search only).
 
-### 3.3 Mastodon and fediverse closures
+### Mastodon and fediverse closures
 
 What it is. Mastodon is a free software social network; anyone can run a server ("instance"). Many instances are run by volunteers.
 
@@ -78,7 +78,7 @@ Lesson for the Guestbook. Adopt a written closure rule with a minimum notice per
 
 Sources: Mastodon Covenant (<https://joinmastodon.org/covenant>), Mozilla notice (<https://wedistribute.org/2024/09/mozilla-social-shutting-down/> and <https://techcrunch.com/2024/09/17/mozilla-exits-the-fediverse-and-will-shutter-its-mastodon-server-in-december>, search only), mastodon.au (<https://news.ycombinator.com/item?id=34817612>, search only), French lawyer article (<https://kohenavocats.com/mastodon-france-instance-moderation-compte-suspendu-serveur-ferme-donnees-obligations-administrateurs-2026/>, fetched via www).
 
-### 3.4 Pinboard
+### Pinboard
 
 What it is. Pinboard is a paid social bookmarking service created by Maciej Cegłowski, with a paid full-text archive option [search].
 
@@ -94,7 +94,7 @@ Lesson for the Guestbook. A joke about the bus is not a succession plan. The pla
 
 Sources: Hacker News thread quoting the post (<https://news.ycombinator.com/item?id=20397745>, search only), Michael Tsai on Pinboard (<https://mjtsai.com/blog/2024/09/20/the-end-of-pinboard/>, search only), Pinboard blog (<https://blog.pinboard.in/>, not opened).
 
-### 3.5 Mataroa
+### Mataroa
 
 What it is. Mataroa is a minimalist blogging platform, open-source, with a small paid operation.
 
@@ -110,7 +110,7 @@ Lesson for the Guestbook. Export tooling is a precondition for opening or reopen
 
 Sources: <https://mataroa.blog/> (fetched), <https://hey.mataroa.blog/p/closing-registrations/> (fetched).
 
-### 3.6 Bear Blog
+### Bear Blog
 
 What it is. Bear is a minimal blogging service by Herman Martinus.
 
@@ -126,7 +126,7 @@ Lesson for the Guestbook. The default-hidden model of Bear is the same principle
 
 Sources: <https://herman.bearblog.dev/the-frustration-loop/> (search), <https://docs.bearblog.dev/code-of-conduct/> (search).
 
-### 3.7 Neocities
+### Neocities
 
 What it is. Neocities is a free static-website host.
 
@@ -142,7 +142,7 @@ Lesson for the Guestbook. Publish the removal standard in plain terms. The plan'
 
 Sources: <https://neocities.org/legal> (search), <https://neocities.org/terms> (search).
 
-### 3.8 Refern and the IndieWeb site-deaths list
+### Refern and the IndieWeb site-deaths list
 
 What it is. Refern was a small community site. The IndieWeb wiki maintains a "site deaths" list of closed independent sites with dates, stated reasons and export status [fetched].
 
@@ -158,7 +158,7 @@ Lesson for the Guestbook. Illegal-content reporting is a real operating cost for
 
 Sources: <https://indieweb.org/site_deaths> (fetched).
 
-### 3.9 Cohost
+### Cohost
 
 What it is. Cohost was a small social network.
 
@@ -174,7 +174,7 @@ Lesson for the Guestbook. Plan the closure for funding and burnout, not only for
 
 Sources: <https://mjtsai.com/blog/2024/09/23/cohost-to-shut-down> (fetched), <https://indieweb.org/site_deaths> (fetched), Yahoo Finance report (<https://finance.yahoo.com/news/cohost-x-rival-founded-anti-200951160.html>, search only).
 
-### 3.10 Mozilla.social and Mozilla Solo
+### Mozilla.social and Mozilla Solo
 
 What it is. Mozilla.social was a Mastodon instance run by Mozilla. Mozilla Solo was a site builder run by Mozilla. Both are corporate, not indie. They are included as export examples.
 
@@ -188,7 +188,7 @@ Lesson for the Guestbook. An export of "HTML plus separate media" is not a compl
 
 Sources: <https://www.theregister.com/software/2026/11/13/mozilla-leaves-solo-website-owners-to-go-it-alone-as-hosting-shuts-down/5309632> (fetched), <https://wedistribute.org/2024/09/mozilla-social-shutting-down/> (search).
 
-### 3.11 GeoCities and Archive Team
+### GeoCities and Archive Team
 
 What it is. GeoCities was Yahoo's free web-hosting service for personal pages, closed in 2009. Archive Team is a volunteer group that rescues web content.
 
@@ -204,7 +204,7 @@ Lesson for the Guestbook. A closure rescue is possible but depends on volunteers
 
 Sources: <https://wiki.archiveteam.org/index.php/GeoCities> (fetched), <https://www.computerworld.com/article/1333713/yahoo-geocities-closes-on-oct-26.html> (search).
 
-### 3.12 Internet Archive: Hachette litigation, 2024 breach, removal requests
+### Internet Archive: Hachette litigation, 2024 breach, removal requests
 
 What it is. The Internet Archive is a US non-profit digital library and the operator of the Wayback Machine.
 
@@ -220,7 +220,7 @@ Lesson for the Guestbook. A breach of account data is the most likely high-impac
 
 Sources: Infodocket on the Second Circuit ruling (<https://www.infodocket.com/2024/09/04/appellate-court-affirms-district-court-ruling-in-hachette-v-internet-archive/>, search), BleepingComputer on the breach (<https://www.bleepingcomputer.com/news/security/internet-archive-hacked-data-breach-impacts-31-million-users/>, search), Internet Archive blog (<https://blog.archive.org/2026/04/23/gone-but-not-forgotten-recovering-the-dead-web/>, fetched).
 
-### 3.13 Link rot evidence
+### Link rot evidence
 
 What it is. Empirical studies of how fast web references disappear. This is evidence about the environment, not a project.
 
@@ -236,7 +236,7 @@ Lesson for the Guestbook. For the reference shelf and contextual material (plan 
 
 Sources: <https://www.pewresearch.org/data-labs/2024/05/17/when-online-content-disappears/> (fetched), <https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0115253> (search), <https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0167475> (search), <https://blog.archive.org/2026/04/23/gone-but-not-forgotten-recovering-the-dead-web/> (fetched).
 
-### 3.14 UK Oral History Society guidance on GDPR
+### UK Oral History Society guidance on GDPR
 
 What it is. Guidance for oral-history projects, the closest published body of practice for testimony archives.
 
@@ -252,7 +252,7 @@ Lesson for the Guestbook. Choose the legal basis per data category, and write th
 
 Sources: <https://ohs.org.uk/gdpr-2/> (fetched), <https://gdpr-info.eu/art-9-gdpr/> (fetched), <https://gdpr-info.eu/art-89-gdpr/> (fetched), <https://gdpr-info.eu/art-17-gdpr/> (fetched).
 
-### 3.15 Archivio Diaristico Nazionale (Pieve Santo Stefano, Italy)
+### Archivio Diaristico Nazionale (Pieve Santo Stefano, Italy)
 
 What it is. A national archive of autobiographical writing (diaries, letters, memoirs), founded in 1984 by the journalist Saverio Tutino at the wish of the local council, and run as a foundation since 1991 [search, Atlas Obscura and other summaries].
 
@@ -268,7 +268,7 @@ Lesson for the Guestbook. A long-lived testimony archive needs a place and a cus
 
 Sources: <https://www.ilpost.it/2023/12/27/archivio-diari-pieve-santo-stefano/> (fetched), <https://www.atlasobscura.com/articles/italy-tuscany-city-diaries-memories-history> (search).
 
-### 3.16 French COVID-19 testimony collection and the BnF web deposit
+### French COVID-19 testimony collection and the BnF web deposit
 
 What it is. In 2020 French archives and the national library collected pandemic testimony and web content.
 
@@ -284,7 +284,7 @@ Lesson for the Guestbook. In France, a public archive is a realistic custodian f
 
 Sources: <https://labo.societenumerique.gouv.fr/fr/articles/comment-les-mus%C3%A9es-services-des-archives-et-la-bnf-archivent-et-documentent-la-crise-sanitaire/> (fetched), <https://www.bnf.fr/en/help-center/web-legal-deposit-instructions> (search), <https://www.archimag.com/archives-patrimoine/2020/03/23/memoires-confinement-projets-archivent-quotidien-coronavirus-covid-19> (search).
 
-### 3.17 Mass Observation Archive (COVID-19 collection)
+### Mass Observation Archive (COVID-19 collection)
 
 What it is. The Mass Observation Archive, a long-running UK panel and archive of everyday life, now at the University of Sussex [search].
 
@@ -300,7 +300,7 @@ Lesson for the Guestbook. A standing annual call (the plan's annual editions) ca
 
 Sources: <https://massobs.org.uk/research/covid19/> (search), <https://journals.sagepub.com/doi/10.1177/09526951231152139> (search).
 
-### 3.18 A Journal of the Plague Year (Arizona State University)
+### A Journal of the Plague Year (Arizona State University)
 
 What it is. An archive of Covid-19 testimony and material, hosted at covid-19archive.org, named after Defoe's novel [fetched].
 
@@ -316,7 +316,7 @@ Lesson for the Guestbook. A closely comparable project, and a useful comparison 
 
 Sources: <https://covid-19archive.org/> (fetched).
 
-### 3.19 Zenodo takedown procedure
+### Zenodo takedown procedure
 
 What it is. Zenodo is a CERN-operated open repository for research outputs with DOIs. It is not indie, but its procedure is a clear public model.
 
@@ -330,7 +330,7 @@ Lesson for the Guestbook. Copy this order for withdrawal and removal requests (p
 
 Sources: <https://support.zenodo.org/help/en-gb/13-policies/140-what-is-your-take-down-procedure> (fetched), <https://about.zenodo.org/privacy-policy/> (search).
 
-### 3.20 Right to Be (formerly Hollaback!)
+### Right to Be (formerly Hollaback!)
 
 What it is. Right To Be is a non-profit that began as Hollaback!, a crowdsourced map and storytelling project about street harassment.
 
@@ -346,7 +346,7 @@ Lesson for the Guestbook. A rename or rebrand can break the stable URLs that the
 
 Sources: <https://righttobe.org/> (fetched), <https://en.wikipedia.org/wiki/Right_to_Be> (search).
 
-### 3.21 Everyday Sexism Project (unresolved lead)
+### Everyday Sexism Project (unresolved lead)
 
 What it is. A crowdsourced collection of reports of everyday sexism, started by Laura Bates in the UK in 2012 [search].
 
@@ -358,7 +358,7 @@ Lesson for the Guestbook. This is a close analogue for a testimony collection, b
 
 Sources: <https://www.theglobeandmail.com/life/the-hot-button/20000-submissions-have-you-heard-of-the-everyday-sexism-project/article8483409/> (search), <https://time.com/2882850/everyday-sexism/> (search).
 
-### 3.22 September 11 Digital Archive
+### September 11 Digital Archive
 
 What it is. A digital collection of personal September 11 materials, begun in 2002 at George Mason University's Center for History and New Media with the American Social History Project, funded by the Alfred P. Sloan Foundation [search].
 
@@ -372,7 +372,7 @@ Lesson for the Guestbook. Representation is a custodial concern as well as an ed
 
 Sources: <https://www.historians.org/perspectives-article/digital-archive-collects-and-preserves-memories-of-9-11-april-2002/> (search), <https://en.wikipedia.org/wiki/September_11_Digital_Archive> (search).
 
-### 3.23 French regulatory references used in this report
+### French regulatory references used in this report
 
 What it is. Not a project case, but two regulatory facts that bear on the plan.
 
@@ -384,7 +384,7 @@ Lesson for the Guestbook. Age handling (plan section 11) can be specified at 15 
 
 Sources: <https://www.cnil.fr/fr/recommandation-4-rechercher-le-consentement-dun-parent-pour-les-mineurs-de-moins-de-15-ans> (fetched), <https://www.weka.fr/actualite/administration/article/face-a-un-nombre-record-de-violations-de-donnees-en-2025-la-cnil-va-renforcer-ses-controles-214486/> (search), <https://own2pwn.fr/articles/appsec/fuite-de-donnees> (search).
 
-## 4. Open questions and leads not pursued
+## Open questions and leads not pursued
 
 1. CNIL guidance on definitive archiving (guide_durees_de_conservation.pdf) could not be read; the tool returned a binary PDF. A search summary says private organisations should agree arrangements for definitive archiving with the competent departmental archives service [search]. If true, this is a plan-changing point for sections 20 and 21, because it could give the archive a legal anchor. Priority: read the CNIL PDF or its HTML equivalent.
 2. Which French legal basis applies to a private operator archiving testimony in the public interest under Art. 9(2)(j) and Art. 89, and whether a deposit agreement with a public archive would qualify. Not verified.
@@ -404,7 +404,7 @@ Sources: <https://www.cnil.fr/fr/recommandation-4-rechercher-le-consentement-dun
 16. The Framasoft 2021 and 2022 closure dates (Framasite, Framaslides) and the 2025 state of its services are reported inconsistently [search]; not verified.
 17. The September 11 Digital Archive and Mass Observation figures come from search summaries; primary pages were not opened.
 
-## 5. Sources
+## Sources
 
 Primary or fetched sources (opened and read):
 

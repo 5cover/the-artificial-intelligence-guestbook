@@ -6,7 +6,7 @@ Issues: #9, #10, #31
 
 Research date: 2026-11-15. Source tags: [fetched] means the page was read in this pass through a summarising fetch tool, with figures cross-checked where two sources agreed; [search] means only a search-result summary or snippet was available; [inference] means reasoning from the cited sources. Each claim names its source as [S#], listed in section 9. Most price pages show no price date, so prices are "as read on 2026-11-15". Every figure must be re-read on the provider's console before any purchase. Nothing was signed up for or bought.
 
-## 1. Summary of recommendations
+## Summary of recommendations
 
 1. VPS: a Scaleway Instance in Paris, DEV1-M class (3 vCPU, 4 GB), at EUR 14.74 per month excluding VAT [search] [S13]. Hetzner Cloud CPX22 in Helsinki (2 vCPU, 4 GB, 80 GB NVMe, IPv4 included) at EUR 16.99 excluding VAT [fetched] [S2] is the close runner-up, and the better choice if 8 GB of RAM is needed from the start (CPX32, EUR 30.49 in Helsinki) [fetched] [S2]. Both providers have documented account-suspension episodes, so the choice rests on jurisdiction and the DPA, not on a clean record (section 3).
 
@@ -24,7 +24,7 @@ Research date: 2026-11-15. Source tags: [fetched] means the page was read in thi
    - an account can be locked, and the warning may never arrive: Hetzner terminated Kiwix's account in late 2024, which Kiwix says came without notice, and Scaleway locked about 50 build servers in 2017 after an abuse report whose notice ticket apparently never opened [fetched] [S9] [S21];
    - a mail provider that rewrites links breaks login links [fetched] [S33] [S34].
 
-## 2. Requirements derived from the ADRs and the threat model
+## Requirements derived from the ADRs and the threat model
 
 - The VPS is a single, self-managed EU machine. This proposal also asked that its provider differ from OVHcloud, which holds the domain, DNS and the project mailbox; the owner accepted that concentration provisionally in ADR 0014 ([ADR 0002](../decisions/0002-single-eu-vps.md), [ADR 0008](../decisions/0008-canonical-domain.md)).
 - The stack is Django 5.2 LTS on PostgreSQL 18, behind a reverse proxy, with systemd timers and encrypted off-site backups ([ADR 0010](../decisions/0010-stack-django-postgresql.md), section 8 of the [stack RFP](stack-rfp.md)). The sizing brief for this proposal is 2 to 4 vCPU and 4 to 8 GB of RAM, and traffic is modest and text-only.
@@ -35,7 +35,7 @@ Research date: 2026-11-15. Source tags: [fetched] means the page was read in thi
 - Deletion propagates to backups within a defined and published expiry window, and the deletion procedure is tested before launch and periodically ([deletion philosophy](../constitution/deletion-philosophy.md), principles 2 and 9).
 - Magic links must reach the contributor unmodified. The threat model already expects mail scanners to prefetch links (threat model section 3.1), so the mail path must add no tracking pixels and no link rewriting (task brief; [ADR 0003](../decisions/0003-email-magic-link-auth.md)).
 
-## 3. VPS comparison and recommendation
+## VPS comparison and recommendation
 
 | Option | Plan for sizing | Price excl. VAT | EU locations seen | Snapshots and backups | IPv6 | DPA | Ownership and jurisdiction |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -56,21 +56,21 @@ Abuse handling and suspension record:
 
 Recommendation: Scaleway in Paris. The reasons are the French operator and Paris location, a DPA on file, and a price close to Hetzner's [search] [S13] [S22]. Its abuse-related lock is documented, and so is Hetzner's, so the record does not separate them. Hetzner is the better choice for RAM per euro and for documented snapshot pricing [fetched] [S2], and it is an acceptable choice if the owner prefers Germany or Finland. Either way, the mitigation is the same: backups at a different provider (section 4), a second contact address on the account, hardware-key two-factor authentication on the provider login (threat model section 3.8), and a rebuild runbook for a new provider. netcup has the lowest price but the weakest abuse record and was not recommended. The Scaleway price is from a search summary that quotes the official page, because the official pricing page returned HTTP 403 [search] [S13] [S14].
 
-## 4. Backup design
+## Backup design
 
-### 4.1 What is backed up
+### What is backed up
 
 - A daily PostgreSQL logical dump in custom format, with `pg_dump -Fc`, which is compressed by default and allows selective restore. It makes consistent exports while the database is in use [fetched] [S49].
 - The archive edition export defined by the archive specification, which is independent of the application ([ADR 0006](../decisions/0006-archive-first-replaceable-application.md)) [inference from ADR 0006].
 - Configuration and secrets needed to rebuild the VPS. These are encrypted with the rest of the backup, so they can be stored without exposing them [inference].
 - Not backed up: application logs and caches, which have short retention by design (threat model section 3.6) [S71].
 
-### 4.2 How often
+### How often
 
 - Daily, at a fixed hour. The recovery point objective is then up to 24 hours [inference].
 - Optional, for an owner who wants a shorter recovery point: WAL archiving to the same object store, so that point-in-time recovery is possible. PostgreSQL supports this with a base backup and a continuous WAL sequence [fetched] [S48]. Archive lag increases the data that would be lost in a disaster, and a failing archive command is retried until it succeeds [fetched] [S48]. WAL retention is a second copy of deleted content, because the WAL "contains effectively everything in your database" [fetched] [S48], so its expiry must follow the same deletion window as the dumps.
 
-### 4.3 Where
+### Where
 
 - Recommended: Hetzner Object Storage in Helsinki or Nuremberg. Its page describes object lock as available and prices the service from EUR 6.49 per month including 1 TB of storage [fetched] [S11]. Object lock is set at bucket creation and cannot be added later [search] [S67].
 - Caveat: Hetzner's status page records that object lock retention and legal hold were unavailable in Falkenstein from 2025-11-10 to 2026-01-17, and recommends Nuremberg or Helsinki for object lock [fetched] [S66]. The bucket must therefore not be created in Falkenstein.
@@ -81,7 +81,7 @@ Recommendation: Scaleway in Paris. The reasons are the French operator and Paris
 - Rejected for now: Backblaze B2 in its EU region. It has governance and compliance lock modes [search] [S59] and egress free up to three times stored data [search] [S60], and it reportedly keeps EU capacity in Amsterdam [search] [S61]. Its headquarters and incorporation are in the United States [search] [S61], so US-law reach is a concern for an archive that must stay under EU jurisdiction. Its price is about USD 6.95 per TB-month according to third-party sites [search] [S60] and was not read from Backblaze's own page.
 - Credentials: the VPS holds a key that can write objects but not change or delete locked ones. The restore key is held offline and is not on the VPS [inference from the lock semantics].
 
-### 4.4 Retention and deletion window
+### Retention and deletion window
 
 Proposal: 30 days. Each daily encrypted dump is locked for 30 days in compliance mode, and expires when its lock ends. The window, and the fact that backups hold withdrawn testimonies until then, must be published in the privacy notice, as the deletion philosophy requires (principle 2).
 
@@ -95,7 +95,7 @@ Compliance mode is preferred to governance mode. Compliance mode cannot be ended
 
 After a restore to an older point, the withdrawal list must be re-applied before the site is reopened, or withdrawn testimonies return [inference from the deletion philosophy, principle 9].
 
-### 4.5 Tooling
+### Tooling
 
 | Tool | Encryption | Immutability or append-only | Status | Protects against | Does not protect against |
 | --- | --- | --- | --- | --- | --- |
@@ -108,7 +108,7 @@ After a restore to an older point, the withdrawal list must be re-applied before
 
 Decision: daily pg_dump, encrypted with age, uploaded with an S3 client (the client to be chosen and tested; not verified in this pass), into a locked bucket. pgBackRest is the optional upgrade for WAL archiving (section 4.2). restic is the alternative if the owner accepts that the VPS can read backups.
 
-### 4.6 Encryption keys and escrow
+### Encryption keys and escrow
 
 - The age identity (private key) is generated offline. Only its public recipient is installed on the VPS [fetched] [S68]. Losing the identity makes every backup unreadable [inference].
 - Two offline copies: one in the succession envelope and one in a second secure place, for example a password manager with emergency access, held separately from the backup provider account. Threat model section 3.7 requires keys offline and in escrow [S71].
@@ -116,7 +116,7 @@ Decision: daily pg_dump, encrypted with age, uploaded with an S3 client (the cli
 - Rotation: add a new recipient on the VPS and keep the old identity in escrow until the backups it encrypted have expired.
 - The restic password cannot be recovered if lost [fetched] [S55]; the same escrow rule applies if restic is chosen instead.
 
-### 4.7 Restore drills
+### Restore drills
 
 - Quarterly: restore the latest backup into a scratch PostgreSQL 18 server on a different machine, using only the escrowed identity and the restore key. Run the application tests, compare row counts, round-trip the archive export ([ADR 0006](../decisions/0006-archive-first-replaceable-application.md)), and record the elapsed time in `docs/operations/`.
 - Annually: rebuild the whole service at a new provider from escrow alone. This simulates the loss of the VPS provider or its building.
@@ -124,7 +124,7 @@ Decision: daily pg_dump, encrypted with age, uploaded with an S3 client (the cli
 - Monitoring: a daily check of the age of the last successful upload and of the object count, with alerts sent to a channel that does not depend on the same account or mail path. GitLab's failure emails were rejected by the receiving side and no one noticed [fetched] [S47].
 - The restore time must be measured. GitLab's restore took about 18 hours because the staging disks were slow [fetched] [S47].
 
-## 5. Email comparison and recommendation
+## Email comparison and recommendation
 
 | Provider | Jurisdiction and ownership | DPA | Free or low tier | Open and click tracking | DKIM on our domain | API or SMTP | Suspension record |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -138,7 +138,7 @@ Recommendation: Scaleway TEM as the primary provider, for its documented absence
 
 Design requirements that apply to any provider: tracking off, verified by sending a magic link to test mailboxes and checking that the link in the message is the canonical URL on theaiguestbook.org; SPF, DKIM and DMARC on the canonical domain as the research document sets out [S71]; and a send-failure alert that does not depend on the mail path it reports on.
 
-## 6. Failure cases and their lessons
+## Failure cases and their lessons
 
 1. OVHcloud SBG2, Strasbourg, March 2021. Both the SBG1 and SBG2 buildings were affected by the fire [fetched] [S44]. A French court awarded Bluepad EUR 153,837 and Bati Courtage EUR 101,102 [fetched] [S44]. Bati Courtage's backup was in the same building as its production server; Bluepad's production server was in SBG1 and its backup was in SBG2 [fetched] [S44]. Two other claims were dismissed because those customers had not set up or bought backups [search] [S46]. OVHcloud's founder then promised free backups as a default [fetched] [S45]. Lesson: a backup at the same provider and site is not an independent copy. Design: different provider and different country (section 4.3).
 
@@ -154,7 +154,7 @@ Design requirements that apply to any provider: tracking off, verified by sendin
 
 7. Untested restores. Covered by GitLab (case 2). The PostgreSQL manual adds that a failing archive command is retried, and a lagging archive increases loss [fetched] [S48]. Design: section 4.7.
 
-## 7. Estimated monthly cost
+## Estimated monthly cost
 
 | Item | Basis | EUR per month, excluding VAT |
 | --- | --- | --- |
@@ -175,7 +175,7 @@ Alternatives for comparison:
 
 The backup figure is a floor. The base price includes 1 TB, and the database is expected to be a few gigabytes at most [inference], so the base price is the expected cost. VAT is not included. The public price pages were not dated, so each figure must be confirmed on the console before purchase.
 
-## 8. Open questions for the owner
+## Open questions for the owner
 
 1. VPS: Scaleway in Paris (recommended), or Hetzner in Helsinki for more RAM per euro? Both have documented no-notice suspension episodes.
 2. Backup target: Hetzner Object Storage in Helsinki or Nuremberg (recommended), or OVHcloud Object Storage, whose price must be read first?
@@ -188,7 +188,7 @@ The backup figure is a floor. The base price includes 1 TB, and the database is 
 9. Verification: may test buckets and test mail accounts be created at the providers, so that object lock and tracking behaviour are proven before a commitment? This proposal does not sign up for anything.
 10. Wording: the chosen window must be published in the privacy notice; who drafts it, under the legal review in [ADR 0007](../decisions/0007-privacy-review-path.md)?
 
-## 9. Sources
+## Sources
 
 Limits of this research: several official pages could not be read (Scaleway pricing and tutorial pages returned HTTP 403; the Backblaze pricing page redirected to a gateway that could not be followed; Brevo's pricing page returned only its title; OVHcloud's and Infomaniak's pricing content was missing or truncated). Where that happened, the figure comes from a search summary and is tagged [search], or it is marked as not verified.
 

@@ -41,7 +41,7 @@ Each source is tagged with one of these markers:
 
 12. Whether the project is an "information society service" at all depends on whether it is provided for remuneration or as an economic activity (directive 2015/1535 art. 1(1)(b) [F]; directive 2000/31 recital 18 [F]). A free, non-commercial archive is arguably outside the definition. This is uncertain; the conservative assumption is that the DSA and LCEN hosting rules apply.
 
-## 1. Roles: controller, publisher, host
+## Roles: controller, publisher, host
 
 ### What the law says
 
@@ -91,7 +91,7 @@ Conclusion: the owner's recollection is correct for a non-professional publisher
 
 Remaining uncertainty [inference]: no source discusses a non-professional publisher who uses the art. 1-1 II route for the mentions légales and also names themselves voluntarily elsewhere on the site, for example on the About page. The text grants a permission ("peuvent ne tenir à la disposition du public ... que"), not a prohibition on saying more. "Pour préserver leur anonymat" states a purpose, not a condition. Naming oneself voluntarily therefore looks compatible, but no authority confirming this was found.
 
-## 2. GDPR legal bases
+## GDPR legal bases
 
 ### What the law says
 
@@ -131,7 +131,7 @@ Consent must satisfy art. 7 and be freely given, specific, informed and unambigu
 - How should the archival editions be justified after withdrawal (consent, legitimate interest, or art. 17(3)(d) for archiving with art. 89 safeguards)? [uncertain; see section 10]
 - Does art. 80 1 Loi I&L cover a testimony platform? [uncertain, untested]
 
-## 3. Special-category data (art. 9)
+## Special-category data (art. 9)
 
 ### What the law says
 
@@ -154,7 +154,7 @@ Consent must satisfy art. 7 and be freely given, specific, informed and unambigu
 - Does 9(2)(e) apply if the contributor submitted the text through a public form that states it will be published? [uncertain; judgment text not read in full]
 - If explicit consent is withdrawn for one entry, can the operator keep the entry on the basis of 9(2)(e)? Our reading: no, and the consent flow should not rely on 9(2)(e) to avoid this issue. [uncertain]
 
-## 4. Minors (GDPR art. 8; Loi I&L arts. 45 and 51)
+## Minors (GDPR art. 8; Loi I&L arts. 45 and 51)
 
 ### What the law says
 
@@ -192,7 +192,7 @@ Member state thresholds (secondary; verify each against national law before use)
 - Does the French 2023 "majorite numerique" law (mentioned by one commentator as requiring under-15s to obtain parental authorisation to register on social networks) apply to the Guestbook, and is its article number verified? [S only; not verified, may not apply]
 - Denmark's threshold (13 or 15) and other rows of the member-state table need verification against the national statutes.
 
-## 5. DSA, information society services, and LCEN hosting duties
+## DSA, information society services, and LCEN hosting duties
 
 ### What the law says
 
@@ -224,7 +224,7 @@ Member state thresholds (secondary; verify each against national law before use)
 - Does an online archive with pre-publication review qualify as a "platform" (disseminating to the public at the request of the recipient) under art. 3(i)? Our reading: probably yes, which is why art. 19 matters. [uncertain]
 - Exact contents required by art. 16(2) (the form of a notice) and art. 17 (statement of reasons) must be read in full before drafting the notice form. [N for full text]
 
-## 6. French identification-data retention (decree 2021-1362 and LCEN art. 6 V A)
+## French identification-data retention (decree 2021-1362 and LCEN art. 6 V A)
 
 Update (2026-11-29): [ADR 0021](../decisions/0021-hosting-identification-data-retention.md) records the current position and corrects the original research below: email is covered by Article 2, not Article 3, and the hosting connection-data list is distinct from the access-provider list.
 
@@ -278,7 +278,7 @@ Analysis [inference, no source discusses this case]:
 4. A second argument: art. 6 V A targets persons "dont l'activité consiste à fournir" hosting services. The Guestbook's activity is publishing an edited archive, with pre-publication moderation that makes the operator the publisher of the published text (section 1). But drafts and submissions under review are stored at the contributor's request, which is hosting in the plain words of the definition. This argument is weaker than the third.
 5. Consistency with D3 of the legal bases proposal: D3 assumes that the DSA applies, which means the Guestbook is an information society service providing a hosting service. That assumption also makes it a host under LCEN art. 6 I 2, and so within the decree. The coherent positions are either "an information society service: DSA arts. 14, 16 and 17 and the decree apply" or "not one: neither applies, and only the publisher duties of LCEN art. 1-1 remain". Taking the first for the DSA and the second for the decree is not coherent.
 
-## 7. DPIA, records (Art. 30), DPO, breach notification
+## DPIA, records (Art. 30), DPO, breach notification
 
 ### What the law says
 
@@ -305,7 +305,7 @@ Analysis [inference, no source discusses this case]:
 - Does the WP248 rule ("two criteria usually require a DPIA") apply? Taken from memory, not verified in this session. [N]
 - Does a voluntary publication of sensitive information by a contributor create a "high risk" for the archive as a whole, or only for each entry? [uncertain]
 
-## 8. Cookies and trackers
+## Cookies and trackers
 
 ### What the law says
 
@@ -329,7 +329,7 @@ Analysis [inference, no source discusses this case]:
 - Whether the operator needs a cookie banner at all (answer: no, if only exempt cookies are used; confirm after the final design). [uncertain until built]
 - Whether a privacy-preserving audience measurement (for example server-side counts) is exempt. The CNIL page says some are, under conditions not read here. [uncertain]
 
-## 9. Processors, subprocessors, EU transfers and US exposure
+## Processors, subprocessors, EU transfers and US exposure
 
 ### What the law says
 
@@ -351,7 +351,7 @@ Analysis [inference, no source discusses this case]:
 - Which processors have US parents or US sub-processors? [to do]
 - Does a DPF listing remain valid if the adequacy decision is challenged? [uncertain; outside this session]
 
-## 10. Right to erasure, withdrawal and archival editions
+## Right to erasure, withdrawal and archival editions
 
 ### What the law says
 
@@ -376,7 +376,7 @@ Analysis [inference, no source discusses this case]:
 - Is an un-revised edition that remains in a public repository lawful after a withdrawal? [uncertain; depends on the art. 17(3)(d) analysis]
 - How long can backups hold a withdrawn entry? [uncertain, no CNIL rule read]
 
-## 11. Copyright, moral rights and licences
+## Copyright, moral rights and licences
 
 ### What the law says
 
@@ -423,7 +423,7 @@ Analysis [inference, no source discusses this case]:
 - Does the French formalism of art. L131-3 apply to a non-exclusive licence granted to the public under a standard licence? [uncertain; the usual view is that it applies to transfers, not to a non-exclusive licence, but not verified]
 - Is CC BY 4.0 or CC BY-NC 4.0 the right public licence? Decision for the maintainer.
 
-## 12. Retention periods (recommended, to be confirmed in the DPIA)
+## Retention periods (recommended, to be confirmed in the DPIA)
 
 These are recommendations, not legal minima, unless marked. Where a legal minimum exists it is quoted from section 6.
 
@@ -443,7 +443,7 @@ These are recommendations, not legal minima, unless marked. Where a legal minimu
 | Backups | Rotation period documented (for example 30 to 90 days) with erase-on-restore | No CNIL rule read [S]; recommendation |
 | Archival editions | Retained as published; revised editions reflect withdrawals | Plan section 20 [F for plan]; art. 17(3)(d) uncertain |
 
-## 13. Self-review checklist and documents to produce before launch
+## Self-review checklist and documents to produce before launch
 
 Documents:
 
@@ -474,7 +474,7 @@ Self-review checks:
 - [ ] Confirm that the DPIA's residual risk for minors and sensitive content is accepted by the operator.
 - [ ] Read the full texts of the instruments marked [S] or [N] and update this document.
 
-## 14. Open questions for a lawyer (short list)
+## Open questions for a lawyer (short list)
 
 - LCEN art. 1-1 I 1 and II: domicile, and whether a publicly named natural person can use a domiciliation address.
 - Decree 2021-1362: whether the operator is a covered "fournisseur d'hebergement".

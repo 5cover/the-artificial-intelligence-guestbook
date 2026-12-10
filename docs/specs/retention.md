@@ -8,7 +8,7 @@ Basis: [data model](data-model.md) (objects and the moment each clock starts, se
 
 Rule: every category of personal data has a period and a mechanism that ends it. A category without both is a defect, like an unclassified field (data model, section 1). Every period here appears in the privacy notice (#19).
 
-## 1. Minimum data collected
+## Minimum data collected
 
 The service collects:
 
@@ -28,7 +28,7 @@ It does not collect, and does not log:
 
 The reverse proxy and the application are configured to log no raw IP address. Anti-abuse uses keyed hashes with a salt rotated at least daily (data model, section 2.16; ADR 0021).
 
-## 2. Schedule
+## Schedule
 
 | # | Data | Kept for | Starts at | Ended by | Basis |
 | --- | --- | --- | --- | --- | --- |
@@ -67,17 +67,17 @@ The reverse proxy and the application are configured to log no raw IP address. A
 | 33 | Other collected account data covered by Article 3 | 1 year in a restricted store | Contract end or account closure, as applicable | Scheduled job | Decree 2021-1362 art. 3 |
 | 34 | Collected hosting connection data covered by Article 5 | 1 year in a restricted store | Each covered creation, edit or deletion | Scheduled job | Decree 2021-1362 arts. 5, 7 and 8 |
 
-## 3. Scheduled jobs
+## Scheduled jobs
 
 One daily job applies rows 1, 5, 6, 7, 9, 12, 14, 16, 18, 19, 23 28, 33 and 34. It reports to the custodian what it deleted, as counts, never as content. A job failure is an operational alert (#32). Log rotation (rows 20 to 22) and backup rotation (row 27) are configured in the server and the backup tool, and checked in the yearly drill (deletion lifecycle, section 7).
 
-## 4. Open questions
+## Open questions
 
 1. [ ] Map the data actually collected by the application, proxy and processors to the decree before launch, especially account identifiers and originating-connection data (rows 33 and 34). Verify routine logs can expire without removing required evidence.
 2. [x] A contributor may close their account and keep their testimony published, detached, with a withdrawal code (section 5; owner decision, 2026-11-19).
 3. [x] The 5-year periods in rows 12 and 18 rest on Code civil art. 2224, checked on Légifrance on 2026-11-19: "Les actions personnelles ou mobilières se prescrivent par cinq ans à compter du jour où le titulaire d'un droit a connu ou aurait dû connaître les faits lui permettant de l'exercer." Accepted by the owner.
 
-## 5. Closing an account while keeping the testimony
+## Closing an account while keeping the testimony
 
 Forums often keep posts after account deletion and show them as written by a "deleted user". The same is possible here, but it is detaching, not anonymizing [inference, from GDPR recital 26 and art. 4(1)]:
 

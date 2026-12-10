@@ -8,9 +8,9 @@ Basis: plan sections 4 to 12, 22 and 33; the [constitution](../constitution/READ
 
 This model is conceptual. It names objects, fields, types, classifications, constraints and transitions, not database tables. The Django implementation (#21) and the archive format (#13) must both conform to it. Field names are given in `snake_case` because they become identifiers in code and in exports.
 
-## 1. Conventions
+## Conventions
 
-### 1.1 Field classification
+### Field classification
 
 Every field belongs to exactly one class. The class decides where the field may go.
 
@@ -27,7 +27,7 @@ Rules:
 2. A field without a class or a type is a defect. An automated test fails if any model field is unclassified, or if a non-`public` field appears in an export or public template (threat model, section 3.6).
 3. Changing a field's class or type is a data-model change and is recorded in this document.
 
-### 1.2 Conceptual types
+### Conceptual types
 
 Every field has one of these types or a named structured value defined in the specification. A named structured value contains its own fields; unlike `ref(Object)`, it is not a reference to a separate record. The type fixes the allowed values and their form in editions.
 
@@ -65,7 +65,7 @@ Lengths in `text(max)`, `line(max)` and `markdown(max)` count Unicode code point
 
 No field in the model needs a real number. If one ever does, it uses `numeric`, never floating point, so that values survive export and re-import unchanged.
 
-### 1.3 Time
+### Time
 
 1. Events are stored as instants, never as dates, even where only a date is ever shown. Precision is reduced when data is published or exported, not when it is stored. Instants keep events on the same day in their true order, and give exact times where a dispute or a legal request needs them. The `date` type is kept for calendar concepts that are dates by nature, such as an edition cutoff.
 2. Instants are taken from the server's clock, kept synchronized by NTP, and stored in UTC. The database session time zone is UTC.
@@ -75,7 +75,7 @@ No field in the model needs a real number. If one ever does, it uses `numeric`, 
 6. Private views of the contributor's own account and testimonies show exact instants converted to the browser's time zone, with the UTC value in a tooltip. The conversion happens in the browser and is never sent back.
 7. Editions state in their README that every date is a Gregorian calendar date in UTC (archive format, section 2.2).
 
-### 1.4 Constraints
+### Constraints
 
 The aim is that invalid states cannot be stored, not merely that the application avoids them.
 
@@ -84,7 +84,7 @@ The aim is that invalid states cannot be stored, not merely that the application
 3. **Across objects, and transitions:** rules that span several objects (for example "a minor's testimony publishes no display name", which joins the consent record) and the permitted testimony transitions (section 2.3.2) are enforced in the domain layer, not by triggers. Triggers would duplicate the domain logic in a second language for little extra safety.
 4. Every constraint, at every level, has a test that tries to create the invalid state and expects a failure.
 
-#### 1.4.1 State and field presence
+#### State and field presence
 
 Name an object's lifecycle field `state`. Where field presence varies by state, list affected fields down the left and possible states across the top. A state may have separate columns for cases that depend on its history without introducing new state values. Fields omitted from the matrix follow their declared types in every state.
 
@@ -94,7 +94,7 @@ Name an object's lifecycle field `state`. Where field presence varies by state, 
 
 The matrix is the sole definition of state-dependent presence for that object. Do not restate its cells as separate boolean constraints. Keep other rules, such as uniqueness, value comparisons, and cross-object rules, outside the matrix. A matrix describes valid snapshots, not allowed transitions; check the transition rules separately to ensure that every permitted transition yields a valid snapshot.
 
-### 1.5 Named enumerations
+### Named enumerations
 
 Descriptive vocabularies, the ones contributors choose from to describe themselves or their testimony, are named enumerations: defined once in the model, with stable codes and proposed English labels, and referred to by name (owner decision, 2026-11-19). Labels are reviewed and translated in the frontend work (#27); codes do not change once published. Lifecycle values such as states and statuses stay inline `enum(...)` lists on their objects.
 
@@ -112,7 +112,7 @@ Rule for open vocabularies: a vocabulary that describes the world cannot be comp
 | `AIUse` | See [AI-use categories](data-model/AuthorshipDisclosure.md#ai-use-categories) | Yes: the contributor may report multiple kinds of use |
 | `TranslationProducer` | `contributor` "The contributor"; `project-human` "A person, for the project"; `machine` "Machine translation" | No: exhaustive by definition |
 
-#### 1.5.1 Activity domains
+#### Activity domains
 
 A broad, self-described category for the contributor's principal activity, whether paid or unpaid. It describes what the contributor does, not their employer's industry, employment status or the testimony's topic. Preserve these stable codes and definitions in the edition's schema documentation. New codes must not change the meaning of existing ones.
 
@@ -133,7 +133,7 @@ A broad, self-described category for the contributor's principal activity, wheth
 | `community` | Community and social services | Organizing community activity or providing social support. |
 | `other` | Other | The activity does not fit a listed category. |
 
-## 2. Objects
+## Objects
 
 The filename is the model name used in `ref(...)` or in a named structured type. Section numbers are retained here for existing references.
 
@@ -154,9 +154,9 @@ The filename is the model name used in `ref(...)` or in a named structured type.
 | 2.14.2 | [ReferenceRecord](data-model/ReferenceRecord.md) | Reference record |
 | 2.15 | [Edition](data-model/Edition.md) | Edition |
 
-## 3. Design
+## Design
 
-### 3.1. General rules
+### General rules
 
 - **Rate-limit counters:** keyed by account or by a keyed hash of the IP address, with a salt rotated at least daily, so stored keys cannot be reversed into addresses. Retention is the counting window only, at most 24 hours.
 - **Derived identifiers:** any value derived from an email or IP address is a keyed HMAC, whose key is held outside the database, never a plain hash. An unkeyed hash of a small input space can be reversed ([privacy research](../research/privacy-failures.md), R14.3).
@@ -164,13 +164,13 @@ The filename is the model name used in `ref(...)` or in a named structured type.
 - **Admin audit log:** actor, action, object reference and time, append-only (threat model, section 3.2). Never contains testimony text or emails.
 - **Sessions:** framework-managed, server-side and revocable.
 
-## 3.2. Relationships and linkability
+### Relationships and linkability
 
 - Account to testimony is private, and one-to-one (section 2.3). No public page, export, URL or identifier reveals the account.
 - Public IDs are assigned in one sequence at first publication. They reveal allocation order but do not encode account identity or account-specific numbering.
 - Moderators see the account link only where needed: restriction and withdrawal verification.
 
-## 3.3. Edition periods
+### Edition periods
 
 Accepted by the owner (2026-11-19).
 
@@ -178,7 +178,7 @@ Accepted by the owner (2026-11-19).
 2. Editions are cumulative: each holds every eligible testimony received up to its cutoff ([ADR 0026](../decisions/0026-cumulative-editions-and-rehearsal-cutoff.md)). An edition cannot be built while any testimony received up to its cutoff has a pending revision: the build refuses to start and lists them. The moderation queue therefore separates pending reviews of testimonies received up to the cutoff from those received after it, and shows the first group first, so that the edition's backlog is visible and cleared with priority. The edition is then built, for example in the following January.
 3. The edition period is public, because readers and researchers need to know which time capsule a testimony belongs to. It reveals no more than the publication date already does.
 
-## 3.4. Retention
+### Retention
 
 Retention periods are specified in the [retention schedule](retention.md). This model fixes what each period starts from:
 
@@ -193,11 +193,11 @@ Retention periods are specified in the [retention schedule](retention.md). This 
 | Consent record | Withdrawal or deletion of the testimony |
 | Withdrawal evidence | Completion |
 
-## 3.5. Search
+### Search
 
-Full-text search uses PostgreSQL per-language configurations: `french` and `english` for those languages, and `simple` for languages without a stemmer (ADR 0010). The search vector is derived from the current approved public version and updated when it changes. Index and return only testimonies eligible under the [shared public eligibility rule](data-model/Testimony.md#232-state-transitions).
+Full-text search uses PostgreSQL per-language configurations: `french` and `english` for those languages, and `simple` for languages without a stemmer (ADR 0010). The search vector is derived from the current approved public version and updated when it changes. Index and return only testimonies eligible under the [shared public eligibility rule](data-model/Testimony.md#state-transitions).
 
-## 3.6. Public read boundary
+### Public read boundary
 
 The domain defines public eligibility independently of persistence. The PostgreSQL adapter implements that rule in a filtered, non-materialized public read view, restricted to the approved revision and the public field allow-list. Public pages, data endpoints, search results and new-edition selection read through that boundary, not directly from the underlying tables. Private contributor and moderation reads use separately authorized paths.
 

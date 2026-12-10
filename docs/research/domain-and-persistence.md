@@ -21,9 +21,9 @@ Method: RDAP lookups were run with curl on 2026-11-15 (times in UTC around 17:30
 11. Preservation: request BnF collection by writing to <depot.legal.web@bnf.fr> or using the BnF form once the site is live; .fr sites and sites whose authors are domiciled in France are in scope [verified on bnf.fr]. Archive each code release with Software Heritage and cite its SWHID.
 12. Edition packaging: use one BagIt bag (RFC 8493) per annual edition for transfer, and an OCFL (1.1) object for the successive editions 2027.0, 2027.1 and so on. OCFL version directories are immutable by specification, so the withdrawal mechanism of plan section 20 needs an explicit purge procedure; that design is an open question below.
 
-## 1. Domain names for permanence
+## Domain names for permanence
 
-### 1.1 TLD comparison
+### TLD comparison
 
 | TLD | Operator and jurisdiction | Who may register | Term | Notes for permanence |
 | --- | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ Method: RDAP lookups were run with curl on 2026-11-15 (times in UTC around 17:30
 | .eu | EURid, Belgium-based registry for the European Union | EU and EEA citizens wherever they live, residents of those countries and organisations established there [secondary, EURid timeline and summaries] | 1 to 10 years [secondary, EURid timeline: multi-year registrations from April 2011] | DNSSEC enabled June 2010 [verified, EURid timeline]. UK citizenship alone lost eligibility after Brexit; affected domains were suspended on 1 January 2021 and withdrawn in mid 2021 [secondary]. This is a concrete precedent for eligibility being withdrawn. |
 | .io | NIC.IO, delegated to the British Indian Ocean Territory code | Anyone at second level; 1 to 5 year terms [secondary, Wikipedia .io] | 1 to 5 years [secondary] | See 1.2. Not recommended. |
 
-### 1.2 New gTLDs and vanity ccTLDs
+### New gTLDs and vanity ccTLDs
 
 The `.io` case is the clearest example. The code IO is an ISO 3166-1 code for the British Indian Ocean Territory [verified, Wikipedia .io]. The UK and Mauritius signed an agreement on 22 May 2025 for sovereignty to pass to Mauritius, with the handover taking effect when the agreement enters into force [verified, Wikipedia .io summary]. Secondary reporting from April 2026 says the UK froze the plan because the US did not support it [secondary, Domain Incite]. If the IO code is removed from ISO 3166-1, IANA rules may require the .io domain to be phased out over at least five years, although exceptions have been granted before (for example .su) [verified, Wikipedia .io summary]. The registry's ownership has changed several times (Afilias in 2017, Donuts in 2020, Ethos Capital in 2021) and a 2021 complaint sought repatriation of the domain [verified, Wikipedia .io summary]. The price of about US$36 per year is dated (2023) [secondary].
 
@@ -42,7 +42,7 @@ New gTLDs carry a different risk: the operator can fail. ICANN's Emergency Back-
 
 Vanity .ai, .co, .me and .tv names carry the same kind of risk, and .ai was not researched in depth here. Google does not treat some widely used ccTLDs (.io, .co, .me, .tv) as country signals [secondary].
 
-### 1.3 Registration terms, renewal and grace periods
+### Registration terms, renewal and grace periods
 
 - ICANN's Redemption Grace Period is 30 days after deletion, then Pending Delete for 5 days, then release on a first-come basis [verified, ICANN registrant FAQ].
 - Registrars must send reminders around expiry, but ICANN does not fix the length of a registrar's auto-renew window; the registrar's terms govern it [verified, ICANN registrant FAQ].
@@ -50,20 +50,20 @@ Vanity .ai, .co, .me and .tv names carry the same kind of risk, and .ai was not 
 - AFNIC: a .fr domain can be renewed for 1 to 10 years, and the total may not exceed 10 years from the order date [secondary, AFNIC charter and guide summary].
 - Recommendation: take the longest term the registrar offers, with auto-renew on, and set calendar reminders on the registrar account for 60 and 15 days before expiry. A decade-long prepaid term reduces dependence on one card but still needs a human who can receive registrar email.
 
-### 1.4 Locks
+### Locks
 
 - Registrar lock (clientTransferProhibited and related client statuses) is set by the registrar and can usually be removed by the account holder in the control panel [secondary].
 - Registry lock (serverTransferProhibited and related server statuses) is set by the registry and removable only through the registry's own verification, usually routed through the registrar [secondary].
 - Observed: the RDAP record of `aiguestbook.com` (registered 2025-08-18, expiring 2027-08-18, nameservers at DomainControl) shows four client statuses (clientDeleteProhibited, clientRenewProhibited, clientTransferProhibited, clientUpdateProhibited) [verified]. The RDAP record of `nic.fr` shows server-side statuses (serverTransferProhibited, serverDeleteProhibited) [verified], so server-side locks do exist in the .fr registry.
 - Recommendation: enable the registrar lock on day one. Ask each shortlisted registrar whether a registry lock is available for `.org` and `.fr` and at what cost; this was not verified.
 
-### 1.5 DNSSEC
+### DNSSEC
 
 - .fr: signed since the 2010 deployment [secondary, AFNIC announcement]. .eu: enabled at the registry in June 2010 [verified, EURid timeline]. .org and .com: not separately verified here.
 - Registrars: Gandi's domain page excerpt describes one-click DNSSEC activation on the domain [verified, Gandi domain page excerpt]. OVHcloud's English domain page lists DNSSEC as offered and describes it as protecting against cache poisoning and traffic diversion [verified, OVH EN page excerpt], but its French page presents DNSSEC only as a separate network-protection product [verified]. Infomaniak's official .org page, as quoted in search results, says DNSSEC is included at no extra charge [secondary, not read in full].
 - Recommendation: enable DNSSEC at the registrar, verify the DS record from an external resolver after the first change, and keep the DNSSEC key holder and the DNS host documented in the continuity file. A broken DS record makes validating resolvers fail, which is hard to diagnose from the outside.
 
-### 1.6 Registrar comparison
+### Registrar comparison
 
 | Registrar | Ownership and location | Features verified | Price status | Notes |
 | --- | --- | --- | --- | --- |
@@ -74,7 +74,7 @@ Vanity .ai, .co, .me and .tv names carry the same kind of risk, and .ai was not 
 
 The registrar should be a different company from the VPS host, so that a single hosting failure or account lockout does not take down the domain, the mail and the website together.
 
-### 1.7 Succession: what happens when the registrant dies or is incapacitated
+### Succession: what happens when the registrant dies or is incapacitated
 
 - Nothing happens automatically at the registrar while billing is active. Auto-renew continues. Once payment fails, the domain expires, then goes through the registrar's renewal window, then the ICANN Redemption Grace Period of 30 days and Pending Delete of 5 days [verified, ICANN; secondary for typical registrar windows].
 - The practical obstacle is the registrant's email account and the registrar login. ICANN transfer rules require confirmation by the registrant or a secure process for a change of registrant [secondary]. Registrars typically ask for a death certificate and proof of authority, such as a will, letters of administration or a court order [secondary]. Policies differ by registrar.
@@ -87,7 +87,7 @@ The registrar should be a different company from the VPS host, so that a single 
   - Prefer a multi-year prepaid term and a payment method that does not depend on one person.
   - Plan an institutional successor (association, archival partner) that can hold the registrant role later, which plan section 29 already anticipates.
 
-### 1.8 Email authentication prerequisites
+### Email authentication prerequisites
 
 - SPF (RFC 7208, Proposed Standard, April 2014) lists the hosts allowed to send for the domain [verified, rfc-editor].
 - DKIM (RFC 6376, September 2011, Internet Standard STD 76) signs messages with a key published in DNS [verified, rfc-editor].
@@ -95,13 +95,13 @@ The registrar should be a different company from the VPS host, so that a single 
 - Google's bulk-sender rules apply to senders above 5,000 messages per day to Gmail accounts, require SPF or DKIM plus DMARC with at least p=none, require DKIM keys of at least 1024 bits (2048 recommended), and require From-domain alignment [verified, Google support page].
 - Recommendation: even at low volume, publish SPF (ending in -all or ~all), a 2048-bit DKIM key and DMARC p=none with rua reports. After four to six weeks of clean reports, move to quarantine and then reject. For the defensive domains, publish a null SPF record (v=spf1 -all) and DMARC p=reject so that they cannot be used to spoof the project. The "null SPF plus p=reject" pattern for non-sending domains is common practice; it was not separately sourced here.
 
-### 1.9 SEO and the choice of TLD
+### SEO and the choice of TLD
 
 - Google documents ccTLDs as a strong signal that a site targets one country, and recommends subdirectories or separate URLs with hreflang for multiple languages or countries under a generic TLD [verified, Google Search Central multi-regional guidance]. The page does not say a TLD is a ranking factor [verified].
 - Implication: a canonical `.org` with `/fr/` and `/en/` paths (or equivalent) and hreflang annotations matches a bilingual international archive better than `.fr` as the main domain, which would signal France as the target country.
 - The name itself matters more than the TLD for SEO. "AI guestbook" is already used by several unrelated products: hospitality guestbooks (myguestbook.ai, RedAwning) and guestbooks for AI agents (robocfo.ai, hosette.net) [secondary, search results]. The full name "The Artificial Intelligence Guestbook" in the title tag and on-page copy is more distinctive; "The AI Guestbook" should be used as the alias, as plan section 38 already says.
 
-## 2. Name candidates and RDAP results
+## Name candidates and RDAP results
 
 Candidate names follow plan section 38: full name "The Artificial Intelligence Guestbook", short name "The AI Guestbook", and a French variant based on "livre d'or" (guestbook) and "intelligence artificielle". Apostrophes are not valid in a domain label, so the French variant drops the apostrophe; hyphenated and unhyphenated forms are both offered for readability and to test availability.
 
@@ -158,9 +158,9 @@ Endpoints: `https://rdap.org/domain/<name>` for gTLDs and .ai (followed with cur
 
 No domain was registered, purchased or reserved in this research. "Likely available" means only that the registry returned no record at the time of the query.
 
-## 3. Persistent identifiers and URL stability
+## Persistent identifiers and URL stability
 
-### 3.1 Cool URIs
+### Cool URIs
 
 Tim Berners-Lee's "Cool URIs don't change" states that "A cool URI is one which does not change." It advises avoiding software details such as "cgi" or "exec" in URIs, and observes that the owner of the domain name space owns every URI in it [verified, W3C page, 1998]. Implication: the persistence of every testimony link is bounded by the persistence of the domain. The domain strategy in section 1 is therefore part of the identifier strategy.
 
@@ -171,14 +171,14 @@ Recommendations:
 - No language code in the entry path. Translations are linked from the entry page with hreflang and a visible language label.
 - Old paths are kept as redirects; nothing is deleted from the URL space, only tombstoned (plan section 22).
 
-### 3.2 ARK identifiers
+### ARK identifiers
 
 - ARK syntax is ark:/NAAN/name. The NAAN identifies the naming authority and is registered with the N2T resolver [verified, n2t.net and arks.org].
 - Eligibility: "Any stable memory organization may obtain a NAAN at no cost and begin assigning ARKs." The page discusses only organizations; a NAAN is meant "for an organization that directly curates or creates content" [verified, arks.org NAANs page]. Requests are processed manually.
 - Minting tools such as Noid ensure that the same name string is never assigned twice [verified, arks.org].
 - Recommendation: not for now. An individual operator is not clearly eligible, and the project would be dependent on a resolver that is not the project's domain. Reconsider if a university, library or association adopts the archive and can hold a NAAN. The ID scheme in section 3.8 can be adopted into an ARK later without changing the entries.
 
-### 3.3 DOI through Zenodo
+### DOI through Zenodo
 
 - Zenodo's DOI versioning gives a DOI for each version and a concept DOI that resolves to the latest version [secondary, Zenodo help summarized in search]. Zenodo's general policy states "Data files are versioned. Records are not versioned." and that original content is never modified [verified, about.zenodo.org/policies].
 - Removal: when content is withdrawn, the policy says a tombstone page replaces it, and "The DOI and the URL of the original object are retained" [verified]. The policy also says "Records can be retracted from public view; however, the data files and record are preserved" [verified]. Content that falls outside the repository scope is removed and its DOIs revoked [verified].
@@ -186,27 +186,27 @@ Recommendations:
 - The policy requires that content "must not violate privacy or copyright" [verified]. It does not describe a GDPR erasure procedure. The Zenodo privacy policy was not read and is an open question.
 - Implication for plan section 20: a DOI on an edition with personal data is effectively a permanent public reference to content that may later have to be withdrawn, and the metadata survives a withdrawal. Zenodo is therefore suitable for documentation, schemas, code, aggregate statistics and fully anonymised material. It is not suitable for an edition containing testimony with personal data until legal review is complete.
 
-### 3.4 w3id.org and purl.org
+### w3id.org and purl.org
 
 - Both services were reachable on 2026-11-15 (HTTP 200 on the root) [verified].
 - w3id.org is run by the W3C Permanent Identifier Community Group; a 2016 post noted there is no formal W3C maintenance commitment [secondary].
 - purl.org was managed by OCLC for more than 20 years; the Internet Archive took over management of purl.org, purl.com and purl.net on 27 September 2016 [secondary].
 - Recommendation: these are redirect services that the project would not control. The canonical domain is the better persistence layer. A w3id or purl alias could be added later as a secondary name if there is a concrete reason; the procedure was not verified.
 
-### 3.5 Software Heritage
+### Software Heritage
 
 - SWHID format: `swh:1:<type>:<40 hex digits>`, for example `swh:1:cnt:94a9ed024d3859793618152ea559a168bbcbb5e2` for the GPL-3 text, the example given in Software Heritage's FAQ [verified, softwareheritage.org FAQ as quoted in search].
 - The identifier is computed from content, so anyone can verify it locally with swh-identify [secondary].
 - Standardisation: one source says the specification is ISO/IEC 18670 and gives April 2025 as the date; the sources differ slightly [secondary].
 - Recommendation: archive the repository and each release with Software Heritage, and cite the release SWHID in the methodology and in the edition documentation. Software Heritage's save-request procedure was not verified here.
 
-### 3.6 Internet Archive and the Wayback Machine
+### Internet Archive and the Wayback Machine
 
 - web.archive.org was reachable on 2026-11-15 [verified].
 - Internet Archive item identifiers are unique across the whole site, cannot be changed once set, appear in the item URL, and are recommended to be 5 to 80 characters of letters, digits, hyphen and underscore [secondary, IA developer documentation as summarized]. Choose edition item identifiers deliberately, for example with the edition number.
 - Open question: the Internet Archive's removal-request process was not verified. It matters for plan section 22, because a copy held by the Internet Archive is outside the project's control.
 
-### 3.7 BnF dépôt légal du web
+### BnF dépôt légal du web
 
 - The BnF collects French websites under legal deposit. Eligible sites include .fr domains and other French extensions, and sites whose authors are domiciled in France or whose content is produced or hosted in France [verified, bnf.fr "Signaler un site web" page].
 - To suggest a site: use the BnF form (up to five URLs; the email address is required) or write to <depot.legal.web@bnf.fr> [verified]. The BnF does not issue a receipt for a suggestion, and sites are not individually listed in the general catalogue [secondary, BnF help summarized in search].
@@ -214,7 +214,7 @@ Recommendations:
 - Do not block the BnF crawler in robots.txt [secondary].
 - Open question for legal review: how the BnF treats erasure requests for collected personal data, and how that interacts with plan section 21. The archive should expect that the BnF copy may not follow the same deletion lifecycle as the live site.
 
-### 3.8 Identifier scheme for entries
+### Identifier scheme for entries
 
 Options compared:
 
@@ -229,7 +229,7 @@ Recommendation: option D for the public identifier, assigned when the entry is p
 
 Privacy point: a sequential ID exposed at submission time would let anyone who sees two IDs infer how many submissions were rejected in between. Assigning the ID at publication avoids that. An unpublished entry must return the same 404 as a nonexistent one.
 
-## 4. Practices of long-lived archives
+## Practices of long-lived archives
 
 - arXiv: identifiers take the form YYMM.NNNNN, where the first four digits are the year and month the paper was added to arXiv; the sequence is within the month; a version suffix vN gives a unique citation, and the base ID stays the same across revisions [verified, arXiv help]. Lesson: a base identifier plus version suffix fits annual editions (2027.0, 2027.1). Embedding the year works here only because the date is the date of addition, which is a fixed, system-assigned event. The archive's year would be an edition or submission year, which is less fixed.
 - Wikipedia permanent links (oldid): each revision has a stable numeric ID, and a permalink points to one saved version [secondary, Wikipedia Help:Permanent link]. Help pages say only the main text is retained and revisions can be hidden or removed [secondary]. Lesson: a stable ID does not guarantee the content stays visible; withdrawals need explicit tombstones.

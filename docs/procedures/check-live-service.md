@@ -19,7 +19,7 @@ Retention and backup job reports, registrar and host notification mailboxes, the
 
 ## Monthly
 
-1. Read the aggregate reports using the [DMARC procedure](project-mailbox-and-dmarc.md#2-dmarc-aggregate-reports). Account for every sending source and investigate anomalies.
+1. Read the aggregate reports using the [DMARC procedure](project-mailbox-and-dmarc.md#dmarc-aggregate-reports). Account for every sending source and investigate anomalies.
 2. Refresh the disposable-domain blocklist from the maintained list and commit the update.
 
 ## Outputs and success

@@ -40,7 +40,7 @@ Constraints:
 Rules:
 
 1. **What is reviewed.** Review the latest submitted edit against the retained safe approved revision, if any. Saving a newer submitted edit supersedes the earlier candidate; a reviewer cannot approve a stale candidate. Do not retain intermediate bodies just to show a sequence of diffs.
-2. **Approving** approves the current candidate and installs it as the approved revision. On first approval assign `public_id` and move to `published`. Apply [contributor hiding](Testimony.md#235-contributor-hiding) atomically with approval. Assign a public revision number and `live_at` on first actual public exposure of that revision, not while it remains hidden.
+2. **Approving** approves the current candidate and installs it as the approved revision. On first approval assign `public_id` and move to `published`. Apply [contributor hiding](Testimony.md#contributor-hiding) atomically with approval. Assign a public revision number and `live_at` on first actual public exposure of that revision, not while it remains hidden.
 3. **Edits are private until approved**, for all contributors. The last safe approved version stays live only while it meets the public access rule.
 4. **Revision pointers.** In `published`, both pointers refer to the current approved revision, even if an independent hide blocks access. In `awaiting-edit`, only a retained safe archived pointer may remain.
 5. **Returning** marks the candidate `returned` and provides guidance. Keep the latest safe returned text only while it is the active correction candidate. Returning does not clear contributor hiding.

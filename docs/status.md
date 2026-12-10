@@ -26,14 +26,14 @@ Do not begin deployment or visual design as a substitute for these steps. The ac
 - AI-generated spans may be identified in the testimony text itself. The data model will not split testimony content into parts solely to locate AI-generated text.
 - Context page design is settled ([ADR 0019](decisions/0019-context-pages.md)). Selecting and writing the initial pages (#36) is later editorial work; the prototype can use stubs.
 - Reference shelf design is settled ([ADR 0020](decisions/0020-reference-shelf.md)). Records follow concrete reader needs (#37); example links suffice for the prototype.
-- The optional activity domain vocabulary and form guidance are settled ([data model](specs/data-model.md#151-activity-domains), #27).
+- The optional activity domain vocabulary and form guidance are settled ([data model](specs/data-model.md#activity-domains), #27).
 - AI use is an optional self-description, distinguishing past experimentation from rare ongoing use without numeric thresholds ([Revision](specs/data-model/Revision.md)).
 - Decree 2021-1362 applies for design; the one-year account-email rule is superseded. The remaining pre-launch work is mapping actual collected fields to the statutory categories ([ADR 0021](decisions/0021-hosting-identification-data-retention.md)).
 - The erase-on-restore journal lives with the backup provider, not in Git or a database table. Closed illegal-content case files have no routine retention ([ADR 0022](decisions/0022-restore-journal-and-closed-case-deletion.md)).
 - Public testimony IDs are sequential from publication and matched exactly. Authors use an ID-free account route; staff review uses an authorized keyed handle ([ADR 0023](decisions/0023-sequential-public-testimony-identifiers.md)).
 - The under-16 publication restrictions include organization type and its accompanying note ([ADR 0013](decisions/0013-legal-bases-and-minors.md), D5).
 - State-dependent field presence is defined by matrices. The testimony matrix resolves the tombstone conflicts: withdrawal clears publication time as well as language, receipt time and edition period ([data model](specs/data-model/Testimony.md)).
-- Ordinary moderation hides unsafe published text in `awaiting-edit`. The testimony's optional [active legal hold reference](specs/data-model/Testimony.md#233-active-legal-hold-operational) blocks access independently of lifecycle state. Ending a hold writes a `lift-hold` moderation record ([ADR 0024](decisions/0024-lift-hold-decision-and-parental-link-lifetime.md)).
+- Ordinary moderation hides unsafe published text in `awaiting-edit`. The testimony's optional [active legal hold reference](specs/data-model/Testimony.md#active-legal-hold-operational) blocks access independently of lifecycle state. Ending a hold writes a `lift-hold` moderation record ([ADR 0024](decisions/0024-lift-hold-decision-and-parental-link-lifetime.md)).
 - Parental confirmation links keep the 15-minute magic-link lifetime ([ADR 0024](decisions/0024-lift-hold-decision-and-parental-link-lifetime.md)).
 - Moderators sign in with a magic link and TOTP; destructive actions are recorded where they happen, with no separate audit log, and the admin is read-only for domain tables ([ADR 0025](decisions/0025-moderator-totp-and-recorded-destructive-actions.md)).
 - Public edits require approval; contributors can hide immediately, manually or until approval. Hidden testimonies are excluded from new editions. PostgreSQL public reads use a filtered view and restricted role implementing the domain eligibility rule ([ADR 0029](decisions/0029-review-edits-and-separate-contributor-hiding.md)).
@@ -57,4 +57,4 @@ Use this status page to keep the current phase, settled direction and remaining 
 
 ## Next action
 
-Complete the documentation corrections and specification audit without treating prototype behavior as authoritative. Reopen product decisions in the [decision queue](proposals/README.md#decision-queue) when needed. Keep legal drafting and the pre-launch review visible as unfinished deliverables.
+Replace the remaining prose citations to removed section numbers with checked heading links, then continue the documentation corrections and specification audit without treating prototype behavior as authoritative. Reopen product decisions in the [decision queue](proposals/README.md#decision-queue) when needed. Keep legal drafting and the pre-launch review visible as unfinished deliverables.

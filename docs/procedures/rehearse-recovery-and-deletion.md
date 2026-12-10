@@ -8,7 +8,7 @@ Before launch, a test account and an unpublished test testimony on the not yet o
 
 ## Steps
 
-1. Before launch only: withdraw the test testimony and close the test account through the normal workflow. Check the outcome against every applicable place in the [deletion inventory](../specs/deletion-lifecycle.md#2-inventory-of-places), including places outside the project's control where removal cannot be guaranteed.
+1. Before launch only: withdraw the test testimony and close the test account through the normal workflow. Check the outcome against every applicable place in the [deletion inventory](../specs/deletion-lifecycle.md#inventory-of-places), including places outside the project's control where removal cannot be guaranteed.
 2. Restore the backup onto a temporary machine, never onto production. Before making the restored service available, rerun the deletion job for every ID on the erase-on-restore list.
 3. Verify that no withdrawn testimony or closed account has reappeared. Check the live and restored outputs that the deletion specification requires, including the tombstone, search, caches, static renderings, withdrawal list and next edition build.
 4. Record the deletion checks, restore result and elapsed time in `docs/operations/`.

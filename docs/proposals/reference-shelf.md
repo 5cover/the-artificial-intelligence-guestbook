@@ -6,14 +6,14 @@ Issue: #37
 
 Research date: 2026-11-15. Source tags: [fetched] means the page was opened with WebFetch on 2026-11-15 and the cited statement was read there. [search] means only a search-result snippet or a secondary summary was available; treat it as lower confidence. [inference] means my reasoning from the cited sources. Repository documents are cited with relative links and tagged [fetched] because they were read directly. A record marked "partly read" was only partly readable. Pages that returned HTTP 403, a connection reset or an unreadable body are not used to support any record; they are listed in section 5.
 
-## 1. Summary
+## Summary
 
 1. The accepted record format is in [data model section 2.14](../specs/data-model.md), including the external work's available languages.
 2. Twenty-two candidates were researched on 2026-11-15. They are not a launch list or a coverage target. Three are only partly read (Eurobarometer, Reuters Institute, Internet Archive).
 3. Epoch AI's model database was verified on 2026-11-28. The other candidates retain their original research dates.
 4. The candidates are research notes, not a set of production records. Licence notes describe the source terms; they do not authorize a snapshot under the edition's single licence.
 
-## 2. Record format
+## Record format
 
 The table explains the fields used in the candidate research. The [data model section 2.14](../specs/data-model.md) defines the binding format.
 
@@ -36,7 +36,7 @@ The table explains the fields used in the candidate research. The [data model se
 | `local_snapshot` | Path and checksum in an edition, or `null`. | Data model section 2.14. This proposal makes no snapshots, so every record is `null`. |
 | `notes` | Caveats, access limits, conflicts between sources and what was not read. | Constitution principle 3. |
 
-## 3. Selection criteria
+## Selection criteria
 
 ### When to add a record
 
@@ -56,17 +56,17 @@ Numbered test, applied in this order:
 
 Do not add an intermediate link hub or a marketing page just to fill a category. The resource must give readers a useful next step.
 
-## 4. Candidate records
+## Candidate records
 
 Except where dated otherwise, research below is from 2026-11-15. Claims about the operator, description and status come from the record's `resource_url` or `homepage`. Licence claims come from `licence_source`, unless a field gives another URL. Tags sit next to the claims they support.
 
-### 4.1 Model databases
+### Model databases
 
 #### epoch-ai-models
 
 Verified 2026-11-28. [Epoch AI's Data on AI models](https://epoch.ai/data/ai-models) is an English-language database and explorer for comparing models over time by release date, training compute, and other characteristics. Its Citations section identifies the dataset's licence as [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This is a candidate for a context page that sends readers to compare models; no dataset was copied.
 
-### 4.2 Incident databases
+### Incident databases
 
 #### ai-incident-database
 
@@ -112,7 +112,7 @@ notes: "Labels are machine-generated, so cite the underlying press articles rath
 
 Testimonies that describe a reported AI harm can be checked against a dated, press-based monitor, provided readers treat its labels as automated.
 
-### 4.3 Annual reports
+### Annual reports
 
 #### stanford-ai-index
 
@@ -158,7 +158,7 @@ notes: "This is the only verified annual report with an open licence. It is indi
 
 It is the openly licensed annual report in the set, so it is the first candidate for a full snapshot of each edition.
 
-### 4.4 Policy and law trackers
+### Policy and law trackers
 
 #### eur-lex-ai-act
 
@@ -204,7 +204,7 @@ notes: "Policy pages change often, so this record needs the yearly check in sect
 
 Policy disputes and national AI rules recur in testimonies, and this observatory is a comparative map of national policy that readers can link to, though not copy.
 
-### 4.5 Public-opinion surveys
+### Public-opinion surveys
 
 #### pew-research-center-ai
 
@@ -272,7 +272,7 @@ notes: "Partly verified. Before publication, open the survey detail page and its
 
 EU-wide survey data on how people view AI at work gives testimonies about work a reference beyond one country.
 
-### 4.6 Labour and education studies
+### Labour and education studies
 
 #### ilo-generative-ai-jobs
 
@@ -318,7 +318,7 @@ notes: "Resolve the licence on the official UNESDOC record before any copy. Educ
 
 Public-authority guidance on generative AI in schools is a reference point for testimonies about teaching and learning.
 
-### 4.7 Generated-media and misinformation trackers
+### Generated-media and misinformation trackers
 
 #### political-deepfakes-incidents-database
 
@@ -342,7 +342,7 @@ notes: "Beta and lab-run, so it carries a custodial risk. The page does not say 
 
 Political deepfakes shape what people in testimonies say they can trust, and this database records those cases in a structured form.
 
-### 4.8 Web and software archives
+### Web and software archives
 
 #### internet-archive
 
@@ -454,7 +454,7 @@ notes: "Access is restricted on site, as the page states. Whether any part of th
 
 It is the national record of French websites, and the place to look when a French web source cited in a testimony has disappeared.
 
-### 4.9 Museums and exhibitions
+### Museums and exhibitions
 
 #### ars-electronica-archive
 
@@ -500,7 +500,7 @@ notes: "Exhibitions are temporary, so the record should point to the museum's AI
 
 A media-art museum's AI programme shows how the art world frames AI, which helps readers place testimonies about creative work.
 
-### 4.10 Oral-history and testimony projects
+### Oral-history and testimony projects
 
 #### computer-history-museum-oral-histories
 
@@ -546,7 +546,7 @@ notes: "This is a general oral-history platform, not AI-specific. Continuity aft
 
 It shows how other projects hold first-person interviews under rights management, which is the nearest existing model for the Guestbook's own consent and access rules [inference].
 
-## 5. Unverified candidates and excluded resources
+## Unverified candidates and excluded resources
 
 These are not counted in the 22 records.
 
@@ -559,7 +559,7 @@ These are not counted in the 22 records.
 - EU DisinfoLab AI disinfo hub, <https://www.disinfo.eu/ai-disinfo-hub/>. Read, but it is a curated link hub, not a tracker. It fails the selection test in section 3 [fetched].
 - Computer History Museum Extended Reality exhibition, read on <https://computerhistory.org/blog/ai-guided-tour-project/>. Open from 1 October 2026 to 28 March 2027 [fetched]. Not proposed, because it is about extended reality, including AI glasses, rather than AI.
 
-## 6. Risks, verification cadence and snapshots
+## Risks, verification cadence and snapshots
 
 Risks:
 
@@ -573,7 +573,7 @@ Review the published shelf each year before freezing the edition. Check the reso
 
 Do not schedule snapshots by resource category. Keep metadata and, when useful, a dated capture link. Make a copy only when it serves a preservation need and the resource can be distributed under the edition's single licence.
 
-## 7. Sources
+## Sources
 
 Fetched on 2026-11-15:
 

@@ -26,7 +26,7 @@ The implementer may and should ask questions when implementation reveals an ambi
 
 Implementation choices should follow the purpose and constraints in this document rather than treating incidental examples as mandatory architecture.
 
-## 1. Project purpose
+## Project purpose
 
 The Artificial Intelligence Guestbook is a historical archive of the AI era centered on human experience.
 
@@ -51,11 +51,11 @@ A testimony does not need to be insightful, representative, technically correct,
 
 "I barely use AI and don't care very much" can be as meaningful a record as an expert's long analysis.
 
-## 2. The three layers
+## The three layers
 
 The project consists conceptually of three layers.
 
-### 2.1 Testimonies
+### Testimonies
 
 This is the primary layer.
 
@@ -63,7 +63,7 @@ It contains first-person contributions from people describing their relationship
 
 The MVP must make creating, publishing, finding and preserving these contributions possible.
 
-### 2.2 Context
+### Context
 
 Context explains the world in which those testimonies were produced.
 
@@ -94,7 +94,7 @@ Its test is:
 
 The MVP does not require comprehensive coverage of these subjects.
 
-### 2.3 References and evidence
+### References and evidence
 
 The project should point readers toward specialist projects and primary sources that document technical or historical areas better than The Artificial Intelligence Guestbook reasonably could.
 
@@ -104,7 +104,7 @@ Important external resources should be recorded deliberately rather than appeari
 
 Where legally and practically appropriate, The Artificial Intelligence Guestbook may preserve snapshots, metadata or copies of especially important external material.
 
-## 3. Who can contribute
+## Who can contribute
 
 The intended principle is:
 
@@ -126,7 +126,7 @@ The project should actively accommodate people who:
 
 Participation requirements related to law, abuse prevention, security or parental consent are operational constraints, not a change to this principle.
 
-## 4. Contributor accounts and public identity
+## Contributor accounts and public identity
 
 The MVP may require authentication before submission, principally for anti-abuse purposes and to make trivial mass submission more difficult.
 
@@ -148,7 +148,7 @@ It should not automatically make OAuth names, photographs, email addresses or si
 
 Authentication is an anti-abuse mechanism, not a claim that one account equals one human being. Additional spam and abuse protections may still be necessary.
 
-## 5. Public identity fields
+## Public identity fields
 
 At the end of the contribution form, contributors should be able to provide optional information about themselves.
 
@@ -178,7 +178,7 @@ The MVP need not support an elaborate profile system.
 
 The testimony is the primary object, not the contributor profile.
 
-## 6. Submission format
+## Submission format
 
 The form should combine free expression with optional structure.
 
@@ -214,7 +214,7 @@ The system may also collect structured fields useful for later browsing and rese
 
 The structured fields should not replace the contributor's own words.
 
-## 7. AI authorship disclosure
+## AI authorship disclosure
 
 The project does not require testimony to be written without AI.
 
@@ -246,7 +246,7 @@ These declarations should be visible with the published testimony.
 
 The archive should not silently classify or guess whether a response was AI-generated.
 
-## 8. Languages and localization
+## Languages and localization
 
 Multilingual support is a first-class property of the project, not a later enhancement.
 
@@ -280,7 +280,7 @@ English and French translations can initially receive greater editorial attentio
 
 Crowdsourced or contributor-supplied translations may be considered later.
 
-## 9. Publication and moderation
+## Publication and moderation
 
 User-generated content is real public content.
 
@@ -312,7 +312,7 @@ The exact moderation policy and tooling require further design.
 
 For the MVP, the project may be moderated entirely by its founder.
 
-## 10. Sensitive and personal information
+## Sensitive and personal information
 
 The platform should behave like a deliberate public publishing system.
 
@@ -334,7 +334,7 @@ Disclosure of personal information about other people is a separate moderation c
 
 The exact legal basis, consent language and treatment of special-category data must receive proper GDPR review before public launch.
 
-## 11. Children and parental consent
+## Children and parental consent
 
 The project's principle remains that young people should be able to contribute rather than being excluded solely because their perspective creates additional implementation work.
 
@@ -352,7 +352,7 @@ For example, a French contributor who can independently consent under French rul
 
 The precise legal and technical mechanism remains an implementation question requiring validation.
 
-## 12. Every testimony is independently addressable
+## Every testimony is independently addressable
 
 Every published testimony must have a stable identifier and a permanent deep link.
 
@@ -379,7 +379,7 @@ A person should be able to cite one contribution without linking to an unstable 
 
 Stable internal IDs should survive redesigns of the website.
 
-## 13. Browsing
+## Browsing
 
 Visitors should be able to deliberately explore the archive.
 
@@ -416,7 +416,7 @@ There is no "people like you also liked."
 
 The user chooses what to look for.
 
-## 14. Quoting and sharing
+## Quoting and sharing
 
 The MVP should make individual testimony easy to reference.
 
@@ -430,7 +430,7 @@ More elaborate quote-fragment deep linking may be implemented if useful but is n
 
 Sharing features should not turn the archive into a social platform.
 
-## 15. No social network
+## No social network
 
 The MVP explicitly excludes:
 
@@ -449,7 +449,7 @@ The Artificial Intelligence Guestbook is an archive people contribute to, not a 
 
 A testimony may respond intellectually to another testimony, but the platform does not need to build a conversational graph around that interaction.
 
-## 16. Contextual material
+## Contextual material
 
 The MVP should contain enough editorial content for a visitor to understand what the project is documenting.
 
@@ -472,7 +472,7 @@ The key editorial rule is that The Artificial Intelligence Guestbook should not 
 
 For example, if another project maintains a serious historical database of AI models, The Artificial Intelligence Guestbook can explain why it matters, record the relevant resource and direct readers to it rather than creating a competing model database.
 
-## 17. Societal history remains in scope
+## Societal history remains in scope
 
 Delegating technical preservation does not mean delegating the entire historical record.
 
@@ -508,7 +508,7 @@ This can include:
 
 The archive should periodically reassess what other projects preserve well and where genuine gaps remain.
 
-## 18. Reference shelf
+## Reference shelf
 
 The project should maintain a curated catalogue of external archives and resources that complement it.
 
@@ -541,7 +541,7 @@ Where preservation is legal, useful and proportionate, important static resource
 
 Where redistribution is inappropriate, sufficient metadata should still be retained so future readers can identify the external work.
 
-## 19. Annual archival editions
+## Annual archival editions
 
 The live website is a continuously growing collection.
 
@@ -569,7 +569,7 @@ Each edition should eventually package:
 
 An edition should be independently intelligible rather than requiring the future live website to continue functioning.
 
-## 20. Archive downloads
+## Archive downloads
 
 A major long-term objective is to allow people and institutions to download and preserve copies of the archive.
 
@@ -601,7 +601,7 @@ It should instead make the limits of redistribution and later deletion clear to 
 
 This entire mechanism requires legal validation before public downloadable personal-data archives are launched.
 
-## 21. GDPR and privacy rights
+## GDPR and privacy rights
 
 Because the project is operated from France and intentionally handles public testimony, GDPR compliance is a core product requirement.
 
@@ -638,7 +638,7 @@ Privacy requirements also affect:
 
 A privacy and GDPR review is therefore a release requirement, not an optional future improvement.
 
-## 22. Withdrawal and deletion
+## Withdrawal and deletion
 
 A contributor must have a practical way to request removal of their testimony.
 
@@ -656,7 +656,7 @@ A tombstone must not itself retain the personal information that was supposed to
 
 The exact retention of operational records related to deletion requests should follow legal requirements.
 
-## 23. Portability of the archive
+## Portability of the archive
 
 The project should not make the website database the only meaningful form of the collection.
 
@@ -678,7 +678,7 @@ The important requirement is that the archive can eventually survive the applica
 
 A future custodian should not need to resurrect the original production stack merely to understand the testimonies.
 
-## 24. Administration
+## Administration
 
 The founder needs a small operational interface or equivalent tooling.
 
@@ -700,7 +700,7 @@ The admin system does not need to resemble a large commercial CMS.
 
 It needs to make routine stewardship safe and manageable for one person.
 
-## 25. Anti-abuse
+## Anti-abuse
 
 Because anybody can contribute, abuse should be assumed.
 
@@ -722,7 +722,7 @@ Rate limiting, moderation queues, spam detection and other safeguards may be use
 
 Anti-abuse systems should not require invasive tracking where less intrusive methods suffice.
 
-## 26. Security
+## Security
 
 Security is particularly important because the system holds:
 
@@ -741,7 +741,7 @@ Secrets and authentication credentials must not enter archival exports.
 
 Security decisions belong to implementation design, but the requirement to treat unpublished and private operational data carefully is part of the MVP.
 
-## 27. Accessibility
+## Accessibility
 
 People should not need specialized technical ability to contribute or read.
 
@@ -758,7 +758,7 @@ The MVP should follow ordinary web accessibility practices, including:
 
 Accessibility matters especially because the archive is explicitly intended to represent more than a narrow technical subculture.
 
-## 28. Continuity
+## Continuity
 
 The Artificial Intelligence Guestbook creates an ongoing custodial obligation.
 
@@ -795,7 +795,7 @@ The MVP should avoid creating features that substantially increase permanent ope
 
 This is another reason to exclude comments, private messaging, recommendation systems, elaborate profiles and social-network mechanics.
 
-## 29. Continuity beyond the founder
+## Continuity beyond the founder
 
 The MVP does not require an organization, foundation, association or editorial team.
 
@@ -827,7 +827,7 @@ These are not MVP requirements.
 
 Preparing the project so such transitions are possible is.
 
-## 30. Backups and recovery
+## Backups and recovery
 
 The MVP must have a real backup strategy.
 
@@ -841,7 +841,7 @@ Backups containing personal data remain subject to the project's privacy and del
 
 The exact storage architecture is an implementation decision.
 
-## 31. Observability without surveillance
+## Observability without surveillance
 
 The maintainer needs enough operational information to know whether the site works.
 
@@ -859,7 +859,7 @@ The project does not require invasive behavioral analytics.
 
 Metrics should be collected because they support operation of the archive, not because every visitor action can be monetized or optimized.
 
-## 32. MVP public pages
+## MVP public pages
 
 At minimum, the public application should provide the equivalent of:
 
@@ -902,7 +902,7 @@ Initially this may simply explain the annual archival model. Downloadable editio
 
 The exact information architecture may differ.
 
-## 33. Internal objects the application should understand
+## Internal objects the application should understand
 
 The implementation does not need a complex research graph for the MVP.
 
@@ -938,7 +938,7 @@ withdrawn
 
 The exact schema is an implementation decision.
 
-## 34. What is explicitly not required for the MVP
+## What is explicitly not required for the MVP
 
 The MVP does not require:
 
@@ -968,7 +968,7 @@ Some of these may eventually become useful.
 
 They are not prerequisites for proving the project.
 
-## 35. MVP success condition
+## MVP success condition
 
 The MVP is successful when a stranger can:
 
@@ -1000,7 +1000,7 @@ If those things work, The Artificial Intelligence Guestbook exists.
 
 It does not need hundreds of contextual articles or thousands of testimonies before it is a real archive.
 
-## 36. Suggested implementation sequence
+## Suggested implementation sequence
 
 ### Phase A: Constitution
 
@@ -1104,7 +1104,7 @@ Do at least one rehearsal archive before the real annual edition.
 
 The first major edition should package eligible material through December 31, 2027.
 
-## 37. Product principle for future decisions
+## Product principle for future decisions
 
 When considering a new feature, ask:
 
@@ -1120,7 +1120,7 @@ It is custodial attention.
 
 Features should be judged partly by the permanent maintenance obligation they create.
 
-## 38. Naming
+## Naming
 
 The project should be publicly named:
 
@@ -1256,6 +1256,6 @@ Likewise, the metaphor argues against making contribution feel like completing a
 
 The name therefore acts as a useful product constraint as well as a public identity.
 
-## 39. The MVP in one sentence
+## The MVP in one sentence
 
 Build a multilingual, searchable, responsibly moderated public archive where anyone can leave a permanently addressable testimony about living through the AI era, with transparent authorship and optional identity, backed by enough context to make those testimonies understandable and by enough operational and archival infrastructure to ensure somebody can continue taking care of them.

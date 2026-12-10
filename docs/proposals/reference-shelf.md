@@ -1,6 +1,6 @@
 # Reference shelf: format, selection and first records
 
-Status: Concluded by [ADR 0020](../decisions/0020-reference-shelf.md) (2026-11-28)
+Status: Concluded by [ADR 0020](../decisions/0020-reference-shelf.md). Candidate records are dated research, not a launch list.
 
 Issue: #37
 

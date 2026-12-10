@@ -1,7 +1,5 @@
 # Browsing, search and filters
 
-Status: Accepted (2026-11-20)
-
 Issue: #27
 
 Basis: [founding plan: Browsing](../plans/main.md#browsing); [editorial principles](../constitution/editorial-principles.md), "Presentation"; [privacy assumptions](../constitution/privacy-assumptions.md) 7; [data model](data-model.md); [privacy research](../research/privacy-failures.md), sections 3 and 4.5 (R27.1 to R27.10).

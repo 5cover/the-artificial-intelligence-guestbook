@@ -1,7 +1,5 @@
 # Notice
 
-Status: Accepted (2026-11-20; amended 2026-11-28)
-
 Operational.
 
 A third-party notice about published content (DSA art. 16, LCEN; #41).

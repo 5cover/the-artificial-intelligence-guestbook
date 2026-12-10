@@ -1,7 +1,5 @@
 # Editorial principles
 
-Status: Ratified (2026-11-20)
-
 ## Testimonies
 
 1. A testimony does not need to be insightful, representative, technically correct or important in the editors' view to have archival value.

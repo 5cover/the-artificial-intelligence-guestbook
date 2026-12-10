@@ -1,12 +1,12 @@
 # Infrastructure proposal: VPS, backups and transactional email
 
-Status: Partly decided. VPS: OVHcloud VPS-1, provisionally ([ADR 0014](../decisions/0014-provisional-vps-ovhcloud.md), 2026-11-19). Backup target and email: Hetzner Object Storage and Scaleway TEM ([ADR 0015](../decisions/0015-backups-and-transactional-email.md), 2026-11-19). Retention window (30 days), paper key copy, daily dumps without WAL, no mail standby, and test accounts first: also in ADR 0015. The proposal is concluded.
+Status: Concluded by [ADR 0014](../decisions/0014-provisional-vps-ovhcloud.md) and [ADR 0015](../decisions/0015-backups-and-transactional-email.md). The comparisons and prices are historical; the recommendations below are not current provider selections.
 
 Issues: #9, #10, #31
 
 Research date: 2026-11-15. Source tags: [fetched] means the page was read in this pass through a summarising fetch tool, with figures cross-checked where two sources agreed; [search] means only a search-result summary or snippet was available; [inference] means reasoning from the cited sources. Each claim names its source as [S#], listed in [Sources](#sources). Most price pages show no price date, so prices are "as read on 2026-11-15". Every figure must be re-read on the provider's console before any purchase. Nothing was signed up for or bought.
 
-## Summary of recommendations
+## Recommendations at the research date
 
 1. VPS: a Scaleway Instance in Paris, DEV1-M class (3 vCPU, 4 GB), at EUR 14.74 per month excluding VAT [search] [S13]. Hetzner Cloud CPX22 in Helsinki (2 vCPU, 4 GB, 80 GB NVMe, IPv4 included) at EUR 16.99 excluding VAT [fetched] [S2] is the close runner-up, and the better choice if 8 GB of RAM is needed from the start (CPX32, EUR 30.49 in Helsinki) [fetched] [S2]. Both providers have documented account-suspension episodes, so the choice rests on jurisdiction and the DPA, not on a clean record ([VPS comparison and recommendation](#vps-comparison-and-recommendation)).
 

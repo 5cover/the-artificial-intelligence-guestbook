@@ -1,7 +1,5 @@
 # Constitution
 
-Status: Ratified (2026-11-20)
-
 Issue: #2
 
 These short documents define what The Artificial Intelligence Guestbook is and how it behaves. They exist so that implementation decisions cannot quietly redefine the project ([founding plan: Suggested implementation sequence](../plans/main.md#suggested-implementation-sequence), Phase A). They are derived from [the founding plan](../plans/main.md) and take precedence over decisions, specifications and code.
@@ -21,4 +19,4 @@ These short documents define what The Artificial Intelligence Guestbook is and h
 
 ## Amending
 
-An amendment requires the owner's explicit approval. It is made in a dedicated commit (`docs(constitution): ...`) whose body states the reason, and it updates any ADR, specification or code that the change contradicts. Ratification of a document changes its status line to `Ratified (YYYY-MM-DD)`.
+All principles listed above are ratified and authoritative. An amendment requires the owner's explicit approval. It is made in a dedicated commit (`docs(constitution): ...`) whose body states the reason, and it updates any ADR, specification or code that the change contradicts. The commit records when ratification or amendment occurred.

@@ -66,7 +66,7 @@ Directories that do not exist yet are created when their first document is writt
 
 ### Document conventions
 
-- Every document under `docs/` except the plan starts with a title and a status line, for example `Status: Draft`, `Status: Accepted (2026-11-15)`, `Status: Superseded by ADR 0012`.
+- Every document under `docs/` starts with a title. Use a status or readiness marker only where it changes how the document may be used: ADR lifecycle, concluded studies, incomplete public/legal texts and procedures that cannot yet be run safely. Directory authority and Git history replace repeated acceptance or ratification dates.
 - Research documents state their date and sources. Claims without a source are marked as inference.
 - ADRs are numbered sequentially (`NNNN-short-slug.md`), follow [docs/decisions/template.md](docs/decisions/template.md), and are never deleted; they are superseded.
 - English is the working language of documentation. Public interface text is French and English.

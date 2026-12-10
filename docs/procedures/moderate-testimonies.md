@@ -1,7 +1,5 @@
 # Moderate testimonies
 
-Status: Accepted (2026-12-07). Based on repository specifications.
-
 ## Inputs
 
 A submission, revision, or report; the testimony and its retained revisions; the [publishing rules](../legal/publishing-rules.md). For suspected illegal content, follow the [illegal-content protocol](../operations/illegal-content.md).

@@ -1,6 +1,6 @@
 # Publish privacy revisions of hosted editions
 
-Status: Draft (2026-11-28). Based on repository specifications; no external provider instructions checked.
+Readiness: Draft. External provider instructions remain unverified.
 
 ## Inputs
 

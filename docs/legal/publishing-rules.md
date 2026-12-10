@@ -1,6 +1,6 @@
 # Publishing rules
 
-Status: Draft (2026-11-15; rules and review window accepted by the owner 2026-11-20). Public wording to be finalized in English and French during implementation, and reviewed before launch (#19); it does not block the first prototype.
+Status: Draft public wording. English and French versions and pre-launch review are unfinished (#19).
 
 Basis: [moderation principles](../constitution/moderation-principles.md); [editorial principles](../constitution/editorial-principles.md); [authorship disclosure](../constitution/authorship-disclosure.md); [illegal-content protocol](../operations/illegal-content.md); [moderation-failures research](../research/moderation-failures.md); DSA arts. 14, 16 and 17 as summarized in the [legal research](../research/legal-landscape.md#dsa-information-society-services-and-lcen-hosting-duties).
 

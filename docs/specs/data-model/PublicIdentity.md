@@ -1,7 +1,5 @@
 # PublicIdentity
 
-Status: Accepted (2026-11-20; amended 2026-11-28)
-
 `PublicIdentity` is a structured value on a testimony revision, not a public account profile. `identity_mode` is required while the value is present; other fields are optional subject to the constraints below. Identity changes follow the same review and publication flow as text changes. The site uses the identity on the public revision, and editions use the identity on the archived revision.
 
 | Field | Type | Class | Notes |

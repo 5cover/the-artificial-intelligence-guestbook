@@ -1,7 +1,5 @@
 # Testimony
 
-Status: Accepted (2026-11-20; amended 2026-11-28)
-
 The primary object. **One testimony per account** (owner decision, 2026-11-19). A contributor who has more to say edits their testimony (section 2.5) rather than adding another, so the guestbook does not turn into a blogging platform, and the number of testimonies tracks the number of people who took part. Signing in with another address remains possible, so the count is an indicator, not a proof.
 
 | Field | Type | Class | Notes |

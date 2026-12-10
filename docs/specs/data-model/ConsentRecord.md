@@ -1,7 +1,5 @@
 # ConsentRecord
 
-Status: Accepted (2026-11-20; amended 2026-11-28)
-
 Evidence.
 
 Kept to show that publication was lawful (legal research, sections 2 to 4). One record per submission, and per correction.

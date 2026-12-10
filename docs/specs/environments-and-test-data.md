@@ -1,7 +1,5 @@
 # Environments and test data
 
-Status: Accepted (2026-12-01)
-
 Which environments exist, where test data comes from, and how test data is kept out of the archive ([ADR 0027](../decisions/0027-environments-and-test-data.md)).
 
 ## Environments

@@ -1,7 +1,5 @@
 # Identifiers and permanent URLs
 
-Status: Accepted (2026-11-20)
-
 Issue: #15
 
 Basis: plan sections 12, 14, 19, 22 and 33; [Archival model](../constitution/archival-model.md); [ADR 0006](../decisions/0006-archive-first-replaceable-application.md); [domain and persistence research](../research/domain-and-persistence.md#persistent-identifiers-and-url-stability).

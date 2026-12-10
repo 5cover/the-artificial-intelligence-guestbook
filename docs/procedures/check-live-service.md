@@ -1,6 +1,6 @@
 # Check the live service
 
-Status: Draft (2026-11-28). Based on repository specifications; no external provider instructions checked.
+Readiness: Draft. External provider instructions remain unverified.
 
 ## Inputs
 

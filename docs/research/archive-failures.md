@@ -1,6 +1,6 @@
 # Archive failures and survivors
 
-Status: Research (2026-11-15)
+Date: 2026-11-15
 
 Issue: #13
 

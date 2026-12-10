@@ -1,7 +1,5 @@
 # ReferenceRecord
 
-Status: Accepted (2026-11-20; amended 2026-11-28)
-
 Public, project-authored.
 
 Defined by [founding plan: Reference shelf](../../plans/main.md#reference-shelf) and [ADR 0020](../../decisions/0020-reference-shelf.md).

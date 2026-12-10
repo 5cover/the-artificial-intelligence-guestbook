@@ -1,6 +1,8 @@
 # Interpretability dependencies of an edition
 
-Status: Living report (first version 2026-11-19). Diagnostic only.
+Date: 2026-11-19
+
+Scope: Diagnostic only.
 
 Basis: [archive format](../specs/archive-format.md); [data model](../specs/data-model.md); [archival model](../constitution/archival-model.md); [archive-failures research](archive-failures.md).
 

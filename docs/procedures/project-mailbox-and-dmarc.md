@@ -1,6 +1,6 @@
 # Use the project mailbox and read DMARC reports
 
-Status: Ready to run (facts checked 2026-11-18)
+External facts checked: 2026-11-18. Recheck provider settings before a new setup.
 
 Applies to: `contact@theaiguestbook.org` ([ADR 0012](../decisions/0012-project-mailbox.md)), issue #46. Background: [domain record](../operations/domain.md), [deletion lifecycle](../specs/deletion-lifecycle.md), [retention schedule](../specs/retention.md).
 

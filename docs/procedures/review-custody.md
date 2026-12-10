@@ -1,6 +1,6 @@
 # Review the project's custody arrangements
 
-Status: Draft (2026-11-28). Based on repository specifications; support dates and provider instructions must be checked when run.
+Readiness: Draft. Support dates and provider instructions must be checked when run.
 
 ## Inputs
 

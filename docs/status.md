@@ -1,7 +1,5 @@
 # Project status
 
-Status: Living record (last updated 2026-12-10)
-
 ## Current position
 
 The project has an accepted constitution, architecture and product specifications, plus a generated but not yet reproducibly runnable Django prototype in `app/`. The prototype is an interpretation to audit, not the authority for product behavior. It is neither discarded nor accepted wholesale.

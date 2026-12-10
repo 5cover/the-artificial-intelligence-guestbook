@@ -1,6 +1,6 @@
 # Domain
 
-Status: Living record (last checked 2026-11-18)
+Last checked: 2026-11-18
 
 Non-secret facts about the project's domain. Credentials, backup codes and account numbers are never recorded here: they live in the custodian's password manager and the succession envelope ([procedure](../procedures/register-and-configure-domain.md#record-and-remind)). Decisions: [ADR 0008](../decisions/0008-canonical-domain.md) (domain), [ADR 0012](../decisions/0012-project-mailbox.md) (mailbox).
 

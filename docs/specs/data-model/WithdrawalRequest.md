@@ -1,7 +1,5 @@
 # WithdrawalRequest
 
-Status: Accepted (2026-11-20; amended 2026-11-28)
-
 Operational, then minimal evidence.
 
 | Field | Type | Class | Notes |

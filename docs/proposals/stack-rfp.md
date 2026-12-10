@@ -1,6 +1,6 @@
 # Stack RFP: choosing the application framework for The Artificial Intelligence Guestbook
 
-Status: Concluded (2026-11-15). Django 5.2 LTS on PostgreSQL 18 adopted: [ADR 0010](../decisions/0010-stack-django-postgresql.md). Kept as the record of the decision (criteria revised 2026-11-15, [Revision of 2026-11-15](#revision-of-2026-11-15); owner answers in [Questions for the owner](#questions-for-the-owner)).
+Status: Concluded by [ADR 0010](../decisions/0010-stack-django-postgresql.md). This dated comparison is not a current stack review.
 
 Date: 2026-11-15
 

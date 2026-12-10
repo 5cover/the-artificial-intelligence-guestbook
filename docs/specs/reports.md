@@ -1,7 +1,5 @@
 # Reports
 
-Status: Accepted (2026-11-20)
-
 Issue: #41
 
 Basis: [publishing rules](../legal/publishing-rules.md); [illegal-content protocol](../operations/illegal-content.md); [data model](data-model.md), sections 2.5 and 2.11; [threat model](threat-model.md#availability-and-abuse-at-scale); DSA arts. 16 and 17 as summarized in the [legal research](../research/legal-landscape.md#dsa-information-society-services-and-lcen-hosting-duties); [moderation-failures research](../research/moderation-failures.md).

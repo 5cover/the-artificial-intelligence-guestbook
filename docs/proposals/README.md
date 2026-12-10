@@ -1,7 +1,5 @@
 # Proposals and decision queue
 
-Status: Living index (2026-11-15)
-
 This index tracks open decisions and durable proposals. Discuss new proposals in chat unless the owner requests a durable document. Record accepted outcomes and material rationale in [ADRs](../decisions/) and remove resolved items from the decision queue ([AGENTS.md](../../AGENTS.md)).
 
 ## Proposals

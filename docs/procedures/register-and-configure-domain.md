@@ -1,6 +1,6 @@
 # Register and configure the domain
 
-Status: Ready to run with OVHcloud (registrar chosen 2026-11-15; offer details checked the same day)
+External facts checked: 2026-11-15. Recheck offer details before any new registration.
 
 Applies to: `theaiguestbook.org` ([ADR 0008](../decisions/0008-canonical-domain.md)), issue #8. Reusable for any future domain of the project.
 

@@ -1,7 +1,5 @@
 # Threat model
 
-Status: Accepted (2026-11-20)
-
 Issue: #20
 
 Basis: plan sections 21, 25, 26, 30; [ADR 0002](../decisions/0002-single-eu-vps.md), [ADR 0003](../decisions/0003-email-magic-link-auth.md), [ADR 0006](../decisions/0006-archive-first-replaceable-application.md); [privacy assumptions](../constitution/privacy-assumptions.md).

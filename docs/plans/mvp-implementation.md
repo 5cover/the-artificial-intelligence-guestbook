@@ -1,6 +1,6 @@
 # Plan: local MVP implementation
 
-Status: Ready (2026-11-20). Instructions for the implementing agent.
+Historical implementation handoff. Not the current work order or source of requirements.
 
 You are implementing the first local MVP of The Artificial Intelligence Guestbook. The design work is done: the specifications are accepted and binding. Your job is to implement them faithfully, not to redesign them. Do not search the web. Every version and tool you need is given below or in the documents.
 

@@ -1,6 +1,6 @@
 # Retention schedule
 
-Status: Accepted (2026-11-20). Follows [ADR 0013](../decisions/0013-legal-bases-and-minors.md), with D2 superseded by [ADR 0021](../decisions/0021-hosting-identification-data-retention.md).
+This schedule follows [ADR 0013](../decisions/0013-legal-bases-and-minors.md), with its identification-data interpretation corrected by [ADR 0021](../decisions/0021-hosting-identification-data-retention.md).
 
 Issue: #18
 

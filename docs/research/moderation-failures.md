@@ -1,6 +1,8 @@
 # Moderation failures on small and volunteer-run platforms
 
-Status: Research (2026-11-15), informative only. This is not legal advice; legal points must be checked by a French lawyer before launch.
+Date: 2026-11-15
+
+This research is informative, not legal advice. Legal points must be checked by a French lawyer before launch.
 
 ## Method and tags
 

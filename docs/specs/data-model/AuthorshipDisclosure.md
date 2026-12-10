@@ -1,7 +1,5 @@
 # AuthorshipDisclosure
 
-Status: Accepted (2026-11-28)
-
 An optional structured value used by testimony revisions and context documents. The constitutional principles are in [authorship disclosure](../../constitution/authorship-disclosure.md).
 
 ## AI-use categories

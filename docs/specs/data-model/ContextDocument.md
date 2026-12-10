@@ -1,7 +1,5 @@
 # ContextDocument
 
-Status: Accepted (2026-11-20; amended 2026-11-28)
-
 Public, project-authored.
 
 Defined by [founding plan: Contextual material](../../plans/main.md#contextual-material) and [ADR 0019](../../decisions/0019-context-pages.md). Each language version is a separate document linked by `slug`.

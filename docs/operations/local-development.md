@@ -1,6 +1,6 @@
 # Local development environment
 
-Status: Living record (last checked 2026-11-20)
+Last checked: 2026-11-20
 
 How the development machine runs the application and its tests. Steps that need a choice of installer or path are recorded here so that a rebuild of the machine repeats them. The project's own commands are in the [README](../../README.md).
 

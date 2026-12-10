@@ -1,6 +1,6 @@
 # The Artificial Intelligence Guestbook - Privacy failures research
 
-Status: Research (2026-11-15)
+Date: 2026-11-15
 
 ## Scope and method
 

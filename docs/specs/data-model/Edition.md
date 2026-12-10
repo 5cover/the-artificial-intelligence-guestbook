@@ -1,7 +1,5 @@
 # Edition
 
-Status: Accepted (2026-11-20; amended 2026-12-01)
-
 Public.
 
 | Field | Type | Class | Notes |

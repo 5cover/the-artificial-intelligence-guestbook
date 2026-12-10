@@ -1,7 +1,5 @@
 # ModerationRecord
 
-Status: Accepted (2026-11-20; amended 2026-12-01)
-
 Operational.
 
 | Field | Type | Class | Notes |

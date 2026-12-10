@@ -1,7 +1,5 @@
 # Account
 
-Status: Accepted (2026-11-20; amended 2026-11-28)
-
 Private.
 
 The private identity behind contributions ([privacy assumptions](../../constitution/privacy-assumptions.md) 2 and 3).

@@ -1,6 +1,6 @@
 # Rehearse database recovery and testimony deletion
 
-Status: Draft (2026-11-28). Based on repository specifications; deployment-specific commands are not yet established.
+Readiness: Draft. Deployment-specific recovery commands are not yet established.
 
 ## Inputs
 

@@ -1,6 +1,6 @@
 # Archive format and edition packaging (v0)
 
-Status: Accepted (2026-11-20). Format version: 0, unstable until the rehearsal edition (#38).
+Format version: 0, unstable until the rehearsal edition (#38).
 
 Issue: #13
 

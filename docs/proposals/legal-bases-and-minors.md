@@ -1,6 +1,6 @@
 # Legal bases, retention duty and minors
 
-Status: Concluded by [ADR 0013](../decisions/0013-legal-bases-and-minors.md) (2026-11-18)
+Status: Concluded by [ADR 0013](../decisions/0013-legal-bases-and-minors.md). This dated analysis is not the current legal policy; [ADR 0021](../decisions/0021-hosting-identification-data-retention.md) later corrected its retention interpretation.
 
 Issues: #12 (legal bases and minors policy), #17 (age and parental-consent flow), #18 (retention, partly)
 

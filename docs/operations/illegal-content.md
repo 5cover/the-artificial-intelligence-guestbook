@@ -1,6 +1,6 @@
 # Illegal content, threats and third-party notices: custodian protocol
 
-Status: Draft (2026-11-15), to be validated before launch
+Readiness: Draft. Legal and operational validation is required before launch.
 
 This protocol is the custodian's procedure for content that may be illegal, threatening or harmful to a third party. It applies the [moderation principles](../constitution/moderation-principles.md) and the [threat model](../specs/threat-model.md), and it answers issue #41. It is not legal advice. Each legal assertion carries its source and its verification status. The tag `[fetched]` marks a text read in this session, `[fetched, summarised]` marks a text read through a summarising tool that must be re-read verbatim before publication, `[search]` marks a secondary source or search snippet, and `[inference]` marks reasoning. Uncertain points are written as "Uncertain:".
 

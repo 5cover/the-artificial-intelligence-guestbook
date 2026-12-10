@@ -1,10 +1,8 @@
 # Procedures
 
-Status: Living index
-
 Repeatable, step-by-step guides for recurring duties, event responses and setups that may need to be redone. The [recurring duties calendar](../operations/recurring-duties.md) says when to run them. Operations documents record what exists, incident-specific protocols and the results of runs.
 
-Each procedure states its status, inputs, ordered steps, outputs and success criteria. Link to the governing specifications rather than restating them in full. State when external facts were last checked if the procedure relies on them, and list the sources.
+Each procedure states its inputs, ordered steps, outputs and success criteria. Mark it explicitly when it is a draft or cannot yet be run safely. Link to the governing specifications rather than restating them in full. State when external facts were last checked if the procedure relies on them, and list the sources.
 
 | Procedure | Purpose |
 | --- | --- |

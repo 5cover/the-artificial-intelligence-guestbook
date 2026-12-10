@@ -1,7 +1,5 @@
 # Translation
 
-Status: Accepted (2026-11-20; amended 2026-11-28)
-
 Public once published.
 
 As required by the [multilingual principles](../../constitution/multilingual-principles.md).

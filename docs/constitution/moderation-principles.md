@@ -1,7 +1,5 @@
 # Moderation principles
 
-Status: Ratified (2026-11-20; amended 2026-11-28)
-
 ## Purpose
 
 Testimonies are public publications, so nothing is published automatically. Every submission passes through light pre-publication moderation.

@@ -1,7 +1,5 @@
 # Withdrawal and deletion lifecycle
 
-Status: Accepted (2026-11-20)
-
 Issue: #16
 
 Basis: [deletion philosophy](../constitution/deletion-philosophy.md); [archival model](../constitution/archival-model.md); plan sections 20 to 22; [data model](data-model.md); [identifiers](identifiers.md#http-semantics-by-testimony-state); [threat model](threat-model.md); [legal research](../research/legal-landscape.md), sections 4, 6, 10 and 12.

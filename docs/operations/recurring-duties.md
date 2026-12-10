@@ -1,6 +1,6 @@
 # Recurring duties
 
-Status: Draft (2026-11-28). Becomes binding at launch.
+Readiness: Draft. This calendar becomes binding at launch.
 
 Issue: #33
 

@@ -1,7 +1,5 @@
 # Mission
 
-Status: Ratified (2026-11-20)
-
 The Artificial Intelligence Guestbook is a human time capsule of the AI era.
 
 It preserves first-person accounts of what it is like to live alongside artificial intelligence, written by the people living through it, while the future is still unknown.

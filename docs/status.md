@@ -6,7 +6,7 @@ Status: Living record (last updated 2026-12-10)
 
 The project has an accepted constitution, architecture and product specifications, plus a generated but not yet reproducibly runnable Django prototype in `app/`. The prototype is an interpretation to audit, not the authority for product behavior. It is neither discarded nor accepted wholesale.
 
-Step 1 is complete for the currently identified decisions. The current phase is **step 2: audit the specifications independently of the prototype**. This does not mean the specifications have passed the audit or that the legal drafts are complete.
+Step 1 is complete for the currently identified product decisions. The current phase is **step 2: audit the specifications independently of the prototype**. Documentation governance and consistency corrections identified in that audit are underway. This does not mean the specifications have passed the audit or that the legal drafts are complete.
 
 The prototype was started before all product and architecture decisions had been closed. Work is now proceeding in this order:
 
@@ -57,4 +57,4 @@ Use this status page to keep the current phase, settled direction and remaining 
 
 ## Next action
 
-Begin step 2: audit the specifications for security, privacy, gaps and contradictions without treating prototype behavior as authoritative. Reopen decisions in the [decision queue](proposals/README.md#decision-queue) when needed. Keep legal drafting and the pre-launch review visible as unfinished deliverables.
+Complete the documentation corrections and specification audit without treating prototype behavior as authoritative. Reopen product decisions in the [decision queue](proposals/README.md#decision-queue) when needed. Keep legal drafting and the pre-launch review visible as unfinished deliverables.

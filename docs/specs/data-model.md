@@ -145,7 +145,6 @@ The filename is the model name used in `ref(...)` or in a named structured type.
 | 2.4 | [PublicIdentity](data-model/PublicIdentity.md) | Public identity |
 | 2.5 | [Revision](data-model/Revision.md) | Revisions, review and the public timeline |
 | 2.6 | [AuthorshipDisclosure](data-model/AuthorshipDisclosure.md) | Authorship and AI-use disclosure |
-| 2.7 | [StructuredTestimonyFields](data-model/StructuredTestimonyFields.md) | Structured testimony fields |
 | 2.8 | [ConsentRecord](data-model/ConsentRecord.md) | Consent and age record |
 | 2.9 | [Translation](data-model/Translation.md) | Translation |
 | 2.10 | [ModerationRecord](data-model/ModerationRecord.md) | Moderation record |
@@ -160,7 +159,7 @@ The filename is the model name used in `ref(...)` or in a named structured type.
 ### 3.1. General rules
 
 - **Rate-limit counters:** keyed by account or by a keyed hash of the IP address, with a salt rotated at least daily, so stored keys cannot be reversed into addresses. Retention is the counting window only, at most 24 hours.
-- **Derived identifiers:** any value derived from an email or IP address is a keyed HMAC, whose key is held outside the database, never a plain hash. An unkeyed hash of a small input space can be reversed ([privacy research](../../research/privacy-failures.md), R14.3).
+- **Derived identifiers:** any value derived from an email or IP address is a keyed HMAC, whose key is held outside the database, never a plain hash. An unkeyed hash of a small input space can be reversed ([privacy research](../research/privacy-failures.md), R14.3).
 - **No uploads:** the MVP accepts text only, so there are no images or documents whose metadata (EXIF, GPS, document properties) could identify the contributor. If uploads are ever added, that metadata must be stripped and files re-encoded at intake (R14.4).
 - **Admin audit log:** actor, action, object reference and time, append-only (threat model, section 3.2). Never contains testimony text or emails.
 - **Sessions:** framework-managed, server-side and revocable.

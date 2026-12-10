@@ -1,4 +1,4 @@
-name: Markdown lint
+name: Documentation lint
 
 on:
   push:
@@ -21,4 +21,4 @@ jobs:
           node-version: lts/*
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm lint:md
+      - run: pnpm lint:docs

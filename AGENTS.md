@@ -28,7 +28,7 @@ Treat `app/` as an interpretation to evaluate, not a source of requirements. The
 ## Development
 
 - The Django project is in `app/` (settings in `app/guestbook/`, one Django app per domain area). Tests sit beside each app in `app/<app>/tests/` and run against PostgreSQL 18 only.
-- Commands: `pnpm test` (pytest), `pnpm lint:py` (ruff check and format check), `pnpm fix:py`, `pnpm lint:md`, `pnpm lint:json`. Run `pnpm lint:py` and `pnpm test` before each Python commit.
+- Commands: `pnpm test` (pytest), `pnpm lint:py` (ruff check and format check), `pnpm fix:py`, `pnpm lint:docs` (Markdown style and offline local links), `pnpm lint:md`, `pnpm lint:docs:links`, `pnpm lint:json`. Run `pnpm lint:py` and `pnpm test` before each Python commit.
 - Every Django model field carries a classification and a conceptual type in its `db_comment`, for example `public | markdown(50000)?`. A test fails for any field without one (data model, section 1.1, rule 2).
 - Setup on the development machine, and the environment variables, are in the [README](README.md) and [local development](docs/operations/local-development.md).
 
@@ -89,7 +89,7 @@ Diagrams are written in Mermaid (fenced as `mermaid`), never as text art. Use th
 
 JSON files are formatted with Prettier: `pnpm fmt:json` writes, `pnpm lint:json` checks. Because the formatter owns the layout, JSON may be rewritten programmatically (parse, modify, serialize without indentation, then run `pnpm fmt:json`; Prettier keeps objects expanded when they already span several lines, so indented output would defeat its layout) rather than edited by text replacement.
 
-Run `pnpm lint:md` before committing documentation; `pnpm fix:md` applies the mechanical fixes. Review what `fix:md` changes: renumbering a list or removing a line break can change meaning. Source tags such as `[S12]` are plain text, so write two of them as `[S1] [S2]`, never `[S1][S2]`, which Markdown reads as a reference link.
+Run `pnpm lint:docs` before committing documentation. It checks Markdown style and local link destinations, including heading fragments, without fetching external URLs. `pnpm fix:md` applies mechanical style fixes. Review what `fix:md` changes: renumbering a list or removing a line break can change meaning. Source tags such as `[S12]` are plain text, so write two of them as `[S1] [S2]`, never `[S1][S2]`, which Markdown reads as a reference link.
 
 ## Terminology
 

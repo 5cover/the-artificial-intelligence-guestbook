@@ -196,4 +196,12 @@ Retention periods are specified in the [retention schedule](retention.md). This 
 
 ## 3.5. Search
 
-Full-text search uses PostgreSQL per-language configurations: `french` and `english` for those languages, and `simple` for languages without a stemmer (ADR 0010). The search vector is derived from the current public version and updated when it changes. Index only testimonies eligible under the public access rule (section 3); use the [shared public eligibility rule](data-model/Testimony.md#232-state-transitions) in the domain. A persistence adapter may enforce the same predicate through a public read projection. A computed column alone does not filter queries, invalidate caches or protect existing edition files.
+Full-text search uses PostgreSQL per-language configurations: `french` and `english` for those languages, and `simple` for languages without a stemmer (ADR 0010). The search vector is derived from the current approved public version and updated when it changes. Index and return only testimonies eligible under the [shared public eligibility rule](data-model/Testimony.md#232-state-transitions).
+
+## 3.6. Public read boundary
+
+The domain defines public eligibility independently of persistence. The PostgreSQL adapter implements that rule in a filtered, non-materialized public read view, restricted to the approved revision and the public field allow-list. Public pages, data endpoints, search results and new-edition selection read through that boundary, not directly from the underlying tables. Private contributor and moderation reads use separately authorized paths.
+
+Use a restricted database role for public reads, with access to the view but no direct access to private base tables. A view without that permission boundary is a query convention, not a database-enforced restriction. Verify that the adapter's results match the domain eligibility rule; the view does not replace the domain policy or couple business logic to SQL.
+
+A computed eligibility column alone is insufficient because callers can ignore it. Neither a view nor a computed column revokes already generated output: visibility changes must also invalidate caches and static renderings. Edition builders recheck eligibility before publishing a new package. Already published editions follow the separate hiding, withdrawal and privacy-revision rules.

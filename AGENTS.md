@@ -23,7 +23,7 @@ Use this sequence for the current design pass:
 3. Make the existing prototype reproducibly runnable and document how to run it.
 4. Audit the prototype against the settled specifications and decide what to retain, change or replace.
 
-Treat `app/` as an interpretation to evaluate, not a source of requirements. The [original MVP plan](docs/plans/mvp-implementation.md) describes the prototype effort; it does not set the current work order. Model the domain and archive contracts independently of the database. Keep business rules free of Django ORM and SQL concerns; PostgreSQL is the operational persistence adapter, not the definition of the domain.
+Treat `app/` as an interpretation to evaluate, not a source of requirements. The earlier prototype handoff is in Git history, not the current work order. Model the domain and archive contracts independently of the database. Keep business rules free of Django ORM and SQL concerns; PostgreSQL is the operational persistence adapter, not the definition of the domain.
 
 ## Development
 

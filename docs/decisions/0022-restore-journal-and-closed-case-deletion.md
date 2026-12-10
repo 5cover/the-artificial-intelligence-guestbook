@@ -10,7 +10,7 @@ A database table or a file on the application server can disappear with the serv
 
 ## Decision
 
-1. The authoritative erase-on-restore journal lives in encrypted object storage with the backup provider selected in [ADR 0015](0015-backups-and-transactional-email.md), separate from the backup snapshots and recoverable without the application server. It is neither a database table nor a file in Git. The local file in [ADR 0018](0018-implementation-choices-of-the-mvp.md) describes the prototype only.
+1. The authoritative erase-on-restore journal lives in encrypted object storage with the backup provider selected in [ADR 0015](0015-backups-and-transactional-email.md), separate from the backup snapshots and recoverable without the application server. It is neither a database table nor a file in Git. Any local prototype file is not the deployment journal.
 2. An erasure is not complete until its replay instruction is durable. Restore uses the current journal, not one from the restored snapshot, and stays offline if the journal cannot be verified or replayed. The journal records targets and operations, not erased values.
 3. There is no routine retention of illegal-content notices and moderation files once the case and any applicable review period are over. Delete the file unless a specific legal preservation duty or concrete legal claim requires selected evidence. Restrict access to that evidence, record the basis, scope and review or expiry date, and delete it when no longer needed. Anonymous reporting totals may remain. The statutory identification-data clocks in [ADR 0021](0021-hosting-identification-data-retention.md) are separate.
 

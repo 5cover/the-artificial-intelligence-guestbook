@@ -19,4 +19,4 @@ Parental confirmation links use the 15-minute magic-link lifetime of the [threat
 
 ## Consequences
 
-Every hold has a traceable end in the moderation records, which also serve the open question of an audit log for destructive actions. The prototype ends holds by approval or by dismissing reports, with no record of the release; it must be changed to write `lift-hold` ([ADR 0018](0018-implementation-choices-of-the-mvp.md), "Revisions and review"). Parents who do not act within 15 minutes need a second request; if that proves to be a frequent cause of failed consent, revisit item 4.
+Every hold has a traceable end in the moderation records, which also record destructive actions under [ADR 0025](0025-moderator-totp-and-recorded-destructive-actions.md). The prototype must be changed to write `lift-hold`. Parents who do not act within 15 minutes need a second request; if that proves to be a frequent cause of failed consent, revisit item 4.

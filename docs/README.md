@@ -7,7 +7,6 @@ See [project status](status.md) for the current phase, blockers and next action.
 ## Plan
 
 - [Founding plan](plans/main.md): what the MVP must accomplish and under which constraints.
-- [Local MVP implementation plan](plans/mvp-implementation.md): historical prototype handoff, not the current work order.
 
 ## Constitution
 
@@ -33,7 +32,6 @@ The authoritative principles are indexed in the [constitution](constitution/READ
 - [0015. Backups at Hetzner Object Storage, transactional email through Scaleway TEM](decisions/0015-backups-and-transactional-email.md)
 - [0016. Licences for the project's own material and for editions](decisions/0016-project-licensing.md)
 - [0017. Development environment, and an unstyled MVP with minimal JavaScript](decisions/0017-development-environment-and-unstyled-mvp.md)
-- [0018. Implementation choices of the local MVP (draft, awaiting acceptance)](decisions/0018-implementation-choices-of-the-mvp.md)
 - [0019. Context pages orient readers without becoming a knowledge archive](decisions/0019-context-pages.md) (#36)
 - [0020. Build the reference shelf from reader needs](decisions/0020-reference-shelf.md) (#37)
 - [0021. Retain identification data required of hosting services](decisions/0021-hosting-identification-data-retention.md) (#12, #18, #19)

@@ -9,17 +9,17 @@ Method: RDAP lookups were run with curl on 2026-11-15 (times in UTC around 17:30
 ## Summary of recommendations
 
 1. Canonical domain: register `theaiguestbook.org` as the canonical domain. It was unregistered on 2026-11-15 [verified, RDAP 404]. .org is a generic TLD that is not tied to one country, which suits a bilingual international archive. The registry operator, Public Interest Registry (PIR), is a US-based nonprofit; the .org price caps were removed in 2019 [secondary].
-2. Defensive registrations, all redirected to the canonical domain with permanent (301) redirects: `theaiguestbook.fr` (French-facing and an AFNIC-governed backup; unregistered [verified]), `aiguestbook.org` (short name, matching the "The AI Guestbook" alias in plan section 38; unregistered [verified]), and `theaiguestbook.com` (unregistered [verified]). `aiguestbook.com` is already registered, so do not plan around it.
+2. Defensive registrations, all redirected to the canonical domain with permanent (301) redirects: `theaiguestbook.fr` (French-facing and an AFNIC-governed backup; unregistered [verified]), `aiguestbook.org` (short name, matching the "The AI Guestbook" alias in [founding plan: Naming](../plans/main.md#naming); unregistered [verified]), and `theaiguestbook.com` (unregistered [verified]). `aiguestbook.com` is already registered, so do not plan around it.
 3. Do not use `.io` or other vanity ccTLDs for anything that must last decades. The `.io` code is tied to the British Indian Ocean Territory, and a treaty transfer to Mauritius has been signed but its status is contested [secondary].
 4. Keep the French eligibility question in view. The operator is in France, so `.fr` and `.eu` are currently available to the project, but eligibility is a condition that can be withdrawn (the UK precedent for `.eu` in 2021). Treat them as secondary names, not as the single point of failure.
 5. Registrar: use an EU registrar separate from the VPS host. Shortlist Gandi, OVHcloud and Infomaniak after checking live prices yourself; this research did not verify current prices. INWX could not be checked (its official page returned 404 in the fetch). Require: one-click DNSSEC, a registrar lock, multi-year registration (AFNIC and EURid both allow 1 to 10 years [secondary]), and an account recovery path that does not depend on one person.
-6. Succession: write down the registrar, the account email, the renewal dates and the recovery method in the continuity documentation (plan section 29), name a digital executor, and plan for a second registrant contact or an institutional successor. Under French law, article 85 of the Loi Informatique et Libertes allows post-mortem directives, but the status of its implementing decrees is disputed in the sources found [secondary].
+6. Succession: write down the registrar, the account email, the renewal dates and the recovery method in the continuity documentation ([founding plan: Continuity beyond the founder](../plans/main.md#continuity-beyond-the-founder)), name a digital executor, and plan for a second registrant contact or an institutional successor. Under French law, article 85 of the Loi Informatique et Libertes allows post-mortem directives, but the status of its implementing decrees is disputed in the sources found [secondary].
 7. Email: publish SPF, DKIM (2048-bit) and DMARC on the canonical domain, start DMARC at p=none with reports, then tighten. Park the defensive domains with a null SPF record and p=reject, so that nobody can spoof mail from them. The current DMARC standard is RFC 9989 (May 2026), which obsoletes RFC 7489 [verified].
-8. Identifiers: use `/entries/<ID>` (not `/voices/`, which conflicts with the public terminology in plan section 38) with an opaque, non-sequential ID, assigned at publication, never reused, with no year and no sequence number exposed. Details in section 3.8.
+8. Identifiers: use `/entries/<ID>` (not `/voices/`, which conflicts with the public terminology in [founding plan: Naming](../plans/main.md#naming)) with an opaque, non-sequential ID, assigned at publication, never reused, with no year and no sequence number exposed. Details in section 3.8.
 9. Zenodo can mint DOIs for editions, but a Zenodo removal keeps the DOI, the metadata and a tombstone page [verified against Zenodo policy]. Use Zenodo only for material that will never contain personal data, or wait for legal review before depositing any edition that contains testimony.
 10. ARK identifiers: arks.org states that NAANs are for "stable memory organizations" and does not address individuals [verified]. Do not claim ARK identifiers unless an institutional partner assigns a NAAN later. Use your own domain as the persistence layer.
 11. Preservation: request BnF collection by writing to <depot.legal.web@bnf.fr> or using the BnF form once the site is live; .fr sites and sites whose authors are domiciled in France are in scope [verified on bnf.fr]. Archive each code release with Software Heritage and cite its SWHID.
-12. Edition packaging: use one BagIt bag (RFC 8493) per annual edition for transfer, and an OCFL (1.1) object for the successive editions 2027.0, 2027.1 and so on. OCFL version directories are immutable by specification, so the withdrawal mechanism of plan section 20 needs an explicit purge procedure; that design is an open question below.
+12. Edition packaging: use one BagIt bag (RFC 8493) per annual edition for transfer, and an OCFL (1.1) object for the successive editions 2027.0, 2027.1 and so on. OCFL version directories are immutable by specification, so the withdrawal mechanism of [founding plan: Archive downloads](../plans/main.md#archive-downloads) needs an explicit purge procedure; that design is an open question below.
 
 ## Domain names for permanence
 
@@ -82,10 +82,10 @@ The registrar should be a different company from the VPS host, so that a single 
 - French law: article 85 of the Loi Informatique et Libertes (added by the 2016 Loi pour une Republique numerique) lets a person write general directives, which may be registered with a CNIL-certified trusted third party, and particular directives, registered with each controller. A person may also be named to carry out the directives. Without directives, heirs may exercise rights needed to settle the estate [secondary]. One legal guide says the CNIL noted on 3 February 2025 that these provisions were not applicable for lack of implementing decrees; other sources treat them as in force. This must be checked on Legifrance or the CNIL site before relying on it [unverified].
 - Recommendation:
   - Put the registrar account on a role mailbox (for example, a project address on the canonical domain) whose recovery codes and 2FA devices are stored in a sealed envelope or a password manager with emergency access.
-  - Record in the continuity file (plan section 29): every domain, the registrar, the account holder, the expiry date, the DNS host, the mail host and the recovery route.
+  - Record in the continuity file ([founding plan: Continuity beyond the founder](../plans/main.md#continuity-beyond-the-founder)): every domain, the registrar, the account holder, the expiry date, the DNS host, the mail host and the recovery route.
   - Name a digital executor in a written will or an article 85 directive, and tell that person where the recovery material is. Do not store credentials in the archive repository.
   - Prefer a multi-year prepaid term and a payment method that does not depend on one person.
-  - Plan an institutional successor (association, archival partner) that can hold the registrant role later, which plan section 29 already anticipates.
+  - Plan an institutional successor (association, archival partner) that can hold the registrant role later, which [founding plan: Continuity beyond the founder](../plans/main.md#continuity-beyond-the-founder) already anticipates.
 
 ### Email authentication prerequisites
 
@@ -99,11 +99,11 @@ The registrar should be a different company from the VPS host, so that a single 
 
 - Google documents ccTLDs as a strong signal that a site targets one country, and recommends subdirectories or separate URLs with hreflang for multiple languages or countries under a generic TLD [verified, Google Search Central multi-regional guidance]. The page does not say a TLD is a ranking factor [verified].
 - Implication: a canonical `.org` with `/fr/` and `/en/` paths (or equivalent) and hreflang annotations matches a bilingual international archive better than `.fr` as the main domain, which would signal France as the target country.
-- The name itself matters more than the TLD for SEO. "AI guestbook" is already used by several unrelated products: hospitality guestbooks (myguestbook.ai, RedAwning) and guestbooks for AI agents (robocfo.ai, hosette.net) [secondary, search results]. The full name "The Artificial Intelligence Guestbook" in the title tag and on-page copy is more distinctive; "The AI Guestbook" should be used as the alias, as plan section 38 already says.
+- The name itself matters more than the TLD for SEO. "AI guestbook" is already used by several unrelated products: hospitality guestbooks (myguestbook.ai, RedAwning) and guestbooks for AI agents (robocfo.ai, hosette.net) [secondary, search results]. The full name "The Artificial Intelligence Guestbook" in the title tag and on-page copy is more distinctive; "The AI Guestbook" should be used as the alias, as [founding plan: Naming](../plans/main.md#naming) already says.
 
 ## Name candidates and RDAP results
 
-Candidate names follow plan section 38: full name "The Artificial Intelligence Guestbook", short name "The AI Guestbook", and a French variant based on "livre d'or" (guestbook) and "intelligence artificielle". Apostrophes are not valid in a domain label, so the French variant drops the apostrophe; hyphenated and unhyphenated forms are both offered for readability and to test availability.
+Candidate names follow [founding plan: Naming](../plans/main.md#naming): full name "The Artificial Intelligence Guestbook", short name "The AI Guestbook", and a French variant based on "livre d'or" (guestbook) and "intelligence artificielle". Apostrophes are not valid in a domain label, so the French variant drops the apostrophe; hyphenated and unhyphenated forms are both offered for readability and to test availability.
 
 Proposed candidates (8 to 15 requested, 14 shown with defensive variants):
 
@@ -166,10 +166,10 @@ Tim Berners-Lee's "Cool URIs don't change" states that "A cool URI is one which 
 
 Recommendations:
 
-- Canonical form: `https://theaiguestbook.org/entries/<ID>`. Plan section 12 uses `/voices/` as a conceptual example, but plan section 38 says the public interface should say "entry". Prefer `/entries/`.
+- Canonical form: `https://theaiguestbook.org/entries/<ID>`. [founding plan: Every testimony is independently addressable](../plans/main.md#every-testimony-is-independently-addressable) uses `/voices/` as a conceptual example, but [founding plan: Naming](../plans/main.md#naming) says the public interface should say "entry". Prefer `/entries/`.
 - No slug in the canonical path. If a readable slug is wanted, it can be accepted and redirected, but the canonical link must not depend on the title, because titles change.
 - No language code in the entry path. Translations are linked from the entry page with hreflang and a visible language label.
-- Old paths are kept as redirects; nothing is deleted from the URL space, only tombstoned (plan section 22).
+- Old paths are kept as redirects; nothing is deleted from the URL space, only tombstoned ([founding plan: Withdrawal and deletion](../plans/main.md#withdrawal-and-deletion)).
 
 ### ARK identifiers
 
@@ -184,7 +184,7 @@ Recommendations:
 - Removal: when content is withdrawn, the policy says a tombstone page replaces it, and "The DOI and the URL of the original object are retained" [verified]. The policy also says "Records can be retracted from public view; however, the data files and record are preserved" [verified]. Content that falls outside the repository scope is removed and its DOIs revoked [verified].
 - Owners can delete a record themselves within 30 days of publication; after that, a justification goes to Zenodo support [secondary, Zenodo help summarized in search].
 - The policy requires that content "must not violate privacy or copyright" [verified]. It does not describe a GDPR erasure procedure. The Zenodo privacy policy was not read and is an open question.
-- Implication for plan section 20: a DOI on an edition with personal data is effectively a permanent public reference to content that may later have to be withdrawn, and the metadata survives a withdrawal. Zenodo is therefore suitable for documentation, schemas, code, aggregate statistics and fully anonymised material. It is not suitable for an edition containing testimony with personal data until legal review is complete.
+- Implication for [founding plan: Archive downloads](../plans/main.md#archive-downloads): a DOI on an edition with personal data is effectively a permanent public reference to content that may later have to be withdrawn, and the metadata survives a withdrawal. Zenodo is therefore suitable for documentation, schemas, code, aggregate statistics and fully anonymised material. It is not suitable for an edition containing testimony with personal data until legal review is complete.
 
 ### w3id.org and purl.org
 
@@ -204,7 +204,7 @@ Recommendations:
 
 - web.archive.org was reachable on 2026-11-15 [verified].
 - Internet Archive item identifiers are unique across the whole site, cannot be changed once set, appear in the item URL, and are recommended to be 5 to 80 characters of letters, digits, hyphen and underscore [secondary, IA developer documentation as summarized]. Choose edition item identifiers deliberately, for example with the edition number.
-- Open question: the Internet Archive's removal-request process was not verified. It matters for plan section 22, because a copy held by the Internet Archive is outside the project's control.
+- Open question: the Internet Archive's removal-request process was not verified. It matters for [founding plan: Withdrawal and deletion](../plans/main.md#withdrawal-and-deletion), because a copy held by the Internet Archive is outside the project's control.
 
 ### BnF dépôt légal du web
 
@@ -212,7 +212,7 @@ Recommendations:
 - To suggest a site: use the BnF form (up to five URLs; the email address is required) or write to <depot.legal.web@bnf.fr> [verified]. The BnF does not issue a receipt for a suggestion, and sites are not individually listed in the general catalogue [secondary, BnF help summarized in search].
 - Timing: a requested site is collected within a maximum of three months [secondary]; the bnf.fr page itself gives no timeline [verified].
 - Do not block the BnF crawler in robots.txt [secondary].
-- Open question for legal review: how the BnF treats erasure requests for collected personal data, and how that interacts with plan section 21. The archive should expect that the BnF copy may not follow the same deletion lifecycle as the live site.
+- Open question for legal review: how the BnF treats erasure requests for collected personal data, and how that interacts with [founding plan: GDPR and privacy rights](../plans/main.md#gdpr-and-privacy-rights). The archive should expect that the BnF copy may not follow the same deletion lifecycle as the live site.
 
 ### Identifier scheme for entries
 
@@ -220,12 +220,12 @@ Options compared:
 
 | Option | Example | Pros | Cons |
 | --- | --- | --- | --- |
-| A. Year plus sequence, from the plan | VOICE-2027-000184 | Human readable; sorts by time; shows that the year is 2027 | The year is ambiguous (submission, publication or edition cutoff; plan section 19 says late submissions join a later period). Sequence reveals volume. If assigned at submission, gaps reveal rejected or withdrawn entries. The word VOICE conflicts with the public term "entry". |
+| A. Year plus sequence, from the plan | VOICE-2027-000184 | Human readable; sorts by time; shows that the year is 2027 | The year is ambiguous (submission, publication or edition cutoff; [founding plan: Annual archival editions](../plans/main.md#annual-archival-editions) says late submissions join a later period). Sequence reveals volume. If assigned at submission, gaps reveal rejected or withdrawn entries. The word VOICE conflicts with the public term "entry". |
 | B. Year plus random | ENT-2027-7K2Q9M | Keeps a year for readers | Same year ambiguity; random part still needs a collision check. |
 | C. Sequential, assigned at publication | ENT-000184 | Simple; no gaps from rejected submissions | Enumerable; volume visible. The public set is already enumerable, so the main leak is the count of published entries. |
 | D. Opaque random, assigned at publication, with optional check character | e.g. 10 Crockford base32 characters, about 50 bits of randomness | No year, no volume, no enumeration; collisions negligible; works in print | Not sortable; less readable; sorting needs the metadata. |
 
-Recommendation: option D for the public identifier, assigned when the entry is published, never reused, and never derived from the submission sequence. Use an internal database key for joins and an unguessable draft token for submissions before publication. Dates (submission, publication, edition cutoff) live in metadata, not in the ID. Withdrawn entries keep their ID as a content-free tombstone (plan section 22), so IDs must never be recycled. Rejected or unpublished submissions have no public ID and no public URL, so they cannot be enumerated.
+Recommendation: option D for the public identifier, assigned when the entry is published, never reused, and never derived from the submission sequence. Use an internal database key for joins and an unguessable draft token for submissions before publication. Dates (submission, publication, edition cutoff) live in metadata, not in the ID. Withdrawn entries keep their ID as a content-free tombstone ([founding plan: Withdrawal and deletion](../plans/main.md#withdrawal-and-deletion)), so IDs must never be recycled. Rejected or unpublished submissions have no public ID and no public URL, so they cannot be enumerated.
 
 Privacy point: a sequential ID exposed at submission time would let anyone who sees two IDs infer how many submissions were rejected in between. Assigning the ID at publication avoids that. An unpublished entry must return the same 404 as a nonexistent one.
 
@@ -236,15 +236,15 @@ Privacy point: a sequential ID exposed at submission time would let anyone who s
 - Internet Archive identifiers: unique, immutable once set, human readable, visible in the URL [secondary]. Lesson: choose edition identifiers carefully because they cannot be renamed.
 - Mass Observation Archive: replies are cited by directive reply numbers (DR followed by the respondent number and the directive date) and hierarchical archive codes (SxMOA2/...); quotations carry a correspondent number in square brackets, such as [F3341] [secondary, MOA referencing guidance as summarized]. Lesson: pseudonymous contributor numbers, separate from names, with the collection's hierarchy in the code.
 - BagIt (RFC 8493, Informational, October 2018): a bag has bagit.txt, a data/ directory, and manifest files with checksums; SHA-256 and SHA-512 are required and SHA-512 is the default [verified, rfc-editor]. Lesson: a self-describing transfer unit that does not need the application. Recommended for each edition as the transfer container.
-- OCFL 1.1 (October 2022; 1.1.1 editorial update November 2024): each object has an inventory.json, version directories are "expected to be immutable" (section 3.3), sha512 is recommended and sha256 is also allowed, and the layout works on plain disk storage without a database [verified, ocfl.io 1.1 spec]. Lesson: OCFL keeps every edition readable without the application. Its immutability is a conflict with the withdrawal design in plan section 20: a privacy revision must remove content from earlier version directories through a deliberate purge that is recorded as a tombstone. That procedure is not defined by the spec and must be designed (open question).
+- OCFL 1.1 (October 2022; 1.1.1 editorial update November 2024): each object has an inventory.json, version directories are "expected to be immutable" (section 3.3), sha512 is recommended and sha256 is also allowed, and the layout works on plain disk storage without a database [verified, ocfl.io 1.1 spec]. Lesson: OCFL keeps every edition readable without the application. Its immutability is a conflict with the withdrawal design in [founding plan: Archive downloads](../plans/main.md#archive-downloads): a privacy revision must remove content from earlier version directories through a deliberate purge that is recorded as a tombstone. That procedure is not defined by the spec and must be designed (open question).
 
-Update, 2026-11-15: the OCFL layout below is superseded. The [archive format](../specs/archive-format.md) (section 10) makes each revision a separate BagIt bag, because OCFL 1.1 treats versions as immutable and defines no purge; the [archive-failures research](archive-failures.md), section 4.3, reaches the same conclusion. The text below is kept as it was written.
+Update, 2026-11-15: the OCFL layout below is superseded. The [archive format](../specs/archive-format.md) (section 10) makes each revision a separate BagIt bag, because OCFL 1.1 treats versions as immutable and defines no purge; the [archive-failures research](archive-failures.md#revision-and-withdrawal), reaches the same conclusion. The text below is kept as it was written.
 
 Suggested edition layout (illustrative, to be refined):
 
 - An OCFL object `the-ai-guestbook-editions`, with versions 2027.0, 2027.1 and so on.
 - Each version is a BagIt bag with bagit.txt, bag-info.txt, manifest-sha512.txt and a data/ directory.
-- data/ holds one JSON record per entry, public metadata, translations marked by language, reference records (plan section 18), context files, a schema document, a README explaining the archive and its licence, and a withdrawal log with tombstones and no personal data.
+- data/ holds one JSON record per entry, public metadata, translations marked by language, reference records ([founding plan: Reference shelf](../plans/main.md#reference-shelf)), context files, a schema document, a README explaining the archive and its licence, and a withdrawal log with tombstones and no personal data.
 
 ## Open questions
 
@@ -258,7 +258,7 @@ Suggested edition layout (illustrative, to be refined):
 8. Verisign .com pricing: the first permitted increase date differs between Verisign's summary and NTIA's statement. .com is not the recommended canonical TLD, so this is low priority.
 9. Article 85 of the Loi Informatique et Libertes: the status of its implementing decrees is disputed. Check Legifrance and the CNIL before drafting the directive.
 10. Zenodo and GDPR erasure: the Zenodo privacy policy and support process were not read. Needed before any edition with personal data is deposited anywhere with a DOI.
-11. BnF and erasure: how the BnF handles erasure requests for collected material. Needs legal review alongside plan section 21.
+11. BnF and erasure: how the BnF handles erasure requests for collected material. Needs legal review alongside [founding plan: GDPR and privacy rights](../plans/main.md#gdpr-and-privacy-rights).
 12. Internet Archive removal requests: not verified.
 13. ARK NAAN for individuals: arks.org addresses organizations only. Confirm by asking the ARK Maintenance Agency if the project later wants an ARK.
 14. OCFL purge procedure for privacy revisions: needs design, since the spec treats version directories as immutable.

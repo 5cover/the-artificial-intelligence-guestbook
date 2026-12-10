@@ -74,7 +74,7 @@ One daily job applies rows 1, 5, 6, 7, 9, 12, 14, 16, 18, 19, 23 28, 33 and 34. 
 ## Open questions
 
 1. [ ] Map the data actually collected by the application, proxy and processors to the decree before launch, especially account identifiers and originating-connection data (rows 33 and 34). Verify routine logs can expire without removing required evidence.
-2. [x] A contributor may close their account and keep their testimony published, detached, with a withdrawal code (section 5; owner decision, 2026-11-19).
+2. [x] A contributor may close their account and keep their testimony published, detached, with a withdrawal code ([Closing an account while keeping the testimony](#closing-an-account-while-keeping-the-testimony); owner decision, 2026-11-19).
 3. [x] The 5-year periods in rows 12 and 18 rest on Code civil art. 2224, checked on Légifrance on 2026-11-19: "Les actions personnelles ou mobilières se prescrivent par cinq ans à compter du jour où le titulaire d'un droit a connu ou aurait dû connaître les faits lui permettant de l'exercer." Accepted by the owner.
 
 ## Closing an account while keeping the testimony
@@ -82,7 +82,7 @@ One daily job applies rows 1, 5, 6, 7, 9, 12, 14, 16, 18, 19, 23 28, 33 and 34. 
 Forums often keep posts after account deletion and show them as written by a "deleted user". The same is possible here, but it is detaching, not anonymizing [inference, from GDPR recital 26 and art. 4(1)]:
 
 1. Removing the account link does not make the testimony anonymous data. The text, and any display name, can still identify its author, so it stays personal data. Its publication still rests on the consent given at submission (ADR 0013, D1), which remains valid until withdrawn. Detaching is therefore lawful, but GDPR keeps applying.
-2. The author keeps the right to withdraw. Without an account, authorship is proved by a withdrawal code issued at closure, or by control of the original mailbox, checked against a keyed HMAC kept with the testimony. If neither is available, the request cannot be verified, and the custodian does not try to judge it ([deletion lifecycle](deletion-lifecycle.md), section 1).
+2. The author keeps the right to withdraw. Without an account, authorship is proved by a withdrawal code issued at closure, or by control of the original mailbox, checked against a keyed HMAC kept with the testimony. If neither is available, the request cannot be verified, and the custodian does not try to judge it ([deletion lifecycle](deletion-lifecycle.md#requests)).
 3. Detaching never removes the identity the author chose. A contributor who wants their name gone as well asks for the identity fields to be withdrawn, which changes the testimony to anonymous and triggers a privacy revision of the editions that contain the name.
 4. The legal retention rules apply whether or not the testimony stays published (rows 5, 33 and 34). The restricted email is not used as a withdrawal channel.
 

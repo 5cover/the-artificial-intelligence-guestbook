@@ -146,7 +146,7 @@ Consent must satisfy art. 7 and be freely given, specific, informed and unambigu
 - Explicit consent (9(2)(a)) is the defensible route for the testimony and any metadata that is special-category data (for example a religion, health condition, political view, or sexual orientation). Consent must be an express, separate statement. A checkbox near the publication terms, stating that the text may include health, belief or other sensitive information, is the minimum. Make the statement specific: "I agree that my entry, which may include personal information about my health, beliefs or other sensitive matters, is published and archived."
 - Art. 9(2)(e) is not a safe main ground. The text speaks of data "manifestly made public by the data subject". Drafts and moderation queue content are not public. Publication is by the operator after review. The manifest-publication argument is strongest when a contributor independently publishes sensitive content and the operator copies it; it is weaker when the operator curates content for the archive. The CJEU's broad reading of indirect revelation (C-184/20) means a text that does not state a sensitive fact can still be special-category data. Treat 9(2)(e) as a fallback, not as a basis for the main flow.
 - Inferred special categories: the operator must not infer special categories from metadata (for example, inferring religion from a profession, or sexuality from a relationship field). Structured fields such as "relationship to AI" should not invite sensitive disclosure.
-- Third-party special-category data (for example, a contributor describes a colleague's illness) cannot be covered by the contributor's consent. Moderation must remove or redact it (plan section 10 agrees). The moderation policy should say so and the moderator should record the reason.
+- Third-party special-category data (for example, a contributor describes a colleague's illness) cannot be covered by the contributor's consent. Moderation must remove or redact it ([founding plan: Sensitive and personal information](../plans/main.md#sensitive-and-personal-information) agrees). The moderation policy should say so and the moderator should record the reason.
 - Withdrawal of explicit consent stops further processing (GDPR art. 7(3)).
 
 ### Open questions
@@ -364,11 +364,11 @@ Analysis [inference, no source discusses this case]:
 
 ### Application to the Guestbook
 
-- Withdrawal removes the entry from the live site, excludes it from future editions and deletes it from the project's own systems (plan section 21), including search indexes, translations, caches, moderation interfaces and generated files.
-- Downloaded copies by third parties: the operator cannot delete them. Art. 17(2) requires reasonable steps, not success. The operator should publish a machine-readable withdrawal list (plan section 20), notify known mirrors where it can, and state clearly in the privacy notice and the archive documentation that downloaded copies cannot be recalled.
+- Withdrawal removes the entry from the live site, excludes it from future editions and deletes it from the project's own systems ([founding plan: GDPR and privacy rights](../plans/main.md#gdpr-and-privacy-rights)), including search indexes, translations, caches, moderation interfaces and generated files.
+- Downloaded copies by third parties: the operator cannot delete them. Art. 17(2) requires reasonable steps, not success. The operator should publish a machine-readable withdrawal list ([founding plan: Archive downloads](../plans/main.md#archive-downloads)), notify known mirrors where it can, and state clearly in the privacy notice and the archive documentation that downloaded copies cannot be recalled.
 - Archival editions already published (e.g. 2027.0): the operator's own copies are under its control. Issue revised editions (2027.1 etc.) that remove withdrawn entries and leave tombstones. Art. 17(3)(d) might justify retaining an archival edition that is not revised, but that exemption requires safeguards under art. 89 and a showing that erasure would seriously impair the purpose. Relying on it for explicit-consent special-category data is risky; the default should be to honour withdrawal.
 - Honest contributor notice (draft wording to be reviewed): "Your entry will be removed from the live guestbook and from future archival editions. Copies that others have already downloaded are outside our control. We will notify archive mirrors through our withdrawal list, but we cannot guarantee that every copy will be removed."
-- Tombstone: a content-free record that an entry existed and was withdrawn. It should carry only the stable identifier, status and a withdrawal date. It must not carry the public name, language, country or topic labels that could identify the contributor when combined (plan section 22 agrees). Do not use a hash of the email if the hash can be reversed.
+- Tombstone: a content-free record that an entry existed and was withdrawn. It should carry only the stable identifier, status and a withdrawal date. It must not carry the public name, language, country or topic labels that could identify the contributor when combined ([founding plan: Withdrawal and deletion](../plans/main.md#withdrawal-and-deletion) agrees). Do not use a hash of the email if the hash can be reversed.
 - Backups: no CNIL rule fixing a backup deletion period was found [S, search results]. Document a rotation period (for example 30 to 90 days, to be decided) and an "erase on restore" procedure so that data deleted after backup is deleted again after a restore. Keep the backup encrypted and in the scope of the DPA.
 
 ### Open questions
@@ -402,10 +402,10 @@ Analysis [inference, no source discusses this case]:
 - Contributors own copyright in their own texts, subject to any AI-generated or third-party material. Copyright in fully AI-generated text may not exist; this is open (see below).
 - Grant needed. Recommended grant from each contributor (in the publishing terms, accepted at submission), written and scoped:
   - non-exclusive, worldwide, royalty-free right to host, display, index, reproduce, and distribute the entry, including in archival editions and mirrors;
-  - right to translate and adapt the entry (for canonical translations, machine translations clearly labelled, see plan section 8);
+  - right to translate and adapt the entry (for canonical translations, machine translations clearly labelled, see [founding plan: Languages and localization](../plans/main.md#languages-and-localization));
   - right to redact or correct the entry for privacy, legal or accuracy reasons, with the contributor's consent to modifications that are not substantive (this addresses the integrity right, CPI art. L121-1 [S]);
   - the scope and duration (perpetual for the duration of copyright) and the modes (online and printed archival editions).
-- Public licence: CC BY 4.0 is the common choice and matches "third parties can mirror" (plan section 20). CC BY-NC 4.0 is an alternative if the project wants to prevent commercial reuse; it is not an open licence under the Open Definition [N].
+- Public licence: CC BY 4.0 is the common choice and matches "third parties can mirror" ([founding plan: Archive downloads](../plans/main.md#archive-downloads)). CC BY-NC 4.0 is an alternative if the project wants to prevent commercial reuse; it is not an open licence under the Open Definition [N].
 - Attribution with anonymous entries: CC BY requires credit when the creator is identified; for anonymous or pseudonymous entries the credit line should be the chosen pseudonym or "Anonymous contributor", with the entry identifier.
 - Translations: derivative works under CPI art. L112-3 [S]. A translation made by the operator is a new work; the operator's own copyright in the translation is limited to the translation itself and does not cover the original.
 - Third-party text quoted in an entry: the contributor must warrant that quotations are lawful; the moderation policy should address this, and CPI art. L122-5 (quotation) may apply to short quotations [N].
@@ -418,7 +418,7 @@ Analysis [inference, no source discusses this case]:
 
 ### Open questions
 
-- Is an AI-generated testimony (plan section 7 allows fully AI-generated text) protected by copyright in France? If not, what licence does the operator need? [uncertain]
+- Is an AI-generated testimony ([founding plan: AI authorship disclosure](../plans/main.md#ai-authorship-disclosure) allows fully AI-generated text) protected by copyright in France? If not, what licence does the operator need? [uncertain]
 - Does a contributor's moral right of integrity prevent the operator from redacting names or correcting text without consent? The terms should obtain an express consent. [uncertain]
 - Does the French formalism of art. L131-3 apply to a non-exclusive licence granted to the public under a standard licence? [uncertain; the usual view is that it applies to transfers, not to a non-exclusive licence, but not verified]
 - Is CC BY 4.0 or CC BY-NC 4.0 the right public licence? Decision for the maintainer.
@@ -441,7 +441,7 @@ These are recommendations, not legal minima, unless marked. Where a legal minimu
 | Security and server logs (without IP addresses if not required) | Short (for example 30 to 90 days) unless decree applies | Art. 6(1)(f) [N]; decree art. 5 if applicable |
 | Email delivery logs | Short (for example 30 days) | Art. 6(1)(f) [N]; period a recommendation |
 | Backups | Rotation period documented (for example 30 to 90 days) with erase-on-restore | No CNIL rule read [S]; recommendation |
-| Archival editions | Retained as published; revised editions reflect withdrawals | Plan section 20 [F for plan]; art. 17(3)(d) uncertain |
+| Archival editions | Retained as published; revised editions reflect withdrawals | [founding plan: Archive downloads](../plans/main.md#archive-downloads) [F for plan]; art. 17(3)(d) uncertain |
 
 ## Self-review checklist and documents to produce before launch
 
@@ -451,7 +451,7 @@ Documents:
 - [ ] Register of processing (art. 30(1) [N]), kept regardless of headcount because special categories are processed (art. 30(5) [F]).
 - [ ] DPIA using the CNIL PIA tool (section 7), with the risk analysis for minors, special categories, publication and mirrors, and a documented decision.
 - [ ] Mentions legales (LCEN art. 1-1 I and II [F]): publisher identity or the art. 1-1 II route, director of publication, hosting provider name, address, phone, and storage provider if applicable.
-- [ ] Terms of use and publishing rules: publication, AI disclosure, moderation criteria (plan section 9), third-party information warnings (plan section 10), notice-and-action policy (DSA art. 16 [F]), statement of reasons template (DSA art. 17 [F]), restrictions (DSA art. 14 [F]).
+- [ ] Terms of use and publishing rules: publication, AI disclosure, moderation criteria ([founding plan: Publication and moderation](../plans/main.md#publication-and-moderation)), third-party information warnings ([founding plan: Sensitive and personal information](../plans/main.md#sensitive-and-personal-information)), notice-and-action policy (DSA art. 16 [F]), statement of reasons template (DSA art. 17 [F]), restrictions (DSA art. 14 [F]).
 - [ ] Contributor licence and copyright grant (section 11), and a CC BY 4.0 notice for public reuse.
 - [ ] Consent texts: explicit consent for special-category content (section 3), consent for optional metadata, consent to publication and archival editions, consent to redaction and translation.
 - [ ] Parental consent flow for under-15s (section 4), including the verification method, the other-parent presumption and objection route, and the deletion of verification data (CNIL Recommendation 4 and 7 [F]).
@@ -461,7 +461,7 @@ Documents:
 - [ ] Processor register and DPAs (art. 28(3) [F]), with sub-processor lists and transfer assessments (section 9).
 - [ ] Retention schedule with recommended periods (section 12), and a backup policy with erase-on-restore.
 - [ ] Cookie and tracker statement (section 8).
-- [ ] Accessibility and language: French and English versions of all contributor-facing legal texts (plan section 8).
+- [ ] Accessibility and language: French and English versions of all contributor-facing legal texts ([founding plan: Languages and localization](../plans/main.md#languages-and-localization)).
 
 Self-review checks:
 
@@ -469,7 +469,7 @@ Self-review checks:
 - [ ] Confirm the art. 1-1 I 1 domicile approach (section 1) and record it.
 - [ ] Confirm that the age gate is in place before any consent-based publication (section 4).
 - [ ] Confirm that no tracker other than the exempt list is set (section 8).
-- [ ] Confirm that publication of a withdrawn entry stops and that deletion propagates to search indexes, caches, translations and generated files (plan section 21).
+- [ ] Confirm that publication of a withdrawn entry stops and that deletion propagates to search indexes, caches, translations and generated files ([founding plan: GDPR and privacy rights](../plans/main.md#gdpr-and-privacy-rights)).
 - [ ] Confirm that test withdrawals work end to end, including tombstones and the withdrawal list.
 - [ ] Confirm that the DPIA's residual risk for minors and sensitive content is accepted by the operator.
 - [ ] Read the full texts of the instruments marked [S] or [N] and update this document.

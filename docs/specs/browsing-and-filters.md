@@ -4,7 +4,7 @@ Status: Accepted (2026-11-20)
 
 Issue: #27
 
-Basis: plan section 13; [editorial principles](../constitution/editorial-principles.md), "Presentation"; [privacy assumptions](../constitution/privacy-assumptions.md) 7; [data model](data-model.md); [privacy research](../research/privacy-failures.md), sections 3 and 4.5 (R27.1 to R27.10).
+Basis: [founding plan: Browsing](../plans/main.md#browsing); [editorial principles](../constitution/editorial-principles.md), "Presentation"; [privacy assumptions](../constitution/privacy-assumptions.md) 7; [data model](data-model.md); [privacy research](../research/privacy-failures.md), sections 3 and 4.5 (R27.1 to R27.10).
 
 Visitors choose what to look for: chronological browsing, full-text search and filters. There is no ranking, recommendation, "related testimonies" or personalized feed (editorial principles, "Presentation" 1). Anonymity fails through combinations of ordinary attributes (privacy research, lessons 1 and 2). Because every public field is published in the index, that risk is handled by what is published, not by the filters (sections 3 and 4).
 
@@ -30,7 +30,7 @@ Visitors choose what to look for: chronological browsing, full-text search and f
 
 ## Filters
 
-Filters are a convenience, not a privacy control (owner decision, 2026-11-19). Every public field is already shown on its testimony page and listed in the public index (`/data/testimonies.json` and each edition's `index.json`), so anyone can filter the full set offline. Hiding rare values or counts in the interface would not protect an author, and would leave the guestbook unsearchable in its first months. Privacy is decided earlier, by which fields are public at all and by the contribution form (section 4).
+Filters are a convenience, not a privacy control (owner decision, 2026-11-19). Every public field is already shown on its testimony page and listed in the public index (`/data/testimonies.json` and each edition's `index.json`), so anyone can filter the full set offline. Hiding rare values or counts in the interface would not protect an author, and would leave the guestbook unsearchable in its first months. Privacy is decided earlier, by which fields are public at all and by the contribution form ([Where privacy is decided](#where-privacy-is-decided)).
 
 ### Filters offered
 
@@ -63,6 +63,6 @@ The interface cannot protect a combination of fields that the archive publishes.
 
 ## Open questions
 
-- Resolved (2026-11-19): no threshold, no excluded filters (section 3).
+- Resolved (2026-11-19): no threshold, no excluded filters ([Filters](#filters)).
 - Resolved (2026-11-19): no region filter; a region filter is a deferred decision.
 - Resolved (2026-11-19): dates to the day on listings and testimony pages.

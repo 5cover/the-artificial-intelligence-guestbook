@@ -4,7 +4,7 @@ Status: Concluded by [ADR 0016](../decisions/0016-project-licensing.md) (2026-11
 
 Issue: #43
 
-Basis: [ADR 0009](../decisions/0009-testimony-licensing.md) (testimonies are CC BY 4.0, and the owner's own intellectual property stays separate); [archival model](../constitution/archival-model.md) (mirrors are welcome); [legal research](../research/legal-landscape.md), section 11.
+Basis: [ADR 0009](../decisions/0009-testimony-licensing.md) (testimonies are CC BY 4.0, and the owner's own intellectual property stays separate); [archival model](../constitution/archival-model.md) (mirrors are welcome); [legal research](../research/legal-landscape.md#copyright-moral-rights-and-licences).
 
 Today the whole repository is MIT-licensed by its single `LICENSE` file, including `docs/`. ADR 0009 settled the testimonies. This proposal settles everything else.
 

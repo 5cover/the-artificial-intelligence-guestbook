@@ -2,7 +2,7 @@
 
 Status: Draft (2026-11-15; rules and review window accepted by the owner 2026-11-20). Public wording to be finalized in English and French during implementation, and reviewed before launch (#19); it does not block the first prototype.
 
-Basis: [moderation principles](../constitution/moderation-principles.md); [editorial principles](../constitution/editorial-principles.md); [authorship disclosure](../constitution/authorship-disclosure.md); [illegal-content protocol](../operations/illegal-content.md); [moderation-failures research](../research/moderation-failures.md); DSA arts. 14, 16 and 17 as summarized in the [legal research](../research/legal-landscape.md), section 5.
+Basis: [moderation principles](../constitution/moderation-principles.md); [editorial principles](../constitution/editorial-principles.md); [authorship disclosure](../constitution/authorship-disclosure.md); [illegal-content protocol](../operations/illegal-content.md); [moderation-failures research](../research/moderation-failures.md); DSA arts. 14, 16 and 17 as summarized in the [legal research](../research/legal-landscape.md#dsa-information-society-services-and-lcen-hosting-duties).
 
 These rules are the only grounds for not publishing a testimony, for returning it to its author for changes, or for removing it later. Each rule has a stable code, which moderation records and statements of reasons cite (data model, section 2.10). The rules are short on purpose: the Guestbook publishes disagreement, error, enthusiasm and hostility alike, and it never rejects a testimony for its opinions.
 

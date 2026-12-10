@@ -119,4 +119,4 @@ Dated research documents in `docs/research/` keep the wording of their date and 
 
 ## Product guardrails
 
-Before adding a feature, apply the test in plan section 37: does it make it easier to preserve, understand, discover or responsibly maintain human testimony? The scarce resource is custodial attention. No comments, likes, follows, messaging, feeds, rankings or profiles (plan sections 15, 34).
+Before adding a feature, apply the test in [founding plan: Product principle for future decisions](docs/plans/main.md#product-principle-for-future-decisions): does it make it easier to preserve, understand, discover or responsibly maintain human testimony? The scarce resource is custodial attention. No comments, likes, follows, messaging, feeds, rankings or profiles (plan sections 15, 34).

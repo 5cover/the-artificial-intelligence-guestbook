@@ -4,7 +4,7 @@ Status: Concluded by [ADR 0020](../decisions/0020-reference-shelf.md) (2026-11-2
 
 Issue: #37
 
-Research date: 2026-11-15. Source tags: [fetched] means the page was opened with WebFetch on 2026-11-15 and the cited statement was read there. [search] means only a search-result snippet or a secondary summary was available; treat it as lower confidence. [inference] means my reasoning from the cited sources. Repository documents are cited with relative links and tagged [fetched] because they were read directly. A record marked "partly read" was only partly readable. Pages that returned HTTP 403, a connection reset or an unreadable body are not used to support any record; they are listed in section 5.
+Research date: 2026-11-15. Source tags: [fetched] means the page was opened with WebFetch on 2026-11-15 and the cited statement was read there. [search] means only a search-result snippet or a secondary summary was available; treat it as lower confidence. [inference] means my reasoning from the cited sources. Repository documents are cited with relative links and tagged [fetched] because they were read directly. A record marked "partly read" was only partly readable. Pages that returned HTTP 403, a connection reset or an unreadable body are not used to support any record; they are listed in [Unverified candidates and excluded resources](#unverified-candidates-and-excluded-resources).
 
 ## Summary
 
@@ -19,10 +19,10 @@ The table explains the fields used in the candidate research. The [data model se
 
 | Field | Meaning | Basis |
 | --- | --- | --- |
-| `slug` | Lowercase ASCII identifier, matching `[a-z0-9]+(-[a-z0-9]+)*`, permanent once published. | Identifiers section 5 and plan section 18. |
+| `slug` | Lowercase ASCII identifier, matching `[a-z0-9]+(-[a-z0-9]+)*`, permanent once published. | Identifiers section 5 and [founding plan: Reference shelf](../plans/main.md#reference-shelf). |
 | `name` | The resource's name as it appears on its own pages. | Constitution principle 3. |
-| `role` | What the resource is for, in one phrase. | Plan section 18. |
-| `category` | One of the categories in section 4. Used to group the shelf and to show gaps. | Added. |
+| `role` | What the resource is for, in one phrase. | [founding plan: Reference shelf](../plans/main.md#reference-shelf). |
+| `category` | One of the categories in [Candidate records](#candidate-records). Used to group the shelf and to show gaps. | Added. |
 | `operator` | The organisation or person that runs the resource, with the page that says so. | Added, as the brief asks. Operators change, and a record needs to show who ran the resource when it was verified. |
 | `homepage` | The landing page of the resource or its project. | Constitution principle 3. |
 | `resource_url` | The URL of the specific resource described. | Constitution principle 3. |
@@ -48,11 +48,11 @@ Before adding a record, finish the sentence: "A reader of this context page who 
 
 Numbered test, applied in this order:
 
-1. Does a future reader need this to understand the testimonies and their world? Plan sections [16](../plans/main.md) and [17](../plans/main.md) set this test: the shelf points to specialist work and keeps the social record. Plan section 37 gives a higher bar to anything that would make the project a "comprehensive AI database" [fetched](../plans/main.md).
-2. Is it specialist work the Guestbook should not duplicate? Model databases, incident databases, software archives and web archives fall in this class. Plan section 2.3 and constitution principle 1 say to record them, not to build rivals [fetched](../constitution/external-archives.md).
+1. Does a future reader need this to understand the testimonies and their world? Plan sections [16](../plans/main.md) and [17](../plans/main.md) set this test: the shelf points to specialist work and keeps the social record. [founding plan: Product principle for future decisions](../plans/main.md#product-principle-for-future-decisions) gives a higher bar to anything that would make the project a "comprehensive AI database" [fetched](../plans/main.md).
+2. Is it specialist work the Guestbook should not duplicate? Model databases, incident databases, software archives and web archives fall in this class. [founding plan: References and evidence](../plans/main.md#references-and-evidence) and constitution principle 1 say to record them, not to build rivals [fetched](../constitution/external-archives.md).
 3. Who runs it, and is it likely to last? Record who is responsible and any continuity caveats. Assess individual-led projects, temporary exhibitions and general-purpose collections case by case. Language is not an eligibility criterion.
 4. Can it be included as metadata only, or is a copy actually needed? A closed licence does not exclude a record. Copy only when the edition's CC BY 4.0 terms are compatible with the resource's confirmed permissions.
-5. Can it be read and checked now? A resource that cannot be read is not presented as verified. It appears in section 5 as unverified.
+5. Can it be read and checked now? A resource that cannot be read is not presented as verified. It appears in [Unverified candidates and excluded resources](#unverified-candidates-and-excluded-resources) as unverified.
 
 Do not add an intermediate link hub or a marketing page just to fill a category. The resource must give readers a useful next step.
 
@@ -199,7 +199,7 @@ licence: "Not open. Footer copyright line 2026 OECD, All rights reserved; the li
 licence_source: "https://oecd.ai/en/"
 snapshot_eligible: "no"
 local_snapshot: null
-notes: "Policy pages change often, so this record needs the yearly check in section 6. The Index and the policy toolkit are the parts most likely to change."
+notes: "Policy pages change often, so this record needs the yearly check in [Risks, verification cadence and snapshots](#risks-verification-cadence-and-snapshots). The Index and the policy toolkit are the parts most likely to change."
 ```
 
 Policy disputes and national AI rules recur in testimonies, and this observatory is a comparative map of national policy that readers can link to, though not copy.
@@ -556,7 +556,7 @@ These are not counted in the 22 records.
 - Smithsonian Computer Oral History Collection, <https://sova.si.edu/record/nmah.ac.0196>. HTTP 403. A search summary says some transcripts are online and the collection is open for research [search].
 - OECD terms and conditions. Linked from the OECD footer and not read, so OECD licence statements rest on the footer copyright line alone.
 - Council of Europe Framework Convention on AI. Search only. Not proposed, because policy coverage is already provided by EUR-Lex and OECD.AI [inference].
-- EU DisinfoLab AI disinfo hub, <https://www.disinfo.eu/ai-disinfo-hub/>. Read, but it is a curated link hub, not a tracker. It fails the selection test in section 3 [fetched].
+- EU DisinfoLab AI disinfo hub, <https://www.disinfo.eu/ai-disinfo-hub/>. Read, but it is a curated link hub, not a tracker. It fails the selection test in [Selection criteria](#selection-criteria) [fetched].
 - Computer History Museum Extended Reality exhibition, read on <https://computerhistory.org/blog/ai-guided-tour-project/>. Open from 1 October 2026 to 28 March 2027 [fetched]. Not proposed, because it is about extended reality, including AI glasses, rather than AI.
 
 ## Risks, verification cadence and snapshots
@@ -635,5 +635,5 @@ Repository documents read directly (fetched):
 - [S50] [Identifiers, section 5](../specs/identifiers.md).
 - [S51] [AGENTS.md](../../AGENTS.md), documentation and Markdown conventions.
 - [S52] [Custodial independent projects research](../research/custodial-indie-projects.md), lesson 7 and case 3.13 (the Pew link-rot figure, [search] as cited there).
-- [S53] [Legal landscape research](../research/legal-landscape.md), section 11 on licences, including the view that CC BY-NC is not an open licence [inference].
+- [S53] [Legal landscape research](../research/legal-landscape.md#copyright-moral-rights-and-licences) on licences, including the view that CC BY-NC is not an open licence [inference].
 - [S54] [Project licensing proposal](project-licensing.md), issue #43.

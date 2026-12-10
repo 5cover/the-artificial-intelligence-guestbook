@@ -28,15 +28,15 @@ Open on purpose: nothing before launch depends on them. Each is revisited when i
 
 | Decision | Trigger | Where |
 | --- | --- | --- |
-| Institution for deposit of editions, as a fourth copy and second custody | There are testimonies to deposit | [Archive format](../specs/archive-format.md), section 6.1; [institutional custodians](../research/institutional-custodians.md); #42 |
+| Institution for deposit of editions, as a fourth copy and second custody | There are testimonies to deposit | [Archive format](../specs/archive-format.md#copies-and-fixity); [institutional custodians](../research/institutional-custodians.md); #42 |
 | Whether documentation and schemas are deposited on Zenodo | Same as above | [Institutional custodians](../research/institutional-custodians.md) |
 | Who reviews moderation appeals | A second moderator joins | [Publishing rules](../legal/publishing-rules.md), "Asking for a review" |
 | A standby transactional mail provider | Sign-in outages become a problem | [ADR 0015](../decisions/0015-backups-and-transactional-email.md), item 6 |
 | WAL archiving, for a recovery point finer than a day | Daily loss becomes unacceptable | [ADR 0015](../decisions/0015-backups-and-transactional-email.md), item 5 |
 | Moving the server away from OVHcloud | An account problem, or the project goes public at scale | [ADR 0014](../decisions/0014-provisional-vps-ovhcloud.md) |
-| A region filter | Enough testimonies give a region | [Browsing and filters](../specs/browsing-and-filters.md), section 3.1 |
+| A region filter | Enough testimonies give a region | [Browsing and filters](../specs/browsing-and-filters.md#filters-offered) |
 | Registry lock for the domain | Optional, at any time | [Domain record](../operations/domain.md), "Pending" |
-| Making a testimony anonymous when its account is closed | A contributor asks for it. Until then, the field withdrawal does it in two steps | [ADR 0018](../decisions/0018-implementation-choices-of-the-mvp.md), "Withdrawal and closure"; [retention schedule](../specs/retention.md), section 5 |
-| Localised interface URLs (`/en/`, `/fr/`) and `hreflang` | The French interface is written (#27) | [Identifiers](../specs/identifiers.md), section 2 |
+| Making a testimony anonymous when its account is closed | A contributor asks for it. Until then, the field withdrawal does it in two steps | [ADR 0018](../decisions/0018-implementation-choices-of-the-mvp.md), "Withdrawal and closure"; [retention schedule](../specs/retention.md#closing-an-account-while-keeping-the-testimony) |
+| Localised interface URLs (`/en/`, `/fr/`) and `hreflang` | The French interface is written (#27) | [Identifiers](../specs/identifiers.md#urls) |
 | Translations of testimonies | The translation workflow is specified (#29) | [Data model](../specs/data-model.md), section 2.9 |
 | Signing, compression and the independent reader of editions | The first real edition is built | [Archive format](../specs/archive-format.md), sections 1.1, 6 and 9 |

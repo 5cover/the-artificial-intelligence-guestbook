@@ -6,9 +6,9 @@ Issue: #24, #41
 
 ## Context
 
-A legal hold opens with a `quarantine` moderation record, which the testimony's `active_legal_hold` references ([Testimony](../specs/data-model/Testimony.md), section 2.3.3). Ending the hold cleared that reference and left no record of who ended it, when, or on what authority. The alternative, having the custodian clear holds by hand in the admin or the database, would put an untraced write on the most sensitive content the project holds, outside the moderation records.
+A legal hold opens with a `quarantine` moderation record, which the testimony's `active_legal_hold` references ([Testimony](../specs/data-model/Testimony.md#active-legal-hold-operational)). Ending the hold cleared that reference and left no record of who ended it, when, or on what authority. The alternative, having the custodian clear holds by hand in the admin or the database, would put an untraced write on the most sensitive content the project holds, outside the moderation records.
 
-Parental confirmation links use the 15-minute magic-link lifetime of the [threat model](../specs/threat-model.md), section 3.1. A longer lifetime for parents would have amended that requirement for a single flow.
+Parental confirmation links use the 15-minute magic-link lifetime of the [threat model](../specs/threat-model.md#authentication-and-accounts). A longer lifetime for parents would have amended that requirement for a single flow.
 
 ## Decision
 

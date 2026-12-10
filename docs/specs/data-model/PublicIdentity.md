@@ -10,7 +10,7 @@ Status: Accepted (2026-11-20; amended 2026-11-28)
 | `display_name` | `line(100)?` | public | For `named` and `pseudonymous` only |
 | `age_range` | `enum(AgeRange)?` | public, with rules | Section 2.4.1 |
 | `country` | `country?` | public | |
-| `region` | `line(100)?` | public | Shown on the testimony page as given; not a filter ([browsing and filters](../browsing-and-filters.md), section 3.1) |
+| `region` | `line(100)?` | public | Shown on the testimony page as given; not a filter ([browsing and filters](../browsing-and-filters.md#filters-offered)) |
 | `languages` | `list(lang)?` | public | The languages the contributor lives in, distinct from the testimony's language. No duplicates. |
 | `profession` | `line(100)?` | public | |
 | `activity_domain` | `enum(ActivityDomain)?` | public | Optional single choice for browsing, independent of the free-text `profession` |

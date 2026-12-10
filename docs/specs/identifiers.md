@@ -4,7 +4,7 @@ Status: Accepted (2026-11-20)
 
 Issue: #15
 
-Basis: plan sections 12, 14, 19, 22 and 33; [Archival model](../constitution/archival-model.md); [ADR 0006](../decisions/0006-archive-first-replaceable-application.md); [domain and persistence research](../research/domain-and-persistence.md), section 3.
+Basis: plan sections 12, 14, 19, 22 and 33; [Archival model](../constitution/archival-model.md); [ADR 0006](../decisions/0006-archive-first-replaceable-application.md); [domain and persistence research](../research/domain-and-persistence.md#persistent-identifiers-and-url-stability).
 
 Identifiers belong to the archive, not to the application. They must survive redesigns, re-implementations and changes of custodian. The domain is `theaiguestbook.org` ([ADR 0008](../decisions/0008-canonical-domain.md)).
 
@@ -14,7 +14,7 @@ Every testimony has two identifiers.
 
 | Identifier | Assigned | Visibility | Purpose |
 | --- | --- | --- | --- |
-| Internal ID | When the draft is created | Private. Never in URLs, pages or exports. | Joins and references inside the operational store, independent of state (plan section 33). |
+| Internal ID | When the draft is created | Private. Never in URLs, pages or exports. | Joins and references inside the operational store, independent of state ([founding plan: Internal objects the application should understand](../plans/main.md#internal-objects-the-application-should-understand)). |
 | Public ID | When the testimony is first published | Public, permanent. | Permanent link, citation, archival records, tombstones. |
 
 ### Public ID syntax
@@ -34,14 +34,14 @@ Accept only canonical ID spellings. Do not normalize or redirect variants such a
 | --- | --- | --- |
 | Testimony | `https://theaiguestbook.org/testimonies/<public-id>` | Language-neutral. This is the form used in citations and archives. |
 | Testimony, localized interface | `https://theaiguestbook.org/<locale>/testimonies/<public-id>` | `<locale>` is `en` or `fr`, later more. Linked with `hreflang`. The neutral URL redirects (302, `Vary: Accept-Language`) to the visitor's preferred interface locale. |
-| Edition | `https://theaiguestbook.org/time-capsules/<edition-id>` | See section 4. |
-| Context document | `https://theaiguestbook.org/context/<slug>` | See section 5. |
-| Reference record | `https://theaiguestbook.org/references/<slug>` | See section 5. |
+| Edition | `https://theaiguestbook.org/time-capsules/<edition-id>` | See [Edition identifiers](#edition-identifiers). |
+| Context document | `https://theaiguestbook.org/context/<slug>` | See [Context and reference identifiers](#context-and-reference-identifiers). |
+| Reference record | `https://theaiguestbook.org/references/<slug>` | See [Context and reference identifiers](#context-and-reference-identifiers). |
 
 Rules:
 
 1. No slug, title or language of the testimony text appears in the canonical testimony path, because those can change.
-2. URLs are never removed. Moved resources redirect permanently. Withdrawn testimonies become tombstones (section 3).
+2. URLs are never removed. Moved resources redirect permanently. Withdrawn testimonies become tombstones ([HTTP semantics by testimony state](#http-semantics-by-testimony-state)).
 3. No technology-specific path elements (`.php`, `/app/`, `/api/v1/` for human pages) appear in permanent URLs.
 4. The URL scheme is part of the archive specification. A re-implementation of the site must serve the same permanent URLs.
 
@@ -51,12 +51,12 @@ Every public resource has a machine-readable form at a URL separate from the int
 
 | Resource | Data URL | Content |
 | --- | --- | --- |
-| Testimony | `https://theaiguestbook.org/data/testimonies/<public-id>.json` | The testimony record in the edition schema ([archive format](archive-format.md), section 3), for the current revision, without `edition_id` |
+| Testimony | `https://theaiguestbook.org/data/testimonies/<public-id>.json` | The testimony record in the edition schema ([archive format](archive-format.md#testimony-record)), for the current revision, without `edition_id` |
 | Testimony index | `https://theaiguestbook.org/data/testimonies.json` | Every published testimony with its summary fields, as the edition's `index.json` |
 | Withdrawal list | `https://theaiguestbook.org/data/withdrawals.json` | As the edition's `withdrawals.json` (archive format, section 5) |
 | Editions registry | `https://theaiguestbook.org/data/time-capsules.json` | Every edition revision ever published, with its state and digests (archive format, section 6) |
 | Edition packages | `https://theaiguestbook.org/data/time-capsules/<edition-id>/<file>` | The serialized packages and their signature (archive format, section 1.1) |
-| Signing key | `https://theaiguestbook.org/data/signing-key.asc` | The OpenPGP public key that signs editions, ASCII-armoured, standalone (section 7) |
+| Signing key | `https://theaiguestbook.org/data/signing-key.asc` | The OpenPGP public key that signs editions, ASCII-armoured, standalone ([Edition signing key](#edition-signing-key)) |
 | Context document | `https://theaiguestbook.org/data/context/<slug>.<language>.json` | The document and its metadata, as in editions |
 | Reference record | `https://theaiguestbook.org/data/references/<slug>.json` | As the edition's reference records |
 | Schemas | `https://theaiguestbook.org/data/schema/<format-version>/<name>.schema.json` | The JSON Schemas, also the `$id` of each schema |
@@ -65,8 +65,8 @@ Every public resource has a machine-readable form at a URL separate from the int
 Rules:
 
 1. The data layer stops at the resource. There are no URLs into individual fields and no query language. A program reads the record and takes what it needs.
-2. Data URLs serve only `public` fields, through the same allow-list and exporter as the editions ([data model](data-model.md), section 1.1). Static files are regenerated or invalidated when the content or its public eligibility changes ([deletion lifecycle](deletion-lifecycle.md), place 5).
-3. A withdrawn testimony's data URL answers `410 Gone` with `{"public_id": "<public-id>", "status": "withdrawn"}`. Other testimonies that are ineligible for public access answer the same `404` as the interface (section 3).
+2. Data URLs serve only `public` fields, through the same allow-list and exporter as the editions ([data model](data-model.md#field-classification)). Static files are regenerated or invalidated when the content or its public eligibility changes ([deletion lifecycle](deletion-lifecycle.md), place 5).
+3. A withdrawn testimony's data URL answers `410 Gone` with `{"public_id": "<public-id>", "status": "withdrawn"}`. Other testimonies that are ineligible for public access answer the same `404` as the interface ([HTTP semantics by testimony state](#http-semantics-by-testimony-state)).
 4. Data URLs carry no version in the path. The format version is inside each document (`format_version`); a new format version publishes new schemas at a new schema URL.
 5. Data URLs send `Access-Control-Allow-Origin: *`, so that browser-based tools can read them.
 6. Interface pages point to their data form with `<link rel="alternate">` elements (`application/json` and `text/markdown`).
@@ -74,12 +74,12 @@ Rules:
 ### Discovery for programs and agents
 
 1. `/robots.txt` allows crawling of interface and data URLs, except private and authenticated paths.
-2. `/llms.txt` follows the llms.txt proposal (Jeremy Howard, 2024, an informal community convention, not a standard): an `h1`, a summary blockquote, and lists of links to the Markdown views of the public documentation and to the data URLs of section 2.1. It contains nothing that a human reader cannot find in the same documentation: it is an index, not separate documentation for machines.
+2. `/llms.txt` follows the llms.txt proposal (Jeremy Howard, 2024, an informal community convention, not a standard): an `h1`, a summary blockquote, and lists of links to the Markdown views of the public documentation and to the data URLs of [Data URLs](#data-urls). It contains nothing that a human reader cannot find in the same documentation: it is an index, not separate documentation for machines.
 3. The methodology page documents the data URLs for people too, with examples, so that the human and machine descriptions are the same text.
 
 ### Deep links
 
-1. Each paragraph and heading of a rendered testimony has an anchor, `#p-<n>` for the `n`-th block. Anchors follow the current revision, so they are stable only until the next edit. The citation names the revision (section 6), and the timeline shows whether the text has changed since.
+1. Each paragraph and heading of a rendered testimony has an anchor, `#p-<n>` for the `n`-th block. Anchors follow the current revision, so they are stable only until the next edit. The citation names the revision ([Citation](#citation)), and the timeline shows whether the text has changed since.
 2. For quotations that should survive edits, the interface offers to copy a link with a text fragment (`#:~:text=`), which browsers that support it resolve by content rather than position. Nothing on the server depends on it.
 3. Translations are addressed as `https://theaiguestbook.org/testimonies/<public-id>/translations/<translation-id>`, with the data form at `/data/testimonies/<public-id>.json` (translations are part of the record). Several translations per language are possible ([data model](data-model.md), section 2.9).
 
@@ -105,7 +105,7 @@ Rules:
 
 ## Context and reference identifiers
 
-- Context documents and reference shelf records use lowercase ASCII slugs (`[a-z0-9]+(-[a-z0-9]+)*`), for example `epoch-ai-models` (plan section 18).
+- Context documents and reference shelf records use lowercase ASCII slugs (`[a-z0-9]+(-[a-z0-9]+)*`), for example `epoch-ai-models` ([founding plan: Reference shelf](../plans/main.md#reference-shelf)).
 - A slug is permanent once published. A renamed document gets a redirect from its old slug. Slugs are never reused for a different subject.
 
 ## Citation
@@ -153,11 +153,11 @@ Rules:
 
 ## Edition signing key
 
-Editions are signed with one OpenPGP key ([archive format](archive-format.md), section 6). A signature is only as trustworthy as the reader's copy of the public key, so the key is published in several independent places, and its fingerprint wherever the key itself cannot go.
+Editions are signed with one OpenPGP key ([archive format](archive-format.md#integrity-and-signature)). A signature is only as trustworthy as the reader's copy of the public key, so the key is published in several independent places, and its fingerprint wherever the key itself cannot go.
 
 | Place | What | Notes |
 | --- | --- | --- |
-| `https://theaiguestbook.org/data/signing-key.asc` | The public key, standalone | Data URL (section 2.1) |
+| `https://theaiguestbook.org/data/signing-key.asc` | The public key, standalone | Data URL ([Data URLs](#data-urls)) |
 | The website's page on verifying editions | The fingerprint, a link to the key, and verification instructions | Human-readable counterpart of the data URL |
 | The repository, `keys/edition-signing-key.asc` | The public key | Versioned and mirrored with the repository, independent of the website |
 | The repository documentation on editions | The fingerprint | |
@@ -172,6 +172,6 @@ Rules:
 
 ## Open questions
 
-1. Resolved (2026-11-19): translations are addressed by `translation_id`, several per language (section 2.3, item 3).
-2. Resolved (2026-11-19): paragraph anchors, stable per revision, plus text fragments (section 2.3).
+1. Resolved (2026-11-19): translations are addressed by `translation_id`, several per language ([Deep links](#deep-links), item 3).
+2. Resolved (2026-11-19): paragraph anchors, stable per revision, plus text fragments ([Deep links](#deep-links)).
 3. Resolved (2026-11-19): context documents and reference records get JSON data URLs too, `/data/context/<slug>.<language>.json` and `/data/references/<slug>.json`, since editions already export them. What generates them and when is decided with the implementation.

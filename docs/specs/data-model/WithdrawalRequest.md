@@ -11,7 +11,7 @@ Operational, then minimal evidence.
 | `testimony` | `ref(Testimony)?` | operational | Cleared when the request completes |
 | `requested_at` | `instant` | operational | |
 | `verified_at` | `instant?` | operational | Verification by magic link to the account email |
-| `steps` | `list(enum(...))` | operational | Propagation checklist ([deletion lifecycle](../deletion-lifecycle.md), section 3) |
+| `steps` | `list(enum(...))` | operational | Propagation checklist ([deletion lifecycle](../deletion-lifecycle.md#testimony-withdrawal-procedure)) |
 | `public_id` | `public_id?` | evidence | Kept after completion, with no account link (legal research, section 10) |
 | `completed_at` | `instant?` | evidence | |
 | `minor_at_collection` | `bool` | evidence | Whether the accelerated erasure right for data collected from minors applied (Loi I&L art. 51 II) |

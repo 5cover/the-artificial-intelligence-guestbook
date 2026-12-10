@@ -4,7 +4,7 @@ Status: Accepted (2026-11-20)
 
 Issue: #16
 
-Basis: [deletion philosophy](../constitution/deletion-philosophy.md); [archival model](../constitution/archival-model.md); plan sections 20 to 22; [data model](data-model.md); [identifiers](identifiers.md), section 3; [threat model](threat-model.md); [legal research](../research/legal-landscape.md), sections 4, 6, 10 and 12.
+Basis: [deletion philosophy](../constitution/deletion-philosophy.md); [archival model](../constitution/archival-model.md); plan sections 20 to 22; [data model](data-model.md); [identifiers](identifiers.md#http-semantics-by-testimony-state); [threat model](threat-model.md); [legal research](../research/legal-landscape.md), sections 4, 6, 10 and 12.
 
 The goal is that deletion is a procedure, not an investigation (deletion philosophy, principle 3). This document lists every place personal data can live, what removes it from each, and how long that takes.
 
@@ -23,14 +23,14 @@ The goal is that deletion is a procedure, not an investigation (deletion philoso
 Verification of authorship, in this order (owner decision, 2026-11-19):
 
 1. With an account: a magic link sent to the account email.
-2. Without an account, after closure (retention schedule, section 5):
+2. Without an account, after closure (retention schedule, [Withdrawal list and mirrors](#withdrawal-list-and-mirrors)):
    1. the withdrawal code: at closure, the contributor receives a random code, shown once and sent by email. Only a keyed hash of it is stored with the testimony. Presenting the code proves authorship, whoever holds it, so the contributor is told to keep it like a password;
    2. control of the original mailbox: the requester gives the address they used, and the service sends a magic link to it only if its keyed HMAC matches the one stored with the testimony at closure. Knowing the address is not enough; clicking the link proves control of it.
 3. Neither is available: the request cannot be verified, because the testimony holds no other information that only its author could know. The contributor is told so in writing within one month, with the reason, the kind of information that would allow verification, and their right to complain to the CNIL and to seek a judicial remedy (GDPR art. 12(4)). GDPR allows the refusal when the controller demonstrates that it cannot identify the data subject, and does not require it to collect more data for that purpose (art. 11(2) and 12(2); EDPB Guidelines 01/2022 on the right of access, checked through search summaries on 2026-11-19). The custodian does not judge whether a request "sounds genuine", and never asks for identity documents (legal research, section 4, on CNIL Recommendation 7). The warning at closure says this plainly.
 
 Facts that are public, or that an impostor could reconstruct, such as the text, the display name or the publication date, never count as proof. The exact submission time is not used either: contributors do not remember it, and it would only reward whoever guesses.
 
-Deadline: without undue delay and within one month of receipt (GDPR art. 12(3), to be confirmed in the request procedure). Target for the automated steps of section 3: immediate.
+Deadline: without undue delay and within one month of receipt (GDPR art. 12(3), to be confirmed in the request procedure). Target for the automated steps of [Testimony withdrawal procedure](#testimony-withdrawal-procedure): immediate.
 
 1. A request record is opened on receipt, with its deadline. The contributor receives a written answer within the deadline even when the deletion is automatic, and any extension is recorded with its reason. Automatic deletion does not replace the answer: the CNIL's 2026 sanction against Extia concerned late replies and undocumented retention ([privacy research](../research/privacy-failures.md), R16.1).
 2. A person who contributed as a minor can withdraw alone. Their withdrawal prevails over a parent's earlier consent, and no adult's approval is asked ([privacy research](../research/privacy-failures.md), R17.5).
@@ -40,28 +40,28 @@ Deadline: without undue delay and within one month of receipt (GDPR art. 12(3), 
 
 | # | Place | What it may hold | Under project control | Removed by | Delay |
 | --- | --- | --- | --- | --- | --- |
-| 1 | PostgreSQL rows | Everything in the data model | Yes | Deletion job (section 3, step 2) | Immediate |
+| 1 | PostgreSQL rows | Everything in the data model | Yes | Deletion job ([Testimony withdrawal procedure](#testimony-withdrawal-procedure), step 2) | Immediate |
 | 2 | PostgreSQL storage remnants | Dead row versions and WAL segments still on disk | Yes | Autovacuum and WAL recycling; the deletion job runs `VACUUM` on affected tables | Hours to days. Requirement for #26: the database volume is encrypted at rest, so that remnants are not readable from a detached disk. |
 | 3 | Search vectors | Derived text | Yes | Derived in the database, so deleted with the row | Immediate |
 | 4 | Reverse-proxy page cache | Rendered HTML of the testimony page and listings | Yes | Purge by URL in the deletion job; short cache lifetimes as a backstop | Immediate, at most the cache lifetime |
-| 5 | Static renderings | Pre-rendered testimony pages and listings (ADR 0006), and the static data files and Markdown views ([identifiers](identifiers.md), section 2.1) | Yes | Regenerated without the testimony; the testimony page becomes the tombstone | Immediate |
-| 6 | Hosted editions | Edition packages served for download | Yes | Privacy revision (section 4) | Within 30 days of verification |
-| 7 | Withdrawal list | Public IDs of withdrawn testimonies | Yes | Not removed: it is the mechanism (section 5) | Updated immediately |
-| 8 | Backups | Database dumps and file backups, encrypted | Yes | Expiry by rotation, plus erase-on-restore (section 6) | At most 30 days (ADR 0015) |
+| 5 | Static renderings | Pre-rendered testimony pages and listings (ADR 0006), and the static data files and Markdown views ([identifiers](identifiers.md#data-urls)) | Yes | Regenerated without the testimony; the testimony page becomes the tombstone | Immediate |
+| 6 | Hosted editions | Edition packages served for download | Yes | Privacy revision ([Privacy revisions of editions](#privacy-revisions-of-editions)) | Within 30 days of verification |
+| 7 | Withdrawal list | Public IDs of withdrawn testimonies | Yes | Not removed: it is the mechanism ([Withdrawal list and mirrors](#withdrawal-list-and-mirrors)) | Updated immediately |
+| 8 | Backups | Database dumps and file backups, encrypted | Yes | Expiry by rotation, plus erase-on-restore ([Backups](#backups)) | At most 30 days (ADR 0015) |
 | 9 | Application and proxy logs | URLs with the public ID, timestamps, hashed or no IP addresses; never text or emails | Yes | Log rotation | Retention schedule (#18) |
 | 10 | Email provider | The account email and message metadata for sign-in and notification emails | Under contract (processor) | The provider's retention, set in the DPA | Per provider (#10) |
 | 11 | Project mailbox | Correspondence with the contributor about the request | Yes | Deleted when the request is complete, except the minimal evidence record | Upon completion |
-| 12 | Custodian's own devices | The mail client's synced copy of the project mailbox (IMAP); otherwise nothing by policy, with no local exports or copies of unpublished content | Yes | Deletion on the server over IMAP, which the client mirrors; the disk is encrypted ([mailbox procedure](../procedures/project-mailbox-and-dmarc.md), section 1.2) | At the next sync |
+| 12 | Custodian's own devices | The mail client's synced copy of the project mailbox (IMAP); otherwise nothing by policy, with no local exports or copies of unpublished content | Yes | Deletion on the server over IMAP, which the client mirrors; the disk is encrypted ([mailbox procedure](../procedures/project-mailbox-and-dmarc.md#rules-for-the-custodians-computer)) | At the next sync |
 | 13 | Search engines | Cached copies and snippets | No | The 410 response, plus removal requests through the engines' own tools | Days to weeks, not guaranteed |
 | 14 | Web archives (Internet Archive, BnF dépôt légal) | Captures of published pages | No | Exclusion request where the archive offers one. The BnF's handling of erasure is unverified (domain research, section 3.7). | Not guaranteed |
-| 15 | Third-party mirrors and downloads of editions | Full editions | No | The withdrawal list, and notification of known mirrors (section 5) | Not guaranteed |
-| 16 | Off-server erase-on-restore journal | Stable target identifiers and replay metadata | Yes | Pruning after affected backups expire (section 6) | Until no restorable backup can undo the erasure |
+| 15 | Third-party mirrors and downloads of editions | Full editions | No | The withdrawal list, and notification of known mirrors ([Withdrawal list and mirrors](#withdrawal-list-and-mirrors)) | Not guaranteed |
+| 16 | Off-server erase-on-restore journal | Stable target identifiers and replay metadata | Yes | Pruning after affected backups expire ([Backups](#backups)) | Until no restorable backup can undo the erasure |
 
 Places 13 to 15 are outside the project's control. Contributors are told so before they submit (deletion philosophy, principle 6), using the wording drafted in the legal research (section 10).
 
 ## Testimony withdrawal procedure
 
-After persisting the replay instruction (section 6), the deletion job runs these steps in order, in one transaction where the steps touch the database, and records each step in the withdrawal request (data model, section 2.12).
+After persisting the replay instruction ([Backups](#backups)), the deletion job runs these steps in order, in one transaction where the steps touch the database, and records each step in the withdrawal request (data model, section 2.12).
 
 1. Set the testimony to `withdrawn` and create the tombstone. From this moment the URL answers 410 with the tombstone, and no listing, search or feed includes the testimony.
 2. Delete the text versions, public identity, authorship disclosure, structured fields, translations and consent record. Clear the testimony row's fields according to the Withdrawn column in [data model](data-model.md), section 2.3. Delete moderation records and notices about the testimony, subject to the case-closure and preservation rules in the [retention schedule](retention.md), row 15.
@@ -69,16 +69,16 @@ After persisting the replay instruction (section 6), the deletion job runs these
 4. Purge the reverse-proxy cache for the testimony URL in every locale, and for the listing and search pages.
 5. Regenerate the static renderings affected.
 6. Add the public ID to the withdrawal list, with the editions that contain it.
-7. Schedule the privacy revision of every hosted edition containing the testimony (section 4).
-8. Verify that the erase-on-restore instruction recorded before the erasure is durable (section 6).
+7. Schedule the privacy revision of every hosted edition containing the testimony ([Privacy revisions of editions](#privacy-revisions-of-editions)).
+8. Verify that the erase-on-restore instruction recorded before the erasure is durable ([Backups](#backups)).
 9. File removal requests with major search engines for the URL if it was indexed, and with the Internet Archive if it holds captures. These are manual steps for the custodian, listed in the job's output.
-10. Notify known mirror operators (section 5).
+10. Notify known mirror operators ([Withdrawal list and mirrors](#withdrawal-list-and-mirrors)).
 11. Confirm completion to the contributor, including what could not be guaranteed (places 13 to 15). Then delete the correspondence (place 11).
 12. Keep the evidence record: `public_id`, `completed_at` and `minor_at_collection`, with no account link (data model, section 2.12).
 
-Field-level withdrawal follows steps 4 to 8, 10 and 11, with a new public version in place of steps 1 and 2. Persist replay instructions for field-level withdrawal, superseded-text removal and account closure under section 6.
+Field-level withdrawal follows steps 4 to 8, 10 and 11, with a new public version in place of steps 1 and 2. Persist replay instructions for field-level withdrawal, superseded-text removal and account closure under [Backups](#backups).
 
-Account closure withdraws the testimony unless the contributor chooses to keep it detached ([retention schedule](retention.md), section 5). Preserve the legally required identification data in the restricted store before deleting the active account. The account email expires five years after closure; the other covered categories follow their own clocks ([ADR 0021](../decisions/0021-hosting-identification-data-retention.md)). The closure and erasure confirmations explain what was deleted, what was retained, and why. The restricted data must not be used for sign-in, moderation or withdrawal verification.
+Account closure withdraws the testimony unless the contributor chooses to keep it detached ([retention schedule](retention.md#closing-an-account-while-keeping-the-testimony)). Preserve the legally required identification data in the restricted store before deleting the active account. The account email expires five years after closure; the other covered categories follow their own clocks ([ADR 0021](../decisions/0021-hosting-identification-data-retention.md)). The closure and erasure confirmations explain what was deleted, what was retained, and why. The restricted data must not be used for sign-in, moderation or withdrawal verification.
 
 ## Privacy revisions of editions
 
@@ -97,7 +97,7 @@ Account closure withdraws the testimony unless the contributor chooses to keep i
 
 ## Backups
 
-1. Backups rotate (ADR 0015) so that no backup older than 30 days is kept. A withdrawn testimony disappears from all backups at most 30 days after withdrawal. The window equals the 30-day compliance-mode object lock proposed in the [infrastructure proposal](../proposals/infrastructure.md), section 4.4. Each daily backup is immutable for 30 days, even against a compromised server, and expires when its lock ends. The window is published in the privacy notice. The tradeoff is recovery depth (60 or 90 days would allow later detection of corruption) against how long withdrawn data persists.
+1. Backups rotate (ADR 0015) so that no backup older than 30 days is kept. A withdrawn testimony disappears from all backups at most 30 days after withdrawal. The window equals the 30-day compliance-mode object lock proposed in the [infrastructure proposal](../proposals/infrastructure.md#retention-and-deletion-window). Each daily backup is immutable for 30 days, even against a compromised server, and expires when its lock ends. The window is published in the privacy notice. The tradeoff is recovery depth (60 or 90 days would allow later detection of corruption) against how long withdrawn data persists.
 2. Erase-on-restore: keep the current encrypted journal with the backup provider, separate from snapshots ([ADR 0022](../decisions/0022-restore-journal-and-closed-case-deletion.md)). Store only stable target identifiers, operation, scope and replay metadata such as the effective time or revision boundary; never store erased values. Cover full testimony withdrawals, identity-field withdrawals, removal of superseded text from hosted editions, account closure (including closure that leaves a testimony published), deletion of closed illegal-content files, and purges of secret-bearing revisions.
    1. Persist a replayable instruction before committing an erasure that would otherwise lose the information needed to recover it. Record success only after the durable instruction and erasure are in place; failed or interrupted work must be safe to retry.
    2. Restore in isolation. Load and verify the current journal independently of the restored snapshot and replay it before reopening access, including to hosted artifacts. Replay is idempotent and must not undo later lawful edits or relink detached testimonies. If a required correction cannot be rebuilt without erased content, keep the affected artifact unavailable. If the journal is missing, unverified or fails to replay, keep the restored service offline.
@@ -114,4 +114,4 @@ Account closure withdraws the testimony unless the contributor chooses to keep i
    - the cache and static files no longer contain it;
    - the withdrawal list contains it;
    - the next edition build excludes it.
-2. A restore drill is run before launch and then yearly, on the real infrastructure, onto a temporary machine; production itself is not modified. Before launch it uses a test account and an unpublished test testimony; after launch, the journal's real entries ([environments and test data](environments-and-test-data.md), section 4). It simulates total server loss and includes restoring a snapshot taken before the erasures, recovering the current journal independently, replaying each supported operation and verifying that failure to load the journal prevents reopening (deletion philosophy, principle 9). The result is recorded in `docs/operations/`.
+2. A restore drill is run before launch and then yearly, on the real infrastructure, onto a temporary machine; production itself is not modified. Before launch it uses a test account and an unpublished test testimony; after launch, the journal's real entries ([environments and test data](environments-and-test-data.md#rehearsals-and-drills)). It simulates total server loss and includes restoring a snapshot taken before the erasures, recovering the current journal independently, replaying each supported operation and verifying that failure to load the journal prevents reopening (deletion philosophy, principle 9). The result is recorded in `docs/operations/`.

@@ -6,12 +6,12 @@ The primary object. **One testimony per account** (owner decision, 2026-11-19). 
 
 | Field | Type | Class | Notes |
 | --- | --- | --- | --- |
-| `internal_id` | `unique id` | private | Assigned at draft creation; stable for the object's whole life ([identifiers](../identifiers.md), section 1) |
-| `public_id` | `unique public_id?` | public | Assigned at first publication; never reused ([identifiers](../identifiers.md), section 1.1) |
+| `internal_id` | `unique id` | private | Assigned at draft creation; stable for the object's whole life ([identifiers](../identifiers.md#testimony-identifiers)) |
+| `public_id` | `unique public_id?` | public | Assigned at first publication; never reused ([identifiers](../identifiers.md#public-id-syntax)) |
 | `account` | `unique ref(Account)?` | private | Never public, never exported |
-| `state` | `enum(draft, submitted, published, awaiting-edit, withdrawn)` | operational | See section 2.3.2 |
-| `active_legal_hold` | `ref(ModerationRecord)?` | operational | Points to the moderation record that opened the current hold (section 2.3.3) |
-| `contributor_hiding` | `enum(manual, until-approved)?` | operational | Absent when the contributor permits visibility. See section 2.3.5. |
+| `state` | `enum(draft, submitted, published, awaiting-edit, withdrawn)` | operational | See [State transitions](#state-transitions) |
+| `active_legal_hold` | `ref(ModerationRecord)?` | operational | Points to the moderation record that opened the current hold ([Active legal hold (operational)](#active-legal-hold-operational)) |
+| `contributor_hiding` | `enum(manual, until-approved)?` | operational | Absent when the contributor permits visibility. See [Contributor hiding](#contributor-hiding). |
 | `public_revision` | `ref(Revision)?` | public | The revision shown when public access is permitted (sections 2.5 and 3) |
 | `archived_revision` | `ref(Revision)?` | public | The last approved revision, which editions export (section 2.5, rule 8) |
 | `language` | `lang?` | public | Of the original text, declared by the contributor. |
@@ -21,7 +21,7 @@ The primary object. **One testimony per account** (owner decision, 2026-11-19). 
 | `withdrawn_at` | `instant?` | private | Kept privately to schedule privacy revisions. Never public. |
 | `edition_period` | `year?` | public | The cutoff year of the period the testimony belongs to (section 5) |
 | `licence` | `enum(CC-BY-4.0)?` | public | Stored per testimony so a future change does not rewrite history (ADR 0009) |
-| `withdrawal_code_hash` | `hash?` | private | Keyed hash of the withdrawal code issued when the account is closed and the testimony kept ([deletion lifecycle](../deletion-lifecycle.md), section 1) |
+| `withdrawal_code_hash` | `hash?` | private | Keyed hash of the withdrawal code issued when the account is closed and the testimony kept ([deletion lifecycle](../deletion-lifecycle.md#requests)) |
 | `closed_account_email_hmac` | `hash?` | private | Keyed HMAC of the former account email, to verify control of that mailbox; never reversible into the address (section 2.16) |
 
 Controlled values are the named enumerations of section 1.5.
@@ -105,7 +105,7 @@ stateDiagram-v2
 Invariants:
 
 1. A testimony has a `public_id` if and only if it has been published at least once.
-2. **Public access rule:** testimony content is eligible only when its `state` is `published` and both `contributor_hiding` and `active_legal_hold` are absent. Only the approved public revision can be served. Apply this same rule to public pages, data endpoints, translations, indexes, search, caches, static renderings and selection for new editions. Ineligible testimonies answer the same 404 at their URLs, except `withdrawn`, which answers 410 with the permanent tombstone ([identifiers](../identifiers.md), section 3).
+2. **Public access rule:** testimony content is eligible only when its `state` is `published` and both `contributor_hiding` and `active_legal_hold` are absent. Only the approved public revision can be served. Apply this same rule to public pages, data endpoints, translations, indexes, search, caches, static renderings and selection for new editions. Ineligible testimonies answer the same 404 at their URLs, except `withdrawn`, which answers 410 with the permanent tombstone ([identifiers](../identifiers.md#http-semantics-by-testimony-state)).
 3. No path leads from `withdrawn` back to `published`. A contributor who changes their mind submits a new testimony, which gets a new `public_id`; the withdrawn one no longer counts against the one-testimony rule because its account link is cleared.
 4. A withdrawal request on a testimony under legal hold is recorded and answered within the deadline, but executed only once the hold ends. Without a hold, withdrawal proceeds normally, including in `awaiting-edit`. Process a pending verified withdrawal before allowing public access again. Erasure can be limited where the data is needed for legal claims or a legal obligation (GDPR art. 17(3); to be confirmed in #41's open items).
 5. The consent record of the submission that led to publication is kept while the testimony is published.

@@ -35,7 +35,7 @@ Every field has one of these types or a named structured value defined in the sp
 | --- | --- | --- | --- |
 | `id` | Opaque internal identifier, a positive integer | `bigint` identity | Never exported |
 | `ref(Object)` | Reference to another object's `id` | `bigint` foreign key | Never exported |
-| `public_id` | Canonical positive decimal identifier ([identifiers](identifiers.md), section 1.1) | `text`, with a pattern check | String |
+| `public_id` | Canonical positive decimal identifier ([identifiers](identifiers.md#public-id-syntax)) | `text`, with a pattern check | String |
 | `text(max)` | Unicode text in NFC, line feeds allowed, no other control characters, 1 to `max` code points | `text`, with length and character checks | String |
 | `line(max)` | As `text(max)`, but without line feeds and without leading or trailing whitespace | `text`, with checks | String |
 | `markdown(max)` | As `text(max)`, interpreted as CommonMark 0.31.2 (section 2.3.1). The stored value is the source text. | `text`, with checks | String, the source text |
@@ -44,11 +44,11 @@ Every field has one of these types or a named structured value defined in the sp
 | `year` | Gregorian year, 2026 or later | `smallint`, with a check | Integer |
 | `bool` | True or false | `boolean` | `true` or `false` |
 | `enum(a, b, ...)` | One of the listed codes. Codes are stable, lowercase ASCII with hyphens; labels are localized separately. Used for lifecycle and technical values. | `text`, with an `IN` check | String |
-| `enum(Name)` | A value of the named enumeration `Name`, defined once in section 1.5 and reused wherever it appears | `text`, with an `IN` check | String |
+| `enum(Name)` | A value of the named enumeration `Name`, defined once in [Named enumerations](#named-enumerations) and reused wherever it appears | `text`, with an `IN` check | String |
 | `set(enum)` | A set of codes, without order or duplicates | `text[]`, with checks | Array, sorted, unique items |
 | `list(T)` | An ordered list of values of type `T` | `jsonb` or a child table | Array |
-| `instant` | A point in time, to the microsecond, in UTC (section 1.3) | `timestamptz` | Never exported |
-| `date` | A calendar date in the Gregorian calendar, as a UTC day (section 1.3) | `date` | `YYYY-MM-DD` |
+| `instant` | A point in time, to the microsecond, in UTC ([Time](#time)) | `timestamptz` | Never exported |
+| `date` | A calendar date in the Gregorian calendar, as a UTC day ([Time](#time)) | `date` | `YYYY-MM-DD` |
 | `email` | An email address, lowercased, validated by the framework's validator | `text`, with a lowercase check | Never exported |
 | `url` | An absolute `https` or `http` URL, at most 2,000 characters | `text`, with checks | String |
 | `lang` | A BCP 47 language tag in canonical case | `text`, with a pattern check | String |
@@ -79,7 +79,7 @@ No field in the model needs a real number. If one ever does, it uses `numeric`, 
 
 The aim is that invalid states cannot be stored, not merely that the application avoids them.
 
-1. **Within one object:** state-dependent field presence is defined by its presence matrix (section 1.4.1). Other invariants are listed as "Constraints". Implementing these rules as database constraints belongs to the persistence adapter; the specification does not prescribe their SQL expressions or how many checks implement them.
+1. **Within one object:** state-dependent field presence is defined by its presence matrix ([State and field presence](#state-and-field-presence)). Other invariants are listed as "Constraints". Implementing these rules as database constraints belongs to the persistence adapter; the specification does not prescribe their SQL expressions or how many checks implement them.
 2. **Across rows:** uniqueness, "exactly one current revision" and similar rules are unique or partial unique indexes. References are foreign keys.
 3. **Across objects, and transitions:** rules that span several objects (for example "a minor's testimony publishes no display name", which joins the consent record) and the permitted testimony transitions (section 2.3.2) are enforced in the domain layer, not by triggers. Triggers would duplicate the domain logic in a second language for little extra safety.
 4. Every constraint, at every level, has a test that tries to create the invalid state and expects a failure.
@@ -106,7 +106,7 @@ Rule for open vocabularies: a vocabulary that describes the world cannot be comp
 | `AgeRange` | `18-24`, `25-34`, `35-44`, `45-54`, `55-64`, `65-74`, `75-plus` "75 and over" | No |
 | `OrganizationType` | `none` "No organization"; `self-employed` "Self-employed"; `company` "Company"; `public-sector` "Public sector"; `education` "Education or research"; `non-profit` "Non-profit"; `other` "Other" | Yes |
 | `RelationshipToAI` | `user` "I use AI"; `non-user` "I don't use AI"; `refuser` "I refuse to use AI"; `builder` "I build AI"; `researcher` "I study AI"; `affected-by` "I am affected by AI"; `unsure` "Unsure"; `other` "Other" | Yes |
-| `ActivityDomain` | See section 1.5.1 | Yes |
+| `ActivityDomain` | See [Activity domains](#activity-domains) | Yes |
 | `AIUseFrequency` | `never` "I've never used it."; `tried` "I've tried it, but I don't use it now."; `rarely` "I use it rarely."; `sometimes` "I use it sometimes."; `often` "I use it often."; `almost_always` "I use it almost all the time."; `unsure` "I'm not sure." | No: present in this order |
 | `Attitude` | `enthusiastic` "Enthusiastic"; `positive` "Positive"; `mixed` "Mixed"; `indifferent` "Indifferent"; `negative` "Negative"; `hostile` "Hostile"; `unsure` "Unsure"; `other` "Other" | Yes |
 | `AIUse` | See [AI-use categories](data-model/AuthorshipDisclosure.md#ai-use-categories) | Yes: the contributor may report multiple kinds of use |
@@ -174,7 +174,7 @@ The filename is the model name used in `ref(...)` or in a named structured type.
 
 Accepted by the owner (2026-11-19).
 
-1. A testimony belongs to the period of its `received_at` instant: the period whose cutoff is the next 31 December, in UTC. This follows plan section 19, where a submission received after the cutoff "becomes part of a subsequent archival period".
+1. A testimony belongs to the period of its `received_at` instant: the period whose cutoff is the next 31 December, in UTC. This follows [founding plan: Annual archival editions](../plans/main.md#annual-archival-editions), where a submission received after the cutoff "becomes part of a subsequent archival period".
 2. Editions are cumulative: each holds every eligible testimony received up to its cutoff ([ADR 0026](../decisions/0026-cumulative-editions-and-rehearsal-cutoff.md)). An edition cannot be built while any testimony received up to its cutoff has a pending revision: the build refuses to start and lists them. The moderation queue therefore separates pending reviews of testimonies received up to the cutoff from those received after it, and shows the first group first, so that the edition's backlog is visible and cleared with priority. The edition is then built, for example in the following January.
 3. The edition period is public, because readers and researchers need to know which time capsule a testimony belongs to. It reveals no more than the publication date already does.
 

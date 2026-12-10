@@ -21,5 +21,5 @@ The REUSE specification, offered as optional in the proposal, is not adopted for
 ## Consequences
 
 - `LICENSE` stays MIT; `LICENSE-docs` carries the CC BY 4.0 legal code for `docs/`; the README states which licence covers what.
-- Each edition's `data/LICENSE.txt` states one licence, CC BY 4.0, for the compilation, the testimonies, the context material and the translations, and excludes the name and logo ([archive format](../specs/archive-format.md), section 7).
+- Each edition's `data/LICENSE.txt` states one licence, CC BY 4.0, for the compilation, the testimonies, the context material and the translations, and excludes the name and logo ([archive format](../specs/archive-format.md#licence-file)).
 - Anyone may republish the plan and the constitution with attribution.

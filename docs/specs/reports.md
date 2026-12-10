@@ -4,7 +4,7 @@ Status: Accepted (2026-11-20)
 
 Issue: #41
 
-Basis: [publishing rules](../legal/publishing-rules.md); [illegal-content protocol](../operations/illegal-content.md); [data model](data-model.md), sections 2.5 and 2.11; [threat model](threat-model.md), section 3.4; DSA arts. 16 and 17 as summarized in the [legal research](../research/legal-landscape.md), section 5; [moderation-failures research](../research/moderation-failures.md).
+Basis: [publishing rules](../legal/publishing-rules.md); [illegal-content protocol](../operations/illegal-content.md); [data model](data-model.md), sections 2.5 and 2.11; [threat model](threat-model.md#availability-and-abuse-at-scale); DSA arts. 16 and 17 as summarized in the [legal research](../research/legal-landscape.md#dsa-information-society-services-and-lcen-hosting-duties); [moderation-failures research](../research/moderation-failures.md).
 
 Anyone can report a published testimony. A report is a request for the custodian's attention, never an action in itself: no number of reports hides, edits or removes a testimony on its own. This is what prevents a person, or a script, from emptying the guestbook by reporting everything while the custodian is asleep.
 
@@ -43,7 +43,7 @@ The form asks for the reasons, the exact passage where relevant, and a statement
 1. A notice record is created (data model, section 2.11) and the reporter receives an automatic acknowledgement (DSA art. 16(4)).
 2. The testimony enters the moderation queue at the report's priority, ahead of ordinary reviews of the same priority. Its current public revision, and any pending revisions, are reviewed against the reason given.
 3. **The testimony stays up** while it is reviewed. A report does not hide it.
-4. One exception, for the urgent reasons only. A confirmed report for child sexual abuse material, a threat or doxxing opens an [active legal hold](data-model/Testimony.md#active-legal-hold-operational) at once, subject to the caps below, until the custodian reviews it. A child sexual abuse material report permitted to proceed anonymously under section 2 does not wait for email confirmation. The hold hides the testimony without changing its lifecycle state. To bound abuse:
+4. One exception, for the urgent reasons only. A confirmed report for child sexual abuse material, a threat or doxxing opens an [active legal hold](data-model/Testimony.md#active-legal-hold-operational) at once, subject to the caps below, until the custodian reviews it. A child sexual abuse material report permitted to proceed anonymously under [Who can report, and limits](#who-can-report-and-limits) does not wait for email confirmation. The hold hides the testimony without changing its lifecycle state. To bound abuse:
    - at most one automatic hiding per reporter per 30 days;
    - at most 3 automatic hidings across the whole site per day; beyond that, urgent reports are queued without hiding and the custodian is alerted;
    - reverse automatic hiding as soon as the custodian finds the report unfounded and no independent basis for the hold remains. Ending the hold does not override a separate correction requirement.
@@ -71,6 +71,6 @@ The form asks for the reasons, the exact passage where relevant, and a statement
 
 ## Open questions
 
-1. [x] The automatic hiding of section 3, item 4, and its caps: accepted (2026-11-20).
-2. [x] The rate limits of section 2, item 2: accepted (2026-11-20).
-3. [x] The target deadlines of section 4, item 2: accepted (2026-11-20).
+1. [x] The automatic hiding of [What a report triggers](#what-a-report-triggers), item 4, and its caps: accepted (2026-11-20).
+2. [x] The rate limits of [Who can report, and limits](#who-can-report-and-limits), item 2: accepted (2026-11-20).
+3. [x] The target deadlines of [Decisions and deadlines](#decisions-and-deadlines), item 2: accepted (2026-11-20).

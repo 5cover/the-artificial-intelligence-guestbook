@@ -4,11 +4,11 @@ Status: Accepted (2026-11-20; amended 2026-11-28)
 
 Public, project-authored.
 
-Defined by plan section 18 and [ADR 0020](../../decisions/0020-reference-shelf.md).
+Defined by [founding plan: Reference shelf](../../plans/main.md#reference-shelf) and [ADR 0020](../../decisions/0020-reference-shelf.md).
 
 | Field | Type | Class | Notes |
 | --- | --- | --- | --- |
-| `slug` | `unique line` | public | [Identifiers](../identifiers.md), section 5 |
+| `slug` | `unique line` | public | [Identifiers](../identifiers.md#context-and-reference-identifiers) |
 | `name` | `line` | public | Resource name |
 | `role` | `line` | public | What the resource is for |
 | `category` | `line` | public | Grouping label |

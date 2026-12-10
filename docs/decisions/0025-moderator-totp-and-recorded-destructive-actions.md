@@ -6,7 +6,7 @@ Issue: #20, #34
 
 ## Context
 
-The [threat model](../specs/threat-model.md), section 3.2, required a phishing-resistant second factor (WebAuthn or passkey) for administration, and an append-only audit log of destructive actions. Moderators sign in by magic link only, and no audit log exists.
+The [threat model](../specs/threat-model.md#administration), required a phishing-resistant second factor (WebAuthn or passkey) for administration, and an append-only audit log of destructive actions. Moderators sign in by magic link only, and no audit log exists.
 
 The threat that the second factor addresses is takeover of the moderator's mailbox, which would yield a magic link. Any second factor that does not depend on the mailbox defeats it. Phishing resistance adds protection against a real-time relay of a code through a look-alike site. At launch the owner is the only moderator, knows the domain and signs in directly, so that residual risk is small. TOTP is a habit the owner already has, while passkeys depend on an authenticator on each device used.
 

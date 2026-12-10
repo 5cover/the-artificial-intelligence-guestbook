@@ -4,7 +4,7 @@ Status: Ratified (2026-11-20)
 
 Issue: #2
 
-These short documents define what The Artificial Intelligence Guestbook is and how it behaves. They exist so that implementation decisions cannot quietly redefine the project (plan section 36, Phase A). They are derived from [the founding plan](../plans/main.md) and take precedence over decisions, specifications and code.
+These short documents define what The Artificial Intelligence Guestbook is and how it behaves. They exist so that implementation decisions cannot quietly redefine the project ([founding plan: Suggested implementation sequence](../plans/main.md#suggested-implementation-sequence), Phase A). They are derived from [the founding plan](../plans/main.md) and take precedence over decisions, specifications and code.
 
 | Document | Governs |
 | --- | --- |

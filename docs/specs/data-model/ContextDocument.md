@@ -4,11 +4,11 @@ Status: Accepted (2026-11-20; amended 2026-11-28)
 
 Public, project-authored.
 
-Defined by plan section 16 and [ADR 0019](../../decisions/0019-context-pages.md). Each language version is a separate document linked by `slug`.
+Defined by [founding plan: Contextual material](../../plans/main.md#contextual-material) and [ADR 0019](../../decisions/0019-context-pages.md). Each language version is a separate document linked by `slug`.
 
 | Field | Type | Class | Notes |
 | --- | --- | --- | --- |
-| `slug` | `line(100)` | public | [Identifiers](../identifiers.md), section 5 |
+| `slug` | `line(100)` | public | [Identifiers](../identifiers.md#context-and-reference-identifiers) |
 | `language` | `lang` | public | Language of this version |
 | `title` | `line(200)` | public | |
 | `body` | `markdown` | public | Source in the repository |

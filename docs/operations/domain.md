@@ -2,7 +2,7 @@
 
 Status: Living record (last checked 2026-11-18)
 
-Non-secret facts about the project's domain. Credentials, backup codes and account numbers are never recorded here: they live in the custodian's password manager and the succession envelope ([procedure](../procedures/register-and-configure-domain.md), section 7). Decisions: [ADR 0008](../decisions/0008-canonical-domain.md) (domain), [ADR 0012](../decisions/0012-project-mailbox.md) (mailbox).
+Non-secret facts about the project's domain. Credentials, backup codes and account numbers are never recorded here: they live in the custodian's password manager and the succession envelope ([procedure](../procedures/register-and-configure-domain.md#record-and-remind)). Decisions: [ADR 0008](../decisions/0008-canonical-domain.md) (domain), [ADR 0012](../decisions/0012-project-mailbox.md) (mailbox).
 
 ## Registration
 
@@ -46,7 +46,7 @@ The domain serves OVHcloud's default page ("Site en construction", marked `noind
 
 Tracked in #46:
 
-1. Send a message from `contact@` to a personal address and back, and check that the received headers show `dkim=pass`, `spf=pass` and `dmarc=pass` ([mailbox procedure](../procedures/project-mailbox-and-dmarc.md), section 1.3).
+1. Send a message from `contact@` to a personal address and back, and check that the received headers show `dkim=pass`, `spf=pass` and `dmarc=pass` ([mailbox procedure](../procedures/project-mailbox-and-dmarc.md#round-trip-test-issue-46)).
 2. Optionally, ask OVHcloud whether a registry lock is available for `.org`, and at what price.
 3. Run the domain through dnsviz.net once from a network without a TLS-intercepting proxy.
-4. DMARC: review the aggregate reports, then move to `p=quarantine` no earlier than 2026-12-16, and only once the transactional email provider (#10) is configured and passing; then to `p=reject` a few weeks later ([mailbox procedure](../procedures/project-mailbox-and-dmarc.md), section 2.4).
+4. DMARC: review the aggregate reports, then move to `p=quarantine` no earlier than 2026-12-16, and only once the transactional email provider (#10) is configured and passing; then to `p=reject` a few weeks later ([mailbox procedure](../procedures/project-mailbox-and-dmarc.md#tightening-the-policy)).

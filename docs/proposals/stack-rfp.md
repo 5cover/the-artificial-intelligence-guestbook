@@ -1,6 +1,6 @@
 # Stack RFP: choosing the application framework for The Artificial Intelligence Guestbook
 
-Status: Concluded (2026-11-15). Django 5.2 LTS on PostgreSQL 18 adopted: [ADR 0010](../decisions/0010-stack-django-postgresql.md). Kept as the record of the decision (criteria revised 2026-11-15, section 4.3; owner answers in section 13).
+Status: Concluded (2026-11-15). Django 5.2 LTS on PostgreSQL 18 adopted: [ADR 0010](../decisions/0010-stack-django-postgresql.md). Kept as the record of the decision (criteria revised 2026-11-15, [Revision of 2026-11-15](#revision-of-2026-11-15); owner answers in [Questions for the owner](#questions-for-the-owner)).
 
 Date: 2026-11-15
 
@@ -18,15 +18,15 @@ The owner asked for a comparison of application stacks, not a build. Fourteen op
 - the bare-runtime extreme (Node.js with no framework);
 - a deliberately terrible reference stack that marks the floor of the scale.
 
-The criteria were revised on 2026-11-15 after owner review (section 4.3): pass/fail gates were added, the upgrade criterion was redefined as the cost of staying supported, a type-system criterion was added, and the weights were rebalanced. The short version:
+The criteria were revised on 2026-11-15 after owner review ([Revision of 2026-11-15](#revision-of-2026-11-15)): pass/fail gates were added, the upgrade criterion was redefined as the cost of staying supported, a type-system criterion was added, and the weights were rebalanced. The short version:
 
-- **Gates come first** (section 4.1): erasure, lossless export, EU processing, a no-JavaScript core and a supported release line. Vercel fails the EU-processing gate, so Next.js is scored self-hosted only.
+- **Gates come first** ([Gates](#gates)): erasure, lossless export, EU processing, a no-JavaScript core and a supported release line. Vercel fails the EU-processing gate, so Next.js is scored self-hosted only.
 - **Django** (Python, with PostgreSQL 18) leads with 86.4. Its strengths are a first-party admin, gettext-based i18n, PostgreSQL full-text search with French and English configurations, foundation governance and a verified security policy. Its gaps: no first-party magic-link flow, no production worker for its new Tasks framework, no first-party rate limiter, and the weakest static typing of the leading group.
 - **Symfony 7.4 LTS** (PHP) is second with 77.4. It has the longest verified LTS window, a first-party login-link feature, XLIFF and ICU translations and a database-backed job transport, but no first-party admin.
-- **ASP.NET Core** (70.0), **Go** (69.0) and **minimal TypeScript** (68.8) are in a near-tie for third place. Minimal TypeScript means Node.js with TypeScript source and maintained libraries for every security or standards concern (section 6.13). It is the best typed and the best archive fit, but hand-builds its admin and depends on several single-maintainer libraries.
-- **Bare Node.js** (65.6) is sixth, above every TypeScript framework. But it would hand-write all its security plumbing, so it is not recommended in its pure form (section 6.12). Minimal TypeScript is its practical form.
+- **ASP.NET Core** (70.0), **Go** (69.0) and **minimal TypeScript** (68.8) are in a near-tie for third place. Minimal TypeScript means Node.js with TypeScript source and maintained libraries for every security or standards concern ([Minimal TypeScript (Node.js, TypeScript and key libraries)](#minimal-typescript-nodejs-typescript-and-key-libraries)). It is the best typed and the best archive fit, but hand-builds its admin and depends on several single-maintainer libraries.
+- **Bare Node.js** (65.6) is sixth, above every TypeScript framework. But it would hand-write all its security plumbing, so it is not recommended in its pure form ([Bare Node.js (no framework, no build step)](#bare-nodejs-no-framework-no-build-step)). Minimal TypeScript is its practical form.
 - **SvelteKit** (62.4) is the strongest TypeScript framework. **WordPress** (54.8) and **Next.js self-hosted** (52.8) are at the bottom of the real candidates. Each excels at jobs this project does not have: content editing for WordPress, interactive client applications for Next.js.
-- **Churn does not decide the ranking.** Setting the cost-of-staying-supported weight to zero leaves the top three unchanged (section 7.2). Low scores for popular frameworks come from how little they provide first-party for a single custodian, not from their release cadence (section 7.3).
+- **Churn does not decide the ranking.** Setting the cost-of-staying-supported weight to zero leaves the top three unchanged ([Sensitivity: does churn decide the ranking?](#sensitivity-does-churn-decide-the-ranking)). Low scores for popular frameworks come from how little they provide first-party for a single custodian, not from their release cadence ([Why popular frameworks score low, and why bare Node.js does not collapse](#why-popular-frameworks-score-low-and-why-bare-nodejs-does-not-collapse)).
 - **Architecture is largely independent of the winner.** ADR 0006 makes the archive format the primary artefact, so the framework choice is less consequential than usual. This document recommends writing the archive specification (issue #13) before the application scaffold.
 
 ## Context and decided constraints
@@ -37,7 +37,7 @@ These are owner decisions already recorded in the repository or stated for this 
 - Lessons from a "static public site plus small API" design may be borrowed (for example cacheable, pre-rendered HTML for published testimonies and static HTML in editions) without adopting that architecture ([ADR 0006](../decisions/0006-archive-first-replaceable-application.md)).
 - Hosting: one self-managed EU VPS (Hetzner, OVHcloud, Scaleway class). The stack must run comfortably on a small VPS with modest memory ([ADR 0002](../decisions/0002-single-eu-vps.md)).
 - Authentication: email magic links only, no passwords and no OAuth for now. Defences in layers: disposable-email blocklist, MX check, per-account pending caps, global intake throttling, a self-hosted proof-of-work challenge, rate limits, and rel="ugc nofollow" on outbound links ([ADR 0003](../decisions/0003-email-magic-link-auth.md)).
-- Database: PostgreSQL is the presumptive choice for full-text search in French and English. A challenge to it is required (section 6).
+- Database: PostgreSQL is the presumptive choice for full-text search in French and English. A challenge to it is required ([Candidates: verified facts, strengths and weaknesses](#candidates-verified-facts-strengths-and-weaknesses)).
 - One operator, for decades. Successor-friendliness, low dependency churn and low supply-chain surface matter ([plan section 28 and 29](../plans/main.md)).
 - Server-rendered, accessible HTML that works without JavaScript is preferred. French and English are first-class interface languages, and testimonies may be in any language ([plan sections 8 and 27](../plans/main.md)).
 - The owner is comfortable with TypeScript and values its type system for expressing complex data models (criterion 15). Local tooling is not a constraint: the owner can install whatever is needed and can develop on other machines, so missing tools are an immediate setup step, not a risk (owner clarification, 2026-11-15).
@@ -49,25 +49,25 @@ Each requirement is a condition the stack must satisfy or make practical. "Must"
 - R1. Canonical archive export that is lossless and independent of the app, including a round-trip validation test ([ADR 0006](../decisions/0006-archive-first-replaceable-application.md); plan sections 19, 23; [archival model](../constitution/archival-model.md)).
 - R2. Stable testimony identifiers independent of state, URL and database keys; identifiers never reused (plan sections 12, 33; [domain research](../research/domain-and-persistence.md)).
 - R3. Testimony states draft, submitted, under_review, published, rejected, withdrawn, with a content-free tombstone after withdrawal (plan sections 22, 33).
-- R4. Pre-publication moderation queue; nothing auto-publishes; original submission kept separately from any moderated public representation (plan section 9; ADR 0003 point 2).
-- R5. Authorship disclosure fields stored and shown with the testimony (plan section 7).
+- R4. Pre-publication moderation queue; nothing auto-publishes; original submission kept separately from any moderated public representation ([founding plan: Publication and moderation](../plans/main.md#publication-and-moderation); ADR 0003 point 2).
+- R5. Authorship disclosure fields stored and shown with the testimony ([founding plan: AI authorship disclosure](../plans/main.md#ai-authorship-disclosure)).
 - R6. Optional public identity separated from the private account; no automatic publication of account data (plan sections 4, 5).
-- R7. Magic-link sign-in with single-use, short-lived tokens; sessions; CSRF protection; rate limiting (plan section 25; ADR 0003).
+- R7. Magic-link sign-in with single-use, short-lived tokens; sessions; CSRF protection; rate limiting ([founding plan: Anti-abuse](../plans/main.md#anti-abuse); ADR 0003).
 - R8. Disposable-domain blocklist, MX validation, per-account pending caps, global throttling and bulk rejection in the admin (ADR 0003).
-- R9. Self-hosted proof-of-work challenge at sign-up and submission, without third-party tracking (ADR 0003; plan section 25).
-- R10. One-person admin: queue, moderation notes, redaction, privacy requests, translations, context pages, account suspension, export, operational health (plan section 24).
+- R9. Self-hosted proof-of-work challenge at sign-up and submission, without third-party tracking (ADR 0003; [founding plan: Anti-abuse](../plans/main.md#anti-abuse)).
+- R10. One-person admin: queue, moderation notes, redaction, privacy requests, translations, context pages, account suspension, export, operational health ([founding plan: Administration](../plans/main.md#administration)).
 - R11. Deletion propagates to database, search index, caches, generated translations, generated files, and downloadable releases under project control; backups follow a defined expiry (plan sections 21, 22).
-- R12. Chronological browsing, basic full-text search in French and English, filters by language, country, profession, relationship to AI and similar fields (plan section 13).
+- R12. Chronological browsing, basic full-text search in French and English, filters by language, country, profession, relationship to AI and similar fields ([founding plan: Browsing](../plans/main.md#browsing)).
 - R13. Full UI in French and English, including emails and consent text; testimonies in any language with the original canonical; machine translations labelled (plan sections 8, 10).
-- R14. Server-rendered pages that work without JavaScript; semantic HTML, lang attributes, accessible forms and validation (plan section 27).
-- R15. Permanent, short, opaque testimony URLs; published pages renderable as static HTML for cache and editions (plan section 12; ADR 0006).
-- R16. Separate guardian-consent flow for minors (plan section 11).
+- R14. Server-rendered pages that work without JavaScript; semantic HTML, lang attributes, accessible forms and validation ([founding plan: Accessibility](../plans/main.md#accessibility)).
+- R15. Permanent, short, opaque testimony URLs; published pages renderable as static HTML for cache and editions ([founding plan: Every testimony is independently addressable](../plans/main.md#every-testimony-is-independently-addressable); ADR 0006).
+- R16. Separate guardian-consent flow for minors ([founding plan: Children and parental consent](../plans/main.md#children-and-parental-consent)).
 - R17. Scheduled jobs for email sending, exports, backups, expiry of tokens and rate-limit data, without extra infrastructure beyond the VPS (plan sections 19, 30).
 - R18. Real, tested backups and recovery; restore drills runnable by a successor (plan sections 29, 30).
-- R19. Observability without behavioural tracking: submission failures, backlog, abuse rates, search failures, export failures (plan section 31).
+- R19. Observability without behavioural tracking: submission failures, backlog, abuse rates, search failures, export failures ([founding plan: Observability without surveillance](../plans/main.md#observability-without-surveillance)).
 - R20. Security: minimal collection, secrets never in exports, protected admin access, dependency updates feasible for one person (plan sections 26, 28).
 - R21. Editable context and reference-shelf records with translations, exportable with the archive (plan sections 16, 18, 24).
-- R22. Documentation a competent successor can follow: where data lives, how editions are built, how deletion works, how to restore (plan section 29).
+- R22. Documentation a competent successor can follow: where data lives, how editions are built, how deletion works, how to restore ([founding plan: Continuity beyond the founder](../plans/main.md#continuity-beyond-the-founder)).
 
 ## Gates, criteria and weights
 
@@ -78,28 +78,28 @@ A weighted sum is compensatory: strength on one criterion pays for weakness on a
 | Gate | Requirement | Source |
 | --- | --- | --- |
 | G1 Erasure | Any personal data held anywhere in the system can be deleted within the defined lifecycle, backups and storage-level remnants included. | [Deletion philosophy](../constitution/deletion-philosophy.md); plan sections 21, 22 |
-| G2 Lossless export | All archival data can be exported to the open, documented archive format without the vendor's cooperation. | ADR 0006; plan section 23 |
-| G3 EU processing | Personal data is processed and stored by EU-controlled infrastructure under processor agreements. | ADR 0002; [privacy assumption](../constitution/privacy-assumptions.md) 11; [legal research](../research/legal-landscape.md), section 9 |
-| G4 No-JS core | Reading testimonies and contributing work without client-side JavaScript. | Plan section 27; editorial principles |
+| G2 Lossless export | All archival data can be exported to the open, documented archive format without the vendor's cooperation. | ADR 0006; [founding plan: Portability of the archive](../plans/main.md#portability-of-the-archive) |
+| G3 EU processing | Personal data is processed and stored by EU-controlled infrastructure under processor agreements. | ADR 0002; [privacy assumption](../constitution/privacy-assumptions.md) 11; [legal research](../research/legal-landscape.md#processors-subprocessors-eu-transfers-and-us-exposure) |
+| G4 No-JS core | Reading testimonies and contributing work without client-side JavaScript. | [founding plan: Accessibility](../plans/main.md#accessibility); editorial principles |
 | G5 Supported line | A released, supported version line with a published security process and a known end-of-support date. Abandoned software fails here. | Plan sections 26, 28 |
 
 Results (judgement, not verified per candidate):
 
-- The framework candidates in section 6 pass, including Next.js when self-hosted.
-- Next.js on Vercel fails G3 (section 6.11).
+- The framework candidates in [Candidates: verified facts, strengths and weaknesses](#candidates-verified-facts-strengths-and-weaknesses) pass, including Next.js when self-hosted.
+- Next.js on Vercel fails G3 ([Next.js (TypeScript, React), and Vercel as a host](#nextjs-typescript-react-and-vercel-as-a-host)).
 - WordPress passes G1 to G3 with care: erasure must reach post revisions, metadata and plugin tables. It is conditional on G4, because contributors must use a custom no-JavaScript front-end form, never the block editor. It is also conditional on G5, because only the latest release is supported and plugins carry no support commitment.
-- Bare Node.js is conditional on G5, because `node:sqlite` is still a release candidate (section 6.12).
-- Minimal TypeScript is conditional on G5, because five of its key libraries publish no security policy (section 6.13).
-- The reference anti-stack fails all five (section 6.14). It is scored only to mark the floor.
+- Bare Node.js is conditional on G5, because `node:sqlite` is still a release candidate ([Bare Node.js (no framework, no build step)](#bare-nodejs-no-framework-no-build-step)).
+- Minimal TypeScript is conditional on G5, because five of its key libraries publish no security policy ([Minimal TypeScript (Node.js, TypeScript and key libraries)](#minimal-typescript-nodejs-typescript-and-key-libraries)).
+- The reference anti-stack fails all five ([Reference anti-stack (scale floor)](#reference-anti-stack-scale-floor)). It is scored only to mark the floor.
 
 ### Criteria and weights
 
-Weights sum to 100. Each criterion is scored 1 to 5 (5 is best) in section 7. A score of 1 on every criterion gives 20, the floor of the scale.
+Weights sum to 100. Each criterion is scored 1 to 5 (5 is best) in [Scoring matrix](#scoring-matrix). A score of 1 on every criterion gives 20, the floor of the scale.
 
 | # | Criterion | Weight | Original | Why this weight |
 | --- | --- | --- | --- | --- |
 | 1 | Longevity and governance: who controls the project, how it is funded, whether it is actively maintained and improving, and whether it will plausibly exist and be supported in 10 to 20 years | 10 | 11 | The plan is for decades, and a successor must inherit the stack ([plan 28, 29](../plans/main.md)). Active improvement is credited here. Support-window length moved to criterion 2. |
-| 2 | Cost of staying supported: expected effort per year to remain on a supported, patched version. This covers the length of support windows, the size and frequency of breaking changes, the deprecation policy and migration tooling. It measures cost, not activity. | 7 | 9 | Redefined (section 4.3). Breaking change consumes custodial attention ([plan 28](../plans/main.md)). Updates themselves are not penalized. |
+| 2 | Cost of staying supported: expected effort per year to remain on a supported, patched version. This covers the length of support windows, the size and frequency of breaking changes, the deprecation policy and migration tooling. It measures cost, not activity. | 7 | 9 | Redefined ([Revision of 2026-11-15](#revision-of-2026-11-15)). Breaking change consumes custodial attention ([plan 28](../plans/main.md)). Updates themselves are not penalized. |
 | 3 | Built-in or first-party admin for one-person moderation | 8 | 8 | Moderation, redaction, privacy requests and translations are routine duties ([plan 24](../plans/main.md)). |
 | 4 | i18n and l10n maturity | 8 | 8 | FR and EN are first-class and testimonies may be in any language ([plan 8](../plans/main.md)). |
 | 5 | Magic-link auth ecosystem: library maintenance, sessions, CSRF, rate limits | 6 | 7 | Owner decision ([ADR 0003](../decisions/0003-email-magic-link-auth.md)), but libraries can be swapped. |
@@ -108,7 +108,7 @@ Weights sum to 100. Each criterion is scored 1 to 5 (5 is best) in section 7. A 
 | 8 | Security defaults and security-release process | 10 | 9 | Unpublished testimony, auth identifiers and privacy requests are held ([plan 26](../plans/main.md)). Raised because a weighted sum compensates, and real security failures do not. |
 | 9 | Background jobs and scheduled tasks without extra infrastructure | 4 | 5 | Real, but cheap to change later (ADR 0002). |
 | 10 | Deployment and operations on one VPS: runtime upgrades, memory, process model | 5 | 6 | ADR 0002. Real, but cheaper to change than the framework. |
-| 11 | Successor-friendliness: talent pool and documentation | 6 | 6 | Explicit in plan section 29. |
+| 11 | Successor-friendliness: talent pool and documentation | 6 | 6 | Explicit in [founding plan: Continuity beyond the founder](../plans/main.md#continuity-beyond-the-founder). |
 | 12 | Dependency footprint and supply-chain exposure | 5 | 5 | Supply-chain surface is an owner requirement. |
 | 13 | Testing | 3 | 3 | Important, but nearly every candidate has a mature test story. |
 | 14 | Fit with the archive-first principle: domain model and export kept clean | 10 | 10 | ADR 0006 makes the export the primary product. |
@@ -130,14 +130,14 @@ The first version had 14 criteria, with "upgrade burden over 10+ years" at weigh
 
 Changes made:
 
-1. **Gates added** (section 4.1). Abandoned software now fails G5, so no criterion needs to reward or punish activity as such.
+1. **Gates added** ([Gates](#gates)). Abandoned software now fails G5, so no criterion needs to reward or punish activity as such.
 2. **Upgrade burden redefined** as the cost of staying supported (criterion 2). It measures breaking change and support-window length, not the number of releases. The scores did not need to change under the new definition, because the original judgements were already about breaking changes. What changed is the reasoning and the weight.
 3. **Double counting removed.** Churn appeared under longevity (support windows), upgrade burden, and partly under dependency footprint: 25 of 100 points. It now accounts for 22 points, and support windows are counted only in criterion 2.
 4. **Security raised** from 9 to 10, because compensation is most dangerous there.
 5. **Criterion 15 added** at weight 6.
 6. **Minor weights trimmed** to keep the sum at 100: magic links, forms, jobs and operations.
 
-The effect of each change is shown in section 7: the matrix keeps the original totals for comparison, and section 7.2 tests the weight of churn directly.
+The effect of each change is shown in [Scoring matrix](#scoring-matrix): the matrix keeps the original totals for comparison, and [Sensitivity: does churn decide the ranking?](#sensitivity-does-churn-decide-the-ranking) tests the weight of churn directly.
 
 ## Database choice: PostgreSQL, and the challenge to it
 
@@ -148,7 +148,7 @@ PostgreSQL is presumed. The challenge was asked for, so the tradeoff is stated h
 - The case for PostgreSQL: Snowball stemmers are documented for many languages [S42]; Django's own documentation uses config="french" in its search examples [S7], so PostgreSQL search configurations per testimony language are a practical option. PostgreSQL also gives row-level concurrency, LISTEN/NOTIFY and SKIP LOCKED for a job table. Rails' Solid Queue uses PostgreSQL's SKIP LOCKED [S13], and River runs on PostgreSQL [S40].
 - Costs of PostgreSQL: one more service to install, patch and back up on the VPS. Local development needs a PostgreSQL install, which is a one-time setup step.
 - Version: PostgreSQL 18 is the current major (18.7 on the versioning page). PostgreSQL 14's final release is 12 November 2026, three days before this document's date, so a new deployment should not start on 14 [S41]. PostgreSQL 19 is at release-candidate stage and is not supported yet [S41].
-- Verified locally on Node 26 (section 6.12): its bundled SQLite has FTS5 with accent folding but no French stemming, which confirms the point above.
+- Verified locally on Node 26 ([Bare Node.js (no framework, no build step)](#bare-nodejs-no-framework-no-build-step)): its bundled SQLite has FTS5 with accent folding but no French stemming, which confirms the point above.
 
 Recommendation for this section: keep PostgreSQL 18. Keep SQLite as a documented fallback only if the owner decides that the one-server simplicity outweighs French stemming. No candidate argued for SQLite in this pass.
 
@@ -184,11 +184,11 @@ Strengths:
 Weaknesses:
 
 - No first-party magic-link flow. A library must be chosen and its maintenance checked, or a minimal token flow built on Django's signing tools with the library's tests (ADR 0003, R7).
-- The Tasks framework has no worker. Jobs need either a third-party database-backed backend, or systemd timers calling management commands (section 8 recommends the latter for the MVP as the simplest working solution).
+- The Tasks framework has no worker. Jobs need either a third-party database-backed backend, or systemd timers calling management commands ([Architecture sketch (applies to any winner)](#architecture-sketch-applies-to-any-winner) recommends the latter for the MVP as the simplest working solution).
 - Rate limiting and some anti-abuse pieces are not first-party as far as checked; they are either third-party or done at the reverse proxy.
 - The Python packaging supply chain (PyPI) needs lock files with hashes and regular updates; this is standard practice but is ongoing work.
 - The admin is explicitly for internal use. That fits moderation, but the public site must be built separately, which is normal.
-- Admin change history stores object representations; the deletion design must cover it (section 9).
+- Admin change history stores object representations; the deletion design must cover it ([Operational and privacy notes that apply to all candidates](#operational-and-privacy-notes-that-apply-to-all-candidates)).
 
 ### Symfony (PHP)
 
@@ -342,7 +342,7 @@ Strengths:
 
 Weaknesses:
 
-- No first-party admin, no first-party magic-link flow, no first-party background jobs, no translator workflow beyond x/text tooling. Each is a substantial build, which counts directly against the one-person constraint (plan section 28).
+- No first-party admin, no first-party magic-link flow, no first-party background jobs, no translator workflow beyond x/text tooling. Each is a substantial build, which counts directly against the one-person constraint ([founding plan: Continuity](../plans/main.md#continuity)).
 - The "minimal libraries" approach shifts maintenance from a framework to the operator's own code.
 - Talent pool is moderate and the code shape differs from most web-framework knowledge.
 
@@ -389,7 +389,7 @@ Weaknesses:
 - Governance and maintainer depth are unknown in this pass; a small maintainer base is a succession risk (judgement).
 - Several important facts (Node requirement, ORM, jobs, security policy) were not verified.
 
-Verdict: AdonisJS is a credible TypeScript option, but the verified gaps are on the critical path (magic link, background jobs) and the succession risk is not yet assessed. On verified evidence it is behind SvelteKit in the TypeScript comparison (section 7).
+Verdict: AdonisJS is a credible TypeScript option, but the verified gaps are on the critical path (magic link, background jobs) and the succession risk is not yet assessed. On verified evidence it is behind SvelteKit in the TypeScript comparison ([Scoring matrix](#scoring-matrix)).
 
 ### WordPress (PHP CMS)
 
@@ -436,7 +436,7 @@ Weaknesses:
   That is where 91 to 97% of ecosystem vulnerabilities are.
 - No PostgreSQL, and no real full-text search in core.
 - The most attacked web software. Its default login and XML-RPC endpoints draw constant automated scanning (judgement).
-- Social features are on by default and must be disabled, and kept disabled, against the "no social network" principle (plan section 15).
+- Social features are on by default and must be disabled, and kept disabled, against the "no social network" principle ([founding plan: No social network](../plans/main.md#no-social-network)).
 - No LTS. Only the latest release is supported, so updates are continuous. Automatic updates mitigate this for core, not for plugins.
 - Governance is concentrated in one person, and that power is the subject of unresolved antitrust litigation. Every plugin and core update passes through WordPress.org.
 - Archive-first fit is poor. Content is stored with editor block markup embedded in the post body, and the native export format is not the archive schema. A custom exporter and a custom data layer would carry the whole archive-first principle.
@@ -445,7 +445,7 @@ Verdict: WordPress is strongest where the plan asks least (editing context pages
 
 ### Next.js (TypeScript, React), and Vercel as a host
 
-Added 2026-11-15 at the owner's request. Next.js, the framework, is scored self-hosted on the VPS like every other candidate. Vercel, the hosting platform it is designed around, is tested separately against the gates (section 4.1) and ADR 0002.
+Added 2026-11-15 at the owner's request. Next.js, the framework, is scored self-hosted on the VPS like every other candidate. Vercel, the hosting platform it is designed around, is tested separately against the gates ([Gates](#gates)) and ADR 0002.
 
 Verified facts (search summaries; the official support-policy page is cited by those summaries):
 
@@ -465,7 +465,7 @@ Vercel as a host [S70]:
 - Vercel Inc. is a US company, certified under the EU-US Data Privacy Framework.
 - Its DPA states that primary processing facilities are in the United States and that customer data may be processed wherever Vercel or its sub-processors operate. Its security FAQ says no data is stored permanently inside EU regions; EU regions such as `fra1` only cache responses ephemerally.
 - The control plane, account data and support are in the US (secondary).
-- Result: **fails gate G3** (EU-controlled processing) and contradicts ADR 0002. Vercel is excluded before scoring, whatever its convenience. The legal research (section 9) also recommends EU-controlled processors because of the CLOUD Act.
+- Result: **fails gate G3** (EU-controlled processing) and contradicts ADR 0002. Vercel is excluded before scoring, whatever its convenience. The legal research ([Operational and privacy notes that apply to all candidates](#operational-and-privacy-notes-that-apply-to-all-candidates)) also recommends EU-controlled processors because of the CLOUD Act.
 
 Strengths:
 
@@ -483,7 +483,7 @@ Weaknesses:
 - The largest dependency tree of the candidates (React, the framework, the bundler and the libraries above).
 - Its centre of gravity is interactive client-side applications, while this archive is mostly documents and forms. The server and client boundary of Server Components makes it harder to see what runs where, which matters for G4 and for keeping private data out of client payloads.
 
-Verdict: the lowest score among the real candidates. Next.js solves problems this project does not have (rich client interactivity, edge rendering at scale) and adds churn and security surface where the project is most sensitive. Vercel is excluded by G3. Among TypeScript options, SvelteKit, and better still the minimal TypeScript stack of section 6.13, are stronger.
+Verdict: the lowest score among the real candidates. Next.js solves problems this project does not have (rich client interactivity, edge rendering at scale) and adds churn and security surface where the project is most sensitive. Vercel is excluded by G3. Among TypeScript options, SvelteKit, and better still the minimal TypeScript stack of [Minimal TypeScript (Node.js, TypeScript and key libraries)](#minimal-typescript-nodejs-typescript-and-key-libraries), are stronger.
 
 ### Bare Node.js (no framework, no build step)
 
@@ -495,7 +495,7 @@ Verified facts:
 - `node:sqlite` is at stability 1.2, "Release candidate" (since v25.7.0), not yet Stable. It can load SQLite extensions when this is explicitly allowed at construction [S72].
 - Tested locally on 2026-11-15 with Node v26.13.0, which bundles SQLite 3.54.0:
   - FTS5 is available with the `unicode61`, `porter` and `trigram` tokenizers. Some Node distributions reportedly ship without FTS5, so it must be probed at startup [S73].
-  - With `remove_diacritics 2`, `eleve` matches "élève". `eleves` does not match "élève", and only the prefix query `elev*` finds both, so there is no French stemming (section 5).
+  - With `remove_diacritics 2`, `eleve` matches "élève". `eleves` does not match "élève", and only the prefix query `elev*` finds both, so there is no French stemming ([Database choice: PostgreSQL, and the challenge to it](#database-choice-postgresql-and-the-challenge-to-it)).
   - `PRAGMA secure_delete` is 0 by default, so deleted content can remain readable in free pages of the database file until it is overwritten or vacuumed.
 - Type stripping, which runs `.ts` files directly with no build step, is Stable since v25.2.0 and v24.12.0, and enabled by default. It accepts only erasable syntax and performs no type checking [S74].
 - TypeScript 7, the native compiler (7.0 stable in July 2026 according to secondary sources), rewrote JavaScript and JSDoc checking. It dropped several legacy JSDoc behaviours, including special handling of `@enum` and `@constructor` and Closure-style function types [S75] [S76].
@@ -544,7 +544,7 @@ Weaknesses:
 - No admin, no translator workflow, and no auto-escaping templates.
 - Types as comments depend on the checker's JSDoc dialect, which TypeScript 7 just tightened. The code ages well; its annotations may need maintenance.
 
-Variants, under the weights of section 4.2:
+Variants, under the weights of [Criteria and weights](#criteria-and-weights):
 
 - Native `.ts` type stripping instead of JSDoc: criterion 15 rises to 5, total 66.8.
 - One audited dependency, a PostgreSQL driver: criterion 7 rises to 4, total 68.0. With both: 69.2.
@@ -556,11 +556,11 @@ What it teaches, for every candidate:
 - Deletion is never immediate at the storage layer. SQLite keeps deleted content in free pages unless `secure_delete` is on, and PostgreSQL keeps dead row versions until vacuum and in its write-ahead log. The deletion lifecycle (#16) must cover storage-level remnants, not just rows.
 - French search is a recurring gap for every SQLite-based option. With a few thousand testimonies, prefix and accent-folded matching may be acceptable, but that is a product decision.
 
-Verdict: not recommended in its pure form, because one person would carry the whole security surface. Its defensible form is "Node plus a short allow-list of small, audited libraries": sessions or cookies, templating with auto-escaping, WebAuthn for admin, and optionally a PostgreSQL driver. That minimal TypeScript stack keeps most of this option's strengths and removes its worst weaknesses. It is evaluated in section 6.13.
+Verdict: not recommended in its pure form, because one person would carry the whole security surface. Its defensible form is "Node plus a short allow-list of small, audited libraries": sessions or cookies, templating with auto-escaping, WebAuthn for admin, and optionally a PostgreSQL driver. That minimal TypeScript stack keeps most of this option's strengths and removes its worst weaknesses. It is evaluated in [Minimal TypeScript (Node.js, TypeScript and key libraries)](#minimal-typescript-nodejs-typescript-and-key-libraries).
 
 ### Minimal TypeScript (Node.js, TypeScript and key libraries)
 
-Added 2026-11-15 at the owner's request. This is the practical form of section 6.12. The base is Node.js LTS, with source code in TypeScript run through Node's native type stripping (no build step) and checked by `tsc`. Security-sensitive and standards-defined concerns get a library. Everything else stays in the project's own code.
+Added 2026-11-15 at the owner's request. This is the practical form of [Bare Node.js (no framework, no build step)](#bare-nodejs-no-framework-no-build-step). The base is Node.js LTS, with source code in TypeScript run through Node's native type stripping (no build step) and checked by `tsc`. Security-sensitive and standards-defined concerns get a library. Everything else stays in the project's own code.
 
 Library set. Versions, licences and repository activity were read from the npm registry and GitHub on 2026-11-15 [S77].
 
@@ -617,7 +617,7 @@ Scores (judgement):
 | 5 | Magic-link ecosystem | 3 | Thin in-project flow on audited primitives; library sessions, CSRF and rate limits; WebAuthn for admin |
 | 6 | Forms and no-JS | 4 | Server-rendered with auto-escaping templates, schema-validated form bodies with typed results |
 | 7 | Database and search | 4 | PostgreSQL with typed queries and migrations; full-text search in SQL with French and English configurations |
-| 8 | Security defaults and process | 3 | Every security concern has a maintained library, but composing them correctly is the project's job, and no framework-level secure defaults tie them together. Clears the optional security floor of section 7.3. |
+| 8 | Security defaults and process | 3 | Every security concern has a maintained library, but composing them correctly is the project's job, and no framework-level secure defaults tie them together. Clears the optional security floor of [Why popular frameworks score low, and why bare Node.js does not collapse](#why-popular-frameworks-score-low-and-why-bare-nodejs-does-not-collapse). |
 | 9 | Jobs | 3 | systemd timers running TypeScript scripts |
 | 10 | Operations | 4 | One light Node process plus PostgreSQL |
 | 11 | Successor-friendliness | 3 | TypeScript and Fastify are widely known, but the assembly is project-specific and must be documented |
@@ -646,7 +646,7 @@ Weaknesses:
 - Security comes from composing libraries correctly, not from a framework's defaults. The threat model and tests must carry that.
 - A successor inherits a project-specific assembly rather than a framework with its own documentation.
 
-Verdict: the strongest TypeScript-family option, and in a near-tie with ASP.NET Core and Go for third place. It trades Django's first-party admin, i18n workflow and single governance for full TypeScript and the best archive fit. It is the credible alternative if TypeScript matters to the owner as much as the custodial evidence suggests it might (section 10).
+Verdict: the strongest TypeScript-family option, and in a near-tie with ASP.NET Core and Go for third place. It trades Django's first-party admin, i18n workflow and single governance for full TypeScript and the best archive fit. It is the credible alternative if TypeScript matters to the owner as much as the custodial evidence suggests it might ([Owner context (noted, not scored)](#owner-context-noted-not-scored)).
 
 ### Reference anti-stack (scale floor)
 
@@ -669,7 +669,7 @@ The stack:
 | 2 | Cost of staying supported | Weekly breaking changes across a dozen services |
 | 3 | Admin | The database vendor's console: no redaction, no audit, no privacy workflow |
 | 4 | i18n | Runtime machine translation; no catalogs, no review, no plural rules |
-| 5 | Auth | Social login that publishes the account identity, the opposite of plan section 4 |
+| 5 | Auth | Social login that publishes the account identity, the opposite of [founding plan: Contributor accounts and public identity](../plans/main.md#contributor-accounts-and-public-identity) |
 | 6 | Forms and no-JS | Nothing renders without JavaScript; validation only on the client |
 | 7 | Database and search | Schemaless proprietary store, no French search, personal data duplicated across documents |
 | 8 | Security | Keystroke recording, drafts sent to a third party, unpatched 0.x dependencies |
@@ -685,13 +685,13 @@ What it teaches:
 
 1. **Permanence is not immutability.** The blockchain is the most instructive mistake because it maximizes the property people naively associate with archives. It makes erasure impossible, which turns every withdrawal request into an unresolvable GDPR violation and contradicts the [deletion philosophy](../constitution/deletion-philosophy.md) at its root. The archive needs stable identity with revisable content: identifiers that never change, and editions that can be revised for privacy.
 2. **The export is the product.** A platform that cannot be left losslessly fails ADR 0006, whatever else it does well. Vendor lock-in is a preservation failure, not just a cost.
-3. **Jurisdiction is part of the stack.** US clouds, a US identity provider and a US AI API make the CLOUD Act and transfer questions ([legal research](../research/legal-landscape.md), section 9) unavoidable.
+3. **Jurisdiction is part of the stack.** US clouds, a US identity provider and a US AI API make the CLOUD Act and transfer questions ([legal research](../research/legal-landscape.md#processors-subprocessors-eu-transfers-and-us-exposure)) unavoidable.
 4. **Server-rendered HTML is an archival format in itself.** A page that needs a JavaScript runtime to show its text is inaccessible to some people, invisible to some search engines, and poorly captured by the BnF and Wayback crawlers.
 5. **Every system holding personal data multiplies the cost of deletion.** Each extra service is one more place deletion must reach, one more processor agreement and one more breach surface ([privacy assumption](../constitution/privacy-assumptions.md) 10).
-6. **Breaking change is a tax paid in custodial attention.** Over ten years, a framework that breaks weekly costs more than any feature it offers (plan section 37).
+6. **Breaking change is a tax paid in custodial attention.** Over ten years, a framework that breaks weekly costs more than any feature it offers ([founding plan: Product principle for future decisions](../plans/main.md#product-principle-for-future-decisions)).
 7. **"Helpful" AI integrations leak unpublished testimony.** The [threat model](../specs/threat-model.md) (section 3.6) forbids sending unpublished content to third parties.
 
-These lessons are the origin of the gates in section 4.1.
+These lessons are the origin of the gates in [Gates](#gates).
 
 ### Astro (considered, not a primary candidate)
 
@@ -708,7 +708,7 @@ These lessons are the origin of the gates in section 4.1.
 
 ## Scoring matrix
 
-Scores are 1 to 5 (5 best). They are judgements based on the verified facts in section 6, and on general experience where marked "not verified". Weighted total = sum of (score times weight) divided by 5, so the maximum is 100 and the floor, a score of 1 everywhere, is 20. Columns are ordered by weighted total. The last row keeps the totals of the first version (14 criteria, original weights; section 4.3) for comparison.
+Scores are 1 to 5 (5 best). They are judgements based on the verified facts in [Candidates: verified facts, strengths and weaknesses](#candidates-verified-facts-strengths-and-weaknesses), and on general experience where marked "not verified". Weighted total = sum of (score times weight) divided by 5, so the maximum is 100 and the floor, a score of 1 everywhere, is 20. Columns are ordered by weighted total. The last row keeps the totals of the first version (14 criteria, original weights; [Revision of 2026-11-15](#revision-of-2026-11-15)) for comparison.
 
 | # | Criterion | Weight | Django | Symfony 7.4 | ASP.NET Core | Go | Minimal TypeScript | Bare Node.js | Laravel 13 | Rails 8.1 | Phoenix | SvelteKit | AdonisJS | WordPress | Next.js (self-hosted) | Anti-stack |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -797,7 +797,7 @@ Even with churn ignored entirely, Next.js stays second to last and SvelteKit sta
 - **About a third of the weight measures what the stack provides first-party for one person:** admin 8, i18n 8, magic links 6, database and search 6, jobs 4, which is 32 points. Next.js, SvelteKit and WordPress are popular for work where those pieces come from elsewhere: a team, hosted services or plugins. Here, every missing piece is assembled and maintained by one person.
 - **A 55 is not a failure.** On a 20 to 100 scale the midpoint is 60, so the popular frameworks sit around the middle: adequate with significant gaps for this use.
 - **Bare Node.js survives because the sum is compensatory.** Its fives on operations, dependencies and archive fit pay for its ones and twos on admin, magic links, database and security. The real cost of the second group is not linear. Hand-written sessions, CSRF protection, escaping and WebAuthn are a permanent security liability for one person, and a 2 out of 5 understates that. This is the limit of a weighted-sum method, and the reason for the gates.
-- **Option, declined by the owner (question 13):** a non-compensatory floor of 3 on security. It would exclude bare Node.js in its pure form, WordPress and Next.js, and leave the other ten candidates. Minimal TypeScript (section 6.13) scores 3 and clears it.
+- **Option, declined by the owner (question 13):** a non-compensatory floor of 3 on security. It would exclude bare Node.js in its pure form, WordPress and Next.js, and leave the other ten candidates. Minimal TypeScript ([Minimal TypeScript (Node.js, TypeScript and key libraries)](#minimal-typescript-nodejs-typescript-and-key-libraries)) scores 3 and clears it.
 
 ## Architecture sketch (applies to any winner)
 
@@ -817,7 +817,7 @@ Components:
 - Deletion propagation: database rows with cascading foreign keys; search columns derived in the database (generated or trigger-maintained) so they go with the row; cache keys per testimony; generated translations and static renderings removed by a defined procedure; backup expiry on a documented schedule (retention to be set with legal review).
 - Logs and analytics: minimal application logs with short retention; hashed IP for rate limits with short retention (ADR 0003); no third-party analytics.
 - Secrets: environment files outside the repository, never in exports; .env stays ignored (AGENTS.md).
-- Monitoring: a health endpoint, a daily check of backlog, failed mail sends, failed exports, and backup age. Notifications to the operator only (plan section 31).
+- Monitoring: a health endpoint, a daily check of backlog, failed mail sends, failed exports, and backup age. Notifications to the operator only ([founding plan: Observability without surveillance](../plans/main.md#observability-without-surveillance)).
 
 Sketch:
 
@@ -841,7 +841,7 @@ flowchart TD
 - The archive format must not depend on the application's serialization. Framework-native serialization (pickle, PHP serialize, Marshal) must never be used for exports.
 - Outbound links are rel="ugc nofollow" by policy (ADR 0003). This is trivial in any stack.
 - The admin must not expose the export of unpublished submissions. Export builds read published testimonies only.
-- Deletion is never immediate at the storage layer. SQLite keeps deleted content in free pages unless `secure_delete` is on, and PostgreSQL keeps dead row versions until vacuum and in its write-ahead log. The deletion lifecycle (#16) must cover these remnants (section 6.12).
+- Deletion is never immediate at the storage layer. SQLite keeps deleted content in free pages unless `secure_delete` is on, and PostgreSQL keeps dead row versions until vacuum and in its write-ahead log. The deletion lifecycle (#16) must cover these remnants ([Bare Node.js (no framework, no build step)](#bare-nodejs-no-framework-no-build-step)).
 
 ## Owner context (noted, not scored)
 
@@ -879,11 +879,11 @@ A reasonable owner might pick Symfony instead of Django for these reasons:
 - Symfony has a first-party login-link feature, strong translation tooling with XLIFF and ICU, and a database-backed job transport with no extra service (S25, S26, S27).
 - Its typed component model may suit a long-lived codebase with a strict domain model.
 
-Reasons not to pick it: no first-party admin, and the owner would be learning a stack without TypeScript in it. The Symfony login-link caution applies to magic links in any stack; see section 12.
+Reasons not to pick it: no first-party admin, and the owner would be learning a stack without TypeScript in it. The Symfony login-link caution applies to magic links in any stack; see [Risks](#risks).
 
 Close behind: ASP.NET Core (70.0) and Go (69.0). Go suits an owner who values minimal dependencies and a single binary more than first-party features, and accepts building the admin, magic-link flow and job runner. That is a larger one-person build than the verified facts for Django and Symfony suggest.
 
-If the owner decides that TypeScript should dominate, the strongest direction is not a TypeScript framework. It is minimal TypeScript (section 6.13, 68.8): Node.js LTS with TypeScript source, Fastify and its first-party plugins for cookies, sessions, CSRF, headers and rate limits, Eta for auto-escaped templates, SimpleWebAuthn for admin, Kysely and pg for PostgreSQL, TypeBox for schemas, and FormatJS for messages. One TypeBox schema can serve as the archive JSON Schema, the request validator and the TypeScript type. That is the strongest archive fit in the matrix. Its costs are a hand-built moderation console, about 100 packages across many independent maintainers, and security that depends on composing those libraries correctly. Among frameworks, SvelteKit with Drizzle and Paraglide (62.4) is the strongest TypeScript option.
+If the owner decides that TypeScript should dominate, the strongest direction is not a TypeScript framework. It is minimal TypeScript ([Minimal TypeScript (Node.js, TypeScript and key libraries)](#minimal-typescript-nodejs-typescript-and-key-libraries), 68.8): Node.js LTS with TypeScript source, Fastify and its first-party plugins for cookies, sessions, CSRF, headers and rate limits, Eta for auto-escaped templates, SimpleWebAuthn for admin, Kysely and pg for PostgreSQL, TypeBox for schemas, and FormatJS for messages. One TypeBox schema can serve as the archive JSON Schema, the request validator and the TypeScript type. That is the strongest archive fit in the matrix. Its costs are a hand-built moderation console, about 100 packages across many independent maintainers, and security that depends on composing those libraries correctly. Among frameworks, SvelteKit with Drizzle and Paraglide (62.4) is the strongest TypeScript option.
 
 ## Risks
 
@@ -915,9 +915,9 @@ If the owner decides that TypeScript should dominate, the strongest direction is
 10. Testimonies in any language: is it acceptable that languages without a PostgreSQL search configuration use the "simple" configuration (no stemming)?
 11. Do you want the archive specification (issue #13) to be written before the framework is scaffolded? This document recommends yes.
 12. Is the Symfony login-link caveat acceptable if Symfony is chosen?
-13. Should security be a non-compensatory floor, so that a candidate scoring below 3 is excluded however well it does elsewhere (section 7.3)?
-14. Do you accept the revised criteria and weights of section 4.3?
-15. If TypeScript should dominate, is minimal TypeScript (section 6.13) acceptable, given its hand-built admin and its reliance on several single-maintainer libraries without published security policies?
+13. Should security be a non-compensatory floor, so that a candidate scoring below 3 is excluded however well it does elsewhere ([Why popular frameworks score low, and why bare Node.js does not collapse](#why-popular-frameworks-score-low-and-why-bare-nodejs-does-not-collapse))?
+14. Do you accept the revised criteria and weights of [Revision of 2026-11-15](#revision-of-2026-11-15)?
+15. If TypeScript should dominate, is minimal TypeScript ([Minimal TypeScript (Node.js, TypeScript and key libraries)](#minimal-typescript-nodejs-typescript-and-key-libraries)) acceptable, given its hand-built admin and its reliance on several single-maintainer libraries without published security policies?
 
 Owner answers (2026-11-15):
 
@@ -1011,7 +1011,7 @@ Numbered sources. "Fetched" means the page was read in this pass through a fetch
 - [S75] <https://devblogs.microsoft.com/typescript/progress-on-typescript-7-december-2025/> - search result summary. JSDoc support rewritten; `@enum` and `@constructor` not recognized.
 - [S76] <https://typescriptdocs.com/release-notes/TypeScript%207.0> - search result summary. TypeScript 7 release timeline and removed JSDoc behaviours.
 - Local test, 2026-11-15: Node v26.13.0 with SQLite 3.54.0; FTS5 tokenizers, diacritics folding, absence of French stemming, `secure_delete` default.
-- [S77] npm registry (<https://registry.npmjs.org/>) and GitHub REST API, queried 2026-11-15: latest versions, licences, direct dependency counts, repository activity and the presence of `SECURITY.md` (including the Fastify organization's default community-health repository). A scratch install of the section 6.13 library set with pnpm 12.18.0, lifecycle scripts disabled, gave the package count and licence list.
+- [S77] npm registry (<https://registry.npmjs.org/>) and GitHub REST API, queried 2026-11-15: latest versions, licences, direct dependency counts, repository activity and the presence of `SECURITY.md` (including the Fastify organization's default community-health repository). A scratch install of the [Minimal TypeScript (Node.js, TypeScript and key libraries)](#minimal-typescript-nodejs-typescript-and-key-libraries) library set with pnpm 12.18.0, lifecycle scripts disabled, gave the package count and licence list.
 - [S78] <https://fastify.dev/docs/latest/Reference/LTS/> - fetched 2026-11-15. LTS policy and OpenJS Foundation At-Large status. <https://github.com/fastify/fastify> - search result: README notes that the main branch targets v6.
 - [S79] <https://eta.js.org/docs/4.x.x/api/configuration> - fetched 2026-11-15. `autoEscape` default true.
 - Repository documents: docs/plans/main.md; docs/decisions/0002-single-eu-vps.md; 0003-email-magic-link-auth.md; 0006-archive-first-replaceable-application.md; 0007-privacy-review-path.md; docs/research/domain-and-persistence.md; docs/constitution/archival-model.md; AGENTS.md.

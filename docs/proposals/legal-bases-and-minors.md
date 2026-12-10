@@ -63,12 +63,12 @@ The micro-enterprise exemption removes the heavier platform duties (art. 19). Th
 
 ## D4. Age thresholds
 
-GDPR art. 8 lets each member state set the age of digital consent between 13 and 16. France sets 15, with joint consent below that (Loi I&L art. 45, CNIL Recommendation 4). Plan section 11 wants a French contributor who can consent alone not to be forced through the parental flow. The member-state table in the legal research is secondary and partly inconsistent (Denmark, for example).
+GDPR art. 8 lets each member state set the age of digital consent between 13 and 16. France sets 15, with joint consent below that (Loi I&L art. 45, CNIL Recommendation 4). [founding plan: Children and parental consent](../plans/main.md#children-and-parental-consent) wants a French contributor who can consent alone not to be forced through the parental flow. The member-state table in the legal research is secondary and partly inconsistent (Denmark, for example).
 
 | Option | Effect |
 | --- | --- |
 | A. 15 for everyone | Simple and matches the controller's law. But it may fall below the threshold of a contributor's own country (16 in several states), and the applicable-law question is uncertain. |
-| B. 16 for everyone | Safe everywhere in the EU, but forces 15-year-olds in France through the parental flow, contrary to plan section 11. |
+| B. 16 for everyone | Safe everywhere in the EU, but forces 15-year-olds in France through the parental flow, contrary to [founding plan: Children and parental consent](../plans/main.md#children-and-parental-consent). |
 | C. Threshold by declared country of residence, from a verified table, with a default of 16 (recommended) | France: 15 (verified through the CNIL). Each other country gets its own threshold once it is verified against national law; until then it gets the GDPR default of 16. Non-EU residents get 16. |
 
 Owner: B accepted (2026-11-18). GDPR art. 8(1) lets member states lower the age from 16 but never raise it, so 16 can never fall below a national threshold and needs no monitoring. No authoritative, maintained table of national thresholds was found. The cost is that French 15-year-olds go through the parental path. The per-country table below is not built.
@@ -77,7 +77,7 @@ Recommendation (superseded by the owner's choice): C. The table lives in the cod
 
 Also decide whether there is a minimum age below which no one may contribute, even with parental consent.
 
-- Recommended: no hard minimum. The parental path applies below the threshold. Plan section 3 says anybody can express themselves, and section 11 says young people should not be excluded merely because their participation creates work.
+- Recommended: no hard minimum. The parental path applies below the threshold. [founding plan: Who can contribute](../plans/main.md#who-can-contribute) says anybody can express themselves, and section 11 says young people should not be excluded merely because their participation creates work.
 - Alternative: a minimum of 13 even with consent, which is simpler to moderate.
 
 ## D5. Parental consent and verification
@@ -110,7 +110,7 @@ Recommended: risk reduction by design, so that a light verification is proportio
 
 Alternatives:
 
-- Refuse contributors under the threshold. This is the simplest option, needs no verification at all, and is what the privacy research calls the least risky (question 2). It contradicts plan section 11, which asks that young people not be excluded merely because their participation creates work.
+- Refuse contributors under the threshold. This is the simplest option, needs no verification at all, and is what the privacy research calls the least risky (question 2). It contradicts [founding plan: Children and parental consent](../plans/main.md#children-and-parental-consent), which asks that young people not be excluded merely because their participation creates work.
 - Accept self-declaration below the threshold, with the residual risk recorded in the DPIA. Cheaper, but CNIL Recommendation 7 excludes purely declarative systems for higher-risk processing.
 - Email confirmation only, without the publication restrictions. Cheaper, but weak under CNIL Recommendation 7, with no compensating safeguard.
 - Stronger verification, for example a signed form, an identity check or third-party age verification. Disproportionate and excluding. Services that store documents for age checks have been breached (privacy research, section 3, Discord and Tea), so this is itself a privacy risk.
@@ -127,7 +127,7 @@ Recommendation: one separate, mandatory statement for every submission, distinct
 
 Owner: a lighter form accepted (2026-11-18). The explicit consent is merged into the publication statement, in one sentence such as: "Publish my testimony in the guestbook, including anything personal it reveals about me." The detail (health, beliefs, sexuality, political opinions) goes in the privacy notice, linked from the statement. A notice alone would not be consent, since art. 9(2)(a) requires an act by the person. Whether the merged sentence is explicit enough is a question for the paid consultation (ADR 0007).
 
-The consent screen must also state the honest limits plainly, before submission. The [privacy research](../research/privacy-failures.md), section 5, gives suggested wording. In particular:
+The consent screen must also state the honest limits plainly, before submission. The [privacy research](../research/privacy-failures.md#honest-limits-and-suggested-consent-wording), gives suggested wording. In particular:
 
 - anonymity applies towards the public, not towards the operator;
 - confidentiality holds only to the extent French and EU law allow: a court or authority can lawfully obtain the account email the project holds, as the Belfast Project's interviewees learned ([archive-failures research](../research/archive-failures.md));

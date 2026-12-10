@@ -10,17 +10,17 @@ Authentication exists for anti-abuse and to validate later withdrawal requests, 
 
 OAuth makes mass account creation somewhat harder but excludes people without those accounts, sends login metadata to non-EU companies, adds one maintained integration per provider, and complicates withdrawal if the contributor loses the account. Magic links work for everyone, including parents in a consent flow, and the private email doubles as the contact and withdrawal channel.
 
-The owner raised the risk of spam via temporary email addresses and asked whether to allowlist domains. An allowlist was rejected because it would exclude legitimate ISP, institutional, small and privacy-focused providers, contradicting "anybody can express themselves" (plan section 3). No authentication method stops a determined spammer, so the goal is to make spam unprofitable and cheap to clear.
+The owner raised the risk of spam via temporary email addresses and asked whether to allowlist domains. An allowlist was rejected because it would exclude legitimate ISP, institutional, small and privacy-focused providers, contradicting "anybody can express themselves" ([founding plan: Who can contribute](../plans/main.md#who-can-contribute)). No authentication method stops a determined spammer, so the goal is to make spam unprofitable and cheap to clear.
 
 ## Decision
 
 Contributors sign in with single-use, short-lived email magic links. No passwords, no OAuth for now. Defences, in layers:
 
 1. Reject sign-up from domains on a maintained disposable-email blocklist, and reject domains without valid MX records.
-2. Nothing auto-publishes (plan section 9). Spam can only cost moderator attention, so protect that attention: cap pending testimonies per account, throttle global intake, and give the moderator bulk rejection and account suspension.
+2. Nothing auto-publishes ([founding plan: Publication and moderation](../plans/main.md#publication-and-moderation)). Spam can only cost moderator attention, so protect that attention: cap pending testimonies per account, throttle global intake, and give the moderator bulk rejection and account suspension.
 3. A self-hosted, privacy-friendly proof-of-work challenge on sign-up and submission. No third-party tracking captcha.
 4. Per-account and per-hashed-IP rate limits with short retention.
-5. Outbound links in testimonies are marked `rel="ugc nofollow"`, removing the SEO incentive (plan section 25).
+5. Outbound links in testimonies are marked `rel="ugc nofollow"`, removing the SEO incentive ([founding plan: Anti-abuse](../plans/main.md#anti-abuse)).
 
 The account email is private, never published and never exported to archives.
 

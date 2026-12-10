@@ -11,7 +11,7 @@ Which environments exist, where test data comes from, and how test data is kept 
 | Local | The developer's machine and CI | Seed data and test fixtures only | Console or a local mail catcher |
 | Production | The VPS ([ADR 0014](../decisions/0014-provisional-vps-ovhcloud.md)) | Real data only, from launch | Transactional provider ([ADR 0015](../decisions/0015-backups-and-transactional-email.md)) |
 
-There is no staging environment. A restore drill uses a temporary restore machine (section 4), which is discarded afterwards.
+There is no staging environment. A restore drill uses a temporary restore machine ([Rehearsals and drills](#rehearsals-and-drills)), which is discarded afterwards.
 
 ## Separation
 
@@ -30,8 +30,8 @@ There is no staging environment. A restore drill uses a temporary restore machin
 
 ## Rehearsals and drills
 
-1. A rehearsal runs the archive builder at a chosen cutoff and validates the result ([archive format](archive-format.md), section 9). It runs locally on seed data, before launch and after any change to the builder. Before each real edition, a rehearsal may also be run on production to check the real data. Rehearsal output is never published, served or registered, and is deleted once checked ([ADR 0026](../decisions/0026-cumulative-editions-and-rehearsal-cutoff.md), item 6).
-2. The restore drill runs on the real infrastructure: real backups, the real journal and keys, restored onto a temporary machine. Production itself is never modified by the drill ([deletion lifecycle](deletion-lifecycle.md), section 7).
+1. A rehearsal runs the archive builder at a chosen cutoff and validates the result ([archive format](archive-format.md#building-and-validating)). It runs locally on seed data, before launch and after any change to the builder. Before each real edition, a rehearsal may also be run on production to check the real data. Rehearsal output is never published, served or registered, and is deleted once checked ([ADR 0026](../decisions/0026-cumulative-editions-and-rehearsal-cutoff.md), item 6).
+2. The restore drill runs on the real infrastructure: real backups, the real journal and keys, restored onto a temporary machine. Production itself is never modified by the drill ([deletion lifecycle](deletion-lifecycle.md#testing-and-drills)).
 3. Before launch, the drill uses a test account and an unpublished test testimony on the production server, which is not yet open. Both are withdrawn or closed during the drill, so that the journal has entries to replay.
 4. After launch, the drill uses the journal's real entries and no test data.
 

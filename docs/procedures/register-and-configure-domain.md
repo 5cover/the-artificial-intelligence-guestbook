@@ -4,9 +4,9 @@ Status: Ready to run with OVHcloud (registrar chosen 2026-11-15; offer details c
 
 Applies to: `theaiguestbook.org` ([ADR 0008](../decisions/0008-canonical-domain.md)), issue #8. Reusable for any future domain of the project.
 
-Background: [domain research](../research/domain-and-persistence.md), section 1; [threat model](../specs/threat-model.md), section 3.8.
+Background: [domain research](../research/domain-and-persistence.md#domain-names-for-permanence); [threat model](../specs/threat-model.md#custodian-accounts-and-domain).
 
-The procedure has one part to do now (sections 1 to 7) and later phases to do when their dependency exists (section 8). Every permanent testimony URL will depend on this domain, so the priorities are: never lapse, never be hijacked, never be used to spoof the project.
+The procedure has one part to do now (sections 1 to 7) and later phases to do when their dependency exists ([Later phases](#later-phases)). Every permanent testimony URL will depend on this domain, so the priorities are: never lapse, never be hijacked, never be used to spoof the project.
 
 ## Registrar and offer
 
@@ -29,24 +29,24 @@ Consequence: the VPS must not be at OVHcloud (ADR 0002, ADR 0008), so that one a
 
 | Item | Take? | Why |
 | --- | --- | --- |
-| Domain `theaiguestbook.org` | Yes, for 1 year, with auto-renew | See section 4. |
+| Domain `theaiguestbook.org` | Yes, for 1 year, with auto-renew | See [Register](#register). |
 | DNSSEC ("DNS sécurisé") | Yes | Free, and required by the threat model (section 3.8). |
-| "Hébergement gratuit" (free 100M hosting) | Yes, mainly for its mailbox | 100 MB of space, SSL, FTP and one mailbox, free as long as the domain stays at OVHcloud, with no database [7]. The mailbox gives the project the contact address ADR 0004 requires (#45). The web space can hold an optional static placeholder page (section 6). |
+| "Hébergement gratuit" (free 100M hosting) | Yes, mainly for its mailbox | 100 MB of space, SSL, FTP and one mailbox, free as long as the domain stays at OVHcloud, with no database [7]. The mailbox gives the project the contact address ADR 0004 requires (#45). The web space can hold an optional static placeholder page ([Mail and DNS records](#mail-and-dns-records)). |
 | "Starter" hosting | No | It is the same kind of shared web hosting, with 1 GB and two mailboxes. It cannot run the application either, and it costs EUR 2.59 per month after the first year. |
 | "CDN Basic" | No | Testimonies are text, traffic is low, and a CDN would add a processor. The threat model (section 3.4) excludes a CDN by default. |
 | Paid privacy, SSL, site builder or SEO add-ons | No | Not needed (sections 4 and 6). |
 
 None of these hosting plans can run the Guestbook application. Shared web hosting serves files and PHP, the free plan has no database, and none provides the long-running process and PostgreSQL that every candidate stack needs ([stack RFP](../proposals/stack-rfp.md)). The application goes on the VPS ([ADR 0002](../decisions/0002-single-eu-vps.md)) whichever stack is chosen.
 
-Prices change: confirm them in the cart before paying, and record what you actually paid in section 7.
+Prices change: confirm them in the cart before paying, and record what you actually paid in [Record and remind](#record-and-remind).
 
 ## Prepare
 
 1. **Registrar login email: use a mailbox outside the domain**, for example your personal address. Renewal warnings, transfer confirmations and account recovery go to this address. A mailbox on `theaiguestbook.org` would stop working exactly when the domain has a problem. This applies even though the project mailbox will be at OVHcloud too. This corrects the research note (section 1.7), which suggested a mailbox on the canonical domain.
 2. A password manager entry for the OVHcloud account, with a unique, generated password.
 3. A second factor: a U2F security key (YubiKey or similar) if you have one, otherwise a TOTP app. Avoid SMS.
-4. A payment card whose expiry date is more than a year away, or note its expiry for a reminder (section 7).
-5. The registrant identity: your legal name, postal address, phone and email. Registrants must give accurate data; inaccurate registrant data can lead to suspension. This data is not published in the mentions légales, and registrars normally redact it from public registration data for individuals (checked in section 6).
+4. A payment card whose expiry date is more than a year away, or note its expiry for a reminder ([Record and remind](#record-and-remind)).
+5. The registrant identity: your legal name, postal address, phone and email. Registrants must give accurate data; inaccurate registrant data can lead to suspension. This data is not published in the mentions légales, and registrars normally redact it from public registration data for individuals (checked in [Mail and DNS records](#mail-and-dns-records)).
 
 ## Check that the domain is still free
 
@@ -64,14 +64,14 @@ Registration is first come, first served. Do not search for the name on random "
 
 1. Sign up with the email from step 1.1, as a private individual.
 2. Enable two-factor authentication immediately, before buying anything: click your initials at the top right, then "Sécurité" [6].
-3. OVHcloud then shows 10 single-use backup codes. Store them in the password manager **and** on paper in the succession envelope (section 7). Without a second factor or a code, regaining access requires proving your identity with documents [6].
+3. OVHcloud then shows 10 single-use backup codes. Store them in the password manager **and** on paper in the succession envelope ([Record and remind](#record-and-remind)). Without a second factor or a code, regaining access requires proving your identity with documents [6].
 
 ## Register
 
 1. Search `theaiguestbook.org` on ovhcloud.com and add it to the cart.
-2. **Period: 1 year, with auto-renew.** The permanence obligation starts when the first testimony URL is published, not before. Until launch, a lapse would cost the name but break no citation. At public launch, extend the registration to at least 5 years (section 8.4).
+2. **Period: 1 year, with auto-renew.** The permanence obligation starts when the first testimony URL is published, not before. Until launch, a lapse would cost the name but break no citation. At public launch, extend the registration to at least 5 years ([Public launch](#public-launch)).
 3. **Registrant (holder):** you, as a private individual, with accurate data. Not a pseudonym and not a company. A later transfer to an association or institution is a change of registrant, not a problem.
-4. **Options in the cart:** DNSSEC yes; the free hosting ("Hébergement gratuit") yes. Decline Starter, the CDN and the other add-ons (section 0.2). The free hosting can only be attached to a domain that has no other web hosting or mail plan [7], so do not add any.
+4. **Options in the cart:** DNSSEC yes; the free hosting ("Hébergement gratuit") yes. Decline Starter, the CDN and the other add-ons ([What to take from the OVHcloud offer](#what-to-take-from-the-ovhcloud-offer)). The free hosting can only be attached to a domain that has no other web hosting or mail plan [7], so do not add any.
 5. **DNS:** keep OVHcloud's own DNS servers, so OVHcloud manages DNSSEC and the mail records automatically.
 6. Pay, then keep the invoice.
 
@@ -94,7 +94,7 @@ In the OVHcloud control panel, under "Web Cloud", "Noms de domaine", then your d
 3. DKIM is proposed and enabled by default for this mailbox when the domain is at OVHcloud. In "Web Cloud", "MX Plan", "Informations générales", the DKIM indicator should turn green within 30 minutes to 24 hours. If it is red, click it and choose "Activer" [8].
 4. Check that the DNS zone contains an SPF record (TXT starting `v=spf1`) for OVHcloud's mail servers. If it does not, add the one given in OVHcloud's mail documentation, ending in `-all`.
 5. Add a DMARC record: name `_dmarc`, type TXT, value `v=DMARC1; p=none; rua=mailto:contact@theaiguestbook.org`. After four to six weeks of clean reports, move to `p=quarantine`, then `p=reject` (research 1.8).
-6. Website, optional: OVHcloud may point the domain's `A` record at the free hosting. Either leave it serving a single static `index.html` (plain HTML, no forms, no scripts, no analytics) with a short description of the project, or remove the `A` record until the VPS exists. A placeholder gives the project an early public presence, which helps SEO, but it also makes the project public before its documents are ready. That is the owner's choice. Either way, the application goes on the VPS later (section 8.2).
+6. Website, optional: OVHcloud may point the domain's `A` record at the free hosting. Either leave it serving a single static `index.html` (plain HTML, no forms, no scripts, no analytics) with a short description of the project, or remove the `A` record until the VPS exists. A placeholder gives the project an early public presence, which helps SEO, but it also makes the project public before its documents are ready. That is the owner's choice. Either way, the application goes on the VPS later ([VPS and website (#26)](#vps-and-website-26)).
 
 ### Alternative: no mailbox yet
 
@@ -172,7 +172,7 @@ Add the sending provider to SPF and publish its DKIM key alongside OVHcloud's. C
 ### Public launch
 
 1. **Extend the registration to at least 5 years.** From now on, citations depend on the domain.
-2. Add search-engine verification TXT records (SEO is an explicit goal, plan section 38).
+2. Add search-engine verification TXT records (SEO is an explicit goal, [founding plan: Naming](../plans/main.md#naming)).
 3. Submit the BnF legal-deposit suggestion (research 3.7).
 
 ## Recurring checks

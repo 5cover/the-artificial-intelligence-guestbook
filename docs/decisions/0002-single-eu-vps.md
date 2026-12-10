@@ -6,11 +6,11 @@ Issue: #9
 
 ## Context
 
-Personal data must stay in the EU, and preferably with a provider not subject to non-EU extraterritorial access (plan section 21). The custodian is one person (plan section 28). Options considered: a French PaaS with managed PostgreSQL (lower patching burden, higher cost, platform coupling), a single EU VPS, or deferring the choice.
+Personal data must stay in the EU, and preferably with a provider not subject to non-EU extraterritorial access ([founding plan: GDPR and privacy rights](../plans/main.md#gdpr-and-privacy-rights)). The custodian is one person ([founding plan: Continuity](../plans/main.md#continuity)). Options considered: a French PaaS with managed PostgreSQL (lower patching burden, higher cost, platform coupling), a single EU VPS, or deferring the choice.
 
 ## Decision
 
-Production runs on one self-managed VPS from an EU provider (Hetzner, OVHcloud, Scaleway or equivalent). The provider, region and size remain open (#9). Backups go to storage operated by a different provider (plan section 30).
+Production runs on one self-managed VPS from an EU provider (Hetzner, OVHcloud, Scaleway or equivalent). The provider, region and size remain open (#9). Backups go to storage operated by a different provider ([founding plan: Backups and recovery](../plans/main.md#backups-and-recovery)).
 
 ## Consequences
 

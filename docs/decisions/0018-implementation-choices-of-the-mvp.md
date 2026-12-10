@@ -6,7 +6,7 @@ Issues: #16, #21, #22, #23, #24, #25, #27, #38, #39, #41
 
 ## Context
 
-The [MVP plan](../plans/mvp-implementation.md), section 4, lets the implementing agent decide details that no document settles, provided they do not change what a contributor, reader or moderator experiences. Several choices made during the implementation do change experience, or fill a gap that the specifications leave open. They were made in commits f12bc68 to 31be02c. This record collects them so that they can be checked against the code, and then accepted, changed or rejected by the owner.
+The [MVP plan](../plans/mvp-implementation.md#when-to-stop), lets the implementing agent decide details that no document settles, provided they do not change what a contributor, reader or moderator experiences. Several choices made during the implementation do change experience, or fill a gap that the specifications leave open. They were made in commits f12bc68 to 31be02c. This record collects them so that they can be checked against the code, and then accepted, changed or rejected by the owner.
 
 No specification or earlier ADR was changed. Where a choice differs from a specification, the difference is named below.
 

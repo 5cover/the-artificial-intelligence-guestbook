@@ -6,7 +6,7 @@ Public.
 
 | Field | Type | Class | Notes |
 | --- | --- | --- | --- |
-| `edition_id` | `unique line(30)`, pattern `<cutoff-year>.<revision>` | public | [Identifiers](../identifiers.md), section 4 |
+| `edition_id` | `unique line(30)`, pattern `<cutoff-year>.<revision>` | public | [Identifiers](../identifiers.md#edition-identifiers) |
 | `cutoff` | `date` | public | Last `received_at` date included |
 | `built_at` | `instant` | public as a date | |
 | `supersedes` | `line(30)?` | public | The previous revision, if any |

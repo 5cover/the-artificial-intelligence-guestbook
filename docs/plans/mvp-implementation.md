@@ -27,7 +27,7 @@ Build the following, in this order. Each step ends with passing tests and one or
 2. **Accounts and sign-in** (#22): accounts, magic-link tokens (hashed, 15 minutes, single use), sessions, the disposable-domain blocklist loaded from a committed file (start with a small file and a loader; do not download a list), MX check, rate limits with keyed, rotating IP hashes. Proof-of-work as a JavaScript enhancement, with its no-JavaScript fallback (ADR 0017, item 8).
 3. **Contribution** (#23): one testimony per account, drafts, submission with the consent record and the single publication statement (ADR 0013, D6), the age gate with one threshold of 16 and the parental path by email (D5), public identity, authorship disclosure, structured fields, named enumerations with their `_note` fields, CommonMark rendering with every rule of data model section 2.3.1.
 4. **Revisions and review** (#24): revisions with `pending`, `approved` and `returned`; `public_revision` and `archived_revision`; live edits on published testimonies; the under-16 hold; returning with both options and quarantine reasons; the review screen with the pending timeline and word-level diffs using `<ins>` and `<del>`; the prioritized queue for testimonies of a closing edition period; moderation records and statement-of-reasons emails; body deletion per section 2.5, rule 7.
-5. **Public reading** (#25, #27): the testimony page and its HTTP semantics (200, 404, 410 tombstone); the folded public timeline; the citation component with plain text, BibTeX and Hayagriva; the chronological listing by day; full-text search; filters per browsing section 3; the "name given by the contributor" note.
+5. **Public reading** (#25, #27): the testimony page and its HTTP semantics (200, 404, 410 tombstone); the folded public timeline; the citation component with plain text, BibTeX and Hayagriva; the chronological listing by day; full-text search; filters per browsing [Rules while working](#rules-while-working); the "name given by the contributor" note.
 6. **Withdrawal and closure** (#16 spec): withdrawal requests of every scope, verification, the deletion job steps that exist locally, the withdrawal list, account closure with the neutral choice and the withdrawal code, and the erase-on-restore list.
 7. **Reports** (#41): the report form and reasons, email confirmation, rate limits, merging, priorities, the capped automatic hiding, decisions and notifications.
 8. **Data URLs** (#39): every endpoint of identifiers section 2.1, validated in tests against the JSON Schemas, the Markdown views, `/llms.txt` and `/robots.txt`.
@@ -40,7 +40,7 @@ Out of scope: deployment and the VPS, a real email provider, any CSS, JavaScript
 1. Follow AGENTS.md. Conventional Commits with descriptive bodies, referencing issues. Commit on the current branch. Never push. Amend unpushed commits for small fixes.
 2. Implement constraints at the level the data model assigns them (section 1.4), each with a test that attempts the invalid state.
 3. Only `public` fields reach pages, exports and data URLs, through one allow-list.
-4. Do not change any document under `docs/constitution/`, `docs/decisions/` or `docs/specs/`. If code cannot follow a document, stop (section 4). You may update the README, add `docs/operations/` notes on running the project, and keep AGENTS.md current for new conventions such as test commands.
+4. Do not change any document under `docs/constitution/`, `docs/decisions/` or `docs/specs/`. If code cannot follow a document, stop ([When to stop](#when-to-stop)). You may update the README, add `docs/operations/` notes on running the project, and keep AGENTS.md current for new conventions such as test commands.
 5. Before each commit: `uv run ruff check`, `uv run ruff format --check`, `uv run pytest`, and `pnpm lint:md` and `pnpm lint:json` when Markdown or JSON changed.
 6. Prefer the simplest code that satisfies the spec. No features beyond the scope above.
 7. Every feature works with JavaScript disabled, and the tests cover that path.
@@ -51,7 +51,7 @@ Stop and report, without guessing, if:
 
 1. you are stuck: the same failure persists after a reasonable attempt, or a tool or dependency is missing from the machine (PostgreSQL 18 and uv must be installed by the owner);
 2. a document is ambiguous, or two documents contradict each other, and resolving it would be a product, privacy, legal or moderation decision rather than an implementation detail;
-3. following the documents is impossible, or would require you to change a constitution, ADR or spec document, or to act beyond the scope of section 2.
+3. following the documents is impossible, or would require you to change a constitution, ADR or spec document, or to act beyond the scope of [Scope](#scope).
 
 An implementation detail that no document addresses, and that does not affect what a contributor, reader or moderator experiences, is yours to decide: note it in the report.
 
@@ -59,7 +59,7 @@ An implementation detail that no document addresses, and that does not affect wh
 
 Reply with:
 
-1. the steps of section 2 completed, partly completed or not started;
+1. the steps of [Scope](#scope) completed, partly completed or not started;
 2. the commits made, by hash and subject;
 3. how to run the project and the tests locally, as exact commands;
 4. the test and lint results;

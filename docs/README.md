@@ -1,28 +1,17 @@
 # Documentation
 
-Index of the project's documentation. Conventions for maintaining it are in [AGENTS.md](../AGENTS.md). Precedence when documents conflict: constitution, accepted decisions, specifications, code.
+Index of the project's documentation. Maintenance conventions and authority precedence are in [AGENTS.md](../AGENTS.md).
 
-See [project status](status.md) for the current phase, settled direction and next work.
+See [project status](status.md) for the current phase, blockers and next action.
 
 ## Plan
 
 - [Founding plan](plans/main.md): what the MVP must accomplish and under which constraints.
-- [Local MVP implementation plan](plans/mvp-implementation.md): scoped instructions for the agent implementing the first local MVP.
+- [Local MVP implementation plan](plans/mvp-implementation.md): historical prototype handoff, not the current work order.
 
 ## Constitution
 
-Authoritative principles. See [constitution/README.md](constitution/README.md).
-
-- [Mission](constitution/mission.md)
-- [Editorial principles](constitution/editorial-principles.md)
-- [Moderation principles](constitution/moderation-principles.md)
-- [Privacy assumptions](constitution/privacy-assumptions.md)
-- [Authorship disclosure](constitution/authorship-disclosure.md)
-- [Archival model](constitution/archival-model.md)
-- [Deletion philosophy](constitution/deletion-philosophy.md)
-- [Multilingual principles](constitution/multilingual-principles.md)
-- [Relationship to external archives](constitution/external-archives.md)
-- [Continuity](constitution/continuity.md)
+The authoritative principles are indexed in the [constitution](constitution/README.md).
 
 ## Decisions
 
@@ -54,18 +43,12 @@ Authoritative principles. See [constitution/README.md](constitution/README.md).
 - [0025. TOTP for moderators, and destructive actions recorded where they happen](decisions/0025-moderator-totp-and-recorded-destructive-actions.md) (#20, #34)
 - [0026. Cumulative editions, and a cutoff chosen for each rehearsal](decisions/0026-cumulative-editions-and-rehearsal-cutoff.md) (#38)
 - [0027. Two environments, invented test data, and an empty production at launch](decisions/0027-environments-and-test-data.md) (#47)
-- [0029. Review edits and separate contributor hiding](decisions/0029-review-edits-and-separate-contributor-hiding.md) (#24)
 - [0028. Purge secret-bearing revisions separately from the review decision](decisions/0028-purge-secret-bearing-revisions.md) (#24)
+- [0029. Review edits and separate contributor hiding](decisions/0029-review-edits-and-separate-contributor-hiding.md) (#24)
 
 ## Proposals
 
-Open decisions are gathered in the [decision queue](proposals/README.md).
-
-- [Stack RFP](proposals/stack-rfp.md), concluded by ADR 0010: pass/fail gates, then a weighted comparison of thirteen candidates (frameworks, WordPress, Next.js, bare Node.js, minimal TypeScript) against a reference anti-stack, with a sensitivity analysis on churn (#6, #7).
-- [Legal bases, retention duty and minors](proposals/legal-bases-and-minors.md): seven owner decisions on GDPR bases, decree 2021-1362, the DSA, age thresholds, parental consent, explicit consent and the DPIA (#12, #17, #18).
-- [Licences for the project's own material and for editions](proposals/project-licensing.md) (#43).
-- [Infrastructure](proposals/infrastructure.md): VPS, encrypted immutable backups at a second provider, transactional email without tracking, cost, and lessons from real incidents (#9, #10, #31).
-- [Reference shelf](proposals/reference-shelf.md), concluded by ADR 0020: research on candidate resources, not a launch list (#37).
+The [decision queue and concluded studies](proposals/README.md) are indexed separately. Concluded studies remain readable evidence, not current rules.
 
 ## Research
 
@@ -113,4 +96,4 @@ See the [procedures index](procedures/README.md) for recurring workflows and rep
 
 ## Planned
 
-- `operations/`: recovery runbook and succession arrangements (#33), once the infrastructure is chosen.
+- `operations/`: deployment-specific recovery runbook and succession arrangements (#33), still unfinished.

@@ -1,28 +1,26 @@
 # Proposals and decision queue
 
-This index tracks open decisions and durable proposals. Discuss new proposals in chat unless the owner requests a durable document. Record accepted outcomes and material rationale in [ADRs](../decisions/) and remove resolved items from the decision queue ([AGENTS.md](../../AGENTS.md)).
+Open decisions are distinct from concluded studies. [AGENTS.md](../../AGENTS.md) defines when to record a decision and where binding outcomes belong.
 
-## Proposals
+## Concluded studies
 
-| Proposal | Issues | State |
-| --- | --- | --- |
-| [Stack RFP](stack-rfp.md) | #6, #7 | Concluded: [ADR 0010](../decisions/0010-stack-django-postgresql.md) |
-| [Legal bases, retention duty and minors](legal-bases-and-minors.md) | #12, #17, #18 | Concluded: [ADR 0013](../decisions/0013-legal-bases-and-minors.md) |
-| [Licences for the project's own material and for editions](project-licensing.md) | #43 | Concluded: [ADR 0016](../decisions/0016-project-licensing.md) |
-| [Infrastructure](infrastructure.md) | #9, #10, #31 | Concluded: [ADR 0014](../decisions/0014-provisional-vps-ovhcloud.md), [ADR 0015](../decisions/0015-backups-and-transactional-email.md) |
-| [Reference shelf](reference-shelf.md) | #37 | Concluded: [ADR 0020](../decisions/0020-reference-shelf.md). Researched records are candidates only. |
+- [Stack RFP](stack-rfp.md)
+- [Infrastructure comparison](infrastructure.md)
+- [Legal bases, retention duty and minors](legal-bases-and-minors.md)
+- [Reference shelf candidate catalog](reference-shelf.md)
+- [Project licensing worksheet](project-licensing.md)
 
 ## Decision queue
 
-Decisions waiting for the owner, grouped by the work they unblock. The recommendation, where there is one, is in the linked section. Decisions that block nothing before launch are listed separately at the end, so that they are neither forgotten nor mistaken for blockers.
+Decisions waiting for the owner are grouped by the work they unblock. Decisions that block nothing before launch are listed separately, with a trigger for reopening them.
 
-No owner decisions are currently queued. The specification audit may reopen decisions; add them here with what they block.
+No product or architecture decisions are currently queued. The specification audit may reopen decisions; add them here with what they block.
 
-Legal-text drafting (#19) and the pre-launch review (#34) are unfinished deliverables, not an unresolved choice of reviewer. [ADR 0007](../decisions/0007-privacy-review-path.md) already specifies owner self-review, the CNIL PIA tool and targeted consultation if needed. See the [legal draft inventory](../README.md#legal-drafts).
+Legal-text drafting (#19) and the pre-launch review (#34) are unfinished deliverables, not an unresolved choice of reviewer. See the [legal draft inventory](../README.md#legal-drafts) and [ADR 0007](../decisions/0007-privacy-review-path.md).
 
-## Deferred until after launch
+## Deferred decisions
 
-Open on purpose: nothing before launch depends on them. Each is revisited when its trigger occurs.
+No current work is blocked by these choices. Reopen each when its trigger occurs, which may be before or after launch.
 
 | Decision | Trigger | Where |
 | --- | --- | --- |
@@ -33,8 +31,5 @@ Open on purpose: nothing before launch depends on them. Each is revisited when i
 | WAL archiving, for a recovery point finer than a day | Daily loss becomes unacceptable | [ADR 0015](../decisions/0015-backups-and-transactional-email.md), item 5 |
 | Moving the server away from OVHcloud | An account problem, or the project goes public at scale | [ADR 0014](../decisions/0014-provisional-vps-ovhcloud.md) |
 | A region filter | Enough testimonies give a region | [Browsing and filters](../specs/browsing-and-filters.md#filters-offered) |
-| Registry lock for the domain | Optional, at any time | [Domain record](../operations/domain.md), "Pending" |
-| Making a testimony anonymous when its account is closed | A contributor asks for it. Until then, the field withdrawal does it in two steps | [ADR 0018](../decisions/0018-implementation-choices-of-the-mvp.md), "Withdrawal and closure"; [retention schedule](../specs/retention.md#closing-an-account-while-keeping-the-testimony) |
-| Localised interface URLs (`/en/`, `/fr/`) and `hreflang` | The French interface is written (#27) | [Identifiers](../specs/identifiers.md#urls) |
-| Translations of testimonies | The translation workflow is specified (#29) | [Data model](../specs/data-model.md), section 2.9 |
-| Signing, compression and the independent reader of editions | The first real edition is built | [Archive format](../specs/archive-format.md), sections 1.1, 6 and 9 |
+| Registry lock for the domain | Registrar risk increases or the ordinary lock proves insufficient | [Domain record](../operations/domain.md), "Pending" |
+| Making a testimony anonymous when its account is closed | A contributor asks for it. Until then, the field withdrawal does it in two steps | [Retention schedule](../specs/retention.md#closing-an-account-while-keeping-the-testimony) |

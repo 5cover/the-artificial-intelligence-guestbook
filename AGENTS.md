@@ -37,7 +37,7 @@ Treat `app/` as an interpretation to evaluate, not a source of requirements. The
 Documentation records the project's current state, binding decisions and specifications, and the knowledge needed to operate and preserve the archive. It is not a transcript of deliberation. Keep durable outcomes in the repository; use version control for history rather than keeping every draft or explored alternative in the live docs.
 
 - Discuss proposals in chat or through the question tool. Do not add or commit proposal documents unless the owner asks for a durable artifact, such as a stabilized RFP.
-- List outstanding decisions in the [decision queue](docs/proposals/README.md) with what they block. Keep decisions deferred until after launch separate, each with a trigger for reopening it. Remove resolved items once their outcomes are recorded.
+- Keep [project status](docs/status.md) to the current phase, blockers and next action, not a second decision ledger. List outstanding decisions in the [decision queue](docs/proposals/README.md) with what they block. Keep deferred choices separate, each with a trigger for reopening it; do not list settled implementation work as a decision. Index concluded studies apart from open choices; remove resolved queue items once their outcomes are recorded.
 - Record accepted architecture and policy decisions in ADRs under `docs/decisions/`. Keep the rationale and important rejected alternatives when they explain the outcome. Do not record a recommendation as accepted without the owner's decision.
 - Update the binding specifications when decisions change required behavior. Record durable research findings in `docs/research/`. Issue threads can hold discussion; put the durable outcome in the appropriate document.
 
@@ -48,10 +48,10 @@ The agent working on the project is the primary custodian of the organization of
 | Path | Contents | Authority |
 | --- | --- | --- |
 | `docs/plans/main.md` | Founding plan. Requirements source. | Owner |
-| `docs/status.md` | Current phase, decision status, blockers and next action. | Informative only. |
+| `docs/status.md` | Current phase, blockers and next action. | Informative only. |
 | `docs/constitution/` | Short authoritative principles (Phase A). | Highest. Changes need explicit owner approval. |
 | `docs/decisions/` | Architecture and policy decision records (ADRs). | Binding once Accepted. |
-| `docs/proposals/` | Decision queue and owner-requested proposal artifacts, such as RFPs. | None; the concluding ADR is binding. |
+| `docs/proposals/` | Decision queue and concluded, owner-requested studies such as the stack RFP. | Studies are nonbinding; current ADRs and specifications govern. |
 | `docs/research/` | Findings with sources. Dated. | Informative only. |
 | `docs/specs/` | Specifications: archive format, data model, lifecycle, threat model. | Binding for implementation. |
 | `docs/legal/` | Drafts of privacy notice, register, DPIA, mentions légales, consent texts. | Binding once published. |

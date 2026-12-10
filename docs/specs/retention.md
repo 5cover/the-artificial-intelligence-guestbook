@@ -54,26 +54,25 @@ The reverse proxy and the application are configured to log no raw IP address. A
 | 20 | Application logs (no text, emails or raw IP addresses) | 14 days | Writing | Log rotation | Security, operations |
 | 21 | Reverse-proxy access logs (no raw IP addresses) | 14 days | Writing | Log rotation | Security, operations |
 | 22 | Error reports | 30 days | Writing | Rotation | Operations |
-| 23 | Admin audit log (no text or emails) | 2 years | Writing | Scheduled job | Accountability of the custodian |
-| 24 | Email provider logs | As short as the provider allows; target 30 days or less | Sending | Provider, per the DPA | Processor (#10) |
-| 25 | Project mailbox: correspondence about a request | Until the request is complete | | Manual, part of the deletion procedure | |
-| 26 | Project mailbox: other correspondence | 12 months | Receipt | Manual, yearly review | |
-| 27 | Backups | 30 days, equal to the object-lock period ([ADR 0015](../decisions/0015-backups-and-transactional-email.md)) | Backup | Lock expiry and rotation, plus erase-on-restore | Recovery (deletion lifecycle, section 6) |
-| 28 | Encrypted off-server erase-on-restore journal | Until no restorable backup can reintroduce the erased data | Erasure instruction recorded | Scheduled job | Deletion lifecycle |
-| 29 | Hosted editions | As published; superseded revisions deleted when a privacy revision is published | | Privacy revision | Consent; archival model |
-| 30 | Mirror-operator contacts | While they ask to be notified | Registration | On request | Legitimate interest |
-| 31 | Previously published testimonies in `awaiting-edit` | Indefinitely while hidden for a required correction, until an edit is approved or the testimony is withdrawn (data model, section 2.5, rule 6) | Hidden for correction | Deletion lifecycle on withdrawal | Consent (6(1)(a)); the contributor can still edit or withdraw |
-| 32 | Withdrawal code hash and former-email HMAC of a detached testimony | While the testimony is published | Account closure | Deletion lifecycle on withdrawal | Enabling withdrawal (GDPR art. 17) |
-| 33 | Other collected account data covered by Article 3 | 1 year in a restricted store | Contract end or account closure, as applicable | Scheduled job | Decree 2021-1362 art. 3 |
-| 34 | Collected hosting connection data covered by Article 5 | 1 year in a restricted store | Each covered creation, edit or deletion | Scheduled job | Decree 2021-1362 arts. 5, 7 and 8 |
+| 23 | Email provider logs | As short as the provider allows; target 30 days or less | Sending | Provider, per the DPA | Processor (#10) |
+| 24 | Project mailbox: correspondence about a request | Until the request is complete | | Manual, part of the deletion procedure | |
+| 25 | Project mailbox: other correspondence | 12 months | Receipt | Manual, yearly review | |
+| 26 | Backups | 30 days, equal to the object-lock period ([ADR 0015](../decisions/0015-backups-and-transactional-email.md)) | Backup | Lock expiry and rotation, plus erase-on-restore | Recovery (deletion lifecycle, section 6) |
+| 27 | Encrypted off-server erase-on-restore journal | Until no restorable backup can reintroduce the erased data | Erasure instruction recorded | Scheduled job | Deletion lifecycle |
+| 28 | Hosted editions | As published; superseded revisions deleted when a privacy revision is published | | Privacy revision | Consent; archival model |
+| 29 | Mirror-operator contacts | While they ask to be notified | Registration | On request | Legitimate interest |
+| 30 | Previously published testimonies in `awaiting-edit` | Indefinitely while hidden for a required correction, until an edit is approved or the testimony is withdrawn (data model, section 2.5, rule 6) | Hidden for correction | Deletion lifecycle on withdrawal | Consent (6(1)(a)); the contributor can still edit or withdraw |
+| 31 | Withdrawal code hash and former-email HMAC of a detached testimony | While the testimony is published | Account closure | Deletion lifecycle on withdrawal | Enabling withdrawal (GDPR art. 17) |
+| 32 | Other collected account data covered by Article 3 | 1 year in a restricted store | Contract end or account closure, as applicable | Scheduled job | Decree 2021-1362 art. 3 |
+| 33 | Collected hosting connection data covered by Article 5 | 1 year in a restricted store | Each covered creation, edit or deletion | Scheduled job | Decree 2021-1362 arts. 5, 7 and 8 |
 
 ## Scheduled jobs
 
-One daily job applies rows 1, 5, 6, 7, 9, 12, 14, 16, 18, 19, 23 28, 33 and 34. It reports to the custodian what it deleted, as counts, never as content. A job failure is an operational alert (#32). Log rotation (rows 20 to 22) and backup rotation (row 27) are configured in the server and the backup tool, and checked in the yearly drill (deletion lifecycle, section 7).
+One daily job applies rows 1, 5, 6, 7, 9, 12, 14, 16, 18, 19, 27, 32 and 33. It reports to the custodian what it deleted, as counts, never as content. A job failure is an operational alert (#32). Log rotation (rows 20 to 22) and backup rotation (row 26) are configured in the server and the backup tool, and checked in the yearly drill (deletion lifecycle, section 7).
 
 ## Open questions
 
-1. [ ] Map the data actually collected by the application, proxy and processors to the decree before launch, especially account identifiers and originating-connection data (rows 33 and 34). Verify routine logs can expire without removing required evidence.
+1. [ ] Map the data actually collected by the application, proxy and processors to the decree before launch, especially account identifiers and originating-connection data (rows 32 and 33). Verify routine logs can expire without removing required evidence.
 
 ## Closing an account while keeping the testimony
 
@@ -82,7 +81,7 @@ Forums often keep posts after account deletion and show them as written by a "de
 1. Removing the account link does not make the testimony anonymous data. The text, and any display name, can still identify its author, so it stays personal data. Its publication still rests on the consent given at submission (ADR 0013, D1), which remains valid until withdrawn. Detaching is therefore lawful, but GDPR keeps applying.
 2. The author keeps the right to withdraw. Without an account, authorship is proved by a withdrawal code issued at closure, or by control of the original mailbox, checked against a keyed HMAC kept with the testimony. If neither is available, the request cannot be verified, and the custodian does not try to judge it ([deletion lifecycle](deletion-lifecycle.md#requests)).
 3. Detaching never removes the identity the author chose. A contributor who wants their name gone as well asks for the identity fields to be withdrawn, which changes the testimony to anonymous and triggers a privacy revision of the editions that contain the name.
-4. The legal retention rules apply whether or not the testimony stays published (rows 5, 33 and 34). The restricted email is not used as a withdrawal channel.
+4. The legal retention rules apply whether or not the testimony stays published (rows 5, 32 and 33). The restricted email is not used as a withdrawal channel.
 
 At account closure, the contributor chooses, with neither option preselected (owner decision, 2026-11-19):
 

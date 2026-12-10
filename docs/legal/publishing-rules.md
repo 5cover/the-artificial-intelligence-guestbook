@@ -34,7 +34,7 @@ We do not reject a testimony because we disagree with it, find it badly written,
 
 ## How publication works
 
-1. Every testimony is read before it is first published. Nothing is published automatically. Once published, you can edit your testimony at any time; edits appear at once and are read afterwards.
+1. Every testimony and every edit is read before publication. Nothing is published automatically. You can edit your testimony at any time; a new edit stays private until approved. You can also hide a published testimony independently of editing it.
 2. Possible outcomes:
    - it is published;
    - we ask you to change something, for example to remove a colleague's name or a phone number. This is common and usually accidental; it is not a sanction. Your text stays available to you, and we read it again as soon as you edit it;

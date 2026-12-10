@@ -46,7 +46,6 @@ Attribution is not a stored string. It is derived from the selected revision's p
 Constraints:
 
 1. when present, `edition_period` equals the UTC year of `received_at` (section 5).
-2. `prediction_hizon IS NOT NULL` implies `prediction IS NOT NULL`.
 
 ## Text format
 

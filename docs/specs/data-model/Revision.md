@@ -34,6 +34,7 @@ Constraints:
 2. `(revision_number IS NULL) = (live_at IS NULL)`.
 3. Domain layer: the testimony's `public_revision` and `archived_revision` have a body, and `archived_revision` is `approved`.
 4. A revision keeps its identity when it keeps its body. When the body is deleted under rule 7, clear the identity as well.
+5. `prediction_horizon IS NOT NULL` implies `prediction IS NOT NULL`.
 
 Rules:
 

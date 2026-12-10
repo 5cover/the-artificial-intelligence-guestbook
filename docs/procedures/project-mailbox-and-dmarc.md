@@ -33,7 +33,7 @@ The client keeps a local copy of the mail it syncs, and that mail contains contr
 
 1. The computer's disk must be encrypted (BitLocker on Windows, FileVault on macOS, LUKS on Linux).
 2. The mailbox password is unique, generated and kept in the password manager. MX Plan has no second factor for the mailbox itself.
-3. Delete on the server, through IMAP, when the retention schedule says so (rows 25 and 26). The client then removes its local copy too.
+3. Delete on the server, through IMAP, when the retention schedule says so (rows 24 and 25). The client then removes its local copy too.
 4. No exports, archives or "save as" copies of contributors' messages outside the mailbox (deletion lifecycle, place 12).
 
 ### Round-trip test (issue #46)

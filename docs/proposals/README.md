@@ -18,9 +18,9 @@ This index tracks open decisions and durable proposals. Discuss new proposals in
 
 Decisions waiting for the owner, grouped by the work they unblock. The recommendation, where there is one, is in the linked section. Decisions that block nothing before launch are listed separately at the end, so that they are neither forgotten nor mistaken for blockers.
 
-### Legal texts (#19)
+No owner decisions are currently queued. The specification audit may reopen decisions; add them here with what they block.
 
-1. The consent texts and the honest-limit texts are drafts ([ADR 0018](../decisions/0018-implementation-choices-of-the-mvp.md), "Contribution and consent"). The licence grant, the terms and the privacy notice carry the placeholder version "draft-2026-11-20". Decide who approves the final texts, and when, before the first real submission. Blocks launch.
+Legal-text drafting (#19) and the pre-launch review (#34) are unfinished deliverables, not an unresolved choice of reviewer. [ADR 0007](../decisions/0007-privacy-review-path.md) already specifies owner self-review, the CNIL PIA tool and targeted consultation if needed. See the [legal draft inventory](../README.md#legal-drafts).
 
 ## Deferred until after launch
 

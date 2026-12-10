@@ -6,6 +6,8 @@ Status: Living record (last updated 2026-12-10)
 
 The project has an accepted constitution, architecture and product specifications, plus a generated but not yet reproducibly runnable Django prototype in `app/`. The prototype is an interpretation to audit, not the authority for product behavior. It is neither discarded nor accepted wholesale.
 
+Step 1 is complete for the currently identified decisions. The current phase is **step 2: audit the specifications independently of the prototype**. This does not mean the specifications have passed the audit or that the legal drafts are complete.
+
 The prototype was started before all product and architecture decisions had been closed. Work is now proceeding in this order:
 
 1. Make outstanding product and architecture decisions explicit and resolve them.
@@ -41,11 +43,13 @@ Do not begin deployment or visual design as a substitute for these steps. The ac
 
 ## Outstanding decisions
 
-The owner decision queue in [proposals/README.md](proposals/README.md) remains the working list. In particular, these areas need resolution before the specification audit can be considered complete:
+The owner decision queue in [proposals/README.md](proposals/README.md) is currently empty. Record any decisions reopened by the specification audit there.
 
-- Final consent and privacy texts, and who reviews them.
+Setup choices such as type checking, Linux support, Docker Compose, database initialization and developer commands belong to the reproducibility work in step 3 unless the architecture audit shows they affect domain boundaries.
 
-These decisions are separate from setup choices such as type checking, Linux support, Docker Compose, database initialization and developer commands. Those belong to the reproducibility work in step 3 unless the architecture audit shows they affect domain boundaries.
+## Outstanding legal deliverables
+
+The [legal drafts](README.md#legal-drafts) are incomplete (#19). Assemble the complete texts and DPIA, then complete the owner's structured self-review under [ADR 0007](decisions/0007-privacy-review-path.md) before public collection (#34). The review path is settled; the work and its outcome remain pending. Prototype consent version placeholders are not approved legal texts.
 
 ## Documentation policy
 
@@ -53,4 +57,4 @@ Use this status page to keep the current phase, settled direction and remaining 
 
 ## Next action
 
-Continue step 1 with the [remaining decision queue](proposals/README.md#decision-queue). Record accepted outcomes in the appropriate ADR or specification and remove resolved items from the queue.
+Begin step 2: audit the specifications for security, privacy, gaps and contradictions without treating prototype behavior as authoritative. Reopen decisions in the [decision queue](proposals/README.md#decision-queue) when needed. Keep legal drafting and the pre-launch review visible as unfinished deliverables.

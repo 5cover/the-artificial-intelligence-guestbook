@@ -100,8 +100,12 @@ Open decisions are gathered in the [decision queue](proposals/README.md).
 
 ## Legal drafts
 
+The review path is settled by [ADR 0007](decisions/0007-privacy-review-path.md): owner self-review, a DPIA using the CNIL PIA tool, and targeted consultation if needed. Drafting (#19) and passing that review (#34) remain required before public collection.
+
 - [Privacy notice](legal/privacy-notice.md) and [processing register](legal/processing-register.md): draft identification-data retention sections (#19).
 - [Publishing rules](legal/publishing-rules.md): the closed list of moderation grounds with stable codes, review and reporting (#19).
+
+The full privacy notice and processing register still need completing. The terms and licence grant, publication and parental consent texts, submission warnings, mentions legales and DPIA are not yet assembled as reviewable documents in `docs/legal/`. Prototype wording remains in [the consent form](../app/testimonies/forms.py), [submission page](../app/testimonies/templates/testimonies/submit.html) and [parental confirmation page](../app/testimonies/templates/testimonies/parental_confirm.html); it is material to reconcile with the settled specifications, not approved copy.
 
 ## Procedures
 
@@ -109,5 +113,4 @@ See the [procedures index](procedures/README.md) for recurring workflows and rep
 
 ## Planned
 
-- `legal/`: register, DPIA, privacy notice, mentions légales, consent texts (#19), once the legal-bases proposal is decided.
 - `operations/`: recovery runbook and succession arrangements (#33), once the infrastructure is chosen.

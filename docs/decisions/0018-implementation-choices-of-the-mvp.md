@@ -31,7 +31,7 @@ Paths are relative to `app/`. Each choice states what the code does.
 - Under 16, the prototype refuses age range, region, link, organization and organization type. The owner accepted the organization type restriction on 2026-11-28; the binding rule, including the accompanying note, is in [ADR 0013](0013-legal-bases-and-minors.md), D5, and the [data model](../specs/data-model.md), section 2.4.
 - Text fields refuse tabs and other control characters. Line feeds are allowed only in multi-line fields (`testimonies/forms.py`).
 - Language tags are canonicalised: lowercase language, uppercase two-letter region, title-case four-letter script.
-- The consent versions are the placeholder `draft-2026-11-20` for the licence grant, the terms and the privacy notice. The publication statement is the sentence of [ADR 0013](0013-legal-bases-and-minors.md), D6. The honest-limit texts on the submission page are drafts. All of them await legal review (#19). (queue)
+- The consent versions are the placeholder `draft-2026-11-20` for the licence grant, the terms and the privacy notice. The publication statement is the sentence of [ADR 0013](0013-legal-bases-and-minors.md), D6. The honest-limit texts on the submission page are drafts. Complete the [legal drafting](../README.md#legal-drafts) (#19) and the pre-launch review under [ADR 0007](0007-privacy-review-path.md) (#34); the review path is already decided.
 - Parental requests are limited to 3 per parent address per day. The parent's address is deleted when consent is recorded (`testimonies/views.py`). The owner kept the 15-minute lifetime for parental links ([ADR 0024](0024-lift-hold-decision-and-parental-link-lifetime.md), item 4).
 
 ### Revisions and review

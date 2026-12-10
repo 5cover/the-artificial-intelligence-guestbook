@@ -6,17 +6,17 @@ Issue: #43
 
 ## Context
 
-[ADR 0009](0009-testimony-licensing.md) licensed testimonies under CC BY 4.0 and kept the owner's own intellectual property separate. Until now the single MIT `LICENSE` file also covered `docs/` by accident. The options are in [project licensing](../proposals/project-licensing.md). The owner accepted every recommendation as written on 2026-11-19.
+[ADR 0009](0009-testimony-licensing.md) licensed testimonies under CC BY 4.0 but left the project's other materials open. A single MIT repository licence would also cover `docs/`, although editions must be redistributable with their context and reference material. Using CC BY 4.0 across the edition's text and compilation lets mirrors and institutions redistribute a complete edition under one licence. CC BY-SA would impose downstream share-alike conditions on material mixed with CC BY testimonies; all rights reserved would block the intended redistribution of project-authored context. MIT remains appropriate for code because the application is replaceable. Distinctive marks and illustrations remain separate from both grants.
 
 ## Decision
 
-1. **L1, code:** MIT.
-2. **L2, documentation, context documents and reference records:** CC BY 4.0, including the plan and the constitution (no exclusion).
-3. **L3, website design:** templates and CSS are code, under MIT. A distinctive logo or illustrations, if any, are all rights reserved. The project's name and logo are not licensed for use as identifiers of another project.
-4. **L4, project translations of testimonies:** CC BY 4.0, crediting the original contributor (per their chosen identity) and the translator (a person, "the project", or the named machine system).
-5. **L5, editions as compilations:** CC BY 4.0 for the edition as a whole, which also licenses the sui generis database right (CC BY 4.0 sections 1 and 4).
+1. **Code:** MIT.
+2. **Documentation, context documents and reference records:** CC BY 4.0, including the plan and the constitution.
+3. **Website design:** templates and CSS are code, under MIT. A distinctive logo or illustrations, if any, are all rights reserved. The project's name and logo are not licensed for use as identifiers of another project.
+4. **Project translations of testimonies:** CC BY 4.0, crediting the original contributor (per their chosen identity) and the translator (a person, "the project", or the named machine system).
+5. **Editions as compilations:** CC BY 4.0 for the edition as a whole, including the sui generis database right (CC BY 4.0 sections 1 and 4).
 
-The REUSE specification, offered as optional in the proposal, is not adopted for now.
+The REUSE specification is not adopted; the licence files and README state the current split without file-level metadata.
 
 ## Consequences
 

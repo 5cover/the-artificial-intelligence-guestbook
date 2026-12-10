@@ -636,4 +636,3 @@ Repository documents read directly (fetched):
 - [S51] [AGENTS.md](../../AGENTS.md), documentation and Markdown conventions.
 - [S52] [Custodial independent projects research](../research/custodial-indie-projects.md), lesson 7 and case 3.13 (the Pew link-rot figure, [search] as cited there).
 - [S53] [Legal landscape research](../research/legal-landscape.md#copyright-moral-rights-and-licences) on licences, including the view that CC BY-NC is not an open licence [inference].
-- [S54] [Project licensing proposal](project-licensing.md), issue #43.

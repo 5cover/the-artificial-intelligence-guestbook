@@ -8,7 +8,6 @@ Open decisions are distinct from concluded studies. [AGENTS.md](../../AGENTS.md)
 - [Infrastructure comparison](infrastructure.md)
 - [Legal bases, retention duty and minors](legal-bases-and-minors.md)
 - [Reference shelf candidate catalog](reference-shelf.md)
-- [Project licensing worksheet](project-licensing.md)
 
 ## Decision queue
 

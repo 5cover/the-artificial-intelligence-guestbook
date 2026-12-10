@@ -87,8 +87,8 @@ Rules:
 
 | State | Response at the testimony URL |
 | --- | --- |
-| Never existed, draft, submitted, awaiting edit, or under active legal hold | `404 Not Found`, identical in every case, so that state or hold cannot be probed. A hidden testimony may become public again, so it does not answer 410. |
-| Published with no active legal hold | `200 OK` under the [public access rule](data-model.md#3-testimony-visibility-and-lifecycle-rules) |
+| Never existed, draft, submitted, awaiting edit, hidden by the contributor, or under active legal hold | `404 Not Found`, identical in every case, so that state or hold cannot be probed. A hidden testimony may become public again, so it does not answer 410. |
+| Published with neither contributor hiding nor an active legal hold | `200 OK` under the [public access rule](data-model/Testimony.md#232-state-transitions) |
 | Withdrawn | `410 Gone`, with a content-free tombstone page: the ID, the fact of withdrawal, and nothing that identifies the contributor or the content |
 
 ### 3.1 Private author and moderation routes

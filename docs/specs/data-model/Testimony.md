@@ -11,6 +11,7 @@ The primary object. **One testimony per account** (owner decision, 2026-11-19). 
 | `account` | `unique ref(Account)?` | private | Never public, never exported |
 | `state` | `enum(draft, submitted, published, awaiting-edit, withdrawn)` | operational | See section 2.3.2 |
 | `active_legal_hold` | `ref(ModerationRecord)?` | operational | Points to the moderation record that opened the current hold (section 2.3.3) |
+| `contributor_hiding` | `enum(manual, until-approved)?` | operational | Absent when the contributor permits visibility. See section 2.3.5. |
 | `public_revision` | `ref(Revision)?` | public | The revision shown when public access is permitted (sections 2.5 and 3) |
 | `archived_revision` | `ref(Revision)?` | public | The last approved revision, which editions export (section 2.5, rule 8) |
 | `language` | `lang?` | public | Of the original text, declared by the contributor. |
@@ -32,6 +33,7 @@ Attribution is not a stored string. It is derived from the selected revision's p
 | `public_id` | Absent | Absent | Required | Required | Required |
 | `account` | Required | Required | Optional | Optional | Absent |
 | `active_legal_hold` | Absent | Optional | Optional | Optional | Absent |
+| `contributor_hiding` | Absent | Absent | Optional | Optional | Absent |
 | `public_revision` | Absent | Absent | Required | Absent | Absent |
 | `archived_revision` | Absent | Absent | Required | Optional | Absent |
 | `language` | Optional | Required | Required | Required | Absent |
@@ -91,7 +93,7 @@ stateDiagram-v2
 | `draft` | `submitted` | contributor | Write consent and record language, receipt time and edition period. The first revision is pending. |
 | `submitted` | `submitted` | contributor or moderator | An edit adds a pending revision; a return leaves the testimony unpublished. |
 | `submitted` | `published` | moderator | Approve a revision, assign `public_id` and `published_at`, and update search and static renderings. |
-| `published` | `published` | contributor or moderator | An edit goes live as a pending revision where permitted; approval confirms it; a return restores the previous version if it is safe (section 2.5). |
+| `published` | `published` | contributor or moderator | An edit remains private until approved; a return leaves the previously approved version in place if safe (section 2.5). |
 | `published` | `awaiting-edit` | moderator | Hide the testimony for an ordinary correction or pending impersonation review. Clear the public revision pointer and retain the public ID and original publication time, and retain the archived revision unless a secret purge makes it unusable. |
 | `awaiting-edit` | `awaiting-edit` | contributor or moderator | The contributor submits a correction, or the moderator returns it for another edit. Nothing becomes public. |
 | `awaiting-edit` | `published` | moderator | Approve a correction, or explicitly restore a retained safe approved version if it was hidden in error and no correction remains necessary. Keep the public ID and original publication time. |
@@ -103,7 +105,7 @@ stateDiagram-v2
 Invariants:
 
 1. A testimony has a `public_id` if and only if it has been published at least once.
-2. **Public access rule:** testimony content is eligible only when its `state` is `published` and no active legal hold exists. Apply this same rule to public pages, data endpoints, translations, indexes, search, caches, static renderings and selection for new editions. Ineligible testimonies answer the same 404 at their URLs, except `withdrawn`, which answers 410 with the permanent tombstone ([identifiers](identifiers.md), section 3).
+2. **Public access rule:** testimony content is eligible only when its `state` is `published` and both `contributor_hiding` and `active_legal_hold` are absent. Only the approved public revision can be served. Apply this same rule to public pages, data endpoints, translations, indexes, search, caches, static renderings and selection for new editions. Ineligible testimonies answer the same 404 at their URLs, except `withdrawn`, which answers 410 with the permanent tombstone ([identifiers](identifiers.md), section 3).
 3. No path leads from `withdrawn` back to `published`. A contributor who changes their mind submits a new testimony, which gets a new `public_id`; the withdrawn one no longer counts against the one-testimony rule because its account link is cleared.
 4. A withdrawal request on a testimony under legal hold is recorded and answered within the deadline, but executed only once the hold ends. Without a hold, withdrawal proceeds normally, including in `awaiting-edit`. Process a pending verified withdrawal before allowing public access again. Erasure can be limited where the data is needed for legal claims or a legal obligation (GDPR art. 17(3); to be confirmed in #41's open items).
 5. The consent record of the submission that led to publication is kept while the testimony is published.
@@ -122,3 +124,10 @@ A testimony is quarantined when its `active_legal_hold` field is present. Quaran
 What remains publicly of a withdrawn or removed testimony: its `public_id` and the fact that it was withdrawn. It is not a separate object: the testimony row is reduced to the Withdrawn column of section 2.3, including its internal key and private `withdrawn_at` for deletion operations.
 
 Nothing else is shown or exported: no text, identity, language, country, edition labels, cause or date. Contributor withdrawal and moderation removal look the same publicly, so a tombstone never says "removed for illegal content". The cause stays in the operational records for as long as they are retained. The withdrawal date is not shown either, even coarsened to the month, because no reader or mirror needs it and each published detail narrows who withdrew and when (owner decision, 2026-11-19).
+
+## 2.3.5 Contributor hiding
+
+1. A signed-in owner can change hiding for a previously published testimony, including in `awaiting-edit`. Hiding immediately blocks public access and invalidates affected public output. It does not erase content or revise published editions. Hidden testimonies are excluded from new editions while hidden.
+2. The owner can hide manually at any time or choose "Hide until changes are approved" when submitting an edit or while an edit is pending. The submit-and-hide operation stores the pending edit and sets hiding together. A return or cancellation does not clear hiding. The owner can switch an existing hide to manual or clear it without waiting for review; clearing it never exposes unapproved text or overrides moderation or legal hold.
+3. Approval of the current pending edit installs the approved revision and clears `until-approved` in the same transaction. It never clears `manual` or a legal hold. If a legal hold blocks approval, defer approval until permitted. An approval of a stale revision must not publish it or clear hiding.
+4. Keep "Hide from the website" independent from editing. In the edit flow explain that the approved version stays visible by default, and offer hiding until approval. When clearing hiding, explain whether the last approved version will appear or another block remains. Link to the [secret purge procedure](../../procedures/moderate-testimonies.md#a-testimony-contains-a-secret): hiding and editing alone do not purge copies.

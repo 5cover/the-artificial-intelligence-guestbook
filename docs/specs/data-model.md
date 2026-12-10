@@ -196,4 +196,4 @@ Retention periods are specified in the [retention schedule](retention.md). This 
 
 ## 3.5. Search
 
-Full-text search uses PostgreSQL per-language configurations: `french` and `english` for those languages, and `simple` for languages without a stemmer (ADR 0010). The search vector is derived from the current public version and updated when it changes. Index only testimonies eligible under the public access rule (section 3); an active hold excludes a testimony even when its revision pointer is unchanged.
+Full-text search uses PostgreSQL per-language configurations: `french` and `english` for those languages, and `simple` for languages without a stemmer (ADR 0010). The search vector is derived from the current public version and updated when it changes. Index only testimonies eligible under the public access rule (section 3); use the [shared public eligibility rule](data-model/Testimony.md#232-state-transitions) in the domain. A persistence adapter may enforce the same predicate through a public read projection. A computed column alone does not filter queries, invalidate caches or protect existing edition files.

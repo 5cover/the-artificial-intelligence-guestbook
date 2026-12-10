@@ -9,7 +9,7 @@ A submission, revision, or report; the testimony and its retained revisions; the
 ## Steps
 
 1. Check the content and the applicable rule. Identify whether the problem affects a pending revision only, a public or archived revision, or the account itself.
-2. Choose the narrowest action that resolves the problem. Record the decision and send the required statement of reasons. Do not copy the offending content into guidance, notes or email.
+2. Choose the narrowest action that resolves the problem. Record the decision and send the affected user the [decision email](../specs/data-model/ModerationRecord.md), including the required statement of reasons. Do not copy the offending content into guidance, notes or email.
 3. If any revision contains a secret, use the purge steps below as well. A return alone does not erase any retained copy.
 
 | Action | Use and effect |

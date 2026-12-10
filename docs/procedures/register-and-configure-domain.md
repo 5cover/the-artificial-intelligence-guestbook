@@ -12,7 +12,7 @@ The procedure has one part to do now (sections 1 to 7) and later phases to do wh
 
 ### Registrar: OVHcloud
 
-The owner chose OVHcloud: it is French, so ADR 0008's "EU registrar" applies as written, and it is the cheapest of the three to start with.
+OVHcloud is the selected registrar: it is French, so ADR 0008's "EU registrar" applies as written, and it was the cheapest of the three at selection.
 
 | | OVHcloud (chosen) | Infomaniak | Gandi |
 | --- | --- | --- | --- |

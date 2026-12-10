@@ -1162,7 +1162,7 @@ The project may use more precise terms such as "contemporary testimony," "contri
 
 These terms should not unnecessarily make the public interface feel academic or bureaucratic.
 
-An individual public contribution is a "testimony" ("témoignage" in French) in the interface, in the documentation and in the implementation alike. The word is more specific than "entry", and it names what the archive is for (owner decision, 2026-11-15).
+An individual public contribution is a "testimony" ("témoignage" in French) in the interface, in the documentation and in the implementation alike. The word is more specific than "entry", and it names what the archive is for.
 
 ### Subtitle
 

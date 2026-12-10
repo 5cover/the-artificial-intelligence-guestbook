@@ -22,7 +22,7 @@ Versions below were read from PyPI on 2026-11-20. The custodian's machine has Py
    - folded timelines and citation tabs use `<details>`;
    - the editor's "Write" and "Preview" are a form submission that renders the preview server-side;
    - review diffs mark changed words with `<ins>` and `<del>`, which browsers distinguish by default.
-8. **JavaScript only where a feature needs it** (owner decision, 2026-11-20). The architecture is server-rendered, so JavaScript is an enhancement, never a requirement:
+8. **JavaScript only where a feature needs it.** The architecture is server-rendered, so JavaScript is an enhancement, never a requirement:
    - every page and form works with JavaScript disabled, and tests cover that path;
    - scripts are first-party static files served by the site: no third-party scripts, no inline scripts or event handlers (`script-src 'self'`);
    - no framework and no build step for the MVP: plain ES modules;

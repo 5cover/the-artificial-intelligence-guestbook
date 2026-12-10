@@ -94,7 +94,7 @@ The matrix is the sole definition of state-dependent presence for that object. D
 
 ### Named enumerations
 
-Descriptive vocabularies, the ones contributors choose from to describe themselves or their testimony, are named enumerations: defined once in the model, with stable codes and proposed English labels, and referred to by name (owner decision, 2026-11-19). Labels are reviewed and translated in the frontend work (#27); codes do not change once published. Lifecycle values such as states and statuses stay inline `enum(...)` lists on their objects.
+Descriptive vocabularies, the ones contributors choose from to describe themselves or their testimony, are named enumerations: defined once in the model, with stable codes and proposed English labels, and referred to by name. Labels are reviewed and translated in the frontend work (#27); codes do not change once published. Lifecycle values such as states and statuses stay inline `enum(...)` lists on their objects.
 
 Rule for open vocabularies: a vocabulary that describes the world cannot be complete, so it ends with `other`. The field using may have a companion `<field>_note` of type `line(200)?`, an optional free-text comment, independent of the value chosen: a contributor may choose `other` without a note, or any value with one to add precision. Only include it when the information to convey important enough that "other" warrants explanation and additional detail is useful. Vocabularies that are closed by definition (a numeric scale, or categories defined by the constitution) have no `other`, and say why.
 
@@ -168,8 +168,6 @@ The filename is the model name used in `ref(...)` or in a named structured type.
 - Moderators see the account link only where needed: restriction and withdrawal verification.
 
 ### Edition periods
-
-Accepted by the owner (2026-11-19).
 
 1. A testimony belongs to the period of its `received_at` instant: the period whose cutoff is the next 31 December, in UTC. This follows [founding plan: Annual archival editions](../plans/main.md#annual-archival-editions), where a submission received after the cutoff "becomes part of a subsequent archival period".
 2. Editions are cumulative: each holds every eligible testimony received up to its cutoff ([ADR 0026](../decisions/0026-cumulative-editions-and-rehearsal-cutoff.md)). An edition cannot be built while any testimony received up to its cutoff has a pending revision: the build refuses to start and lists them. The moderation queue therefore separates pending reviews of testimonies received up to the cutoff from those received after it, and shows the first group first, so that the edition's backlog is visible and cleared with priority. The edition is then built, for example in the following January.

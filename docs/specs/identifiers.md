@@ -45,7 +45,7 @@ Rules:
 
 ### Data URLs
 
-Every public resource has a machine-readable form at a URL separate from the interface, so that programs and agents never need to parse the interface, and a re-implementation of the interface leaves them unchanged (ADR 0006; owner decision, 2026-11-19).
+Every public resource has a machine-readable form at a URL separate from the interface, so that programs and agents never need to parse the interface, and a re-implementation of the interface leaves them unchanged (ADR 0006).
 
 | Resource | Data URL | Content |
 | --- | --- | --- |
@@ -108,7 +108,7 @@ Rules:
 
 ## Citation
 
-A citation component offers three formats as tabs, with plain text open by default: plain text, BibTeX and Hayagriva YAML (the bibliography format of Typst). It appears on each testimony page and on each edition page; the testimony record also carries the plain-text form in `citation` (owner decision, 2026-11-19). All three are generated from the public record, so any program can produce them the same way.
+A citation component offers three formats as tabs, with plain text open by default: plain text, BibTeX and Hayagriva YAML (the bibliography format of Typst). It appears on each testimony page and on each edition page; the testimony record also carries the plain-text form in `citation`. All three are generated from the public record, so any program can produce them the same way.
 
 Plain text:
 

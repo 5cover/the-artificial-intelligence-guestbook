@@ -17,7 +17,7 @@ The owner judged defensive registrations unnecessary for a project of this scale
 1. The canonical domain is `theaiguestbook.org`.
 2. No defensive domains are registered for now.
 3. The registrar is an EU registrar different from the VPS provider: OVHcloud (owner's choice, 2026-11-15). It is French, the cheapest of the shortlist to start with, offers DNSSEC at no cost, and includes a free hosting plan with one mailbox. The VPS must therefore come from another provider (#9).
-4. Term: 1 year with auto-renew until public launch, then at least 5 years from launch onwards. The permanence obligation starts when the first testimony URL is published. Before that, a lapse would cost the name but break no citation, and prepaying a decade for a project without users is not proportionate (owner decision, 2026-11-15).
+4. Term: 1 year with auto-renew until public launch, then at least 5 years from launch onwards. The permanence obligation starts when the first testimony URL is published. Before that, a lapse would cost the name but break no citation, and prepaying a decade for a project without users is not proportionate.
 5. Registrar lock, DNSSEC and expiry monitoring from day one. The registrar login uses a mailbox outside the domain, so that renewal and recovery mail still arrives if the domain fails. The account has hardware-key or TOTP two-factor authentication, and its recovery material is part of the succession arrangements (#33).
 6. The procedure is [register-and-configure-domain](../procedures/register-and-configure-domain.md).
 

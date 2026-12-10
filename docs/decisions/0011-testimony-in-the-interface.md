@@ -6,7 +6,7 @@ Issue: #44
 
 ## Context
 
-[founding plan: Naming](../plans/main.md#naming) recommended plain interface copy built on "entry" ("write an entry", "anonymous entry"), keeping "testimony" for methodology and implementation. An earlier owner decision had already made "testimony" the term in code, URLs, identifiers and documentation, replacing "voices". That left only the visible interface wording open.
+[founding plan: Naming](../plans/main.md#naming) recommended plain interface copy built on "entry" ("write an entry", "anonymous entry"), keeping "testimony" for methodology and implementation. "Testimony" was already the term in code, URLs, identifiers and documentation, replacing "voices". That left only the visible interface wording open.
 
 ## Decision
 

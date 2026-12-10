@@ -1,6 +1,6 @@
 # Testimony
 
-The primary object. **One testimony per account** (owner decision, 2026-11-19). A contributor who has more to say edits their testimony (section 2.5) rather than adding another, so the guestbook does not turn into a blogging platform, and the number of testimonies tracks the number of people who took part. Signing in with another address remains possible, so the count is an indicator, not a proof.
+The primary object. **One testimony per account.** A contributor who has more to say edits their testimony (section 2.5) rather than adding another, so the guestbook does not turn into a blogging platform, and the number of testimonies tracks the number of people who took part. Signing in with another address remains possible, so the count is an indicator, not a proof.
 
 | Field | Type | Class | Notes |
 | --- | --- | --- | --- |
@@ -49,7 +49,7 @@ Constraints:
 
 ## Text format
 
-The body is CommonMark 0.31.2 source text, of type `markdown(50000)` (owner decision, 2026-11-19). The maximum of 50,000 characters stops abuse without constraining a long essay, and is reviewed if real testimonies approach it. The body is trimmed and has at least one non-whitespace character.
+The body is CommonMark 0.31.2 source text, of type `markdown(50000)`. The maximum of 50,000 characters stops abuse without constraining a long essay, and is reviewed if real testimonies approach it. The body is trimmed and has at least one non-whitespace character.
 
 1. Only CommonMark is accepted, with no extensions (no tables, footnotes or task lists).
 2. Raw HTML is never rendered: the renderer runs with HTML disabled, so any HTML in the source shows as literal text.
@@ -120,7 +120,7 @@ A testimony is quarantined when its `active_legal_hold` field is present. Quaran
 
 What remains publicly of a withdrawn or removed testimony: its `public_id` and the fact that it was withdrawn. It is not a separate object: the testimony row is reduced to the Withdrawn column of section 2.3, including its internal key and private `withdrawn_at` for deletion operations.
 
-Nothing else is shown or exported: no text, identity, language, country, edition labels, cause or date. Contributor withdrawal and moderation removal look the same publicly, so a tombstone never says "removed for illegal content". The cause stays in the operational records for as long as they are retained. The withdrawal date is not shown either, even coarsened to the month, because no reader or mirror needs it and each published detail narrows who withdrew and when (owner decision, 2026-11-19).
+Nothing else is shown or exported: no text, identity, language, country, edition labels, cause or date. Contributor withdrawal and moderation removal look the same publicly, so a tombstone never says "removed for illegal content". The cause stays in the operational records for as long as they are retained. The withdrawal date is not shown either, even coarsened to the month, because no reader or mirror needs it and each published detail narrows who withdrew and when.
 
 ## Contributor hiding
 

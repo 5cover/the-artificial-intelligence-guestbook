@@ -79,10 +79,10 @@ Encoding rules for every file the project writes:
 
 ### Serialization for download
 
-1. The bag is serialized as a POSIX `tar` archive (pax format) compressed with gzip (RFC 1952), named `the-ai-guestbook-2027.0.tar.gz` (owner decision, 2026-11-19). Both are readable by standard tools on every common system.
+1. The bag is serialized as a POSIX `tar` archive (pax format) compressed with gzip (RFC 1952), named `the-ai-guestbook-2027.0.tar.gz`. Both are readable by standard tools on every common system.
 2. Editions are built rarely and downloaded often, so compression favours size over time. Compression uses the strongest gzip-compatible encoder available. Zopfli, an encoder that writes standard gzip, typically a few percent smaller than `gzip -9`, at a much higher compression time; otherwise `gzip -9`. Any gzip decoder reads either.
 3. gzip cannot be given a larger dictionary: DEFLATE looks back at most 32 KiB (RFC 1951). Repeated content further apart than that is not deduplicated, so each rendering of a testimony costs roughly its own compressed size. To let gzip find repetitions where it can, tar members are ordered by testimony (the JSON record, plain text and HTML of one testimony are adjacent), not by directory.
-4. A second serialization of the same bag, `the-ai-guestbook-2027.0.tar.xz`, compressed with `xz -9e` (LZMA2 with a 64 MiB dictionary), which does deduplicate across renderings. It is offered next to the gzip file, not instead of it (owner decision, 2026-11-19). Both are listed in the editions registry with their digests ([Integrity and signature](#integrity-and-signature)), and both unpack to the same bag.
+4. A second serialization of the same bag, `the-ai-guestbook-2027.0.tar.xz`, compressed with `xz -9e` (LZMA2 with a 64 MiB dictionary), which does deduplicate across renderings. It is offered next to the gzip file, not instead of it. Both are listed in the editions registry with their digests ([Integrity and signature](#integrity-and-signature)), and both unpack to the same bag.
 5. The download page, the editions registry and each edition's README explain the difference in plain words: the `.tar.gz` file opens with the most tools; the `.tar.xz` file is smaller but needs a tool that reads xz; both give the same files.
 
 ### Size
@@ -231,7 +231,7 @@ Translation (en), machine translation by <system name and version>, reviewed 202
 
 Labels in the plain-text and HTML renderings are in English, with the stable codes in parentheses, so that the codes stay interpretable without the schema.
 
-`data/all-testimonies.txt` concatenates the plain-text renderings of every testimony in the edition, in public-ID order, each preceded by a separator line, so that the whole edition can be read with nothing but a text viewer (owner decision, 2026-11-19).
+`data/all-testimonies.txt` concatenates the plain-text renderings of every testimony in the edition, in public-ID order, each preceded by a separator line, so that the whole edition can be read with nothing but a text viewer.
 
 `data/all-testimonies.pdf` renders the whole edition as one searchable Unicode PDF/A file, with fonts embedded once. The PDF/A part is selected with the build tooling, documented in `data/schema/README.txt`, and validated during the edition build. It is a derived reading copy, not a replacement for the canonical plain-text and JSON records. No XML rendering is required.
 
@@ -254,13 +254,13 @@ Nothing else is listed: no text, identity or reason ([deletion lifecycle](deleti
 ## Integrity and signature
 
 1. The manifests and tag manifests follow RFC 8493, in SHA-512 (the BagIt default; domain research, section 4) and SHA-256.
-2. `tagmanifest-sha512.txt` is signed with an OpenPGP detached signature (RFC 9580), which libraries and archives recognize widely (owner decision, 2026-11-19). The signature proves that an edition was published by the holder of the project key and not altered since; it proves neither the truth of the testimonies nor the date of the edition. The SHA-512 of `tagmanifest-sha512.txt` is also published in the editions registry and the repository, which gives a check that needs no key. The places where the public key and its fingerprint are published are listed in [identifiers](identifiers.md#edition-signing-key). Key custody and succession belong to #33.
+2. `tagmanifest-sha512.txt` is signed with an OpenPGP detached signature (RFC 9580), which libraries and archives recognize widely. The signature proves that an edition was published by the holder of the project key and not altered since; it proves neither the truth of the testimonies nor the date of the edition. The SHA-512 of `tagmanifest-sha512.txt` is also published in the editions registry and the repository, which gives a check that needs no key. The places where the public key and its fingerprint are published are listed in [identifiers](identifiers.md#edition-signing-key). Key custody and succession belong to #33.
 3. The project keeps a public registry of editions (`https://theaiguestbook.org/data/time-capsules.json`, also in the repository; [identifiers](identifiers.md#data-urls)). For every revision ever published, including superseded ones, it lists the edition ID, build date and state, the SHA-512 of its `tar.gz`, and the SHA-256 of each manifest. A mirror can then tell exactly which revision it holds, even after the project has deleted it. The digests must live outside the bag, because a bag can be regenerated together with altered content (archive-failures research, section 4.2).
 4. The full file list of each edition, with sizes and SHA-256 digests, is published alongside the registry.
 
 ### Copies and fixity
 
-1. Each current edition revision exists in at least three copies, at three separate sites (owner decision, 2026-11-19):
+1. Each current edition revision exists in at least three copies, at three separate sites:
    - project hosting, which serves downloads today (ADR 0014);
    - the off-site backup storage at another provider (ADR 0015);
    - an offline copy on a drive kept by the custodian at home. Editions hold public data only, so this copy needs no encryption; it is replaced, like the others, when a privacy revision supersedes it.
@@ -270,7 +270,7 @@ Nothing else is listed: no text, identity or reason ([deletion lifecycle](deleti
    An institutional deposit must permit privacy revisions and removal of superseded packages under a signed agreement. A revocable deposit is preferred to an irrevocable gift. Repositories retaining DOI records or withdrawn captures do not meet that requirement for editions with personal data ([institutional-custodians research](../research/institutional-custodians.md)).
 
    One copy is not preservation: MySpace lost a decade of uploads in a migration without a second copy (archive-failures research, lesson 1).
-2. Every copy is checked against the published digests yearly and after any migration (owner decision, 2026-11-19), and the result is logged in `docs/operations/`.
+2. Every copy is checked against the published digests yearly and after any migration, and the result is logged in `docs/operations/`.
 3. A damaged copy is repaired only from a copy that matches the published digests. Manifests are never regenerated to fit a changed file.
 4. Editions are downloadable in bulk, without login, CAPTCHA or per-item requests (archive-failures research, the Yahoo Groups case).
 
@@ -306,7 +306,7 @@ It never records who moderated what.
 5. The test suite asserts that no `private`, `operational` or `evidence` field name appears anywhere in the package.
 6. The static HTML is checked to work from the file system with no network access. The whole-edition PDF is checked against its declared PDF/A part and for searchable Unicode text.
 7. Independent reader: before publication, the edition is read by a separate program written from `data/schema/README.txt` alone, in a different language from the exporter. It must reconstruct every testimony and the withdrawal list. Since the exporter is Python (ADR 0010), the reader is written in another language, for example TypeScript. This proves that the documentation, not the application, is sufficient (archive-failures research, section 4.2).
-8. The build is run manually by the custodian once a year, in two steps (owner decision, 2026-11-19). On the server, a management command writes the unsigned bag, which contains public data only. On the custodian's own machine, the bag is validated (items 2 to 7), compressed ([Serialization for download](#serialization-for-download), which may take hours) and signed with the offline key ([Integrity and signature](#integrity-and-signature)). No private data reaches the custodian's machine, and the signing key never reaches the server.
+8. The build is run manually by the custodian once a year, in two steps. On the server, a management command writes the unsigned bag, which contains public data only. On the custodian's own machine, the bag is validated (items 2 to 7), compressed ([Serialization for download](#serialization-for-download), which may take hours) and signed with the offline key ([Integrity and signature](#integrity-and-signature)). No private data reaches the custodian's machine, and the signing key never reaches the server.
 9. Yearly drill: one edition is restored from one copy into an empty directory, verified, and read by the independent reader. The elapsed time is recorded together with the result.
 
 ## Privacy revisions

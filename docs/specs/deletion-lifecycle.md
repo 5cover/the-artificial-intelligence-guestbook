@@ -18,7 +18,7 @@ The goal is that deletion is a procedure, not an investigation (deletion philoso
 | Erasure of data collected from a minor | The contributor, as a minor or later as an adult | As a testimony withdrawal, handled "dans les meilleurs délais" (Loi I&L art. 51 II, legal research section 4). No adult's approval is needed. |
 | Other data-subject rights | Anyone | Access, rectification and objection follow the request procedure in `docs/legal/` (#19) |
 
-Verification of authorship, in this order (owner decision, 2026-11-19):
+Verification of authorship, in this order:
 
 1. With an account: a magic link sent to the account email.
 2. Without an account, after closure (retention schedule, [Withdrawal list and mirrors](#withdrawal-list-and-mirrors)):

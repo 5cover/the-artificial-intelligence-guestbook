@@ -83,7 +83,7 @@ Forums often keep posts after account deletion and show them as written by a "de
 3. Detaching never removes the identity the author chose. A contributor who wants their name gone as well asks for the identity fields to be withdrawn, which changes the testimony to anonymous and triggers a privacy revision of the editions that contain the name.
 4. The legal retention rules apply whether or not the testimony stays published (rows 5, 32 and 33). The restricted email is not used as a withdrawal channel.
 
-At account closure, the contributor chooses, with neither option preselected (owner decision, 2026-11-19):
+At account closure, the contributor chooses, with neither option preselected:
 
 - withdraw the testimony and close the account; or
 - keep the testimony published without an account, optionally made anonymous at the same time. The contributor receives the withdrawal code, and a plain warning that without the code or the original mailbox, a later withdrawal cannot be verified.

@@ -11,7 +11,7 @@ Visitors choose what to look for: chronological browsing, full-text search and f
 1. The default listing shows testimonies eligible under the [public access rule](data-model/Testimony.md#state-transitions), newest first. Each item shows:
    - an excerpt;
    - the original language;
-   - the publication date, to the day (owner decision, 2026-11-19; the testimony page shows the day anyway, so a coarser listing date protected nothing);
+   - the publication date, to the day (the testimony page shows the day anyway, so a coarser listing date would protect nothing);
    - the attribution chosen by the contributor;
    - labels for any available translations.
 2. Order: by publication day, ties broken by public ID, never by submission order or any hidden score (R27.7).
@@ -28,7 +28,7 @@ Visitors choose what to look for: chronological browsing, full-text search and f
 
 ## Filters
 
-Filters are a convenience, not a privacy control (owner decision, 2026-11-19). Every public field is already shown on its testimony page and listed in the public index (`/data/testimonies.json` and each edition's `index.json`), so anyone can filter the full set offline. Hiding rare values or counts in the interface would not protect an author, and would leave the guestbook unsearchable in its first months. Privacy is decided earlier, by which fields are public at all and by the contribution form ([Where privacy is decided](#where-privacy-is-decided)).
+Filters are a convenience, not a privacy control. Every public field is already shown on its testimony page and listed in the public index (`/data/testimonies.json` and each edition's `index.json`), so anyone can filter the full set offline. Hiding rare values or counts in the interface would not protect an author, and would leave the guestbook unsearchable in its first months. Privacy is decided earlier, by which fields are public at all and by the contribution form ([Where privacy is decided](#where-privacy-is-decided)).
 
 ### Filters offered
 

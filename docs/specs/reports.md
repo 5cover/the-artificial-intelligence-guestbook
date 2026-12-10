@@ -66,9 +66,3 @@ The form asks for the reasons, the exact passage where relevant, and a statement
 3. A report from someone saying a testimony impersonates them is high priority. If the report is plausible, hide the testimony in `awaiting-edit` while the custodian checks. If the report is unfounded and no other correction is needed, the moderator may explicitly restore the approved version. This temporary hiding is not a legal hold.
 4. An impersonation found after an edition was built is removed from hosted editions by a privacy revision, as for a withdrawal.
 5. Using another person's identity to harm their honour or reputation may be an offence under French law (Code pénal art. 226-4-1, recollection, to verify), and attributing invented statements to a real person may be defamatory.
-
-## Open questions
-
-1. [x] The automatic hiding of [What a report triggers](#what-a-report-triggers), item 4, and its caps: accepted (2026-11-20).
-2. [x] The rate limits of [Who can report, and limits](#who-can-report-and-limits), item 2: accepted (2026-11-20).
-3. [x] The target deadlines of [Decisions and deadlines](#decisions-and-deadlines), item 2: accepted (2026-11-20).

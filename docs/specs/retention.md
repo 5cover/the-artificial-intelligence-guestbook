@@ -74,8 +74,6 @@ One daily job applies rows 1, 5, 6, 7, 9, 12, 14, 16, 18, 19, 23 28, 33 and 34. 
 ## Open questions
 
 1. [ ] Map the data actually collected by the application, proxy and processors to the decree before launch, especially account identifiers and originating-connection data (rows 33 and 34). Verify routine logs can expire without removing required evidence.
-2. [x] A contributor may close their account and keep their testimony published, detached, with a withdrawal code ([Closing an account while keeping the testimony](#closing-an-account-while-keeping-the-testimony); owner decision, 2026-11-19).
-3. [x] The 5-year periods in rows 12 and 18 rest on Code civil art. 2224, checked on Légifrance on 2026-11-19: "Les actions personnelles ou mobilières se prescrivent par cinq ans à compter du jour où le titulaire d'un droit a connu ou aurait dû connaître les faits lui permettant de l'exercer." Accepted by the owner.
 
 ## Closing an account while keeping the testimony
 

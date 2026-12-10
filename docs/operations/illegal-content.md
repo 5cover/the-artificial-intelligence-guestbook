@@ -175,6 +175,5 @@ The harm is documented. Gonzalez and Matias list anxiety, nightmares, fatigue an
 4. Legifrance: confirm the scope of Code pénal arts. 223-6, 434-1, 434-3 and 434-4 (sections 3.1 and 3.2).
 5. Lawyer: the tipping-off question under DSA art. 17 ([Informing the contributor, and when not to](#informing-the-contributor-and-when-not-to)).
 6. Lawyer: review uncertain mappings between collected fields and decree 2021-1362 ([Suspected child sexual abuse material](#suspected-child-sexual-abuse-material), step 9).
-7. Resolved (2026-11-20): the confidential outside contact for wellbeing is arranged, with its details kept outside the repository; qualification help comes from Point de Contact ([The custodian's wellbeing](#the-custodians-wellbeing), items 3 and 4).
-8. Read the current Point de Contact terms before adding any link to its form ([fetched](https://www.pointdecontact.net/wp-content/uploads/2023/10/2014-04-guide_pedopornographie.pdf), section "Le signalement").
-9. Re-read every [fetched, summarised] text verbatim on Legifrance or EUR-Lex before publication.
+7. Read the current Point de Contact terms before adding any link to its form ([fetched](https://www.pointdecontact.net/wp-content/uploads/2023/10/2014-04-guide_pedopornographie.pdf), section "Le signalement").
+8. Re-read every [fetched, summarised] text verbatim on Legifrance or EUR-Lex before publication.

@@ -67,9 +67,3 @@ Accounts that repeatedly break these rules, or submit spam, can be restricted: t
 ## Changes to these rules
 
 These rules change rarely, and only to make them clearer or to follow the law. Every version is dated and kept public. A testimony is judged under the rules in force when it was submitted.
-
-## Open questions for the owner
-
-1. [x] The 30-day review window is accepted; the custodian reviews alone until a second moderator joins (2026-11-20).
-2. [x] `defamation` is its own code, so that it can be recognized and filtered in moderation records (2026-11-20).
-3. [x] The final wording, in both languages, is fixed during implementation and the legal review of #19; it does not block the prototype (2026-11-20).

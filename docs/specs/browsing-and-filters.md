@@ -58,9 +58,3 @@ The interface cannot protect a combination of fields that the archive publishes.
 
 1. Editions contain each testimony's public fields as published (archive format).
 2. `index.csv` and `index.json` list testimonies with their public fields. Aggregate statistics, if added, are computed from the same public data.
-
-## Open questions
-
-- Resolved (2026-11-19): no threshold, no excluded filters ([Filters](#filters)).
-- Resolved (2026-11-19): no region filter; a region filter is a deferred decision.
-- Resolved (2026-11-19): dates to the day on listings and testimony pages.

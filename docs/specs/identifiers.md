@@ -167,9 +167,3 @@ Rules:
 
 1. A new key is announced in all these places, signed by the old key where it is still available, and the registry records which key signed each revision.
 2. Key custody and succession belong to the succession arrangements (#33), like the backup key.
-
-## Open questions
-
-1. Resolved (2026-11-19): translations are addressed by `translation_id`, several per language ([Deep links](#deep-links), item 3).
-2. Resolved (2026-11-19): paragraph anchors, stable per revision, plus text fragments ([Deep links](#deep-links)).
-3. Resolved (2026-11-19): context documents and reference records get JSON data URLs too, `/data/context/<slug>.<language>.json` and `/data/references/<slug>.json`, since editions already export them. What generates them and when is decided with the implementation.

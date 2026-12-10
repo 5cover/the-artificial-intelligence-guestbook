@@ -38,7 +38,7 @@ Documentation records the project's current state, binding decisions and specifi
 
 - Discuss proposals in chat or through the question tool. Do not add or commit proposal documents unless the owner asks for a durable artifact, such as a stabilized RFP.
 - Keep [project status](docs/status.md) to the current phase, blockers and next action, not a second decision ledger. List outstanding decisions in the [decision queue](docs/proposals/README.md) with what they block. Keep deferred choices separate, each with a trigger for reopening it; do not list settled implementation work as a decision. Index concluded studies apart from open choices; remove resolved queue items once their outcomes are recorded.
-- Record accepted architecture and policy decisions in ADRs under `docs/decisions/`. Keep the rationale and important rejected alternatives when they explain the outcome. Do not record a recommendation as accepted without the owner's decision.
+- Record material accepted architecture and policy decisions in ADRs under `docs/decisions/`. Keep rationale and important rejected alternatives only when they explain a current choice. Do not record a recommendation as accepted without the owner's decision. When a later decision fully supersedes an ADR, transfer any surviving rule or rationale to the current document, update incoming references, and remove the obsolete ADR. Keep its number unused; Git retains its history. Amend a partly superseded ADR to describe only its live scope.
 - Update the binding specifications when decisions change required behavior. Record durable research findings in `docs/research/`. Issue threads can hold discussion; put the durable outcome in the appropriate document.
 
 The agent working on the project is the primary custodian of the organization of `docs/`: keep the hierarchy coherent, keep [docs/README.md](docs/README.md) indexed, merge or split documents when that helps a future reader, and fix broken internal links. Moving a document requires updating every link to it.
@@ -68,7 +68,7 @@ Directories that do not exist yet are created when their first document is writt
 
 - Every document under `docs/` starts with a title. Use a status or readiness marker only where it changes how the document may be used: ADR lifecycle, concluded studies, incomplete public/legal texts and procedures that cannot yet be run safely. Directory authority and Git history replace repeated acceptance or ratification dates.
 - Research documents state their date and sources. Claims without a source are marked as inference.
-- ADRs are numbered sequentially (`NNNN-short-slug.md`), follow [docs/decisions/template.md](docs/decisions/template.md), and are never deleted; they are superseded.
+- ADRs receive increasing four-digit IDs (`NNNN-short-slug.md`) and follow [docs/decisions/template.md](docs/decisions/template.md). Do not renumber survivors to close gaps after an obsolete ADR is removed.
 - English is the working language of documentation. Public interface text is French and English.
 - Markdown with no hard line wrapping, one paragraph per line. Plain hyphens and straight quotes. No decorative Unicode.
 

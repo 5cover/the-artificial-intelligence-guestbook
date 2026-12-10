@@ -1,12 +1,12 @@
 # NNNN. Title
 
-Status: Proposed | Accepted (YYYY-MM-DD) | Superseded by NNNN
+Status: Accepted (YYYY-MM-DD)
 
 Issue: #N
 
 ## Context
 
-What forces are at play, which plan sections and constitution principles apply, and what was considered.
+What forces are at play, which plan and constitution principles apply, and which alternatives matter to the current choice.
 
 ## Decision
 

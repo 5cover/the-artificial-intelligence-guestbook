@@ -10,10 +10,10 @@ The project carries a custodial obligation measured in decades (plan sections 28
 
 ## Decision
 
-Architecture, policy and operational decisions are recorded as numbered ADRs in `docs/decisions/` using [the template](template.md). Options awaiting a decision live in `docs/proposals/`. Research findings live in `docs/research/`. Conventions for this are maintained in [AGENTS.md](../../AGENTS.md).
+Material accepted architecture and policy choices are recorded as numbered ADRs in `docs/decisions/` using [the template](template.md). Options awaiting a decision live in the [decision queue](../proposals/README.md). Self-contained studies requested for a decision can remain there after conclusion, but are not binding. Research findings live in `docs/research/`. Operational rules belong in specifications or procedures. Conventions for this are maintained in [AGENTS.md](../../AGENTS.md).
 
-ADRs are never deleted. A changed decision gets a new ADR that supersedes the old one, and the old one's status is updated.
+Only ADRs with live decision content remain. When a later choice fully supersedes one, transfer any still-useful rationale or rule to the current ADR or specification, update references, and remove the obsolete ADR. Leave its number unused, so existing citations to surviving ADRs stay stable. Git preserves the superseded text. If only one part is superseded, reconcile that part in the surviving ADR instead of deleting its live scope.
 
 ## Consequences
 
-A successor can reconstruct why the system is the way it is. Every decision taken in conversation must be written down before the work it enables is considered done.
+A successor can reconstruct why the current system is the way it is without treating every explored alternative or superseded implementation note as live guidance. Record a material accepted outcome before the work it enables is considered done; version control holds earlier framing.

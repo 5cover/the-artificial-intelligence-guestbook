@@ -629,7 +629,7 @@ Search results, not opened (lower confidence):
 
 Repository documents read directly (fetched):
 
-- [S47] [Plan](../plans/main.md), sections 2.3, 16, 17, 18 and 37.
+- [S47] [Founding plan](../plans/main.md).
 - [S48] [Constitution: relationship to external archives](../constitution/external-archives.md).
 - [S49] [Data model, section 2.14](../specs/data-model.md).
 - [S50] [Identifiers, section 5](../specs/identifiers.md).

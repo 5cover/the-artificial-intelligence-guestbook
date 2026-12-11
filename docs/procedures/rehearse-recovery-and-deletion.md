@@ -19,4 +19,4 @@ The backup restores successfully, erase-on-restore prevents withdrawn data from 
 
 ## Sources
 
-[Deletion lifecycle](../specs/deletion-lifecycle.md), sections 2, 3, 6 and 7; [ADR 0015](../decisions/0015-backups-and-transactional-email.md).
+[Deletion lifecycle](../specs/deletion-lifecycle.md#inventory-of-places), [testimony withdrawal procedure](../specs/deletion-lifecycle.md#testimony-withdrawal-procedure), [backups](../specs/deletion-lifecycle.md#backups), and [testing and drills](../specs/deletion-lifecycle.md#testing-and-drills); [ADR 0015](../decisions/0015-backups-and-transactional-email.md).

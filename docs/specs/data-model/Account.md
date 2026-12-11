@@ -14,7 +14,7 @@ The private identity behind contributions ([privacy assumptions](../../constitut
 | `interface_locale` | `enum(en, fr)` | private | For emails; more locales later |
 | `state` | `enum(active, restricted, closed)` | operational | |
 | `restriction_reason` | `line(200)?` | operational | Publishing rule cited (moderation principles, "Practice" 1) |
-| `closed_at` | `instant?` | private | Starts the retention clock (section 6) |
+| `closed_at` | `instant?` | private | Starts the retention clock ([retention schedule](../retention.md#schedule)) |
 
 | Field | Active | Restricted | Closed |
 | --- | --- | --- | --- |

@@ -6,7 +6,7 @@ A testimony can be edited freely, anywhere in the text: a typo, a sentence in th
 | --- | --- | --- | --- |
 | `testimony` | `ref(Testimony)` | operational | |
 | `sequence` | `pos` | operational | Order of saving, per testimony |
-| `revision_number` | `pos?` | public | Assigned when the revision first becomes public, in order; never reused, because citations name it (identifiers, section 6) |
+| `revision_number` | `pos?` | public | Assigned when the revision first becomes public, in order; never reused, because citations name it ([identifiers](../identifiers.md#citation)) |
 | `state` | `enum(pending, approved, returned)` | operational | Review state, independent of the testimony state |
 | `body` | `markdown(50000)?` | public while shown, private otherwise | Null unless retained under [body retention](#body-retention-and-access) |
 | `identity` | `PublicIdentity?` | public while shown, private otherwise | [Public identity](PublicIdentity.md); kept with the body |
@@ -45,7 +45,7 @@ Rules:
 5. **Returning** marks the candidate `returned` and provides guidance. Keep the latest safe returned text only while it is the active correction candidate. Returning does not clear contributor hiding.
 6. **Returning on a published testimony** keeps the safe approved version or moves the testimony to `awaiting-edit` when it cannot remain public.
 7. **Body retention** is defined below.
-8. **Editions export `archived_revision` only for testimonies eligible for public access** (section 3), never unreviewed text. An edition keeps the revision it captured; a contributor who wants text removed from hosted editions asks for it, and a privacy revision follows (deletion lifecycle, section 1).
+8. **Editions export `archived_revision` only for testimonies eligible for public access** ([public access rule](Testimony.md#state-transitions)), never unreviewed text. An edition keeps the revision it captured; a contributor who wants text removed from hosted editions asks for it, and a privacy revision follows ([deletion lifecycle](../deletion-lifecycle.md#requests)).
 9. **There is no moderator redaction.** The moderator never changes a contributor's text, so the public record never carries a "redacted" mark.
 10. **The public page** shows a short timeline, folded by default: one line per day, with the date and the summaries of that day's public revisions, ordered by `live_at`.
 11. Identity and structured fields are edited with the same flow and appear in the timeline as "details updated", without their old values.

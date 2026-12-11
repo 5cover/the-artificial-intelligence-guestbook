@@ -12,7 +12,7 @@ The archive is the primary deliverable. This format is specified independently o
 
 1. **Plain and redundant.** Every testimony is present as structured data (JSON) and as plain text. A static HTML rendering is added for readers. Losing the ability to parse one form leaves the others.
 2. **Self-describing.** Each edition carries its own documentation, schema and licence. Nothing needed to understand it lives only on the website.
-3. **Public fields only.** An edition is built from the data model's allow-list of `public` fields (data model, section 1). Private, operational and evidence fields never enter it.
+3. **Public fields only.** An edition is built from the data model's allow-list of `public` fields ([field classification](data-model.md#field-classification)). Private, operational and evidence fields never enter it.
 4. **Verifiable.** Checksums cover every file; a signature covers the checksums.
 5. **Revisable for privacy.** An edition can be superseded by a privacy revision. Each revision is a complete, independent package.
 6. **Stable names.** File and field names come from the identifiers and the data model, and do not change between editions without a schema version change.
@@ -123,7 +123,7 @@ Bag rules ([archive-failures research](../research/archive-failures.md#format-an
 
 - payload and tag manifests are written in both SHA-512 and SHA-256, so that either common validator can check the bag;
 - there is no `fetch.txt`: the bag is complete, and every payload file appears in every manifest;
-- canonical content is UTF-8 plain text, JSON, CSV and HTML. Testimony bodies are CommonMark 0.31.2 source text ([data model](data-model.md), section 2.3.1): they are canonical as plain text, readable without any rendering, and the variant is declared in every record (`body_format`), which answers the concern that Markdown has no single standard (archive-failures research, section 3.19). The HTML rendering is derived. No database dump or application-specific serialization is canonical.
+- canonical content is UTF-8 plain text, JSON, CSV and HTML. Testimony bodies are CommonMark 0.31.2 source text ([Testimony text format](data-model/Testimony.md#text-format)): they are canonical as plain text, readable without any rendering, and the variant is declared in every record (`body_format`), which answers the concern that Markdown has no single standard (archive-failures research, section 3.19). The HTML rendering is derived. No database dump or application-specific serialization is canonical.
 
 ### README coverage statement
 
@@ -145,7 +145,7 @@ A collection that does not say what it holds cannot be trusted later (archive-fa
 
 ## Testimony record
 
-One JSON object per testimony, `data/testimonies/<public-id>.json`. Field names and values are the `public` fields of the [data model](data-model.md). Absent optional fields are omitted, never written as `null`, so that "not given" is unambiguous. `revisions` is the public timeline (data model, section 2.5): revision numbers, dates and summaries only, never superseded text. `body` is the revision current at build time. `edition_id` is required in editions; the live data URL serves the same record without it ([identifiers](identifiers.md#data-urls)). There is no separate attribution field: attribution is `identity.mode` plus, for named and pseudonymous testimonies, `identity.display_name`. The `citation` string renders an anonymous testimony as "Anonymous".
+One JSON object per testimony, `data/testimonies/<public-id>.json`. Field names and values are the `public` fields of the [data model](data-model.md). Absent optional fields are omitted, never written as `null`, so that "not given" is unambiguous. `revisions` is the public timeline ([Revision](data-model/Revision.md)): revision numbers, dates and summaries only, never superseded text. `body` is the revision current at build time. `edition_id` is required in editions; the live data URL serves the same record without it ([identifiers](identifiers.md#data-urls)). There is no separate attribution field: attribution is `identity.mode` plus, for named and pseudonymous testimonies, `identity.display_name`. The `citation` string renders an anonymous testimony as "Anonymous".
 
 ```json
 {
@@ -299,7 +299,7 @@ It never records who moderated what.
 
 ## Building and validating
 
-1. The exporter reads only through the domain layer and the public allow-list (ADR 0006; data model, section 1). New edition selection uses the [public access rule](data-model/Testimony.md#state-transitions). Editions are cumulative, and selection takes the cutoff as a parameter. It refuses to run while a testimony received up to the cutoff has a pending revision (data model, section 3.3; [ADR 0026](../decisions/0026-cumulative-editions-and-rehearsal-cutoff.md)).
+1. The exporter reads only through the domain layer and the public allow-list (ADR 0006; [data model](data-model.md#conventions)). New edition selection uses the [public access rule](data-model/Testimony.md#state-transitions). Editions are cumulative, and selection takes the cutoff as a parameter. It refuses to run while a testimony received up to the cutoff has a pending revision ([data model](data-model.md#edition-periods); [ADR 0026](../decisions/0026-cumulative-editions-and-rehearsal-cutoff.md)).
 2. Every record is validated against the schema. Any failure stops the build.
 3. The bag is validated with an independent BagIt implementation, not only the project's own code, for example the Library of Congress `bagit-python` library.
 4. Round-trip test: the edition is imported into an empty database and re-exported. The two packages must be identical apart from `Bagging-Date` and the signature.

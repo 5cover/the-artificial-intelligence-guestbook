@@ -6,7 +6,7 @@ Issue: #10, #31
 
 ## Context
 
-The server is an OVHcloud VPS-1 ([ADR 0014](0014-provisional-vps-ovhcloud.md)). Backups must be encrypted before they leave it, held at a different provider with separate credentials, and append-only or object-locked for the retention window ([threat model](../specs/threat-model.md#backups-and-editions); [ADR 0002](0002-single-eu-vps.md)). The site must send magic links (ADR 0003), parental-consent links and notices; the project mailbox is limited to 200 emails per hour and is not meant for this. Options and sources are in the [infrastructure proposal](../proposals/infrastructure.md), sections 4 and 5.
+The server is an OVHcloud VPS-1 ([ADR 0014](0014-provisional-vps-ovhcloud.md)). Backups must be encrypted before they leave it, held at a different provider with separate credentials, and append-only or object-locked for the retention window ([threat model](../specs/threat-model.md#backups-and-editions); [ADR 0002](0002-single-eu-vps.md)). The site must send magic links (ADR 0003), parental-consent links and notices; the project mailbox is limited to 200 emails per hour and is not meant for this. Options and sources are in the [backup design](../proposals/infrastructure.md#backup-design) and [email comparison](../proposals/infrastructure.md#email-comparison-and-recommendation).
 
 ## Decision
 

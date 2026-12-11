@@ -4,9 +4,9 @@ Operational.
 
 | Field | Type | Class | Notes |
 | --- | --- | --- | --- |
-| `testimony` | `ref(Testimony)?` | operational | Cleared at withdrawal unless a legal hold applies (deletion lifecycle, section 3) |
+| `testimony` | `ref(Testimony)?` | operational | Cleared at withdrawal unless a legal hold applies ([deletion lifecycle](../deletion-lifecycle.md#testimony-withdrawal-procedure)) |
 | `account` | `ref(Account)?` | operational | Required for `restrict-account` and `lift-restriction`, absent otherwise. Cleared at account closure |
-| `revision` | `ref(Revision)?` | operational | The latest revision of the review decided (section 2.5, rule 1) |
+| `revision` | `ref(Revision)?` | operational | The latest revision of the review decided ([Revision](Revision.md), rule 1) |
 | `purged_revisions` | `set(ref(Revision))?` | operational | Required and nonempty for `purge-revisions`, absent otherwise. References metadata, never erased values. |
 | `decision` | `enum(approve, return, return-and-hide, remove, quarantine, lift-hold, restrict-account, lift-restriction, purge-revisions)` | operational | `return` keeps a safe previous version public; `return-and-hide` moves the testimony to `awaiting-edit`; `quarantine` starts a legal hold; `lift-hold` ends it ([Testimony](Testimony.md#active-legal-hold-operational), rule 3); `restrict-account` and `lift-restriction` start and end an account restriction ([ADR 0025](../../decisions/0025-moderator-totp-and-recorded-destructive-actions.md)) |
 | `reason` | `text(1000)?` | operational | Contributor-facing explanation included in the statement of reasons. Cite the applicable publishing rule identifiers. Give actionable guidance on returns; for serious violations, use only the detail needed to explain the decision. |

@@ -7,7 +7,7 @@ Operational, short-lived.
 | `token_hash` | `unique hash` | operational | Hash of a single-use random token. The token itself is never stored. |
 | `email` | `email` | operational | The address it was sent to |
 | `created_at` | `instant` | operational | |
-| `expires_at` | `instant` | operational | 15 minutes after creation (threat model, section 3.1) |
+| `expires_at` | `instant` | operational | 15 minutes after creation ([threat model](../threat-model.md#authentication-and-accounts)) |
 | `used_at` | `instant?` | operational | |
 
 Constraints:

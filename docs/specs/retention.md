@@ -4,9 +4,9 @@ This schedule follows [ADR 0013](../decisions/0013-legal-bases-and-minors.md), w
 
 Issue: #18
 
-Basis: [data model](data-model.md) (objects and the moment each clock starts, section 6); [deletion lifecycle](deletion-lifecycle.md); [threat model](threat-model.md); [legal research](../research/legal-landscape.md), sections 6, 10 and 12.
+Basis: [data model](data-model.md#retention) (objects and lifecycle events); [deletion lifecycle](deletion-lifecycle.md); [threat model](threat-model.md); [legal research](../research/legal-landscape.md), sections 6, 10 and 12.
 
-Rule: every category of personal data has a period and a mechanism that ends it. A category without both is a defect, like an unclassified field (data model, section 1). Every period here appears in the privacy notice (#19).
+Rule: every category of personal data has a period and a mechanism that ends it. A category without both is a defect, like an unclassified field ([data model](data-model.md#field-classification)). Every period here appears in the privacy notice (#19).
 
 ## Minimum data collected
 
@@ -26,7 +26,7 @@ It does not collect, and does not log:
 - analytics or tracking identifiers;
 - raw IP addresses in any persistent store.
 
-The reverse proxy and the application are configured to log no raw IP address. Anti-abuse uses keyed hashes with a salt rotated at least daily (data model, section 2.16; ADR 0021).
+The reverse proxy and the application are configured to log no raw IP address. Anti-abuse uses keyed hashes with a salt rotated at least daily ([data model](data-model.md#general-rules); ADR 0021).
 
 ## Schedule
 
@@ -42,7 +42,7 @@ The reverse proxy and the application are configured to log no raw IP address. A
 | 8 | Submitted, unmoderated testimonies | Until a decision | Submission | Moderation | Consent |
 | 9 | Submitted testimonies never published, whose latest revision was returned, and their revisions | 6 months without an edit | Return | Scheduled job | Giving the contributor time to edit, and handling disputes about the decision |
 | 10 | Published testimony, identity, disclosure, structured fields, translations | Until withdrawal or removal | Publication | Deletion lifecycle | Consent (6(1)(a), 9(2)(a)) |
-| 11 | Revision bodies other than the public, archived, pending and latest returned revisions | Deleted as soon as a revision is none of these | Review or edit | Review and edit handling | Informed review, and genuine removal by the contributor (data model, section 2.5, rule 7) |
+| 11 | Revision bodies other than the public, archived, pending and latest returned revisions | Deleted as soon as a revision is none of these | Review or edit | Review and edit handling | Informed review, and genuine removal by the contributor ([Revision](data-model/Revision.md), rule 7) |
 | 12 | Consent and age evidence | While the testimony is published, then a minimal record (public ID, dates, text versions accepted, consent path) for 5 years | Withdrawal | Scheduled job | Showing lawful processing; 5 years matches the general limitation period of French civil law (Code civil art. 2224) |
 | 13 | Parental verification data (parent email, confirmation link) | Until the consent is recorded | Request | Deleted at once | CNIL Recommendation 7 |
 | 14 | Moderation records (ordinary) | 12 months | Decision | Scheduled job | Accountability |
@@ -57,18 +57,18 @@ The reverse proxy and the application are configured to log no raw IP address. A
 | 23 | Email provider logs | As short as the provider allows; target 30 days or less | Sending | Provider, per the DPA | Processor (#10) |
 | 24 | Project mailbox: correspondence about a request | Until the request is complete | | Manual, part of the deletion procedure | |
 | 25 | Project mailbox: other correspondence | 12 months | Receipt | Manual, yearly review | |
-| 26 | Backups | 30 days, equal to the object-lock period ([ADR 0015](../decisions/0015-backups-and-transactional-email.md)) | Backup | Lock expiry and rotation, plus erase-on-restore | Recovery (deletion lifecycle, section 6) |
+| 26 | Backups | 30 days, equal to the object-lock period ([ADR 0015](../decisions/0015-backups-and-transactional-email.md)) | Backup | Lock expiry and rotation, plus erase-on-restore | Recovery ([deletion lifecycle](deletion-lifecycle.md#backups)) |
 | 27 | Encrypted off-server erase-on-restore journal | Until no restorable backup can reintroduce the erased data | Erasure instruction recorded | Scheduled job | Deletion lifecycle |
 | 28 | Hosted editions | As published; superseded revisions deleted when a privacy revision is published | | Privacy revision | Consent; archival model |
 | 29 | Mirror-operator contacts | While they ask to be notified | Registration | On request | Legitimate interest |
-| 30 | Previously published testimonies in `awaiting-edit` | Indefinitely while hidden for a required correction, until an edit is approved or the testimony is withdrawn (data model, section 2.5, rule 6) | Hidden for correction | Deletion lifecycle on withdrawal | Consent (6(1)(a)); the contributor can still edit or withdraw |
+| 30 | Previously published testimonies in `awaiting-edit` | Indefinitely while hidden for a required correction, until an edit is approved or the testimony is withdrawn ([Revision](data-model/Revision.md), rule 6) | Hidden for correction | Deletion lifecycle on withdrawal | Consent (6(1)(a)); the contributor can still edit or withdraw |
 | 31 | Withdrawal code hash and former-email HMAC of a detached testimony | While the testimony is published | Account closure | Deletion lifecycle on withdrawal | Enabling withdrawal (GDPR art. 17) |
 | 32 | Other collected account data covered by Article 3 | 1 year in a restricted store | Contract end or account closure, as applicable | Scheduled job | Decree 2021-1362 art. 3 |
 | 33 | Collected hosting connection data covered by Article 5 | 1 year in a restricted store | Each covered creation, edit or deletion | Scheduled job | Decree 2021-1362 arts. 5, 7 and 8 |
 
 ## Scheduled jobs
 
-One daily job applies the schedule entries whose ending mechanism is a scheduled job. It reports to the custodian what it deleted, as counts, never as content. A job failure is an operational alert (#32). Log rotation and backup rotation are configured in the server and backup tool, and checked in the yearly drill (deletion lifecycle, section 7).
+One daily job applies the schedule entries whose ending mechanism is a scheduled job. It reports to the custodian what it deleted, as counts, never as content. A job failure is an operational alert (#32). Log rotation and backup rotation are configured in the server and backup tool, and checked in the yearly drill ([deletion lifecycle](deletion-lifecycle.md#testing-and-drills)).
 
 ## Open questions
 

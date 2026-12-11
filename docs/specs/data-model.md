@@ -2,7 +2,7 @@
 
 Issue: #14
 
-Basis: plan sections 4 to 12, 22 and 33; the [constitution](../constitution/README.md); [ADR 0003](../decisions/0003-email-magic-link-auth.md), [ADR 0006](../decisions/0006-archive-first-replaceable-application.md), [ADR 0009](../decisions/0009-testimony-licensing.md), [ADR 0010](../decisions/0010-stack-django-postgresql.md), [ADR 0013](../decisions/0013-legal-bases-and-minors.md); [identifiers](identifiers.md); [threat model](threat-model.md); [legal research](../research/legal-landscape.md), sections 2 to 4, 10 and 12.
+Basis: [founding plan](../plans/main.md); the [constitution](../constitution/README.md); [ADR 0003](../decisions/0003-email-magic-link-auth.md), [ADR 0006](../decisions/0006-archive-first-replaceable-application.md), [ADR 0009](../decisions/0009-testimony-licensing.md), [ADR 0010](../decisions/0010-stack-django-postgresql.md), [ADR 0013](../decisions/0013-legal-bases-and-minors.md); [identifiers](identifiers.md); [threat model](threat-model.md); [legal research](../research/legal-landscape.md).
 
 This model is conceptual. It names objects, fields, types, classifications, constraints and transitions, not database tables. The Django implementation (#21) and the archive format (#13) must both conform to it. Field names are given in `snake_case` because they become identifiers in code and in exports.
 
@@ -22,7 +22,7 @@ Every field belongs to exactly one class. The class decides where the field may 
 Rules:
 
 1. Exports and public views are built from an explicit allow-list of `public` fields. Nothing reaches them by default.
-2. A field without a class or a type is a defect. An automated test fails if any model field is unclassified, or if a non-`public` field appears in an export or public template (threat model, section 3.6).
+2. A field without a class or a type is a defect. An automated test fails if any model field is unclassified, or if a non-`public` field appears in an export or public template ([threat model](threat-model.md#data-leaving-the-system)).
 3. Changing a field's class or type is a data-model change and is recorded in this document.
 
 ### Conceptual types
@@ -36,7 +36,7 @@ Every field has one of these types or a named structured value defined in the sp
 | `public_id` | Canonical positive decimal identifier ([identifiers](identifiers.md#public-id-syntax)) | `text`, with a pattern check | String |
 | `text(max)` | Unicode text in NFC, line feeds allowed, no other control characters, 1 to `max` code points | `text`, with length and character checks | String |
 | `line(max)` | As `text(max)`, but without line feeds and without leading or trailing whitespace | `text`, with checks | String |
-| `markdown(max)` | As `text(max)`, interpreted as CommonMark 0.31.2 (section 2.3.1). The stored value is the source text. | `text`, with checks | String, the source text |
+| `markdown(max)` | As `text(max)`, interpreted as CommonMark 0.31.2 ([Testimony text format](data-model/Testimony.md#text-format)). The stored value is the source text. | `text`, with checks | String, the source text |
 | `nat` | Integer, 0 or more | `integer`, with a check | Integer |
 | `pos` | Integer, 1 or more | `integer`, with a check | Integer |
 | `year` | Gregorian year, 2026 or later | `smallint`, with a check | Integer |
@@ -53,7 +53,7 @@ Every field has one of these types or a named structured value defined in the sp
 | `country` | An ISO 3166-1 alpha-2 code, uppercase | `text`, with a pattern check | String |
 | `hash` | A keyed hash or digest, as bytes | `bytea` | Lowercase hexadecimal, where exported |
 
-A type followed by `?` is optional: the value may be absent. In PostgreSQL an absent value is `NULL`. In editions it is omitted, never written as `null` (archive format, section 3). A type without `?` is required (`NOT NULL`).
+A type followed by `?` is optional: the value may be absent. In PostgreSQL an absent value is `NULL`. In editions it is omitted, never written as `null` ([archive format](archive-format.md#testimony-record)). A type without `?` is required (`NOT NULL`).
 
 Prefix a type with `unique` followed by a space when no two records of the same object type may have the same value for that field. On an optional type, such as `unique ref(Account)?`, uniqueness applies only to present values; any number of records may omit the field. Do not repeat single-field uniqueness in notes or constraints. Keep uniqueness of a combination of fields in the constraints, since it does not make any member individually unique.
 
@@ -69,9 +69,9 @@ No field in the model needs a real number. If one ever does, it uses `numeric`, 
 2. Instants are taken from the server's clock, kept synchronized by NTP, and stored in UTC. The database session time zone is UTC.
 3. No user time zone is collected or stored. It is not needed to run the service, and it would be one more piece of personal data.
 4. A public or exported date derived from an instant, such as the publication date, is the UTC calendar date of that instant. Fields marked "public as a date" are exported under the same name with `_at` replaced by `_on`, for example `published_at` as `published_on`.
-5. Public data carries dates, never times of day (threat model, section 3.3). Because a date without a time cannot be converted to another time zone, public pages show the UTC date as is, with "UTC" stated in a tooltip or a note. A testimony published shortly after midnight in Paris therefore carries the previous day's date. The methodology page says so.
+5. Public data carries dates, never times of day ([threat model](threat-model.md#content)). Because a date without a time cannot be converted to another time zone, public pages show the UTC date as is, with "UTC" stated in a tooltip or a note. A testimony published shortly after midnight in Paris therefore carries the previous day's date. The methodology page says so.
 6. Private views of the contributor's own account and testimonies show exact instants converted to the browser's time zone, with the UTC value in a tooltip. The conversion happens in the browser and is never sent back.
-7. Editions state in their README that every date is a Gregorian calendar date in UTC (archive format, section 2.2).
+7. Editions state in their README that every date is a Gregorian calendar date in UTC ([archive format](archive-format.md#readme-coverage-statement)).
 
 ### Constraints
 
@@ -79,7 +79,7 @@ The aim is that invalid states cannot be stored, not merely that the application
 
 1. **Within one object:** state-dependent field presence is defined by its presence matrix ([State and field presence](#state-and-field-presence)). Other invariants are listed as "Constraints". Implementing these rules as database constraints belongs to the persistence adapter; the specification does not prescribe their SQL expressions or how many checks implement them.
 2. **Across rows:** uniqueness, "exactly one current revision" and similar rules are unique or partial unique indexes. References are foreign keys.
-3. **Across objects, and transitions:** rules that span several objects (for example "a minor's testimony publishes no display name", which joins the consent record) and the permitted testimony transitions (section 2.3.2) are enforced in the domain layer, not by triggers. Triggers would duplicate the domain logic in a second language for little extra safety.
+3. **Across objects, and transitions:** rules that span several objects (for example "a minor's testimony publishes no display name", which joins the consent record) and the permitted testimony transitions ([Testimony state transitions](data-model/Testimony.md#state-transitions)) are enforced in the domain layer, not by triggers. Triggers would duplicate the domain logic in a second language for little extra safety.
 4. Every constraint, at every level, has a test that tries to create the invalid state and expects a failure.
 
 #### State and field presence
@@ -163,7 +163,7 @@ The filename is the model name used in `ref(...)` or in a named structured type.
 
 ### Relationships and linkability
 
-- Account to testimony is private, and one-to-one (section 2.3). No public page, export, URL or identifier reveals the account.
+- Account to testimony is private, and one-to-one ([Testimony](data-model/Testimony.md)). No public page, export, URL or identifier reveals the account.
 - Public IDs are assigned in one sequence at first publication. They reveal allocation order but do not encode account identity or account-specific numbering.
 - Moderators see the account link only where needed: restriction and withdrawal verification.
 

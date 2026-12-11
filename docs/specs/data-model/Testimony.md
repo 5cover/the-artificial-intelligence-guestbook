@@ -1,6 +1,6 @@
 # Testimony
 
-The primary object. **One testimony per account.** A contributor who has more to say edits their testimony (section 2.5) rather than adding another, so the guestbook does not turn into a blogging platform, and the number of testimonies tracks the number of people who took part. Signing in with another address remains possible, so the count is an indicator, not a proof.
+The primary object. **One testimony per account.** A contributor who has more to say edits their testimony ([Revision](Revision.md)) rather than adding another, so the guestbook does not turn into a blogging platform, and the number of testimonies tracks the number of people who took part. Signing in with another address remains possible, so the count is an indicator, not a proof.
 
 | Field | Type | Class | Notes |
 | --- | --- | --- | --- |
@@ -10,21 +10,21 @@ The primary object. **One testimony per account.** A contributor who has more to
 | `state` | `enum(draft, submitted, published, awaiting-edit, withdrawn)` | operational | See [State transitions](#state-transitions) |
 | `active_legal_hold` | `ref(ModerationRecord)?` | operational | Points to the moderation record that opened the current hold ([Active legal hold (operational)](#active-legal-hold-operational)) |
 | `contributor_hiding` | `enum(manual, until-approved)?` | operational | Absent when the contributor permits visibility. See [Contributor hiding](#contributor-hiding). |
-| `public_revision` | `ref(Revision)?` | public | The revision shown when public access is permitted (sections 2.5 and 3) |
-| `archived_revision` | `ref(Revision)?` | public | The last approved revision, which editions export (section 2.5, rule 8) |
+| `public_revision` | `ref(Revision)?` | public | The revision shown when public access is permitted ([Revision](Revision.md) and [state transitions](#state-transitions)) |
+| `archived_revision` | `ref(Revision)?` | public | The last approved revision, which editions export ([Revision](Revision.md), rule 8) |
 | `language` | `lang?` | public | Of the original text, declared by the contributor. |
 | `body` | derived | public | The body of `public_revision`; not stored on the testimony |
-| `received_at` | `instant?` | private | First submission. Decides the edition period (section 5). |
-| `published_at` | `instant?` | public as a date | First publication. Published and exported as its UTC date only, to limit correlation with events (threat model, section 3.3). |
+| `received_at` | `instant?` | private | First submission. Decides the [edition period](../data-model.md#edition-periods). |
+| `published_at` | `instant?` | public as a date | First publication. Published and exported as its UTC date only, to limit correlation with events ([threat model](../threat-model.md#content)). |
 | `withdrawn_at` | `instant?` | private | Kept privately to schedule privacy revisions. Never public. |
-| `edition_period` | `year?` | public | The cutoff year of the period the testimony belongs to (section 5) |
+| `edition_period` | `year?` | public | The cutoff year of the period the testimony belongs to ([edition periods](../data-model.md#edition-periods)) |
 | `licence` | `enum(CC-BY-4.0)?` | public | Stored per testimony so a future change does not rewrite history (ADR 0009) |
 | `withdrawal_code_hash` | `hash?` | private | Keyed hash of the withdrawal code issued when the account is closed and the testimony kept ([deletion lifecycle](../deletion-lifecycle.md#requests)) |
-| `closed_account_email_hmac` | `hash?` | private | Keyed HMAC of the former account email, to verify control of that mailbox; never reversible into the address (section 2.16) |
+| `closed_account_email_hmac` | `hash?` | private | Keyed HMAC of the former account email, to verify control of that mailbox; never reversible into the address |
 
-Controlled values are the named enumerations of section 1.5.
+Controlled values are the named enumerations in the [data model](../data-model.md#named-enumerations).
 
-Attribution is not a stored string. It is derived from the selected revision's public identity (section 2.4): `identity_mode` and, for named and pseudonymous testimonies, `display_name`. An anonymous testimony has no attribution value at all, and interfaces and citations render it with the localized label "Anonymous" or "Anonyme". A pseudonymous contributor who calls themselves "Anonymous" therefore stays distinguishable from an anonymous testimony in the data. The rendered attribution string of ADR 0009 is produced from these fields at display and export time.
+Attribution is not a stored string. It is derived from the selected revision's public identity ([PublicIdentity](PublicIdentity.md)): `identity_mode` and, for named and pseudonymous testimonies, `display_name`. An anonymous testimony has no attribution value at all, and interfaces and citations render it with the localized label "Anonymous" or "Anonyme". A pseudonymous contributor who calls themselves "Anonymous" therefore stays distinguishable from an anonymous testimony in the data. The rendered attribution string of ADR 0009 is produced from these fields at display and export time.
 
 | Field | Draft | Submitted | Published | Awaiting edit | Withdrawn |
 | --- | --- | --- | --- | --- | --- |
@@ -45,7 +45,7 @@ Attribution is not a stored string. It is derived from the selected revision's p
 
 Constraints:
 
-1. when present, `edition_period` equals the UTC year of `received_at` (section 5).
+1. when present, `edition_period` equals the UTC year of `received_at` ([edition periods](../data-model.md#edition-periods)).
 
 ## Text format
 
@@ -60,11 +60,11 @@ The body is CommonMark 0.31.2 source text, of type `markdown(50000)`. The maximu
 7. The search vector is built from the rendered text, not from the markup.
 8. Headings are rebased when rendered, so that a testimony never repeats the page's `h1`. A heading of level `n` in the source is rendered at level `n + b`, where `b` is the base level configured for the context (for example the testimony page, a listing or an edition's HTML). A level above 6 is rendered as a `div` with `role="heading"` and `aria-level` set to the computed level. The source text is not changed. Styling is decided in the frontend phase.
 
-In editions, the source text is the canonical body. It is valid UTF-8 plain text and readable as such; the HTML rendering is derived (archive format, section 3).
+In editions, the source text is the canonical body. It is valid UTF-8 plain text and readable as such; the HTML rendering is derived ([archive format](../archive-format.md#testimony-record)).
 
 ## State transitions
 
-Review applies to revisions (section 2.5). Returning an edit does not change the testimony's state when the previous public version is still safe.
+Review applies to [revisions](Revision.md). Returning an edit does not change the testimony's state when the previous public version is still safe.
 
 ```mermaid
 stateDiagram-v2
@@ -90,7 +90,7 @@ stateDiagram-v2
 | `draft` | `submitted` | contributor | Write consent and record language, receipt time and edition period. The first revision is pending. |
 | `submitted` | `submitted` | contributor or moderator | An edit adds a pending revision; a return leaves the testimony unpublished. |
 | `submitted` | `published` | moderator | Approve a revision, assign `public_id` and `published_at`, and update search and static renderings. |
-| `published` | `published` | contributor or moderator | An edit remains private until approved; a return leaves the previously approved version in place if safe (section 2.5). |
+| `published` | `published` | contributor or moderator | An edit remains private until approved; a return leaves the previously approved version in place if safe ([Revision](Revision.md)). |
 | `published` | `awaiting-edit` | moderator | Hide the testimony for an ordinary correction or pending impersonation review. Clear the public revision pointer and retain the public ID and original publication time, and retain the archived revision unless a secret purge makes it unusable. |
 | `awaiting-edit` | `awaiting-edit` | contributor or moderator | The contributor submits a correction, or the moderator returns it for another edit. Nothing becomes public. |
 | `awaiting-edit` | `published` | moderator | Approve a correction, or explicitly restore a retained safe approved version if it was hidden in error and no correction remains necessary. Keep the public ID and original publication time. |
@@ -118,7 +118,7 @@ A testimony is quarantined when its `active_legal_hold` field is present. Quaran
 
 ## Tombstone
 
-What remains publicly of a withdrawn or removed testimony: its `public_id` and the fact that it was withdrawn. It is not a separate object: the testimony row is reduced to the Withdrawn column of section 2.3, including its internal key and private `withdrawn_at` for deletion operations.
+What remains publicly of a withdrawn or removed testimony: its `public_id` and the fact that it was withdrawn. It is not a separate object: the testimony row is reduced to the Withdrawn column above, including its internal key and private `withdrawn_at` for deletion operations.
 
 Nothing else is shown or exported: no text, identity, language, country, edition labels, cause or date. Contributor withdrawal and moderation removal look the same publicly, so a tombstone never says "removed for illegal content". The cause stays in the operational records for as long as they are retained. The withdrawal date is not shown either, even coarsened to the month, because no reader or mirror needs it and each published detail narrows who withdrew and when.
 

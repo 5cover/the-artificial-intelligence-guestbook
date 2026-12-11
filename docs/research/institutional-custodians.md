@@ -4,7 +4,7 @@ Date: 2026-11-15
 
 Issue: #42
 
-Basis: [archival model](../constitution/archival-model.md), principle 6 and "Not yet decided"; [continuity](../constitution/continuity.md), "Beyond the founder" and "If the project ends"; [archive format](../specs/archive-format.md), sections 2, 6.1, 10 and 12; [deletion lifecycle](../specs/deletion-lifecycle.md), sections 2 and 4; [custodial research](custodial-indie-projects.md), lessons 5 and 9 and the reviewer's note on lesson 1; [domain and persistence research](domain-and-persistence.md#persistent-identifiers-and-url-stability).
+Basis: [archival model](../constitution/archival-model.md), principle 6 and "Not yet decided"; [continuity](../constitution/continuity.md), "Beyond the founder" and "If the project ends"; [archive package](../specs/archive-format.md#package), [copies and fixity](../specs/archive-format.md#copies-and-fixity), [privacy revisions](../specs/archive-format.md#privacy-revisions), and [format versioning](../specs/archive-format.md#versioning-of-the-format); [deletion inventory](../specs/deletion-lifecycle.md#inventory-of-places) and [privacy revisions](../specs/deletion-lifecycle.md#privacy-revisions-of-editions); [custodial research](custodial-indie-projects.md), lessons 5 and 9 and the reviewer's note on lesson 1; [domain and persistence research](domain-and-persistence.md#persistent-identifiers-and-url-stability).
 
 ## Scope and method
 

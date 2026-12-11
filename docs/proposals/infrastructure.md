@@ -27,13 +27,13 @@ Research date: 2026-11-15. Source tags: [fetched] means the page was read in thi
 ## Requirements derived from the ADRs and the threat model
 
 - The VPS is a single, self-managed EU machine. This proposal also asked that its provider differ from OVHcloud, which holds the domain, DNS and the project mailbox; the owner accepted that concentration provisionally in ADR 0014 ([ADR 0002](../decisions/0002-single-eu-vps.md), [ADR 0008](../decisions/0008-canonical-domain.md)).
-- The stack is Django 5.2 LTS on PostgreSQL 18, behind a reverse proxy, with systemd timers and encrypted off-site backups ([ADR 0010](../decisions/0010-stack-django-postgresql.md), section 8 of the [stack RFP](stack-rfp.md)). The sizing brief for this proposal is 2 to 4 vCPU and 4 to 8 GB of RAM, and traffic is modest and text-only.
+- The stack is Django 5.2 LTS on PostgreSQL 18, behind a reverse proxy, with systemd timers and encrypted off-site backups ([ADR 0010](../decisions/0010-stack-django-postgresql.md), [architecture sketch](stack-rfp.md#architecture-sketch-applies-to-any-winner)). The sizing brief for this proposal is 2 to 4 vCPU and 4 to 8 GB of RAM, and traffic is modest and text-only.
 - Backups are encrypted client-side before they leave the VPS, the keys are held offline and in succession escrow, and the backup target is append-only or object-locked for the retention window, at a different provider with separate credentials ([threat model](../specs/threat-model.md#backups-and-editions), required).
-- Hardening: SSH keys only, no root login, automatic security updates, services as unprivileged users, and secrets readable only by the application user (threat model section 3.5, required).
-- Unpublished testimonies never go to external services, and any processor must be an EU processor under a DPA (threat model section 3.6, required). This applies to the mail provider and the backup provider.
+- Hardening: SSH keys only, no root login, automatic security updates, services as unprivileged users, and secrets readable only by the application user ([threat model](../specs/threat-model.md#server-and-supply-chain), required).
+- Unpublished testimonies never go to external services, and any processor must be an EU processor under a DPA ([threat model](../specs/threat-model.md#data-leaving-the-system), required). This applies to the mail provider and the backup provider.
 - The plan requires a real backup strategy, separate enough that one operational failure cannot destroy the archive, with recovery tested rather than assumed ([plan](../plans/main.md#backups-and-recovery)).
 - Deletion propagates to backups within a defined and published expiry window, and the deletion procedure is tested before launch and periodically ([deletion philosophy](../constitution/deletion-philosophy.md), principles 2 and 9).
-- Magic links must reach the contributor unmodified. The threat model already expects mail scanners to prefetch links (threat model section 3.1), so the mail path must add no tracking pixels and no link rewriting (task brief; [ADR 0003](../decisions/0003-email-magic-link-auth.md)).
+- Magic links must reach the contributor unmodified. The threat model already expects mail scanners to prefetch links ([threat model](../specs/threat-model.md#authentication-and-accounts)), so the mail path must add no tracking pixels and no link rewriting (task brief; [ADR 0003](../decisions/0003-email-magic-link-auth.md)).
 
 ## VPS comparison and recommendation
 

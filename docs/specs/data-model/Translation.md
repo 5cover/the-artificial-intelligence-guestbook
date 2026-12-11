@@ -24,4 +24,4 @@ Constraints:
 
 Field presence does not vary by translation state.
 
-Only published testimonies may be machine-translated, and only through an EU processor under a DPA or a self-hosted system (threat model, section 3.6).
+Only published testimonies may be machine-translated, and only through an EU processor under a DPA or a self-hosted system ([threat model](../threat-model.md#data-leaving-the-system)).

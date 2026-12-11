@@ -2,7 +2,7 @@
 
 Issue: #41
 
-Basis: [publishing rules](../legal/publishing-rules.md); [illegal-content protocol](../operations/illegal-content.md); [data model](data-model.md), sections 2.5 and 2.11; [threat model](threat-model.md#availability-and-abuse-at-scale); DSA arts. 16 and 17 as summarized in the [legal research](../research/legal-landscape.md#dsa-information-society-services-and-lcen-hosting-duties); [moderation-failures research](../research/moderation-failures.md).
+Basis: [publishing rules](../legal/publishing-rules.md); [illegal-content protocol](../operations/illegal-content.md); [Revision](data-model/Revision.md) and [Notice](data-model/Notice.md); [threat model](threat-model.md#availability-and-abuse-at-scale); DSA arts. 16 and 17 as summarized in the [legal research](../research/legal-landscape.md#dsa-information-society-services-and-lcen-hosting-duties); [moderation-failures research](../research/moderation-failures.md).
 
 Anyone can report a published testimony. A report is a request for the custodian's attention, never an action in itself: no number of reports hides, edits or removes a testimony on its own. This is what prevents a person, or a script, from emptying the guestbook by reporting everything while the custodian is asleep.
 
@@ -31,14 +31,14 @@ The form asks for the reasons, the exact passage where relevant, and a statement
 ## Who can report, and limits
 
 1. A reporter gives an email address and confirms it through a link before the report enters the queue. This makes reports accountable and lets the custodian reply. Exception: reports of child sexual abuse material may be anonymous (DSA art. 16(2)(c)); they enter the queue at once.
-2. Rate limits, like submissions (threat model, section 3.4): at most 3 confirmed reports per email address per day, and 10 per keyed IP hash per day. Proof-of-work applies as on the contribution form (ADR 0003).
+2. Rate limits, like submissions ([threat model](threat-model.md#availability-and-abuse-at-scale)): at most 3 confirmed reports per email address per day, and 10 per keyed IP hash per day. Proof-of-work applies as on the contribution form (ADR 0003).
 3. One report per reporter per testimony. Repeats are merged into the first.
 4. A reporter whose reports have repeatedly been found unfounded has later reports placed at the bottom of the queue, with the reason recorded. They are still read.
 5. Counts never decide anything. Ten reports of one testimony are read as one item with ten notices, not as a vote, because counts are cheap to fake.
 
 ## What a report triggers
 
-1. A notice record is created (data model, section 2.11) and the reporter receives an automatic acknowledgement (DSA art. 16(4)).
+1. A [Notice](data-model/Notice.md) record is created and the reporter receives an automatic acknowledgement (DSA art. 16(4)).
 2. The testimony enters the moderation queue at the report's priority, ahead of ordinary reviews of the same priority. Its current public revision, and any pending revisions, are reviewed against the reason given.
 3. **The testimony stays up** while it is reviewed. A report does not hide it.
 4. One exception, for the urgent reasons only. A confirmed report for child sexual abuse material, a threat or doxxing opens an [active legal hold](data-model/Testimony.md#active-legal-hold-operational) at once, subject to the caps below, until the custodian reviews it. A child sexual abuse material report permitted to proceed anonymously under [Who can report, and limits](#who-can-report-and-limits) does not wait for email confirmation. The hold hides the testimony without changing its lifecycle state. To bound abuse:
@@ -52,7 +52,7 @@ The form asks for the reasons, the exact passage where relevant, and a statement
 
 1. Possible outcomes:
    - no action;
-   - return the revision: keep a safe previous version, or hide the testimony as `awaiting-edit` until a correction is approved (data model, section 2.5, rule 6);
+   - return the revision: keep a safe previous version, or hide the testimony as `awaiting-edit` until a correction is approved ([Revision](data-model/Revision.md), rule 6);
    - removal (moderator withdrawal), for content that editing cannot fix;
    - open or maintain a legal hold and report to the authorities, per the [illegal-content protocol](../operations/illegal-content.md).
 2. Target deadlines, published with the publishing rules: urgent reports within 24 hours, high within 3 days, normal within 7 days, low within 30 days. Statutory deadlines, such as 24 hours for a removal order from the OCLCTIC, override these targets.

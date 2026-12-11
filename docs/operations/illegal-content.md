@@ -9,7 +9,7 @@ The Digital Services Act duties in arts. 16 to 18 are assumed to apply to the ar
 ## Principles
 
 1. Report, do not investigate. The custodian stops publication, keeps what the authorities need without copying it, and reports [inference](../research/moderation-failures.md).
-2. Use the least intrusive action first: return the testimony to its contributor to remove a third party's identifier rather than remove the testimony, unless the whole testimony is unlawful ([moderation principles](../constitution/moderation-principles.md), practice 2). Returning either restores a safe previous version or, when the approved text itself is at fault, hides the testimony in `awaiting-edit` until an edit is approved ([data model](../specs/data-model.md), section 2.5, rules 5 and 6). Quarantine is reserved for a legal hold.
+2. Use the least intrusive action first: return the testimony to its contributor to remove a third party's identifier rather than remove the testimony, unless the whole testimony is unlawful ([moderation principles](../constitution/moderation-principles.md), practice 2). Returning either restores a safe previous version or, when the approved text itself is at fault, hides the testimony in `awaiting-edit` until an edit is approved ([Revision](../specs/data-model/Revision.md), rules 5 and 6). Quarantine is reserved for a legal hold.
 3. View the minimum. Decide suspected child sexual abuse material from text and metadata; never open a file that may be such material ([inference](../research/moderation-failures.md#moderator-wellbeing)).
 4. Do not delete suspected illegal material as a first step; quarantine it. The hotline's guide for hosts says the same ([fetched](https://www.pointdecontact.net/wp-content/uploads/2023/10/2014-04-guide_pedopornographie.pdf), section "Le traitement"). Deletion may also fall under Code pénal art. 434-4 ([search](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006418608/2021-08-26)).
 5. Never let one person carry a suspected child abuse case alone ([The custodian's wellbeing](#the-custodians-wellbeing)).
@@ -162,7 +162,7 @@ The harm is documented. Gonzalez and Matias list anxiety, nightmares, fatigue an
 ## Related documents
 
 - [Moderation principles](../constitution/moderation-principles.md)
-- [Threat model](../specs/threat-model.md), sections 3.3 and 3.6
+- [Threat model](../specs/threat-model.md#content), and [data leaving the system](../specs/threat-model.md#data-leaving-the-system)
 - [ADR 0003, email magic-link authentication](../decisions/0003-email-magic-link-auth.md), for pending caps and bulk tools
 - [Legal landscape research](../research/legal-landscape.md), sections 5 and 6
 - [Moderation failures research](../research/moderation-failures.md)

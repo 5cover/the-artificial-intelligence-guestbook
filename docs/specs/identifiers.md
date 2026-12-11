@@ -51,9 +51,9 @@ Every public resource has a machine-readable form at a URL separate from the int
 | --- | --- | --- |
 | Testimony | `https://theaiguestbook.org/data/testimonies/<public-id>.json` | The testimony record in the edition schema ([archive format](archive-format.md#testimony-record)), for the current revision, without `edition_id` |
 | Testimony index | `https://theaiguestbook.org/data/testimonies.json` | Every published testimony with its summary fields, as the edition's `index.json` |
-| Withdrawal list | `https://theaiguestbook.org/data/withdrawals.json` | As the edition's `withdrawals.json` (archive format, section 5) |
-| Editions registry | `https://theaiguestbook.org/data/time-capsules.json` | Every edition revision ever published, with its state and digests (archive format, section 6) |
-| Edition packages | `https://theaiguestbook.org/data/time-capsules/<edition-id>/<file>` | The serialized packages and their signature (archive format, section 1.1) |
+| Withdrawal list | `https://theaiguestbook.org/data/withdrawals.json` | As the edition's `withdrawals.json` ([archive format](archive-format.md#withdrawal-list)) |
+| Editions registry | `https://theaiguestbook.org/data/time-capsules.json` | Every edition revision ever published, with its state and digests ([archive format](archive-format.md#integrity-and-signature)) |
+| Edition packages | `https://theaiguestbook.org/data/time-capsules/<edition-id>/<file>` | The serialized packages and their signature ([archive format](archive-format.md#serialization-for-download)) |
 | Signing key | `https://theaiguestbook.org/data/signing-key.asc` | The OpenPGP public key that signs editions, ASCII-armoured, standalone ([Edition signing key](#edition-signing-key)) |
 | Context document | `https://theaiguestbook.org/data/context/<slug>.<language>.json` | The document and its metadata, as in editions |
 | Reference record | `https://theaiguestbook.org/data/references/<slug>.json` | As the edition's reference records |
@@ -79,7 +79,7 @@ Rules:
 
 1. Each paragraph and heading of a rendered testimony has an anchor, `#p-<n>` for the `n`-th block. Anchors follow the current revision, so they are stable only until the next edit. The citation names the revision ([Citation](#citation)), and the timeline shows whether the text has changed since.
 2. For quotations that should survive edits, the interface offers to copy a link with a text fragment (`#:~:text=`), which browsers that support it resolve by content rather than position. Nothing on the server depends on it.
-3. Translations are addressed as `https://theaiguestbook.org/testimonies/<public-id>/translations/<translation-id>`, with the data form at `/data/testimonies/<public-id>.json` (translations are part of the record). Several translations per language are possible ([data model](data-model.md), section 2.9).
+3. Translations are addressed as `https://theaiguestbook.org/testimonies/<public-id>/translations/<translation-id>`, with the data form at `/data/testimonies/<public-id>.json` (translations are part of the record). Several translations per language are possible ([Translation](data-model/Translation.md)).
 
 ## HTTP semantics by testimony state
 
@@ -145,8 +145,8 @@ aiguestbook-<public-id>:
 
 Rules:
 
-1. `<attribution>` is the display name as given for named and pseudonymous testimonies, and "Anonymous" for anonymous ones, never with other identifying metadata ([data model](data-model.md), section 2.3). Display names are not split into first and last names. How each format renders single-word and multi-word display names is checked when the component is built.
-2. The revision number tells a reader whether the text they find is the one cited; superseded text is not kept (data model, section 2.5).
+1. `<attribution>` is the display name as given for named and pseudonymous testimonies, and "Anonymous" for anonymous ones, never with other identifying metadata ([Testimony](data-model/Testimony.md)). Display names are not split into first and last names. How each format renders single-word and multi-word display names is checked when the component is built.
+2. The revision number tells a reader whether the text they find is the one cited; superseded text is not kept ([Revision](data-model/Revision.md)).
 3. When an edition is cited, the plain-text form ends with `Time capsule <edition-id>.` after a space, and the structured forms add the edition ID to the title.
 
 ## Edition signing key

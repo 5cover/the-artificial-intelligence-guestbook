@@ -12,9 +12,9 @@ The goal is that deletion is a procedure, not an investigation (deletion philoso
 | --- | --- | --- |
 | Withdraw a testimony | The contributor | The testimony, its versions, identity, disclosure, structured fields, translations and consent record |
 | Withdraw one identity field | The contributor | One public-identity field (for example the display name). Produces a new public version and a privacy revision of editions containing the old value. |
-| Remove superseded text from editions | The contributor | Text that an edit removed but that hosted editions still contain (data model, section 2.5, rule 8). Produces a privacy revision of those editions with the current text. |
+| Remove superseded text from editions | The contributor | Text that an edit removed but that hosted editions still contain ([Revision](data-model/Revision.md), rule 8). Produces a privacy revision of those editions with the current text. |
 | Close the account | The contributor | The account's testimony (withdrawn as above), then the account |
-| Removal after a notice or a later finding | The moderator | As a testimony withdrawal; the cause is recorded privately (data model, section 2.13) |
+| Removal after a notice or a later finding | The moderator | As a testimony withdrawal; the cause is recorded privately ([ModerationRecord](data-model/ModerationRecord.md)) |
 | Erasure of data collected from a minor | The contributor, as a minor or later as an adult | As a testimony withdrawal, handled "dans les meilleurs délais" (Loi I&L art. 51 II, legal research section 4). No adult's approval is needed. |
 | Other data-subject rights | Anyone | Access, rectification and objection follow the request procedure in `docs/legal/` (#19) |
 
@@ -59,10 +59,10 @@ Places 13 to 15 are outside the project's control. Contributors are told so befo
 
 ## Testimony withdrawal procedure
 
-After persisting the replay instruction ([Backups](#backups)), the deletion job runs these steps in order, in one transaction where the steps touch the database, and records each step in the withdrawal request (data model, section 2.12).
+After persisting the replay instruction ([Backups](#backups)), the deletion job runs these steps in order, in one transaction where the steps touch the database, and records each step in the withdrawal request ([WithdrawalRequest](data-model/WithdrawalRequest.md)).
 
 1. Set the testimony to `withdrawn` and create the tombstone. From this moment the URL answers 410 with the tombstone, and no listing, search or feed includes the testimony.
-2. Delete the text versions, public identity, authorship disclosure, structured fields, translations and consent record. Clear the testimony row's fields according to the Withdrawn column in [data model](data-model.md), section 2.3. Delete moderation records and notices about the testimony, subject to the case-closure and preservation rules in the [retention schedule](retention.md), row 15.
+2. Delete the text versions, public identity, authorship disclosure, structured fields, translations and consent record. Clear the testimony row's fields according to the Withdrawn column in [Testimony](data-model/Testimony.md). Delete moderation records and notices about the testimony, subject to the case-closure and preservation rules in the [retention schedule](retention.md), row 15.
 3. Run `VACUUM` on the affected tables.
 4. Purge the reverse-proxy cache for the testimony URL in every locale, and for the listing and search pages.
 5. Regenerate the static renderings affected.
@@ -72,7 +72,7 @@ After persisting the replay instruction ([Backups](#backups)), the deletion job 
 9. File removal requests with major search engines for the URL if it was indexed, and with the Internet Archive if it holds captures. These are manual steps for the custodian, listed in the job's output.
 10. Notify known mirror operators ([Withdrawal list and mirrors](#withdrawal-list-and-mirrors)).
 11. Confirm completion to the contributor, including what could not be guaranteed (places 13 to 15). Then delete the correspondence (place 11).
-12. Keep the evidence record: `public_id`, `completed_at` and `minor_at_collection`, with no account link (data model, section 2.12).
+12. Keep the evidence record: `public_id`, `completed_at` and `minor_at_collection`, with no account link ([WithdrawalRequest](data-model/WithdrawalRequest.md)).
 
 Field-level withdrawal follows steps 4 to 8, 10 and 11, with a new public version in place of steps 1 and 2. Persist replay instructions for field-level withdrawal, superseded-text removal and account closure under [Backups](#backups).
 
@@ -88,7 +88,7 @@ Account closure withdraws the testimony unless the contributor chooses to keep i
 
 ## Withdrawal list and mirrors
 
-1. The project publishes a machine-readable withdrawal list at a permanent URL, with one entry per withdrawn testimony: `public_id` and the edition IDs that contained it. It contains nothing else (data model, section 2.13).
+1. The project publishes a machine-readable withdrawal list at a permanent URL, with one entry per withdrawn testimony: `public_id` and the edition IDs that contained it. It contains nothing else ([WithdrawalRequest](data-model/WithdrawalRequest.md)).
 2. The format is defined in the archive format (#13). It is also included in every edition, so that a mirror can apply it offline.
 3. Mirror operators may register a contact address with the project to be notified. The registry of mirrors is private operational data.
 4. The archive documentation and each edition's README ask mirror operators to apply the withdrawal list. The project does not claim it can enforce this (archival model, principle 9).
@@ -100,7 +100,7 @@ Account closure withdraws the testimony unless the contributor chooses to keep i
    1. Persist a replayable instruction before committing an erasure that would otherwise lose the information needed to recover it. Record success only after the durable instruction and erasure are in place; failed or interrupted work must be safe to retry.
    2. Restore in isolation. Load and verify the current journal independently of the restored snapshot and replay it before reopening access, including to hosted artifacts. Replay is idempotent and must not undo later lawful edits or relink detached testimonies. If a required correction cannot be rebuilt without erased content, keep the affected artifact unavailable. If the journal is missing, unverified or fails to replay, keep the restored service offline.
    3. Prune only once no remaining restorable backup can reintroduce the erased data. Keep the journal keys and recovery access available without the original server.
-3. Backups are encrypted client-side (threat model, section 3.7). Their keys are part of the succession arrangements (#33).
+3. Backups are encrypted client-side ([threat model](threat-model.md#backups-and-editions)). Their keys are part of the succession arrangements (#33).
 4. Before reopening after a restore, verify that closed accounts are not reactivated and that required identification records remain available in the restricted store until their original deadlines. Delete expired records recovered from backup without resetting their clocks.
 
 ## Testing and drills

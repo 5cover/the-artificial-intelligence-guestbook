@@ -19,4 +19,4 @@ The affected editions have verified, published privacy revisions within the dead
 
 ## Sources
 
-[Deletion lifecycle](../specs/deletion-lifecycle.md), sections 4 and 5; [archive format](../specs/archive-format.md), sections 6 and 10.
+[Deletion lifecycle](../specs/deletion-lifecycle.md#privacy-revisions-of-editions) and [withdrawal list and mirrors](../specs/deletion-lifecycle.md#withdrawal-list-and-mirrors); [archive format](../specs/archive-format.md#integrity-and-signature) and [privacy revisions](../specs/archive-format.md#privacy-revisions).

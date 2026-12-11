@@ -26,4 +26,4 @@ The reviewed edition is validated, signed, published, copied and registered. All
 
 ## Sources
 
-[Archive format](../specs/archive-format.md), sections 6, 7 and 9; [data model](../specs/data-model.md), section 5; [ADR 0019](../decisions/0019-context-pages.md); [ADR 0020](../decisions/0020-reference-shelf.md).
+[Archive format](../specs/archive-format.md#integrity-and-signature), [licence file](../specs/archive-format.md#licence-file), and [building and validating](../specs/archive-format.md#building-and-validating); [data model](../specs/data-model.md#edition-periods); [ADR 0019](../decisions/0019-context-pages.md); [ADR 0020](../decisions/0020-reference-shelf.md).

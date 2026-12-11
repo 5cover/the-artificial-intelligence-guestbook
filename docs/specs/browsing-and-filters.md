@@ -2,9 +2,9 @@
 
 Issue: #27
 
-Basis: [founding plan: Browsing](../plans/main.md#browsing); [editorial principles](../constitution/editorial-principles.md), "Presentation"; [privacy assumptions](../constitution/privacy-assumptions.md) 7; [data model](data-model.md); [privacy research](../research/privacy-failures.md), sections 3 and 4.5 (R27.1 to R27.10).
+Basis: [founding plan: Browsing](../plans/main.md#browsing); [editorial principles](../constitution/editorial-principles.md#presentation); [privacy assumptions](../constitution/privacy-assumptions.md#principles), item 7; [data model](data-model.md); [privacy research](../research/privacy-failures.md#ranked-lessons) and its [public-filter requirements](../research/privacy-failures.md#for-27-public-filters) (R27.1 to R27.10).
 
-Visitors choose what to look for: chronological browsing, full-text search and filters. There is no ranking, recommendation, "related testimonies" or personalized feed (editorial principles, "Presentation" 1). Anonymity fails through combinations of ordinary attributes (privacy research, lessons 1 and 2). Because every public field is published in the index, that risk is handled by what is published, not by the filters (sections 3 and 4).
+Visitors choose what to look for: chronological browsing, full-text search and filters. There is no ranking, recommendation, "related testimonies" or personalized feed (editorial principles, "Presentation" 1). Anonymity fails through combinations of ordinary attributes (privacy research, lessons 1 and 2). Because every public field is published in the index, that risk is handled by what is published, not by the filters.
 
 ## Browsing
 
@@ -20,11 +20,11 @@ Visitors choose what to look for: chronological browsing, full-text search and f
 
 ## Full-text search
 
-1. PostgreSQL full-text search over the current public text and the published translations (data model, section 7). The `french` and `english` configurations are used for those languages, `simple` for others.
+1. PostgreSQL full-text search over the current public text and the published translations ([data model](data-model.md#search)). The `french` and `english` configurations are used for those languages, `simple` for others.
 2. Matching is by the search engine's ranking within the results only. There is no popularity or engagement signal.
 3. No autocomplete or suggestions drawn from testimony text.
 4. Name search covers only display names that contributors chose to publish (R27.8). Nothing links an anonymous or pseudonymous testimony to an account or to other testimonies.
-5. Search queries are not logged with any identifier. Search is rate-limited like other dynamic endpoints (threat model, section 3.4).
+5. Search queries are not logged with any identifier. Search is rate-limited like other dynamic endpoints ([threat model](threat-model.md#availability-and-abuse-at-scale)).
 
 ## Filters
 
@@ -37,7 +37,7 @@ Every public field with a controlled vocabulary is a filter: original language, 
 1. A filter value with no matching testimony is not offered. There is no other threshold.
 2. Filters combine freely with each other and with a search query.
 3. Counts may be shown.
-4. Nothing is ever derived or filtered that the contributor did not state, in particular no inferred special-category data (legal research, section 3).
+4. Nothing is ever derived or filtered that the contributor did not state, in particular no inferred special-category data ([legal research on special-category data](../research/legal-landscape.md#special-category-data-art-9)).
 5. A region filter is a deferred decision, to reconsider once enough testimonies give a region ([proposals README](../proposals/README.md), deferred decisions).
 
 ### Search engines and archiving
@@ -50,7 +50,7 @@ Every public field with a controlled vocabulary is a filter: original language, 
 The interface cannot protect a combination of fields that the archive publishes. Protection comes from what is published and how the contributor is asked:
 
 - every identity field is optional, and empty by default;
-- the consent text explains that each detail makes identification easier (privacy research, section 5);
+- the consent text explains that each detail makes identification easier ([privacy research](../research/privacy-failures.md#ranked-lessons));
 - under-16 contributors' testimonies publish no age, link, organization, organization type or accompanying note, or region ([PublicIdentity](data-model/PublicIdentity.md));
 - a field too identifying to publish should not be public at all; hiding it from filters would not help.
 

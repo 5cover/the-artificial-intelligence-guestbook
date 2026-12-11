@@ -29,7 +29,7 @@ Treat `app/` as an interpretation to evaluate, not a source of requirements. The
 
 - The Django project is in `app/` (settings in `app/guestbook/`, one Django app per domain area). Tests sit beside each app in `app/<app>/tests/` and run against PostgreSQL 18 only.
 - Commands: `pnpm test` (pytest), `pnpm lint:py` (ruff check and format check), `pnpm fix:py`, `pnpm lint:docs` (Markdown style and offline local links), `pnpm lint:md`, `pnpm lint:docs:links`, `pnpm lint:json`. Run `pnpm lint:py` and `pnpm test` before each Python commit.
-- Every Django model field carries a classification and a conceptual type in its `db_comment`, for example `public | markdown(50000)?`. A test fails for any field without one (data model, section 1.1, rule 2).
+- Every Django model field carries a classification and a conceptual type in its `db_comment`, for example `public | markdown(50000)?`. A test fails for any field without one ([data-model field classification](docs/specs/data-model.md#field-classification), rule 2).
 - Setup on the development machine, and the environment variables, are in the [README](README.md) and [local development](docs/operations/local-development.md).
 
 ## Knowledge lives in the repository
@@ -119,4 +119,4 @@ Dated research documents in `docs/research/` keep the wording of their date and 
 
 ## Product guardrails
 
-Before adding a feature, apply the test in [founding plan: Product principle for future decisions](docs/plans/main.md#product-principle-for-future-decisions): does it make it easier to preserve, understand, discover or responsibly maintain human testimony? The scarce resource is custodial attention. No comments, likes, follows, messaging, feeds, rankings or profiles (plan sections 15, 34).
+Before adding a feature, apply the test in [founding plan: Product principle for future decisions](docs/plans/main.md#product-principle-for-future-decisions): does it make it easier to preserve, understand, discover or responsibly maintain human testimony? The scarce resource is custodial attention. The MVP has no comments, likes, follows, messaging, feeds, rankings or profiles ([No social network](docs/plans/main.md#no-social-network); [MVP exclusions](docs/plans/main.md#what-is-explicitly-not-required-for-the-mvp)).

@@ -69,7 +69,6 @@ The [decision queue and concluded studies](proposals/README.md) are indexed sepa
 - [Retention schedule](specs/retention.md) (#18)
 - [Browsing, search and filters](specs/browsing-and-filters.md) (#27)
 - [Reports](specs/reports.md): how reports of published testimonies are received, prioritized, limited and decided, and how impersonation is handled.
-- [Authorship and AI-use disclosure](specs/data-model/AuthorshipDisclosure.md): multi-select disclosure categories, scope and optional provenance details.
 - [Environments and test data](specs/environments-and-test-data.md) (#47)
 
 ## Operations

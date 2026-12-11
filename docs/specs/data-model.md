@@ -133,24 +133,24 @@ A broad, self-described category for the contributor's principal activity, wheth
 
 ## Objects
 
-The filename is the model name used in `ref(...)` or in a named structured type. Section numbers are retained here for existing references.
+The filename is the model name used in `ref(...)` or in a named structured type.
 
-| Section | Model | Contents |
-| --- | --- | --- |
-| 2.1 | [Account](data-model/Account.md) | Account |
-| 2.2 | [SignInToken](data-model/SignInToken.md) | Sign-in token |
-| 2.3 | [Testimony](data-model/Testimony.md) | Testimony |
-| 2.4 | [PublicIdentity](data-model/PublicIdentity.md) | Public identity |
-| 2.5 | [Revision](data-model/Revision.md) | Revisions, review and the public timeline |
-| 2.6 | [AuthorshipDisclosure](data-model/AuthorshipDisclosure.md) | Authorship and AI-use disclosure |
-| 2.8 | [ConsentRecord](data-model/ConsentRecord.md) | Consent and age record |
-| 2.9 | [Translation](data-model/Translation.md) | Translation |
-| 2.10 | [ModerationRecord](data-model/ModerationRecord.md) | Moderation record |
-| 2.11 | [Notice](data-model/Notice.md) | Notice |
-| 2.12 | [WithdrawalRequest](data-model/WithdrawalRequest.md) | Withdrawal request |
-| 2.14.1 | [ContextDocument](data-model/ContextDocument.md) | Context document |
-| 2.14.2 | [ReferenceRecord](data-model/ReferenceRecord.md) | Reference record |
-| 2.15 | [Edition](data-model/Edition.md) | Edition |
+| Model | Contents |
+| --- | --- |
+| [Account](data-model/Account.md) | Account |
+| [SignInToken](data-model/SignInToken.md) | Sign-in token |
+| [Testimony](data-model/Testimony.md) | Testimony |
+| [PublicIdentity](data-model/PublicIdentity.md) | Public identity |
+| [Revision](data-model/Revision.md) | Revisions, review and the public timeline |
+| [AuthorshipDisclosure](data-model/AuthorshipDisclosure.md) | Authorship and AI-use disclosure |
+| [ConsentRecord](data-model/ConsentRecord.md) | Consent and age record |
+| [Translation](data-model/Translation.md) | Translation |
+| [ModerationRecord](data-model/ModerationRecord.md) | Moderation record |
+| [Notice](data-model/Notice.md) | Notice |
+| [WithdrawalRequest](data-model/WithdrawalRequest.md) | Withdrawal request |
+| [ContextDocument](data-model/ContextDocument.md) | Context document |
+| [ReferenceRecord](data-model/ReferenceRecord.md) | Reference record |
+| [Edition](data-model/Edition.md) | Edition |
 
 ## Design
 

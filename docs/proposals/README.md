@@ -13,7 +13,13 @@ Open decisions are distinct from concluded studies. [AGENTS.md](../../AGENTS.md)
 
 Decisions waiting for the owner are grouped by the work they unblock. Decisions that block nothing before launch are listed separately, with a trigger for reopening them.
 
-No product or architecture decisions are currently queued. The specification audit may reopen decisions; add them here with what they block.
+The specification audit reopened one constitutional policy choice:
+
+| Decision | Options and consequence | Blocks | References |
+| --- | --- | --- | --- |
+| May visitors combine public-field filters freely? | Keep the constitution's prohibition on granular combinations and constrain the browsing specification, or amend privacy assumption 7 to permit combinations while retaining publication-time privacy minimization. The current constitution and specification cannot both govern unchanged. | Final browsing/filter contract and the constitutional consistency review | [Privacy assumptions](../constitution/privacy-assumptions.md#principles), item 7; [editorial principles](../constitution/editorial-principles.md#presentation), item 2; [browsing and filters](../specs/browsing-and-filters.md#filters-offered) |
+
+No other product or architecture decisions are currently queued. Add further audit-reopened choices here with what they block.
 
 Legal-text drafting (#19) and the pre-launch review (#34) are unfinished deliverables, not an unresolved choice of reviewer. See the [legal draft inventory](../README.md#legal-drafts) and [ADR 0007](../decisions/0007-privacy-review-path.md).
 

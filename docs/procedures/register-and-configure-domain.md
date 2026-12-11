@@ -23,7 +23,7 @@ OVHcloud is the selected registrar: it is French, so ADR 0008's "EU registrar" a
 | Account 2FA | TOTP app, U2F security key, 10 single-use backup codes [6] | TOTP, YubiKey, SMS [5] | Not verified |
 | Mail | One mailbox with the free hosting plan, DKIM set up automatically [7] [8] | One free address [1] | Free mailboxes removed in 2023 [research 1.6] |
 
-Consequence: the VPS must not be at OVHcloud (ADR 0002, ADR 0008), so that one account lockout or outage cannot take down the domain, the mail and the site together. Choose Hetzner or Scaleway in #9.
+Consequence: ADR 0014 provisionally places the VPS at OVHcloud as well. A lockout or outage could therefore affect the domain, mailbox and site together; the accepted concentration risk is mitigated by separate off-site backups and transactional mail providers ([ADR 0014](../decisions/0014-provisional-vps-ovhcloud.md), [ADR 0015](../decisions/0015-backups-and-transactional-email.md)).
 
 ### What to take from the OVHcloud offer
 

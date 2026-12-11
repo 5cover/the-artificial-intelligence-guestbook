@@ -1040,28 +1040,18 @@ Obtain appropriate privacy/GDPR review before launching public collection.
 
 Build the smallest complete path:
 
-```text
-Visitor
-  ↓
-Understands project
-  ↓
-Authenticates
-  ↓
-Writes testimony
-  ↓
-Chooses public metadata
-  ↓
-Declares AI involvement
-  ↓
-Accepts publication terms
-  ↓
-Submission enters moderation
-  ↓
-Maintainer reviews
-  ↓
-Published
-  ↓
-Permanent testimony URL
+```mermaid
+flowchart TD
+  visitor[Visitor] --> understands[Understands project]
+  understands --> authenticates[Authenticates]
+  authenticates --> writes[Writes testimony]
+  writes --> metadata[Chooses public metadata]
+  metadata --> disclosure[Declares AI involvement]
+  disclosure --> terms[Accepts publication terms]
+  terms --> moderation[Submission enters moderation]
+  moderation --> review[Custodian reviews]
+  review --> published[Published]
+  published --> url[Permanent testimony URL]
 ```
 
 At this stage, correctness of the complete lifecycle matters more than visual sophistication.

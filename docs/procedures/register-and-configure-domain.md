@@ -21,7 +21,7 @@ OVHcloud is the selected registrar: it is French, so ADR 0008's "EU registrar" a
 | .org renewal per year | EUR 12.99 | EUR 13.70 excl. VAT [1] | EUR 31.98 excl. VAT [2] |
 | DNSSEC | Free option ("DNS sécurisé") | On by default [4] | Available [2] |
 | Account 2FA | TOTP app, U2F security key, 10 single-use backup codes [6] | TOTP, YubiKey, SMS [5] | Not verified |
-| Mail | One mailbox with the free hosting plan, DKIM set up automatically [7] [8] | One free address [1] | Free mailboxes removed in 2023 [research 1.6] |
+| Mail | One mailbox with the free hosting plan, DKIM set up automatically [7] [8] | One free address [1] | Free mailboxes removed in 2023 ([domain research](../research/domain-and-persistence.md#registrar-comparison)) |
 
 Consequence: ADR 0014 provisionally places the VPS at OVHcloud as well. A lockout or outage could therefore affect the domain, mailbox and site together; the accepted concentration risk is mitigated by separate off-site backups and transactional mail providers ([ADR 0014](../decisions/0014-provisional-vps-ovhcloud.md), [ADR 0015](../decisions/0015-backups-and-transactional-email.md)).
 
@@ -30,10 +30,10 @@ Consequence: ADR 0014 provisionally places the VPS at OVHcloud as well. A lockou
 | Item | Take? | Why |
 | --- | --- | --- |
 | Domain `theaiguestbook.org` | Yes, for 1 year, with auto-renew | See [Register](#register). |
-| DNSSEC ("DNS sécurisé") | Yes | Free, and required by the threat model (section 3.8). |
+| DNSSEC ("DNS sécurisé") | Yes | Free, and required by the [threat model](../specs/threat-model.md#custodian-accounts-and-domain). |
 | "Hébergement gratuit" (free 100M hosting) | Yes, mainly for its mailbox | 100 MB of space, SSL, FTP and one mailbox, free as long as the domain stays at OVHcloud, with no database [7]. The mailbox gives the project the contact address ADR 0004 requires (#45). The web space can hold an optional static placeholder page ([Mail and DNS records](#mail-and-dns-records)). |
 | "Starter" hosting | No | It is the same kind of shared web hosting, with 1 GB and two mailboxes. It cannot run the application either, and it costs EUR 2.59 per month after the first year. |
-| "CDN Basic" | No | Testimonies are text, traffic is low, and a CDN would add a processor. The threat model (section 3.4) excludes a CDN by default. |
+| "CDN Basic" | No | Testimonies are text, traffic is low, and a CDN would add a processor. The [threat model](../specs/threat-model.md#availability-and-abuse-at-scale) excludes a CDN by default. |
 | Paid privacy, SSL, site builder or SEO add-ons | No | Not needed (sections 4 and 6). |
 
 None of these hosting plans can run the Guestbook application. Shared web hosting serves files and PHP, the free plan has no database, and none provides the long-running process and PostgreSQL that every candidate stack needs ([stack RFP](../proposals/stack-rfp.md)). The application goes on the VPS ([ADR 0002](../decisions/0002-single-eu-vps.md)) whichever stack is chosen.
@@ -42,7 +42,7 @@ Prices change: confirm them in the cart before paying, and record what you actua
 
 ## Prepare
 
-1. **Registrar login email: use a mailbox outside the domain**, for example your personal address. Renewal warnings, transfer confirmations and account recovery go to this address. A mailbox on `theaiguestbook.org` would stop working exactly when the domain has a problem. This applies even though the project mailbox will be at OVHcloud too. This corrects the research note (section 1.7), which suggested a mailbox on the canonical domain.
+1. **Registrar login email: use a mailbox outside the domain**, for example your personal address. Renewal warnings, transfer confirmations and account recovery go to this address. A mailbox on `theaiguestbook.org` would stop working exactly when the domain has a problem. This applies even though the project mailbox will be at OVHcloud too. This corrects the [domain research](../research/domain-and-persistence.md#succession-what-happens-when-the-registrant-dies-or-is-incapacitated), which suggested a mailbox on the canonical domain.
 2. A password manager entry for the OVHcloud account, with a unique, generated password.
 3. A second factor: a U2F security key (YubiKey or similar) if you have one, otherwise a TOTP app. Avoid SMS.
 4. A payment card whose expiry date is more than a year away, or note its expiry for a reminder ([Record and remind](#record-and-remind)).
@@ -93,7 +93,7 @@ In the OVHcloud control panel, under "Web Cloud", "Noms de domaine", then your d
 2. Create the mailbox. Suggested address: `contact@theaiguestbook.org`, which ADR 0004 requires to be published for contributors, privacy requests and legal notices. It is not the registrar login (step 1.1).
 3. DKIM is proposed and enabled by default for this mailbox when the domain is at OVHcloud. In "Web Cloud", "MX Plan", "Informations générales", the DKIM indicator should turn green within 30 minutes to 24 hours. If it is red, click it and choose "Activer" [8].
 4. Check that the DNS zone contains an SPF record (TXT starting `v=spf1`) for OVHcloud's mail servers. If it does not, add the one given in OVHcloud's mail documentation, ending in `-all`.
-5. Add a DMARC record: name `_dmarc`, type TXT, value `v=DMARC1; p=none; rua=mailto:contact@theaiguestbook.org`. After four to six weeks of clean reports, move to `p=quarantine`, then `p=reject` (research 1.8).
+5. Add a DMARC record: name `_dmarc`, type TXT, value `v=DMARC1; p=none; rua=mailto:contact@theaiguestbook.org`. After four to six weeks of clean reports, move to `p=quarantine`, then `p=reject` ([email authentication research](../research/domain-and-persistence.md#email-authentication-prerequisites)).
 6. Website, optional: OVHcloud may point the domain's `A` record at the free hosting. Either leave it serving a single static `index.html` (plain HTML, no forms, no scripts, no analytics) with a short description of the project, or remove the `A` record until the VPS exists. A placeholder gives the project an early public presence, which helps SEO, but it also makes the project public before its documents are ready. That is the owner's choice. Either way, the application goes on the VPS later ([VPS and website (#26)](#vps-and-website-26)).
 
 ### Alternative: no mailbox yet
@@ -173,7 +173,7 @@ Add the sending provider to SPF and publish its DKIM key alongside OVHcloud's. C
 
 1. **Extend the registration to at least 5 years.** From now on, citations depend on the domain.
 2. Add search-engine verification TXT records (SEO is an explicit goal, [founding plan: Naming](../plans/main.md#naming)).
-3. Submit the BnF legal-deposit suggestion (research 3.7).
+3. Submit the BnF legal-deposit suggestion ([domain research](../research/domain-and-persistence.md)).
 
 ## Recurring checks
 

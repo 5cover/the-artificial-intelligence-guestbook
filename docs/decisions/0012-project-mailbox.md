@@ -13,7 +13,7 @@ ADR 0004 requires a project contact address for contributors, privacy requests a
 1. The project mailbox is `contact@theaiguestbook.org`, hosted by OVHcloud under the free hosting plan attached to the domain.
 2. It receives contributor messages, data-subject requests, notices about content, DMARC aggregate reports and, once the site runs, operational alerts that do not depend on the same mail path. Alerts about the mail path itself go to a different channel ([infrastructure proposal](../proposals/infrastructure.md#restore-drills)).
 3. It is not the login of the registrar account, which uses a mailbox outside the domain (ADR 0008).
-4. Its contents follow the [retention schedule](../specs/retention.md), rows 24 and 25: correspondence about a request is deleted when the request is complete, and other correspondence is reviewed yearly.
+4. Its contents follow the [retention schedule](../specs/retention.md), rows 24 and 25: correspondence about a request is deleted when the request is complete, and other correspondence has a hard maximum of 12 months. The latter is reviewed monthly and deleted at 11 months to leave margin for the review date.
 
 ## Consequences
 

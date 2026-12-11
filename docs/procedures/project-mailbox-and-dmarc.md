@@ -36,7 +36,11 @@ The client keeps a local copy of the mail it syncs, and that mail contains contr
 3. Delete on the server, through IMAP, when the retention schedule says so (rows 24 and 25). The client then removes its local copy too.
 4. No exports, archives or "save as" copies of contributors' messages outside the mailbox (deletion lifecycle, place 12).
 
-### Round-trip test (issue #46)
+## Retention review
+
+Once a month, delete correspondence that is not part of an open request and reached 11 months since receipt. Correspondence about an open request remains until the request is complete, then follows the deletion steps for that request. The 11-month action leaves margin for the review date and enforces the 12-month hard maximum in the [retention schedule](../specs/retention.md#schedule).
+
+## Round-trip test (issue #46)
 
 1. From the client, send a message from `contact@` to a personal address at a large provider, for example Gmail.
 2. At the personal address, open the message source ("Show original" in Gmail). The `Authentication-Results` header should show `dkim=pass`, `spf=pass` and `dmarc=pass`.

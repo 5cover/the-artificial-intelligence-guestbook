@@ -56,7 +56,7 @@ The reverse proxy and the application are configured to log no raw IP address. A
 | 22 | Error reports | 30 days | Writing | Rotation | Operations |
 | 23 | Email provider logs | As short as the provider allows; target 30 days or less | Sending | Provider, per the DPA | Processor (#10) |
 | 24 | Project mailbox: correspondence about a request | Until the request is complete | | Manual, part of the deletion procedure | |
-| 25 | Project mailbox: other correspondence | 12 months | Receipt | Manual, yearly review | |
+| 25 | Project mailbox: other correspondence | Up to 12 months | Receipt | Manual, monthly review; delete at 11 months | |
 | 26 | Backups | 30 days, equal to the object-lock period ([ADR 0015](../decisions/0015-backups-and-transactional-email.md)) | Backup | Lock expiry and rotation, plus erase-on-restore | Recovery ([deletion lifecycle](deletion-lifecycle.md#backups)) |
 | 27 | Encrypted off-server erase-on-restore journal | Until no restorable backup can reintroduce the erased data | Erasure instruction recorded | Scheduled job | Deletion lifecycle |
 | 28 | Hosted editions | As published; superseded revisions deleted when a privacy revision is published | | Privacy revision | Consent; archival model |

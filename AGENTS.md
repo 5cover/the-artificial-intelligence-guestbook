@@ -83,7 +83,7 @@ All Markdown files are constrained to a tractable subset, enforced by markdownli
 - inline links `[text](target)` or autolinks `<https://...>` only; no reference-style links, no bare URLs;
 - tables with leading and trailing pipes and one space of padding;
 - no inline HTML, no trailing whitespace, no two-space line breaks, no line length limit.
-- For open questions, use numbered tasks lists, so they can be referenced unambigously later. Remove the Open Questions section once every question is resolved.
+- For open questions, use numbered task lists, so they can be referenced unambiguously later. Remove the Open Questions section once every question is resolved.
 
 Diagrams are written in Mermaid (fenced as `mermaid`), never as text art. Use the diagram type that fits the content, for example `stateDiagram-v2` for states and transitions, `sequenceDiagram` for exchanges, `flowchart` only for flows and architectures; do not reduce everything to a generic flowchart.
 

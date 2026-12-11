@@ -68,7 +68,7 @@ The reverse proxy and the application are configured to log no raw IP address. A
 
 ## Scheduled jobs
 
-One daily job applies rows 1, 5, 6, 7, 9, 12, 14, 16, 18, 19, 27, 32 and 33. It reports to the custodian what it deleted, as counts, never as content. A job failure is an operational alert (#32). Log rotation (rows 20 to 22) and backup rotation (row 26) are configured in the server and the backup tool, and checked in the yearly drill (deletion lifecycle, section 7).
+One daily job applies the schedule entries whose ending mechanism is a scheduled job. It reports to the custodian what it deleted, as counts, never as content. A job failure is an operational alert (#32). Log rotation and backup rotation are configured in the server and backup tool, and checked in the yearly drill (deletion lifecycle, section 7).
 
 ## Open questions
 

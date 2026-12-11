@@ -1130,7 +1130,7 @@ The name is intentionally somewhat playful without making the project unserious.
 
 "Artificial Intelligence" states the subject explicitly. This is preferable to relying solely on the abbreviation "AI": it is unambiguous, descriptive outside the immediate context of the project, and sufficiently specific to help the project be identifiable and discoverable through search.
 
-"The AI Guestbook" may be used for concision in technical identifiers and documentation. That shortened should also eventually appear on the site for searchability. SEO is an explicit goal to prepare early rather than retrofit later
+"The AI Guestbook" may be used for concision in technical identifiers and documentation. That shortened name should also eventually appear on the site for searchability. SEO is an explicit goal to prepare early rather than retrofit later.
 
 "Guestbook" describes the relationship the project wants to establish with contributors.
 

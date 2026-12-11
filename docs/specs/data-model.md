@@ -96,7 +96,7 @@ The matrix is the sole definition of state-dependent presence for that object. D
 
 Descriptive vocabularies, the ones contributors choose from to describe themselves or their testimony, are named enumerations: defined once in the model, with stable codes and proposed English labels, and referred to by name. Labels are reviewed and translated in the frontend work (#27); codes do not change once published. Lifecycle values such as states and statuses stay inline `enum(...)` lists on their objects.
 
-Rule for open vocabularies: a vocabulary that describes the world cannot be complete, so it ends with `other`. The field using may have a companion `<field>_note` of type `line(200)?`, an optional free-text comment, independent of the value chosen: a contributor may choose `other` without a note, or any value with one to add precision. Only include it when the information to convey important enough that "other" warrants explanation and additional detail is useful. Vocabularies that are closed by definition (a numeric scale, or categories defined by the constitution) have no `other`, and say why.
+Rule for open vocabularies: a vocabulary that describes the world cannot be complete, so it ends with `other`. A field using it may have a companion `<field>_note` of type `line(200)?`, an optional free-text comment independent of the value chosen: a contributor may choose `other` without a note, or any value with one to add precision. Include the note only when the field conveys enough information that both an explanation of `other` and additional detail are useful. Vocabularies that are closed by definition (a numeric scale, or categories defined by the constitution) have no `other`, and say why.
 
 | Enumeration | Codes and proposed labels | Open |
 | --- | --- | --- |
@@ -175,18 +175,7 @@ The filename is the model name used in `ref(...)` or in a named structured type.
 
 ### Retention
 
-Retention periods are specified in the [retention schedule](retention.md). This model fixes what each period starts from:
-
-| Object | Clock starts at |
-| --- | --- |
-| Abandoned draft | Last edit |
-| Submitted testimony never published, whose latest revision was returned | Return, if the contributor does not edit it |
-| Moderation records | Decision |
-| Sign-in tokens | Creation |
-| Rate-limit counters | Window start |
-| Account | Closure |
-| Consent record | Withdrawal or deletion of the testimony |
-| Withdrawal evidence | Completion |
+The [retention schedule](retention.md#schedule) owns both periods and the events that start them. Model fields and lifecycle rules identify the events; they do not define a second retention clock table.
 
 ### Search
 

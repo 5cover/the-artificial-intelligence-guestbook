@@ -1,6 +1,6 @@
 # AuthorshipDisclosure
 
-An optional structured value used by testimony revisions and context documents. The constitutional principles are in [authorship disclosure](../../constitution/authorship-disclosure.md).
+An optional structured value. The constitutional principles are in [authorship disclosure](../../constitution/authorship-disclosure.md).
 
 ## AI-use categories
 
@@ -43,7 +43,3 @@ Rules:
 3. Detail fields are available only when at least one category is selected. Every detail is optional; contributors are not required to identify a provider, model, prompt or workflow.
 4. A published disclosure is the contributor's statement. The project does not verify, override or infer AI use and does not run AI-detection tools.
 5. A translation has its own translation provenance under the [multilingual principles](../../constitution/multilingual-principles.md). Translation provenance does not add an AI-use category to the source testimony automatically.
-
-## Reuse
-
-This concept may be reused for contextual pages or other authored material if those objects define who supplies the disclosure and where it is published. Reuse does not imply that every object needs an AI disclosure.

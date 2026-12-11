@@ -4,7 +4,7 @@ Issue: #41
 
 Basis: [publishing rules](../legal/publishing-rules.md); [illegal-content protocol](../operations/illegal-content.md); [Revision](data-model/Revision.md) and [Notice](data-model/Notice.md); [threat model](threat-model.md#availability-and-abuse-at-scale); DSA arts. 16 and 17 as summarized in the [legal research](../research/legal-landscape.md#dsa-information-society-services-and-lcen-hosting-duties); [moderation-failures research](../research/moderation-failures.md).
 
-Anyone can report a published testimony. A report is a request for the custodian's attention, never an action in itself: no number of reports hides, edits or removes a testimony on its own. This is what prevents a person, or a script, from emptying the guestbook by reporting everything while the custodian is asleep.
+Anyone can report a published testimony. Reports are requests for the custodian's attention, not votes: their number never decides an edit or removal. A single qualifying urgent report may trigger the separately capped automatic hiding described below, so a person or script cannot empty the guestbook by reporting everything while the custodian is asleep.
 
 ## Reasons
 

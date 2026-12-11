@@ -97,7 +97,7 @@ Estimate, to watch rather than to engineer for [inference]. The figures exclude 
 1. With gzip, size grows linearly with the number of renderings: each rendering adds roughly its own compressed size, because copies of a testimony are further apart than the 32 KiB window except for short testimonies ([Serialization for download](#serialization-for-download)). With xz's large dictionary, an extra rendering of the same text costs mainly its markup, so most of the duplication disappears.
 2. The space needed to unpack equals the unpacked size, which stays reasonable even in the extreme case.
 3. The whole-edition PDF/A embeds fonts once. A per-testimony PDF would repeat fonts for each testimony and dominate the package.
-4. The actual sizes are recorded in `provenance.json` and the editions registry, and reviewed at each edition.
+4. The actual sizes of both serializations are recorded in `provenance.json` and the editions registry, and reviewed at each edition.
 
 ### `bag-info.txt`
 
@@ -255,7 +255,7 @@ Nothing else is listed: no text, identity or reason ([deletion lifecycle](deleti
 
 1. The manifests and tag manifests follow RFC 8493, in SHA-512 (the BagIt default; domain research, section 4) and SHA-256.
 2. `tagmanifest-sha512.txt` is signed with an OpenPGP detached signature (RFC 9580), which libraries and archives recognize widely. The signature proves that an edition was published by the holder of the project key and not altered since; it proves neither the truth of the testimonies nor the date of the edition. The SHA-512 of `tagmanifest-sha512.txt` is also published in the editions registry and the repository, which gives a check that needs no key. The places where the public key and its fingerprint are published are listed in [identifiers](identifiers.md#edition-signing-key). Key custody and succession belong to #33.
-3. The project keeps a public registry of editions (`https://theaiguestbook.org/data/time-capsules.json`, also in the repository; [identifiers](identifiers.md#data-urls)). For every revision ever published, including superseded ones, it lists the edition ID, build date and state, the SHA-512 of its `tar.gz`, and the SHA-256 of each manifest. A mirror can then tell exactly which revision it holds, even after the project has deleted it. The digests must live outside the bag, because a bag can be regenerated together with altered content (archive-failures research, section 4.2).
+3. The project keeps a public registry of editions (`https://theaiguestbook.org/data/time-capsules.json`, also in the repository; [identifiers](identifiers.md#data-urls)). For every revision ever published, including superseded ones, it lists the edition ID, build date and state, and for both `tar.gz` and `tar.xz` their file name, byte size and SHA-512 digest, together with the SHA-256 of each manifest. A mirror can then tell exactly which revision it holds, even after the project has deleted it. The digests must live outside the bag, because a bag can be regenerated together with altered content (archive-failures research, section 4.2).
 4. The full file list of each edition, with sizes and SHA-256 digests, is published alongside the registry.
 
 ### Copies and fixity
@@ -294,6 +294,8 @@ Include a reference snapshot only if its redistribution under the edition's CC B
 - the commit of the application code and its Software Heritage identifier when available (domain research, section 3.5);
 - the format version;
 - the counts of testimonies, translations and withdrawals.
+- each published serialization (`tar.gz` and `tar.xz`), with its file name, byte size and SHA-512 digest;
+- the complete bag file list, with each member's byte size and SHA-256 digest.
 
 It never records who moderated what.
 

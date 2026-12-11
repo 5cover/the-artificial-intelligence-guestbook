@@ -14,7 +14,7 @@ Retention and backup job reports, registrar and host notification mailboxes, the
 
 ## Weekly
 
-1. Compare the moderation backlog with the published target (currently proposed: no submission older than 14 days). If it exceeds the target, lower the intake throttle or pause submissions, openly.
+1. Compare the moderation backlog with any target published in the current moderation rules. Until a target is accepted, record the oldest pending submission and the weekly trend; do not present the former 14-day proposal as a commitment. If an accepted target is exceeded, lower the intake throttle or pause submissions, openly.
 2. Review dependency update proposals. Merge them or record why they were deferred.
 
 ## Monthly

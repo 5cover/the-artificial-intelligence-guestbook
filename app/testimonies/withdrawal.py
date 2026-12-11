@@ -29,7 +29,7 @@ class WithdrawalError(Exception):
 
 def new_withdrawal_code():
     # 16 Crockford symbols in four groups. The code proves authorship, so it is shown
-    # once and sent by email (deletion lifecycle, section 1).
+    # once and sent by email (deletion lifecycle, Requests).
     raw = "".join(secrets.choice(CODE_ALPHABET) for _ in range(16))
     return "-".join(raw[index : index + 4] for index in range(0, 16, 4))
 
@@ -63,7 +63,7 @@ def _purge_content(testimony, keep_moderation_records=False):
 
 
 def erase_again(internal_id):
-    # Restores bring back deleted rows: the erase-on-restore list is run again (deletion lifecycle, section 6).
+    # Restores bring back deleted rows: the erase-on-restore replay is run again (deletion lifecycle, Backups).
     testimony = Testimony.objects.filter(
         pk=internal_id, state=Testimony.State.WITHDRAWN
     ).first()

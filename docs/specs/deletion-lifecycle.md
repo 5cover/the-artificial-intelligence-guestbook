@@ -105,11 +105,12 @@ Account closure withdraws the testimony unless the contributor chooses to keep i
 
 ## Testing and drills
 
-1. Automated tests withdraw a fixture testimony and assert, for each place under project control (places 1 to 9):
-   - every row is gone;
-   - the URL answers 410;
-   - the search no longer finds it;
-   - the cache and static files no longer contain it;
-   - the withdrawal list contains it;
-   - the next edition build excludes it.
+1. Automated tests withdraw a published fixture testimony and assert the applicable outcomes for the application-controlled places:
+   - the testimony content, identity, disclosure, structured fields, translations and consent record are gone from the database;
+   - its URL answers 410 with the content-free tombstone;
+   - search, caches and static renderings no longer contain its content;
+   - the withdrawal list contains its public ID;
+   - the next edition build contains the tombstone and excludes its content;
+   - the erase-on-restore journal contains a durable replay instruction without erased values.
+   The test also checks that retention-required withdrawal evidence remains, while backup expiry, provider deletion, mailbox sync and off-server journal pruning are covered by the restore drill and operational checks rather than by a claim that every row disappears immediately.
 2. A restore drill is run before launch and then yearly, on the real infrastructure, onto a temporary machine; production itself is not modified. Before launch it uses a test account and an unpublished test testimony; after launch, the journal's real entries ([environments and test data](environments-and-test-data.md#rehearsals-and-drills)). It simulates total server loss and includes restoring a snapshot taken before the erasures, recovering the current journal independently, replaying each supported operation and verifying that failure to load the journal prevents reopening (deletion philosophy, principle 9). The result is recorded in `docs/operations/`.

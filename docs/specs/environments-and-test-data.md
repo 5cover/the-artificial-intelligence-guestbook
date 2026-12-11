@@ -30,7 +30,7 @@ There is no staging environment. A restore drill uses a temporary restore machin
 
 1. A rehearsal runs the archive builder at a chosen cutoff and validates the result ([archive format](archive-format.md#building-and-validating)). It runs locally on seed data, before launch and after any change to the builder. Before each real edition, a rehearsal may also be run on production to check the real data. Rehearsal output is never published, served or registered, and is deleted once checked ([ADR 0026](../decisions/0026-cumulative-editions-and-rehearsal-cutoff.md), item 6).
 2. The restore drill runs on the real infrastructure: real backups, the real journal and keys, restored onto a temporary machine. Production itself is never modified by the drill ([deletion lifecycle](deletion-lifecycle.md#testing-and-drills)).
-3. Before launch, the drill uses a test account and an unpublished test testimony on the production server, which is not yet open. Both are withdrawn or closed during the drill, so that the journal has entries to replay.
+3. Before launch, the drill uses a test account and an unpublished test testimony on the production server, which is not yet open. Both are withdrawn or closed during the drill, so that the journal has entries to replay. Because the testimony was never published, the drill must not create a public ID, tombstone or withdrawal-list entry for it.
 4. After launch, the drill uses the journal's real entries and no test data.
 
 ## Launch reset

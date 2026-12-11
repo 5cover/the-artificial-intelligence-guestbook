@@ -27,16 +27,16 @@ Hosted by OVHcloud. Checked on 2026-11-18 with `Resolve-DnsName` against 1.1.1.1
 | Record | Value | Notes |
 | --- | --- | --- |
 | NS | `dns103.ovh.net`, `ns103.ovh.net` | |
-| DNSSEC | Delegated: DS key tag 46517, algorithm 8 (RSA/SHA-256), digest type 2 (SHA-256); the zone publishes a KSK and a ZSK | 1.1.1.1 is a validating resolver and answers normally, so the chain is not broken. A dnsviz.net check is still recommended (procedure, section 6.3). |
+| DNSSEC | Delegated: DS key tag 46517, algorithm 8 (RSA/SHA-256), digest type 2 (SHA-256); the zone publishes a KSK and a ZSK | 1.1.1.1 is a validating resolver and answers normally, so the chain is not broken. A dnsviz.net check is still recommended ([domain procedure](../procedures/register-and-configure-domain.md#recurring-checks)). |
 | A (`@`, `www`) | `51.91.236.255` | OVHcloud shared hosting of the free plan |
 | AAAA | None | |
 | MX | `1 mx1.mail.ovh.net`, `5 mx2.mail.ovh.net`, `100 mx3.mail.ovh.net` | Set by OVHcloud at mailbox activation |
 | SPF | `v=spf1 include:mx.ovh.com -all` | Hard fail outside OVHcloud's mail servers |
 | DKIM | `ovhmo-selector-1._domainkey` and `ovhmo-selector-2._domainkey`, CNAMEs to OVHcloud | Both resolve to 2048-bit RSA keys (`v=DKIM1; k=rsa`) |
-| DMARC | `v=DMARC1; p=none; rua=mailto:contact@theaiguestbook.org; sp=none; aspf=r` | Monitoring mode. Tighten to `quarantine`, then `reject`, after four to six weeks of clean reports (section 4). |
+| DMARC | `v=DMARC1; p=none; rua=mailto:contact@theaiguestbook.org; sp=none; aspf=r` | Monitoring mode. Tighten to `quarantine`, then `reject`, after four to six weeks of clean reports ([mailbox procedure](../procedures/project-mailbox-and-dmarc.md#tightening-the-policy)). |
 | Other TXT | `1\|www.theaiguestbook.org` | Added by OVHcloud with the hosting plan; presumably its hosting ownership marker (inference) |
 | Mail autoconfiguration | `autodiscover` CNAME and `_autodiscover._tcp` SRV to `mailconfig.ovh.net` | Added by OVHcloud |
-| CAA | None | To add with the VPS (procedure, section 8.2) |
+| CAA | None | To add with the VPS ([domain procedure](../procedures/register-and-configure-domain.md#vps-and-website-26)) |
 
 ## Web
 

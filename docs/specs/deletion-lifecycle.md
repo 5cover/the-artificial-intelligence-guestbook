@@ -84,7 +84,7 @@ Account closure withdraws the testimony unless the contributor chooses to keep i
    - For a [secret purge](../procedures/moderate-testimonies.md#a-testimony-contains-a-secret), disable affected downloads immediately. Use a safe, approved contributor revision in the replacement where available; otherwise omit the testimony from that edition until a safe replacement can be included. Do not publish a withdrawal tombstone or withdrawal-list entry unless the testimony was actually withdrawn.
 2. Privacy revisions are batched, at most one a month, and within 30 days of the oldest verified request they include. Batching keeps the custodial burden bounded and avoids publishing a revision that pinpoints a single withdrawal date.
 3. The superseded package is deleted from project hosting when the revision is published. Its checksums stay listed, so mirrors can recognize which version they hold.
-4. Packaging details (BagIt, OCFL purge procedure) belong to the archive format (#13).
+4. Packaging details (BagIt and privacy-revision packaging) belong to the archive format (#13).
 
 ## Withdrawal list and mirrors
 

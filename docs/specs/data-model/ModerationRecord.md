@@ -13,7 +13,7 @@ Operational.
 | `note` | `text(5000)?` | operational | Private moderator note. Must not copy the offending content (#41). |
 | `decided_by` | `line(100)` | operational | |
 | `decided_at` | `instant` | operational | |
-| `statement_sent_at` | `instant?` | operational | Statement of reasons to the contributor (DSA art. 17, legal research section 5) |
+| `statement_sent_at` | `instant?` | operational | Statement of reasons to the contributor (DSA art. 17, [legal research on DSA and hosting duties](../../research/legal-landscape.md#dsa-information-society-services-and-lcen-hosting-duties)) |
 
 For the action list and operator steps, see [moderate testimonies](../../procedures/moderate-testimonies.md). A purge record uses its private note for the field scope and tracking, not for the purged value.
 

@@ -16,7 +16,7 @@ A testimony can be edited freely, anywhere in the text: a typo, a sentence in th
 | `live_at` | `instant?` | public as a date | When the revision became public, if it did |
 | `reviewed_at` | `instant?` | operational | |
 | `review_record` | `ref(ModerationRecord)?` | operational | For a returned revision: the record with rule, reason and guidance |
-| `relationship_to_ai` | `set(enum(RelationshipToAI))?` | public | Must not invite sensitive disclosure (legal research, section 3) |
+| `relationship_to_ai` | `set(enum(RelationshipToAI))?` | public | Must not invite sensitive disclosure ([legal research on special-category data](../../research/legal-landscape.md#special-category-data-art-9)) |
 | `ai_use_frequency` | `enum(AIUseFrequency)?` | public | Optional self-description, not measured usage. Ask "What best describes your use of AI?" Use the enum labels without numeric thresholds. Leaving it blank is distinct from answering `unsure`. |
 | `attitude` | `enum(Attitude)?`, self-described | public | Structured field. |
 | `tools_used` | `list(line(100))?` | public | Structured field. |

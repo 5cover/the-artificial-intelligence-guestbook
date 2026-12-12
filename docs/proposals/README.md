@@ -11,13 +11,7 @@ Open decisions are distinct from concluded studies. [AGENTS.md](../../AGENTS.md)
 
 ## Decision queue
 
-Decisions waiting for the owner are grouped by the work they unblock. Decisions that block nothing before launch are listed separately, with a trigger for reopening them.
-
-| Decision | Options and consequence | Blocks | References |
-| --- | --- | --- | --- |
-| What moderation-backlog target should be published? | Set a service target such as the former 14-day proposal, or operate without a public numeric target and monitor trend and oldest pending submission. | The recurring live-service check and any contributor-facing timeliness promise | [Check the live service](../procedures/check-live-service.md#weekly); [publishing rules](../legal/publishing-rules.md#asking-for-a-review) |
-
-No other product or architecture decisions are currently queued. Add further audit-reopened choices here with what they block.
+No product or architecture decisions are currently queued. Add any decisions reopened by the specification audit here with what they block. Deferred decisions are listed separately, with a trigger for reopening them.
 
 Legal-text drafting (#19) and the pre-launch review (#34) are unfinished deliverables, not an unresolved choice of reviewer. See the [legal draft inventory](../README.md#legal-drafts) and [ADR 0007](../decisions/0007-privacy-review-path.md).
 

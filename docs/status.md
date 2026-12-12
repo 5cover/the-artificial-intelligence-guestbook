@@ -8,10 +8,10 @@ The current phase is the independent specification audit in step 2 of the [desig
 
 ## Blockers and unfinished deliverables
 
-- The [decision queue](proposals/README.md#decision-queue) holds the constitutional filter-combination choice reopened by the specification audit, plus any further product or architecture choices found during reconciliation.
+- The [decision queue](proposals/README.md#decision-queue) holds the remaining moderation-backlog policy choice and any further decisions reopened during reconciliation.
 - The [legal drafts](README.md#legal-drafts), DPIA and pre-launch review under [ADR 0007](decisions/0007-privacy-review-path.md) are unfinished (#19, #34). Prototype consent placeholders are not approved legal text.
 - The prototype still needs a reproducible setup before it can be audited against the settled specifications.
 
 ## Next action
 
-Reconcile the remaining contradictory specifications and procedures, keeping the constitutional filter-combination choice in the [decision queue](proposals/README.md#decision-queue) until the owner decides. After the independent specification audit, make the prototype runnable and audit it against the resulting contracts.
+Reconcile the remaining contradictory specifications and procedures. After the independent specification audit, make the prototype runnable and audit it against the resulting contracts.

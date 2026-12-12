@@ -13,11 +13,8 @@ Open decisions are distinct from concluded studies. [AGENTS.md](../../AGENTS.md)
 
 Decisions waiting for the owner are grouped by the work they unblock. Decisions that block nothing before launch are listed separately, with a trigger for reopening them.
 
-The specification audit reopened one constitutional policy choice:
-
 | Decision | Options and consequence | Blocks | References |
 | --- | --- | --- | --- |
-| May visitors combine public-field filters freely? | Keep the constitution's prohibition on granular combinations and constrain the browsing specification, or amend privacy assumption 7 to permit combinations while retaining publication-time privacy minimization. The current constitution and specification cannot both govern unchanged. | Final browsing/filter contract and the constitutional consistency review | [Privacy assumptions](../constitution/privacy-assumptions.md#principles), item 7; [editorial principles](../constitution/editorial-principles.md#presentation), item 2; [browsing and filters](../specs/browsing-and-filters.md#filters-offered) |
 | What moderation-backlog target should be published? | Set a service target such as the former 14-day proposal, or operate without a public numeric target and monitor trend and oldest pending submission. | The recurring live-service check and any contributor-facing timeliness promise | [Check the live service](../procedures/check-live-service.md#weekly); [publishing rules](../legal/publishing-rules.md#asking-for-a-review) |
 
 No other product or architecture decisions are currently queued. Add further audit-reopened choices here with what they block.

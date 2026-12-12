@@ -23,6 +23,7 @@ Names are not verified. A display name is what the contributor chose to give, an
 | `threat` | Threats against a person or group | Not published; reported if there is a danger to life or safety |
 | `harassment` | Content whose purpose is to harass, demean or intimidate an identifiable person | Not published |
 | `third-party-privacy` | Private or sensitive information about another identifiable person: their health, address, contact details, workplace, or anything that could locate or expose them | We ask you to change the passage |
+| `identifying-details` | Details in your text and public fields that, taken together, could readily identify you when you chose to publish anonymously or under a pseudonym | We ask you to leave out a detail or make it less specific before publishing under that choice |
 | `secrets` | Passwords, keys, access tokens, personal identification numbers or similar secrets, yours or anyone else's | We ask you to remove the secret, and hide the testimony until you do |
 | `spam` | Automated, repeated or bulk submissions, or the same text posted again | Not published; repeated cases restrict the account |
 | `advertising` | Submissions whose main purpose is to promote a product, service, site or person, or to place links for search engines | Not published, or we ask you to remove the links |

@@ -2,7 +2,7 @@
 
 Issue: #27
 
-Basis: [founding plan: Browsing](../plans/main.md#browsing); [editorial principles](../constitution/editorial-principles.md#presentation); [privacy assumptions](../constitution/privacy-assumptions.md#principles), item 7; [data model](data-model.md); [privacy research](../research/privacy-failures.md#ranked-lessons) and its [public-filter requirements](../research/privacy-failures.md#for-27-public-filters) (R27.1 to R27.10).
+Basis: [founding plan: Browsing](../plans/main.md#browsing); [editorial principles](../constitution/editorial-principles.md#presentation); [privacy assumptions](../constitution/privacy-assumptions.md#principles), item 7; [ADR 0030](../decisions/0030-combine-public-filters.md); [data model](data-model.md); [privacy research](../research/privacy-failures.md#ranked-lessons).
 
 Visitors choose what to look for: chronological browsing, full-text search and filters. There is no ranking, recommendation, "related testimonies" or personalized feed (editorial principles, "Presentation" 1). Anonymity fails through combinations of ordinary attributes (privacy research, lessons 1 and 2). Because every public field is published in the index, that risk is handled by what is published, not by the filters.
 
@@ -28,11 +28,11 @@ Visitors choose what to look for: chronological browsing, full-text search and f
 
 ## Filters
 
-Filters are a convenience, not a privacy control. Every public field is already shown on its testimony page and listed in the public index (`/data/testimonies.json` and each edition's `index.json`), so anyone can filter the full set offline. Hiding rare values or counts in the interface would not protect an author, and would leave the guestbook unsearchable in its first months. Privacy is decided earlier, by which fields are public at all and by the contribution form ([Where privacy is decided](#where-privacy-is-decided)).
+Filters let readers combine fields that are already public on testimony pages and in the public indexes (`/data/testimonies.json` and each edition's `index.json`). In-site filters make combinations easier to find, but hiding rare values or counts there does not remove the underlying information. Privacy is decided before publication ([Where privacy is decided](#where-privacy-is-decided)).
 
 ### Filters offered
 
-Every public field with a controlled vocabulary is a filter: original language, translation language, country, activity domain, relationship to AI, organization type, age range, self-described AI use, self-described attitude, AI-use disclosure categories, and edition period. Free-text fields (profession, organization, region, and the `_note` fields) are reached through full-text search, not filters.
+Offer filters that help readers explore the published collection. The candidates are original language, translation language, country, activity domain, relationship to AI, organization type, age range, self-described AI use, self-described attitude, AI-use disclosure categories, and edition period. A public field does not need a filter just because it has a controlled vocabulary. Free-text fields (profession, organization, region, and the `_note` fields) are reached through full-text search, not filters.
 
 1. A filter value with no matching testimony is not offered. There is no other threshold.
 2. Filters combine freely with each other and with a search query.
@@ -50,7 +50,8 @@ Every public field with a controlled vocabulary is a filter: original language, 
 The interface cannot protect a combination of fields that the archive publishes. Protection comes from what is published and how the contributor is asked:
 
 - every identity field is optional, and empty by default;
-- the consent text explains that each detail makes identification easier ([privacy research](../research/privacy-failures.md#ranked-lessons));
+- the form explains that details in the testimony and its public metadata can identify someone in combination, even without a name ([privacy research](../research/privacy-failures.md#ranked-lessons));
+- before approving an anonymous or pseudonymous testimony or edit, consider the text and metadata together. If the combination is too identifying for that publication mode, ask the contributor to omit or generalize the detail before approving it; do not edit their text on their behalf;
 - under-16 contributors' testimonies publish no age, link, organization, organization type or accompanying note, or region ([PublicIdentity](data-model/PublicIdentity.md));
 - a field too identifying to publish should not be public at all; hiding it from filters would not help.
 

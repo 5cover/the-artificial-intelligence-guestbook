@@ -43,6 +43,7 @@ The authoritative principles are indexed in the [constitution](constitution/READ
 - [0027. Two environments, invented test data, and an empty production at launch](decisions/0027-environments-and-test-data.md) (#47)
 - [0028. Purge secret-bearing revisions separately from the review decision](decisions/0028-purge-secret-bearing-revisions.md) (#24)
 - [0029. Review edits and separate contributor hiding](decisions/0029-review-edits-and-separate-contributor-hiding.md) (#24)
+- [0030. Combine public filters and reduce identification risk before publication](decisions/0030-combine-public-filters.md) (#27)
 
 ## Proposals
 

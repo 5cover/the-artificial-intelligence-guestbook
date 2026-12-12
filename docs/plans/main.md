@@ -404,7 +404,7 @@ Useful filters may include:
 
 Only sufficiently populated and useful filters need to appear initially.
 
-The system should avoid presenting very granular combinations that unnecessarily make anonymous contributors identifiable.
+Visitors may combine filters on fields approved for public release. The system should reduce the risk of recognizing anonymous and pseudonymous contributors by limiting identifying details before publication, not by hiding combinations of details already public in the archive.
 
 There is no recommendation algorithm.
 

@@ -47,6 +47,19 @@ Constraints:
 
 1. when present, `edition_period` equals the UTC year of `received_at` ([edition periods](../data-model.md#edition-periods)).
 
+## Writing a testimony
+
+Follow the [founding plan's submission format](../../plans/main.md#submission-format) and the [mission's invitation to anybody](../../constitution/mission.md#who-may-contribute). Put the following guidance next to the writing area as visible text that remains while the contributor types, not as placeholder text. The question is an invitation, not something contributors have to answer.
+
+| Language | Time capsule prompt | Reassurance |
+| --- | --- | --- |
+| English | Imagine someone opening this time capsule decades from now. What would you like them to know about living in the AI era today? | A few sentences are enough. You don't need to be an expert or even use AI. A detail from your daily life belongs here just as much as a long account. |
+| French | Imaginez que quelqu'un ouvre cette capsule temporelle dans quelques décennies. Qu'aimeriez-vous lui raconter de ce que vous vivez aujourd'hui, à l'ère de l'IA ? | Quelques phrases suffisent. Pas besoin d'être spécialiste ni d'utiliser l'IA. Un détail de votre quotidien a autant sa place ici qu'un long récit. |
+
+Put the writing area before optional structured fields. Group those fields separately and make it clear they can be skipped. Keep required publication choices distinct. Do not set a target word count or use length as a measure of a testimony's value.
+
+On the live testimony page, offer a short invitation to sign the guestbook before the testimony body, so readers do not have to finish a long account to see that a brief one is welcome. Keep the invitation outside the contributor's text and out of archived renderings.
+
 ## Text format
 
 The body is CommonMark 0.31.2 source text, of type `markdown(50000)`. The maximum of 50,000 characters stops abuse without constraining a long essay, and is reviewed if real testimonies approach it. The body is trimmed and has at least one non-whitespace character.

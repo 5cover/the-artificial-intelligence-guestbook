@@ -5,8 +5,42 @@ This is the operator contract for [ADR 0034](../decisions/0034-private-back-offi
 ## Access and orientation
 
 1. The back office has a separate HTTP listener bound to the production host's loopback interface, with no public reverse-proxy route or inbound firewall opening. The operator forwards a local loopback port to that listener over SSH and visits the forwarded local address. The [operating procedure](../procedures/operate-back-office.md) gives the connection shape; the deployment runbook must supply tested host, account and port values before public collection. The sign-in email's one-time link targets the forwarded local address, never a public moderation URL. Sign-in also requires TOTP. All actions require authorization again on submission. Domain tables in the Django admin are read-only.
-2. The home screen lists pending submission and edit reviews, urgent reports, privacy requests, held testimonies, disabled editions awaiting replacement, and failed jobs. Show counts and the oldest waiting item. Backup freshness and the last successful retention run may be shown. An external alert reports a site outage that the back office cannot display.
-3. Each item opens a case with its current state, safe identifiers, source, receipt time, deadline where applicable, and action history. Never expose held content by default.
+2. The back office is a set of tabs ([layout](#layout)). A status line may show backup freshness and the last successful retention run. An external alert reports a site outage that the back office cannot display.
+3. Each card opens a case with its current state, safe identifiers, source, receipt time, deadline where applicable, and history. Never expose held content by default.
+
+## Layout
+
+Each tab is a split view: a single-column list of cards on the left, and the selected card's details and actions on the right. A card is one [OperatorCase](data-model/OperatorCase.md); an action moves it between tabs. A table is not used, because the many columns it would need dilute attention ([ADR 0039](../decisions/0039-staged-back-office-work.md)).
+
+| Tab | Contents |
+| --- | --- |
+| To do | Everything that needs the custodian, including failed operations |
+| Awaiting contributor | Returned candidates and testimonies awaiting an edit |
+| Scheduled | [Deferred decisions](data-model/ModerationRecord.md#deferred-effects) and upcoming automated expiries, with their due dates |
+| History | Closed cases, for their retention period |
+
+The Scheduled tab reads the same queries as the daily job ([retention schedule](retention.md#scheduled-jobs)), so what it shows is what will run.
+
+Each card shows its kind, how long it has been waiting, its deadline where one applies, and a warning when it is late. Ordinary review has no deadline ([ADR 0031](../decisions/0031-no-public-moderation-turnaround-target.md)), so it shows waiting time only.
+
+"To do" is ordered by priority level, then past deadline first, then nearest deadline, then longest waiting:
+
+1. failed operations;
+2. urgent reports and legal holds (child sexual abuse material, threats, doxxing);
+3. privacy exposure: secrets, withdrawals and parental requests;
+4. high-priority reports (about me, impersonation);
+5. review requests;
+6. other privacy requests, such as access;
+7. normal reports;
+8. submission and edit reviews;
+9. low-priority reports.
+
+## Applying decisions
+
+1. Actions chosen on cards are staged during the session in a visible tray, each showing its target revision and its effect. The custodian applies the tray at the end of the session, or applies a single urgent action at once, such as a quarantine, a purge or a hide. Staged actions live in the server-side session; if it expires before they are applied, nothing was applied.
+2. Each staged action runs as one domain operation in its own database transaction, with the stale-candidate check made when it is applied. One transaction for the whole tray is not used: unrelated testimonies gain nothing from all-or-nothing, and one candidate edited in the meantime would roll back a whole session.
+3. Within one operation, the decision record, the state change and the pending statement email commit together. Effects outside the database are ordered so that a failure leaves nothing half done: the erase-on-restore journal entry is written before the erasure commits ([deletion lifecycle](deletion-lifecycle.md#backups)), and statement emails are sent after commit by a job, run every few minutes, from records whose `statement_sent_at` is absent, with retries.
+4. The result screen lists each action as succeeded or failed. A failure states its cause and the next step from a closed list: re-review the changed candidate, retry, or check the named external service. Because each operation is atomic, a failed action changed nothing, so retrying is always safe and there is no inconsistent state to repair by hand.
 
 ## Moderation
 

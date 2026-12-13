@@ -37,7 +37,7 @@ The reverse proxy and the application are configured to log no raw IP address. A
 | 3 | Admin sessions | 12 hours | Sign-in | Session expiry | Security |
 | 4 | Account email of an active account | While the account exists | | Account closure | Service, and the withdrawal channel |
 | 5 | Account email after closure | 5 years in a restricted store, then deleted | End of user contract at closure | Scheduled job | Decree 2021-1362 art. 2 |
-| 6 | Accounts with nothing submitted | Deleted after 12 months without sign-in, after a notice email 30 days before | Last sign-in | Scheduled job | Storage limitation |
+| 6 | Accounts with nothing submitted | Deleted after 12 months without sign-in, after a notice email 30 days before. Nothing is kept in the restricted store, pending the legal review ([ADR 0036](../decisions/0036-create-accounts-at-first-sign-in.md)). | Last sign-in | Scheduled job | Storage limitation |
 | 8 | Submitted, unmoderated testimonies | Until a decision | Submission | Moderation | Consent |
 | 9 | Submitted testimonies never published, whose latest revision was returned, and their revisions | 6 months without an edit | Return | Scheduled job | Giving the contributor time to edit, and handling disputes about the decision |
 | 10 | Published testimony, identity, disclosure and structured fields | Until withdrawal or removal | Publication | Deletion lifecycle | Consent (6(1)(a), 9(2)(a)) |

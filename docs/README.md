@@ -51,6 +51,7 @@ The authoritative principles are indexed in the [constitution](constitution/READ
 - [0033. Freeze approved content for editions and separate privacy corrections](decisions/0033-freeze-editions-and-separate-privacy-corrections.md)
 - [0034. Use a private back office with case-based action history](decisions/0034-private-back-office-and-action-history.md)
 - [0035. Keep unsubmitted drafts in the contributor's browser only](decisions/0035-browser-only-drafts.md)
+- [0036. Create accounts at the first successful sign-in](decisions/0036-create-accounts-at-first-sign-in.md)
 
 ## Proposals
 

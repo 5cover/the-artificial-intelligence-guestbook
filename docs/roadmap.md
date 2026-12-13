@@ -16,7 +16,7 @@ This is the delivery boundary, not a second decision queue or progress board. Ac
 | Capability | Interim path | Reopen when |
 | --- | --- | --- |
 | Hosted testimony translations | Preserve originals and language tags; explain when an original cannot be safely reviewed | Reader demand, language variety and review capacity justify translation; specify invalidation and erasure first |
-| More self-service privacy controls | Accept any request by email or the general privacy path, then use a tracked back-office action | Repeated requests make the manual path a bottleneck |
+| More self-service privacy controls, including a change of account email | Accept any request by email or the general privacy path, then use a tracked back-office action | Repeated requests make the manual path a bottleneck |
 | Detached testimony after account closure | Keep account closure and testimony withdrawal explicit; handle exceptions through a privacy request | Contributors request preservation without an account and the verification path is ready |
 | Extra public metadata and filters | Use a few useful public fields and search | Real testimony volume and reader needs justify a field without disproportionate identification risk |
 | Extra citation and quote tools | Permanent URL and plain-text citation | Reader demand justifies additional formats or deep links |

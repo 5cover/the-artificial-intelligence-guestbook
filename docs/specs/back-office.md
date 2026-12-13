@@ -54,9 +54,20 @@ Each card shows its kind, how long it has been waiting, its deadline where one a
 ## Privacy requests and edition corrections
 
 1. The custodian reads every privacy email, including those that do not use the suggested template, and opens a case at its actual receipt time. Record the request type in plain terms, the affected testimony or edition, the response deadline, verification status and whether exposure needs immediate action. Do not copy unnecessary email contents into the case.
-2. Use named actions to hide live content, verify a request, withdraw a testimony, close an account, disable an affected edition download, record a safe replacement or omission, publish a privacy revision, and close the case with a response. These actions use the same domain operations as self-service withdrawal; they do not edit rows directly. A request can remain open while an edition replacement or backup expiry is pending.
+2. Use named actions to hide live content, verify a request, compile subject data ([access requests](#access-requests)), withdraw a testimony, close an account, disable an affected edition download, record a safe replacement or omission, publish a privacy revision, and close the case with a response. These actions use the same domain operations as self-service withdrawal; they do not edit rows directly. A request can remain open while an edition replacement or backup expiry is pending.
 3. The case separates attempted actions from completed effects. It shows which live and hosted copies are blocked, which are corrected, what notification was sent, and what remains beyond project control. Do not mark completion merely because a job was queued.
 4. A narrower request may be fulfilled through a contributor edit plus edition correction, or another documented domain operation. No field-by-field self-service workflow is required. If the requested correction cannot be completed without exposing unsafe material, keep affected output unavailable and escalate the case for review.
+
+## Access requests
+
+The named action "compile subject data" answers an access request (GDPR art. 15) without handwritten SQL. It is keyed by a verified account email and produces a ZIP archive that the custodian downloads through the tunnel.
+
+1. The archive contains one JSON file per kind of record and a `README.txt` in the requester's interface language. The README says what each file is, and includes a data dictionary generated from the data model's field descriptions, classifications and conceptual types, so the result is intelligible without the application.
+2. It contains the account, the testimony and every retained revision (including a pending or returned candidate), the consent records, the moderation records and statements of reasons about them, the notices they filed as a reporter, and their identification records.
+3. It excludes other people's data, notably the identity of a reporter in a notice about the requester's testimony (GDPR art. 15(4); reporters are not identified to contributors).
+4. The case records the action and its outcome, never a copy. The custodian attaches the archive to the reply and deletes the local file; the mailbox copy is deleted with the correspondence when the request completes (retention row 24).
+
+A third party's request, for example from someone named in a testimony, is located by public ID and answered manually.
 
 ## Action history and retention
 

@@ -66,6 +66,8 @@ The reverse proxy and the application are configured to log no raw IP address. A
 | 33 | Collected hosting connection data covered by Article 5 | 1 year in a restricted store | Each covered creation, edit or deletion | Scheduled job | Decree 2021-1362 arts. 5, 7 and 8 |
 | 34 | Back-office case and action history | While open, then the period of the linked moderation, notice or privacy record; service cases 12 months after closure | Case closure | Scheduled job | Operational traceability without a permanent global log |
 
+Row 31 is retired. Rows keep their numbers because other documents cite them.
+
 ## Scheduled jobs
 
 One daily job applies the schedule entries whose ending mechanism is a scheduled job. It reports to the custodian what it deleted, as counts, never as content. A job failure is an operational alert (#32). Log rotation and backup rotation are configured in the server and backup tool, and checked in the yearly drill ([deletion lifecycle](deletion-lifecycle.md#testing-and-drills)).

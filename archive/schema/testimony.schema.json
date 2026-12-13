@@ -22,7 +22,7 @@
   "properties": {
     "format_version": { "const": 0 },
     "edition_id": {
-      "description": "Present in editions; absent from the live data URL (docs/specs/identifiers.md section 2.1).",
+      "description": "Present in editions; absent from the live data URL (docs/specs/identifiers.md, Data URLs).",
       "type": "string",
       "pattern": "^[0-9]{4}(\\.[0-9]+|-rehearsal\\.[0-9]+)$"
     },
@@ -37,12 +37,12 @@
     "licence": { "const": "CC-BY-4.0" },
     "citation": { "type": "string", "minLength": 1 },
     "body_format": {
-      "description": "CommonMark version of the body source text (docs/specs/data-model.md section 2.3.1).",
+      "description": "CommonMark version of the body source text (docs/specs/data-model/Testimony.md, Text format).",
       "const": "commonmark-0.31.2"
     },
     "body": { "type": "string", "minLength": 1, "maxLength": 50000 },
     "revisions": {
-      "description": "Public timeline of the testimony (docs/specs/data-model.md section 2.5), in order.",
+      "description": "Public timeline of the testimony (docs/specs/data-model/Revision.md), in order.",
       "type": "array",
       "minItems": 1,
       "items": { "$ref": "#/$defs/revision" }
@@ -53,7 +53,7 @@
   },
   "$defs": {
     "public_id": {
-      "description": "Canonical positive decimal identifier (docs/specs/identifiers.md section 1.1).",
+      "description": "Canonical positive decimal identifier (docs/specs/identifiers.md, Public ID syntax).",
       "type": "string",
       "pattern": "^[1-9][0-9]*(?![\\s\\S])"
     },
@@ -117,22 +117,6 @@
             "other"
           ]
         },
-        "relationship_to_ai": {
-          "type": "array",
-          "uniqueItems": true,
-          "items": {
-            "enum": [
-              "user",
-              "non-user",
-              "refuser",
-              "builder",
-              "researcher",
-              "affected-by",
-              "unsure",
-              "other"
-            ]
-          }
-        },
         "link": { "type": "string", "pattern": "^https?://" }
       },
       "if": { "properties": { "mode": { "const": "anonymous" } } },
@@ -184,6 +168,22 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "relationship_to_ai": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "user",
+              "non-user",
+              "refuser",
+              "builder",
+              "researcher",
+              "affected-by",
+              "unsure",
+              "other"
+            ]
+          }
+        },
         "ai_use_frequency": {
           "enum": [
             "never",

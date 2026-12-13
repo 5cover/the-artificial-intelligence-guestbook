@@ -129,7 +129,7 @@ A collection that does not say what it holds cannot be trusted later (archive-fa
 
 ## Testimony record
 
-One JSON object per testimony, `data/testimonies/<public-id>.json`. Field names and values are the `public` fields of the [data model](data-model.md), with `body` and `language` supplied by the selected approved revision. Absent optional fields are omitted, never written as `null`, so that "not given" is unambiguous. `revisions` is the public timeline ([Revision](data-model/Revision.md)): revision numbers, dates and summaries only, never superseded text. `body` is the revision current at build time. `edition_id` is required in editions; the live data URL serves the same record without it ([identifiers](identifiers.md#data-urls)). There is no separate attribution field: attribution is `identity.mode` plus, for named and pseudonymous testimonies, `identity.display_name`. The `citation` string renders an anonymous testimony as "Anonymous".
+One JSON object per testimony, `data/testimonies/<public-id>.json`. Field names and values are the `public` fields of the [data model](data-model.md), with `body` and `language` supplied by the selected approved revision. Absent optional fields are omitted, never written as `null`, so that "not given" is unambiguous. `revisions` is the public timeline ([Revision](data-model/Revision.md)): revision numbers, dates and summaries only, never superseded text. `body` comes from the latest approved public revision at the edition's snapshot instant ([Building and validating](#building-and-validating)). The record groups the revision's fields: [PublicIdentity](data-model/PublicIdentity.md) under `identity`, with `identity_mode` written as `mode`; [AuthorshipDisclosure](data-model/AuthorshipDisclosure.md) under `authorship`; and the remaining structured fields of [Revision](data-model/Revision.md) (`relationship_to_ai`, `ai_use_frequency`, `attitude`, `tools_used`, `prediction`, `prediction_horizon`) under `structured`. The JSON Schema is the authoritative mapping. `edition_id` is required in editions; the live data URL serves the same record without it ([identifiers](identifiers.md#data-urls)). There is no separate attribution field: attribution is `identity.mode` plus, for named and pseudonymous testimonies, `identity.display_name`. The `citation` string renders an anonymous testimony as "Anonymous".
 
 ```json
 {
@@ -150,8 +150,7 @@ One JSON object per testimony, `data/testimonies/<public-id>.json`. Field names 
   ],
   "identity": {
     "mode": "anonymous",
-    "country": "FR",
-    "relationship_to_ai": ["user"]
+    "country": "FR"
   },
   "authorship": {
     "uses": ["editing-proofreading", "translation"],
@@ -160,6 +159,7 @@ One JSON object per testimony, `data/testimonies/<public-id>.json`. Field names 
     "product": "..."
   },
   "structured": {
+    "relationship_to_ai": ["user"],
     "ai_use_frequency": "often",
     "attitude": "mixed"
   }

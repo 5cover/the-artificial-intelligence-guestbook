@@ -52,7 +52,7 @@ You can ask for a review of any decision within 30 days, by replying to the deci
 
 ## Reporting a published testimony
 
-Anyone can report a published testimony they believe is illegal, or that exposes them or someone else. Use the report link on the testimony page, or write to the project address. A report asks us to look; its number never acts as a vote. Qualifying urgent reports may trigger the limited temporary hiding described in the [reports specification](../specs/reports.md). Tell us:
+Anyone can report a published testimony they believe is illegal, or that exposes them or someone else. Use the report link on the testimony page, or write to the project address. A report asks us to look; its number never acts as a vote. A report never hides a testimony by itself. After reading it, we may hide the testimony while we check, for example when someone reports that it impersonates them, as described in the [reports specification](../specs/reports.md). Tell us:
 
 - which testimony (its address or code);
 - why you believe it is illegal or harmful;

@@ -18,7 +18,7 @@ Versions below were read from PyPI on 2026-11-20. The custodian's machine has Py
 4. **Database:** PostgreSQL 18 installed natively on the development machine. Tests run against PostgreSQL, never SQLite, because the constraints, search and time semantics depend on it.
 5. **Configuration:** settings read from environment variables, with a `.env` file for local development that stays ignored. Email uses Django's console backend locally.
 6. **Layout:** the Django project lives in `app/`, with `manage.py` and a `guestbook` package containing the settings and one Django app per domain area (accounts, testimonies, moderation, reports, publication, exports). The archive schemas stay in `archive/schema/` and are read from there.
-7. **No CSS in the prototype.** Prototype pages send no stylesheet and no `style` attribute, and their Content-Security-Policy forbids them (`style-src 'none'`). The baseline mechanisms are HTML:
+7. **Unstyled prototype as an evaluation method.** Prototype pages deliberately send no stylesheet or `style` attribute so functionality and semantic HTML can be evaluated independently of presentation. This is not a security requirement or a restriction on the launch site. The baseline mechanisms are HTML:
    - folded timelines and citation tabs use `<details>`;
    - the editor's "Write" and "Preview" are a form submission that renders the preview server-side;
    - review diffs mark changed words with `<ins>` and `<del>`, which browsers distinguish by default.
@@ -33,6 +33,6 @@ Versions below were read from PyPI on 2026-11-20. The custodian's machine has Py
 ## Consequences
 
 - Every page must make sense in the browser's default rendering, which is also the baseline for accessibility (#35) and for the static HTML of editions.
-- The launch site adds a stylesheet without changing the testimony contract or requiring CSS for basic HTML comprehension. Its CSP permits first-party styles and the first-party theme script while retaining the prohibition on inline scripts.
+- The launch site adds a stylesheet without changing the testimony contract or requiring CSS for basic HTML comprehension. The CSP permits first-party styles, fonts and the first-party theme script while retaining the prohibition on inline scripts.
 - The custodian installs PostgreSQL 18 and uv before running the project.
 - The live design is now specified separately. Revisit item 8 if a feature needs more JavaScript than it allows.

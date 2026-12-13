@@ -34,7 +34,8 @@ def test_sign_in_page_carries_a_challenge_and_a_strict_security_policy(client):
     assert response.status_code == 200
     assert b'name="pow_challenge"' in response.content
     assert client.session[proof_of_work.SESSION_KEY]
-    assert "style-src 'none'" in response["Content-Security-Policy"]
+    assert "style-src 'self'" in response["Content-Security-Policy"]
+    assert "font-src 'self'" in response["Content-Security-Policy"]
     assert "script-src 'self'" in response["Content-Security-Policy"]
 
 

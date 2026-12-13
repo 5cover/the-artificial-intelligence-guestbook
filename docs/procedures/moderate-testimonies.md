@@ -14,6 +14,7 @@ A submission, revision, or report; the testimony and its retained revisions; the
 | --- | --- | --- |
 | Approve (`approve`) | The candidate meets the publishing rules, or a testimony was hidden by mistake (for example after an unfounded impersonation report) and its retained safe approved revision can be restored. | Publishes at once. |
 | Return (`return`) | A candidate has a correctable problem. The ordinary outcome. | At once. A safe approved version, if any, stays public. |
+| Unreviewable (`unreviewable`) | The custodian cannot assess the candidate safely even with [local translation](#reviewing-a-language-you-cannot-read). Not a sanction; cites no rule. | A never-published submission leaves the queue and is deleted when the deferred effect falls due; an edit is returned and the approved version stays. |
 | Return and hide (`return-and-hide`) | The published version itself has a correctable problem, or a plausible report needs checking. | Hides at once in `awaiting-edit` until a correction is approved or the testimony is withdrawn. |
 | Refuse (`refuse`) | A never-published submission that no correction can make publishable: spam, advertising, not a testimony, or content whose purpose breaks a rule. | Leaves the queue at once; deleted when the [deferred effect](../specs/data-model/ModerationRecord.md#deferred-effects) falls due, with no public ID or tombstone. |
 | Remove (`remove`) | A legal obligation to delete published content (a court decision, an authority's order, or disposal under the illegal-content protocol), or a published testimony whose whole substance breaks a rule so that no correction can fix it. | Hides at once; withdrawn under the [deletion lifecycle](../specs/deletion-lifecycle.md) when the deferred effect falls due, or at once when the protocol authorizes disposal. |
@@ -24,6 +25,18 @@ A submission, revision, or report; the testimony and its retained revisions; the
 | Purge exposed revisions (`purge-revisions`) | A secret or credential in any retained revision. | A separate erasure at once. It does not replace the review decision or authorize a moderator rewrite. |
 
 These are the ordinary uses. An unusual case may need judgment: choose the least intrusive decision that resolves it and record why in the private note.
+
+### Reviewing a language you cannot read
+
+Not reading a language is never a reason to refuse ([ADR 0041](../decisions/0041-review-unfamiliar-languages-locally.md)). Translate locally, on your own machine, and never with an online service. The translation informs your judgment only: do not store, quote or send it.
+
+1. **Firefox's built-in page translation**, first choice. It translates the back-office page in place with Mozilla's Bergamot engine (MPL-2.0), so the text is copied into no other program. [Mozilla's model registry](https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/db/models.json) lists Simplified and Traditional Chinese to English, and models for Japanese, Korean, Russian, Hindi and Arabic (checked 2026-12-13).
+2. **[Argos Translate](https://pypi.org/project/argostranslate/)**, for a language Firefox lacks: MIT, offline, version 1.11.0 (checked 2026-12-13), one model package per language pair. It needs Python and pasting the text into a local program, so it is not permitted for items under the illegal-content protocol.
+3. **A local open-weight model** through [Ollama](https://github.com/ollama/ollama) (MIT), such as a [Qwen3](https://github.com/QwenLM/Qwen3) model (Apache-2.0; checked 2026-12-13), for hard cases. Use local models only, never Ollama's cloud service. Do not use NLLB-200, which is licensed CC BY-NC 4.0.
+
+Before relying on a tool, and after each update, check that it is local: once its models are downloaded, disconnect the network and translate a test page that contains no testimony. If translation still works, it runs on your machine. Mozilla's own statement could not be retrieved when this procedure was written, so this check replaces trusting it. Also check once that Firefox translates a page served from `127.0.0.1`.
+
+If no tool gives a translation reliable enough to apply the publishing rules, close the candidate as `unreviewable`.
 
 ### A review request arrives
 

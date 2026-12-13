@@ -104,7 +104,7 @@ stateDiagram-v2
 | `published` or `awaiting-edit` | `withdrawn` | contributor or moderator | On verified withdrawal, or when a scheduled removal falls due, run the deletion lifecycle and leave a tombstone. A removal first hides a published testimony in `awaiting-edit`; it withdraws at once only when the illegal-content protocol authorizes disposal ([deferred effects](ModerationRecord.md#deferred-effects)). |
 | `submitted` | deleted | system | Only if the latest revision was returned and the contributor did not edit it within the [retention period](../retention.md). |
 | `submitted` | deleted | contributor | Cancel a never-published submission. Clear its content and consent; no public tombstone is needed. A legal hold may delay erasure. |
-| `submitted` | deleted | system | A scheduled final refusal falls due ([deferred effects](ModerationRecord.md#deferred-effects)). Until then the submission stays private and out of the review queue, and the contributor can cancel it. No public ID or tombstone is created. |
+| `submitted` | deleted | system | A scheduled final refusal or `unreviewable` closure falls due ([deferred effects](ModerationRecord.md#deferred-effects)). Until then the submission stays private and out of the review queue, and the contributor can cancel it. No public ID or tombstone is created. |
 | `submitted` | deleted | moderator | Remove a never-published testimony only when authorized under the illegal-content protocol. No public ID is assigned. |
 
 Invariants:

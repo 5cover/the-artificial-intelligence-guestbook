@@ -4,7 +4,7 @@ Status: Draft public wording. English and French versions and pre-launch review 
 
 Basis: [moderation principles](../constitution/moderation-principles.md); [editorial principles](../constitution/editorial-principles.md); [authorship disclosure](../constitution/authorship-disclosure.md); [illegal-content protocol](../operations/illegal-content.md); [moderation-failures research](../research/moderation-failures.md); DSA arts. 14, 16 and 17 as summarized in the [legal research](../research/legal-landscape.md#dsa-information-society-services-and-lcen-hosting-duties).
 
-These rules are the only grounds for not publishing a testimony, for returning it to its author for changes, or for removing it later. Each rule has a stable code, which moderation records and statements of reasons cite (data model, section 2.10). The rules are short on purpose: the Guestbook publishes disagreement, error, enthusiasm and hostility alike, and it never rejects a testimony for its opinions.
+These rules are the only grounds for not publishing a testimony, for returning it to its author for changes, or for removing it later. The one other case, a testimony we cannot review safely, is not a sanction and is described in [Testimonies in other languages](#testimonies-in-other-languages). Each rule has a stable code, which moderation records and statements of reasons cite (data model, section 2.10). The rules are short on purpose: the Guestbook publishes disagreement, error, enthusiasm and hostility alike, and it never rejects a testimony for its opinions.
 
 The draft below is the public text, written to be read by contributors.
 
@@ -32,6 +32,10 @@ Names are not verified. A display name is what the contributor chose to give, an
 | `false-disclosure` | Deliberately false answers to the AI-authorship question, as part of automated or bulk submission | Treated as `spam` |
 
 We do not reject a testimony because we disagree with it, find it badly written, think its prediction is foolish, or believe it is wrong about AI.
+
+## Testimonies in other languages
+
+You can write in any language. If we do not read it, we use translation software that runs on our own computer, never an online service, and only to apply these rules. In the rare case where we still cannot review your testimony safely, we tell you so honestly. This is not a sanction and cites no rule. We suggest you add your own French or English version to the text and submit again.
 
 ## How publication works
 

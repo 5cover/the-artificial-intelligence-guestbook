@@ -56,6 +56,7 @@ The authoritative principles are indexed in the [constitution](constitution/READ
 - [0038. Defer the irreversible effects of moderation decisions](decisions/0038-defer-irreversible-moderation-effects.md)
 - [0039. Stage back-office decisions and apply them as separate operations](decisions/0039-staged-back-office-work.md)
 - [0040. Moderators sign in without email](decisions/0040-moderator-sign-in-without-email.md)
+- [0041. Review unfamiliar languages with local machine translation](decisions/0041-review-unfamiliar-languages-locally.md)
 
 ## Proposals
 

@@ -59,6 +59,8 @@ On the live testimony page, offer a short invitation to sign the guestbook befor
 
 The body is CommonMark 0.31.2 source text, of type `markdown(50000)`. The maximum of 50,000 characters stops abuse without constraining a long essay, and is reviewed if real testimonies approach it. The body is trimmed and has at least one non-whitespace character.
 
+The contributor may correct the declared language while editing the body. The language change is reviewed with the candidate revision and becomes public only when that revision is approved; a returned edit leaves the current public language unchanged. Public HTML marks the rendered testimony with its declared language.
+
 1. Only CommonMark is accepted, with no extensions (no tables, footnotes or task lists).
 2. Raw HTML is never rendered: the renderer runs with HTML disabled, so any HTML in the source shows as literal text.
 3. Images are never rendered. Image syntax is shown as its alternative text, or as a plain link.

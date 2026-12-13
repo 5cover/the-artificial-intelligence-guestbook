@@ -33,7 +33,7 @@ The authoritative principles are indexed in the [constitution](constitution/READ
 - [0014. Provisional VPS: OVHcloud VPS-1](decisions/0014-provisional-vps-ovhcloud.md)
 - [0015. Backups at Hetzner Object Storage, transactional email through Scaleway TEM](decisions/0015-backups-and-transactional-email.md)
 - [0016. Licences for the project's own material and for editions](decisions/0016-project-licensing.md)
-- [0017. Development environment, and an unstyled MVP with minimal JavaScript](decisions/0017-development-environment-and-unstyled-mvp.md)
+- [0017. Development environment and unstyled prototype baseline](decisions/0017-development-environment-and-unstyled-mvp.md)
 - [0019. Context pages orient readers without becoming a knowledge archive](decisions/0019-context-pages.md) (#36)
 - [0020. Build the reference shelf from reader needs](decisions/0020-reference-shelf.md) (#37)
 - [0021. Retain identification data required of hosting services](decisions/0021-hosting-identification-data-retention.md) (#12, #18, #19)
@@ -78,6 +78,7 @@ The [decision queue and concluded studies](proposals/README.md) are indexed sepa
 - [Reports](specs/reports.md): how reports of published testimonies are received, prioritized, limited and decided, and how impersonation is handled.
 - [Environments and test data](specs/environments-and-test-data.md) (#47)
 - [Private back office](specs/back-office.md): queues, named actions, privacy work and action history.
+- [Live website design](specs/website-design.md): reading presentation, themes, controls, typography and live-site font delivery.
 
 ## Operations
 

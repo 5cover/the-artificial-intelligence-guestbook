@@ -9,6 +9,7 @@ A testimony can be edited freely, anywhere in the text: a typo, a sentence in th
 | `revision_number` | `pos?` | public | Assigned when the revision first becomes public, in order; never reused, because citations name it ([identifiers](../identifiers.md#citation)) |
 | `state` | `enum(pending, approved, returned)` | operational | Review state, independent of the testimony state |
 | `body` | `markdown(50000)?` | public while shown, private otherwise | Null unless retained under [body retention](#body-retention-and-access) |
+| `language` | `lang?` | public while shown, private otherwise | Declared language of this candidate body; copied to the testimony on approval |
 | `identity` | `PublicIdentity?` | public while shown, private otherwise | [Public identity](PublicIdentity.md); kept with the body |
 | `authorship` | `AuthorshipDisclosure?` | public while shown, private otherwise | [AI-use disclosure](AuthorshipDisclosure.md) |
 | `summary` | `line(200)?` | public | Optional "what changed" line written by the contributor |
@@ -35,6 +36,7 @@ Constraints:
 3. Domain layer: the testimony's `public_revision` and `archived_revision` have a body, and `archived_revision` is `approved`.
 4. A revision keeps its identity when it keeps its body. When the body is deleted under rule 7, clear the identity as well.
 5. `prediction_horizon IS NOT NULL` implies `prediction IS NOT NULL`.
+6. A retained revision body has a declared language. Clearing the body clears its language.
 
 Rules:
 
@@ -49,6 +51,7 @@ Rules:
 9. **There is no moderator redaction.** The moderator never changes a contributor's text, so the public record never carries a "redacted" mark.
 10. **The public page** shows a short timeline, folded by default: one line per day, with the date and the summaries of that day's public revisions, ordered by `live_at`.
 11. Identity and structured fields are edited with the same flow and appear in the timeline as "details updated", without their old values.
+12. A contributor may correct the language when editing. The candidate revision retains it for review; approval updates `Testimony.language` with the body, while a return leaves the current public language unchanged. Erasing a revision body also clears its language.
 
 ## Body retention and access
 

@@ -32,7 +32,8 @@ Every field has one of these types or a named structured value defined in the sp
 | Type | Values | PostgreSQL | In editions (JSON) |
 | --- | --- | --- | --- |
 | `id` | Opaque internal identifier, a positive integer | `bigint` identity | Never exported |
-| `ref(Object)` | Reference to another object's `id` | `bigint` foreign key | Never exported |
+| `ref(Object)` | Reference to another object's `id`; target deletion is blocked while referenced | `bigint` foreign key | Never exported |
+| `ref(Object, nullify)` | Reference to another object's `id`; deleting the target clears this reference | Nullable `bigint` foreign key | Never exported |
 | `public_id` | Canonical positive decimal identifier ([identifiers](identifiers.md#public-id-syntax)) | `text`, with a pattern check | String |
 | `text(max)` | Unicode text in NFC, line feeds allowed, no other control characters, 1 to `max` code points | `text`, with length and character checks | String |
 | `line(max)` | As `text(max)`, but without line feeds and without leading or trailing whitespace | `text`, with checks | String |
@@ -44,6 +45,7 @@ Every field has one of these types or a named structured value defined in the sp
 | `enum(a, b, ...)` | One of the listed codes. Codes are stable, lowercase ASCII with hyphens; labels are localized separately. Used for lifecycle and technical values. | `text`, with an `IN` check | String |
 | `enum(Name)` | A value of the named enumeration `Name`, defined once in [Named enumerations](#named-enumerations) and reused wherever it appears | `text`, with an `IN` check | String |
 | `set(enum)` | A set of codes, without order or duplicates | `text[]`, with checks | Array, sorted, unique items |
+| `set(ref(Object))` | A set of references to existing objects; target deletion is blocked while referenced | Child relation with foreign keys | Never exported |
 | `list(T)` | An ordered list of values of type `T` | `jsonb` or a child table | Array |
 | `instant` | A point in time, to the microsecond, in UTC ([Time](#time)) | `timestamptz` | Never exported |
 | `date` | A calendar date in the Gregorian calendar, as a UTC day ([Time](#time)) | `date` | `YYYY-MM-DD` |
@@ -54,6 +56,8 @@ Every field has one of these types or a named structured value defined in the sp
 | `hash` | A keyed hash or digest, as bytes | `bytea` | Lowercase hexadecimal, where exported |
 
 A type followed by `?` is optional: the value may be absent. In PostgreSQL an absent value is `NULL`. In editions it is omitted, never written as `null` ([archive format](archive-format.md#testimony-record)). A type without `?` is required (`NOT NULL`).
+
+`ref(Object, nullify)` always has `?`: after target deletion the reference is absent. Plain `ref(Object)` and members of `set(ref(Object))` default to restrictive deletion. No reference cascades deletion of its owner or its target. Domain operations still decide when records are deleted, cleared or retained; referential actions are a backstop, not a substitute for the deletion lifecycle.
 
 Prefix a type with `unique` followed by a space when no two records of the same object type may have the same value for that field. On an optional type, such as `unique ref(Account)?`, uniqueness applies only to present values; any number of records may omit the field. Do not repeat single-field uniqueness in notes or constraints. Keep uniqueness of a combination of fields in the constraints, since it does not make any member individually unique.
 

@@ -6,12 +6,12 @@ The primary object. **One testimony per account.** A contributor who has more to
 | --- | --- | --- | --- |
 | `internal_id` | `unique id` | private | Assigned at draft creation; stable for the object's whole life ([identifiers](../identifiers.md#testimony-identifiers)) |
 | `public_id` | `unique public_id?` | public | Assigned at first publication; never reused ([identifiers](../identifiers.md#public-id-syntax)) |
-| `account` | `unique ref(Account)?` | private | Never public, never exported |
+| `account` | `unique ref(Account)?` | private | Never public, never exported. Clear on withdrawal before account closure. |
 | `state` | `enum(draft, submitted, published, awaiting-edit, withdrawn)` | operational | See [State transitions](#state-transitions) |
 | `active_legal_hold` | `ref(ModerationRecord)?` | operational | Points to the moderation record that opened the current hold ([Active legal hold (operational)](#active-legal-hold-operational)) |
 | `contributor_hiding` | `enum(manual, until-approved)?` | operational | Absent when the contributor permits visibility. See [Contributor hiding](#contributor-hiding). |
-| `public_revision` | `ref(Revision)?` | public | The revision shown when public access is permitted ([Revision](Revision.md) and [state transitions](#state-transitions)) |
-| `archived_revision` | `ref(Revision)?` | public | The last approved revision, which editions export ([Revision](Revision.md), rule 8) |
+| `public_revision` | `ref(Revision)?` | public | The revision shown when public access is permitted ([Revision](Revision.md) and [state transitions](#state-transitions)); clear before deleting the revision |
+| `archived_revision` | `ref(Revision)?` | public | The last approved revision, which editions export ([Revision](Revision.md), rule 8); clear before deleting the revision |
 | `body` | derived | public | The body of `public_revision`; not stored on the testimony |
 | `received_at` | `instant?` | private | First submission. Decides the [edition period](../data-model.md#edition-periods). |
 | `published_at` | `instant?` | public as a date | First publication. Published and exported as its UTC date only, to limit correlation with events ([threat model](../threat-model.md#content)). |

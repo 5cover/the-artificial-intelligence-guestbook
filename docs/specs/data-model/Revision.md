@@ -4,7 +4,7 @@ A testimony can be edited freely, anywhere in the text: a typo, a sentence in th
 
 | Field | Type | Class | Notes |
 | --- | --- | --- | --- |
-| `testimony` | `ref(Testimony)` | operational | |
+| `testimony` | `ref(Testimony)` | operational | Delete revision rows first if a never-published testimony is deleted. |
 | `sequence` | `pos` | operational | Order of saving, per testimony |
 | `revision_number` | `pos?` | public | Assigned when the revision first becomes public, in order; never reused, because citations name it ([identifiers](../identifiers.md#citation)) |
 | `state` | `enum(pending, approved, returned)` | operational | Review state, independent of the testimony state |
@@ -16,7 +16,7 @@ A testimony can be edited freely, anywhere in the text: a typo, a sentence in th
 | `submitted_at` | `instant` | private | |
 | `live_at` | `instant?` | public as a date | When the revision became public, if it did |
 | `reviewed_at` | `instant?` | operational | |
-| `review_record` | `ref(ModerationRecord)?` | operational | For a returned revision: the record with rule, reason and guidance |
+| `review_record` | `ref(ModerationRecord)?` | operational | For an active returned candidate: the record with rule, reason and guidance. Clear before deleting an inactive record at its retention limit. |
 | `relationship_to_ai` | `set(enum(RelationshipToAI))?` | public | Must not invite sensitive disclosure ([legal research on special-category data](../../research/legal-landscape.md#special-category-data-art-9)) |
 | `ai_use_frequency` | `enum(AIUseFrequency)?` | public | Optional self-description, not measured usage. Ask "What best describes your use of AI?" Use the enum labels without numeric thresholds. Leaving it blank is distinct from answering `unsure`. |
 | `attitude` | `enum(Attitude)?`, self-described | public | Structured field. |
@@ -27,7 +27,7 @@ A testimony can be edited freely, anywhere in the text: a typo, a sentence in th
 | Field | Pending | Approved | Returned |
 | --- | --- | --- | --- |
 | `reviewed_at` | Absent | Required | Required |
-| `review_record` | Optional | Optional | Required |
+| `review_record` | Optional | Optional | Required while this is the active returned candidate; otherwise optional |
 
 Constraints:
 
@@ -37,6 +37,7 @@ Constraints:
 4. A revision keeps its identity when it keeps its body. When the body is deleted under rule 7, clear the identity as well.
 5. `prediction_horizon IS NOT NULL` implies `prediction IS NOT NULL`.
 6. A retained revision body has a declared language. Clearing the body clears its language.
+7. An active returned candidate retains its review record until the candidate is superseded, withdrawn or deleted; the record may then expire under the retention schedule.
 
 Rules:
 

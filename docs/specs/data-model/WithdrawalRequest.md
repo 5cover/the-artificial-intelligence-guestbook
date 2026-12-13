@@ -6,7 +6,7 @@ Operational, then minimal evidence.
 | --- | --- | --- | --- |
 | `scope` | `enum(testimony, account, other)` | operational | Full testimony withdrawal, account closure, or a narrower or third-party privacy request handled through the back office |
 | `request_summary` | `text(1000)?` | operational | Minimal scope for `other`, without copying the email or erased values |
-| `testimony` | `ref(Testimony)?` | operational | Cleared when the request completes |
+| `testimony` | `ref(Testimony)?` | operational | Cleared when the request completes, before a never-published testimony can be deleted |
 | `requested_at` | `instant` | operational | |
 | `verified_at` | `instant?` | operational | Contributor verification by magic link, or proportionate verification for another data subject |
 | `steps` | `list(enum(...))` | operational | Propagation checklist ([deletion lifecycle](../deletion-lifecycle.md#testimony-withdrawal-procedure)) |

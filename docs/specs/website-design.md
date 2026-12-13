@@ -65,6 +65,10 @@ Without JavaScript, the CSS follows the system preference and the page remains u
 
 The selected approved revision supplies the contributor-declared language of the current original text. The page marks the testimony text with that language tag. Mixed-language passages may rely on character-level font fallback because CommonMark provides no language-span annotation. Interface language is independent of testimony metadata: start from the browser's preference, with an explicit way to switch between French and English. Do not collect a contributor's other languages merely to choose the interface language.
 
+## Footer
+
+Every page's footer links to the public source repository, <https://github.com/5cover/the-artificial-intelligence-guestbook>, with the literal label "Source code" in English and "Code source" in French. The repository also holds the edition signing key ([identifiers](identifiers.md#edition-signing-key)) and the project's documentation.
+
 ## CSS boundary and offline editions
 
 Style semantic elements directly where their meaning is stable. Keep CSS organized around colors, type, layout and controls so it can be replaced without restructuring testimony markup. Native CSS features, including nesting, are sufficient; Sass is not required.

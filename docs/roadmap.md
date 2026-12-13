@@ -24,6 +24,7 @@ This is the delivery boundary, not a second decision queue or progress board. Ac
 | Extra archive renderings and compression | One verified gzip BagIt package, JSON, text and offline HTML | Rehearsal size or reader needs justify PDF/A, xz, a whole-corpus copy or compression tuning |
 | External-resource snapshots | Keep reference records with verified links and metadata | A concrete preservation need and a compatible redistribution licence justify copies |
 | Extra abuse challenges | Email confirmation, one pending candidate per testimony, a daily limit on first submissions, a manual pause and pre-publication review | Observed abuse defeats those controls |
+| Automated content signals | Every submission and edit is read before publication | Volume makes careful reading impractical and a maintained local library exists; signals inform reading and never replace it |
 | Extra dashboard views | Small status summary plus external failure alerts | An incident exposes a concrete visibility gap |
 
 The [decision queue](proposals/README.md#deferred-decisions) retains choices that need a future owner decision. This roadmap tracks already-decided work and deliberate v1 exclusions.

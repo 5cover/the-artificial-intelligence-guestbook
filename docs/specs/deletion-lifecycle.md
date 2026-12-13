@@ -47,8 +47,9 @@ Deadline: without undue delay and within one month of receipt (GDPR art. 12(3), 
 | 14 | Web archives (Internet Archive, BnF dépôt légal) | Captures of published pages | No | Exclusion request where the archive offers one. The BnF's handling of erasure is unverified ([domain research](../research/domain-and-persistence.md)). | Not guaranteed |
 | 15 | Third-party mirrors and downloads of editions | Full editions | No | The withdrawal list, and notification of known mirrors ([Withdrawal list and mirrors](#withdrawal-list-and-mirrors)) | Not guaranteed |
 | 16 | Off-server erase-on-restore journal | Stable target identifiers and replay metadata | Yes | Pruning after affected backups expire ([Backups](#backups)) | Until no restorable backup can undo the erasure |
+| 17 | Contributor's browser | An autosaved, never submitted draft ([ADR 0035](../decisions/0035-browser-only-drafts.md)) | No: never sent to the project | Deleted on submission, by the discard button, or by the form 7 days after its last change | At most 7 days after the last change, once the form loads again |
 
-Places 13 to 15 are outside the project's control. Contributors are told so before they submit (deletion philosophy, principle 6), using the wording drafted in the [legal research on withdrawal and archival editions](../research/legal-landscape.md#right-to-erasure-withdrawal-and-archival-editions).
+Places 13 to 15 are outside the project's control. Place 17 never reaches the project and holds nothing about a submitted testimony. Contributors are told so before they submit (deletion philosophy, principle 6), using the wording drafted in the [legal research on withdrawal and archival editions](../research/legal-landscape.md#right-to-erasure-withdrawal-and-archival-editions).
 
 ## Testimony withdrawal procedure
 

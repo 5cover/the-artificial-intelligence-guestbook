@@ -16,6 +16,10 @@ How I can be contacted for the response:
 
 Do not include identity documents or copies of sensitive content unless we ask for the minimum information needed. We record the actual receipt time, respond within the applicable deadline, and explain what can and cannot be changed in copies beyond our control. An urgent exposure is blocked on our site and hosted downloads before a slower archival correction is completed.
 
+## Drafts in your browser
+
+While you write, the form keeps a copy of your text in your browser so that a reload or a crash does not lose it. This copy never reaches us. It is deleted when you submit, when you press the discard button, or 7 days after your last change. Anyone using the same browser profile could read it in the meantime, so discard it on a shared device.
+
 ## What we keep after account closure
 
 Closing your account withdraws your testimony and deletes the account you use to sign in. Keeping a testimony published without an account is not part of the first release.

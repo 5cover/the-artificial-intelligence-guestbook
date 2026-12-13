@@ -12,7 +12,7 @@ Every testimony has two identifiers.
 
 | Identifier | Assigned | Visibility | Purpose |
 | --- | --- | --- | --- |
-| Internal ID | When the draft is created | Private. Never in URLs, pages or exports. | Joins and references inside the operational store, independent of state ([founding plan: Internal objects the application should understand](../plans/main.md#internal-objects-the-application-should-understand)). |
+| Internal ID | When the testimony is first submitted | Private. Never in URLs, pages or exports. | Joins and references inside the operational store, independent of state ([founding plan: Internal objects the application should understand](../plans/main.md#internal-objects-the-application-should-understand)). |
 | Public ID | When the testimony is first published | Public, permanent. | Permanent link, citation, archival records, tombstones. |
 
 ### Public ID syntax
@@ -20,7 +20,7 @@ Every testimony has two identifiers.
 - Allocate a positive decimal number in one sequence when a testimony is first published. Allocate atomically so concurrent publications never assign the same ID. Gaps are allowed; an ID is not a count of testimonies or submissions.
 - The canonical spelling is ASCII digits matching `[1-9][0-9]*` in full, for example `184`. Serialize it as a string in the archive.
 - Never reuse, change or reassign a public ID, including after withdrawal. A restore or reimplementation must not reassign any previously published ID.
-- The number can reveal allocation order but does not encode the date, language or contributor. Drafts and rejected submissions do not get a public ID. Access checks, not ID entropy, protect non-public content ([ADR 0023](../decisions/0023-sequential-public-testimony-identifiers.md)).
+- The number can reveal allocation order but does not encode the date, language or contributor. Unpublished and refused submissions do not get a public ID. Access checks, not ID entropy, protect non-public content ([ADR 0023](../decisions/0023-sequential-public-testimony-identifiers.md)).
 
 ### Exact matching
 
@@ -84,7 +84,7 @@ The permanent testimony URL and revision number are the supported citation targe
 
 | State | Response at the testimony URL |
 | --- | --- |
-| Never existed, draft, submitted, awaiting edit, hidden by the contributor, or under active legal hold | `404 Not Found`, identical in every case, so that state or hold cannot be probed. A hidden testimony may become public again, so it does not answer 410. |
+| Never existed, submitted, awaiting edit, hidden by the contributor, or under active legal hold | `404 Not Found`, identical in every case, so that state or hold cannot be probed. A hidden testimony may become public again, so it does not answer 410. |
 | Published with neither contributor hiding nor an active legal hold | `200 OK` under the [public access rule](data-model/Testimony.md#state-transitions) |
 | Withdrawn | `410 Gone`, with a content-free tombstone page: the ID, the fact of withdrawal, and nothing that identifies the contributor or the content |
 

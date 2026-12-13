@@ -26,9 +26,9 @@ Versions below were read from PyPI on 2026-11-20. The custodian's machine has Py
    - every page and form works with JavaScript disabled, and tests cover that path;
    - scripts are first-party static files served by the site: no third-party scripts, no inline scripts or event handlers (`script-src 'self'`);
    - no framework and no build step for the prototype: plain ES modules;
-   - no tracking or analytics, and no personal data stored in the browser. A theme preference is not testimony or account data.
+   - no tracking or analytics, and no personal data stored in the browser, except the autosaved draft of [ADR 0035](0035-browser-only-drafts.md). A theme preference is not testimony or account data.
 
-   Uses allowed in the prototype: converting displayed instants to the browser's time zone, with UTC in a tooltip (data model, section 1.3, rule 6), with UTC shown as is when JavaScript is off; copy-to-clipboard in the citation component; and a live preview in the editor, with the server-side preview as the fallback. The launch design additionally permits a first-party theme selector. Any other use, a framework or a build step needs a new decision.
+   Uses allowed in the prototype: converting displayed instants to the browser's time zone, with UTC in a tooltip (data model, section 1.3, rule 6), with UTC shown as is when JavaScript is off; copy-to-clipboard in the citation component; a live preview in the editor, with the server-side preview as the fallback; and the draft autosave of ADR 0035. The launch design additionally permits a first-party theme selector. Any other use, a framework or a build step needs a new decision.
 
 ## Consequences
 

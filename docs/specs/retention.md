@@ -38,7 +38,6 @@ The reverse proxy and the application are configured to log no raw IP address. A
 | 4 | Account email of an active account | While the account exists | | Account closure | Service, and the withdrawal channel |
 | 5 | Account email after closure | 5 years in a restricted store, then deleted | End of user contract at closure | Scheduled job | Decree 2021-1362 art. 2 |
 | 6 | Accounts with nothing submitted | Deleted after 12 months without sign-in, after a notice email 30 days before | Last sign-in | Scheduled job | Storage limitation |
-| 7 | Drafts never submitted | 90 days | Last edit | Scheduled job, after a reminder email at 60 days | Storage limitation |
 | 8 | Submitted, unmoderated testimonies | Until a decision | Submission | Moderation | Consent |
 | 9 | Submitted testimonies never published, whose latest revision was returned, and their revisions | 6 months without an edit | Return | Scheduled job | Giving the contributor time to edit, and handling disputes about the decision |
 | 10 | Published testimony, identity, disclosure and structured fields | Until withdrawal or removal | Publication | Deletion lifecycle | Consent (6(1)(a), 9(2)(a)) |
@@ -66,7 +65,7 @@ The reverse proxy and the application are configured to log no raw IP address. A
 | 33 | Collected hosting connection data covered by Article 5 | 1 year in a restricted store | Each covered creation, edit or deletion | Scheduled job | Decree 2021-1362 arts. 5, 7 and 8 |
 | 34 | Back-office case and action history | While open, then the period of the linked moderation, notice or privacy record; service cases 12 months after closure | Case closure | Scheduled job | Operational traceability without a permanent global log |
 
-Row 31 is retired. Rows keep their numbers because other documents cite them.
+Rows 7 and 31 are retired; unsubmitted drafts stay in the contributor's browser ([ADR 0035](../decisions/0035-browser-only-drafts.md)). Rows keep their numbers because other documents cite them.
 
 ## Scheduled jobs
 

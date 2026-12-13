@@ -4,10 +4,10 @@ The primary object. **One testimony per account.** A contributor who has more to
 
 | Field | Type | Class | Notes |
 | --- | --- | --- | --- |
-| `internal_id` | `unique id` | private | Assigned at draft creation; stable for the object's whole life ([identifiers](../identifiers.md#testimony-identifiers)) |
+| `internal_id` | `unique id` | private | Assigned at first submission; stable for the object's whole life ([identifiers](../identifiers.md#testimony-identifiers)) |
 | `public_id` | `unique public_id?` | public | Assigned at first publication; never reused ([identifiers](../identifiers.md#public-id-syntax)) |
 | `account` | `unique ref(Account)?` | private | Never public, never exported. Clear on withdrawal before account closure. |
-| `state` | `enum(draft, submitted, published, awaiting-edit, withdrawn)` | operational | See [State transitions](#state-transitions) |
+| `state` | `enum(submitted, published, awaiting-edit, withdrawn)` | operational | See [State transitions](#state-transitions) |
 | `active_legal_hold` | `ref(ModerationRecord)?` | operational | Points to the moderation record that opened the current hold ([Active legal hold (operational)](#active-legal-hold-operational)) |
 | `contributor_hiding` | `enum(manual, until-approved)?` | operational | Absent when the contributor permits visibility. See [Contributor hiding](#contributor-hiding). |
 | `public_revision` | `ref(Revision)?` | public | The revision shown when public access is permitted ([Revision](Revision.md) and [state transitions](#state-transitions)); clear before deleting the revision |
@@ -23,18 +23,18 @@ Controlled values are the named enumerations in the [data model](../data-model.m
 
 Attribution is not a stored string. It is derived from the selected revision's public identity ([PublicIdentity](PublicIdentity.md)): `identity_mode` and, for named and pseudonymous testimonies, `display_name`. An anonymous testimony has no attribution value at all, and interfaces and citations render it with the localized label "Anonymous" or "Anonyme". A pseudonymous contributor who calls themselves "Anonymous" therefore stays distinguishable from an anonymous testimony in the data. The rendered attribution string of ADR 0009 is produced from these fields at display and export time.
 
-| Field | Draft | Submitted | Published | Awaiting edit | Withdrawn |
-| --- | --- | --- | --- | --- | --- |
-| `public_id` | Absent | Absent | Required | Required | Required |
-| `account` | Required | Required | Required | Required | Absent |
-| `active_legal_hold` | Absent | Optional | Optional | Optional | Absent |
-| `contributor_hiding` | Absent | Absent | Optional | Optional | Absent |
-| `public_revision` | Absent | Absent | Required | Absent | Absent |
-| `archived_revision` | Absent | Absent | Required | Optional | Absent |
-| `received_at`, `edition_period` | Absent | Required | Required | Required | Absent |
-| `published_at` | Absent | Absent | Required | Required | Absent |
-| `withdrawn_at` | Absent | Absent | Absent | Absent | Required |
-| `licence` | Required | Required | Required | Required | Absent |
+| Field | Submitted | Published | Awaiting edit | Withdrawn |
+| --- | --- | --- | --- | --- |
+| `public_id` | Absent | Required | Required | Required |
+| `account` | Required | Required | Required | Absent |
+| `active_legal_hold` | Optional | Optional | Optional | Absent |
+| `contributor_hiding` | Absent | Optional | Optional | Absent |
+| `public_revision` | Absent | Required | Absent | Absent |
+| `archived_revision` | Absent | Required | Optional | Absent |
+| `received_at`, `edition_period` | Required | Required | Required | Absent |
+| `published_at` | Absent | Required | Required | Absent |
+| `withdrawn_at` | Absent | Absent | Absent | Required |
+| `licence` | Required | Required | Required | Absent |
 
 Constraints:
 
@@ -50,6 +50,8 @@ Follow the [founding plan's submission format](../../plans/main.md#submission-fo
 | French | Imaginez que quelqu'un ouvre cette capsule temporelle dans quelques décennies. Qu'aimeriez-vous lui raconter de ce que vous vivez aujourd'hui, à l'ère de l'IA ? | Quelques phrases suffisent. Pas besoin d'être spécialiste ni d'utiliser l'IA. Un détail de votre quotidien a autant sa place ici qu'un long récit. |
 
 Put the writing area before optional structured fields. Group those fields separately and make it clear they can be skipped. Keep required publication choices distinct. Do not set a target word count or use length as a measure of a testimony's value.
+
+The server stores nothing before submission ([ADR 0035](../../decisions/0035-browser-only-drafts.md)). With JavaScript, the form autosaves its fields in the browser's `localStorage`, deletes that copy on successful submission, and discards it 7 days after its last change, checked when the form loads. Next to the form, say that the text is saved on this device only, offer a button to discard it, and suggest writing a long testimony in one's own editor and pasting it. Without JavaScript the form works without autosave. Submitting is how a contributor saves: submitted text stays private until review and can still be edited or cancelled.
 
 On the live testimony page, offer a short invitation to sign the guestbook before the testimony body, so readers do not have to finish a long account to see that a brief one is welcome. Keep the invitation outside the contributor's text and out of archived renderings.
 
@@ -77,9 +79,7 @@ Review applies to [revisions](Revision.md). Returning an edit does not change th
 ```mermaid
 stateDiagram-v2
     state "Awaiting edit" as awaiting_edit
-    [*] --> draft: create
-    draft --> [*]: discard or expire
-    draft --> submitted: submit
+    [*] --> submitted: submit
     submitted --> submitted: edit or return
     submitted --> published: first approval
     submitted --> [*]: cancel, refuse, expire after return or remove under protocol
@@ -94,8 +94,7 @@ stateDiagram-v2
 
 | From | To | Who | Effect |
 | --- | --- | --- | --- |
-| none | `draft` | contributor | Assign `internal_id`. |
-| `draft` | `submitted` | contributor | Write consent, receipt time and edition period. The first pending revision holds the body and its declared language. |
+| none | `submitted` | contributor | Assign `internal_id`; write consent, receipt time and edition period. The first pending revision holds the body and its declared language. |
 | `submitted` | `submitted` | contributor or moderator | An edit adds a pending revision; a return leaves the testimony unpublished. |
 | `submitted` | `published` | moderator | Approve the consented revision, assign `public_id` and `published_at`, and update public discovery. |
 | `published` | `published` | contributor or moderator | An edit remains private until approved; a return leaves the previously approved version in place if safe ([Revision](Revision.md)). |
@@ -103,7 +102,6 @@ stateDiagram-v2
 | `awaiting-edit` | `awaiting-edit` | contributor or moderator | The contributor submits a correction, or the moderator returns it for another edit. Nothing becomes public. |
 | `awaiting-edit` | `published` | moderator | Approve a correction, or explicitly restore a retained safe approved version if it was hidden in error and no correction remains necessary. Keep the public ID and original publication time. |
 | `published` or `awaiting-edit` | `withdrawn` | contributor or moderator | On verified withdrawal or a removal decision, run the deletion lifecycle and leave a tombstone. |
-| `draft` | deleted | contributor or system | Discard or expire an abandoned draft. No public ID ever existed. |
 | `submitted` | deleted | system | Only if the latest revision was returned and the contributor did not edit it within the [retention period](../retention.md). |
 | `submitted` | deleted | contributor | Cancel a never-published submission. Clear its content and consent; no public tombstone is needed. A legal hold may delay erasure. |
 | `submitted` | deleted | moderator | Final refusal after review. Clear its content under the applicable retention rules; no public ID or tombstone is created. |

@@ -49,11 +49,11 @@ The form asks for the reasons, the exact passage where relevant, and a statement
 1. Possible outcomes:
    - no action;
    - return the revision: keep a safe previous version, or hide the testimony as `awaiting-edit` until a correction is approved ([Revision](data-model/Revision.md), rule 6);
-   - removal (moderator withdrawal), for content that editing cannot fix;
+   - removal (moderator withdrawal), for content that editing cannot fix: the testimony is hidden at once and withdrawn when the review window has passed, unless the illegal-content protocol authorizes immediate disposal ([deferred effects](data-model/ModerationRecord.md#deferred-effects));
    - open or maintain a legal hold and report to the authorities, per the [illegal-content protocol](../operations/illegal-content.md).
 2. Target deadlines, published with the publishing rules: urgent reports within 24 hours, high within 3 days, normal within 7 days, low within 30 days. Statutory deadlines, such as 24 hours for a removal order from the OCLCTIC, override these targets.
 3. The reporter is told the outcome and how to seek redress (DSA art. 16(5)). The contributor receives a statement of reasons when their testimony is restricted (DSA art. 17). Neither learns the other's identity.
-4. Either side can ask for a review of the decision within 30 days ([publishing rules](../legal/publishing-rules.md), "Asking for a review").
+4. Either side can ask for a review of the decision within 30 days ([publishing rules](../legal/publishing-rules.md), "Asking for a review"). Registering the request opens an `appeal` case, which suspends a scheduled removal until the review concludes.
 
 ## Impersonation
 

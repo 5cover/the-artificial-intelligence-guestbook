@@ -93,7 +93,7 @@ What to record, in the private moderation record ([moderation principles](../con
 - for the contributor: whether they were informed, when, with which template, or why the message was withheld ([Informing the contributor, and when not to](#informing-the-contributor-and-when-not-to));
 - the identification data required under LCEN art. 6(V)(A), kept apart from the content ([Suspected child sexual abuse material](#suspected-child-sexual-abuse-material), step 9).
 
-After the case and any applicable review period end, delete the notice and moderation file, including copies in the mailbox. Keep only selected evidence if a specific legal preservation duty or concrete claim requires it. Document the basis, permitted access and review or expiry date, and delete the evidence when no longer needed ([retention schedule](../specs/retention.md), row 15). This does not change an active legal hold or the separate statutory identification-data schedule.
+After the case and any applicable review period end, delete the notice and moderation file. The review period ends 7 days after the 30-day review window, or when a registered review request concludes, if later ([ADR 0038](../decisions/0038-defer-irreversible-moderation-effects.md)). Delete copies in the mailbox as well. Keep only selected evidence if a specific legal preservation duty or concrete claim requires it. Document the basis, permitted access and review or expiry date, and delete the evidence when no longer needed ([retention schedule](../specs/retention.md), row 15). This does not change an active legal hold or the separate statutory identification-data schedule.
 
 What never to keep:
 

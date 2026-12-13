@@ -8,12 +8,32 @@ Operational.
 | `account` | `ref(Account)?` | operational | Required for `restrict-account` and `lift-restriction` while the account exists, absent otherwise. Clear before account deletion at closure |
 | `revision` | `ref(Revision, nullify)?` | operational | The latest revision of the review decided ([Revision](Revision.md), rule 1); cleared if the revision row is erased |
 | `purged_revisions` | `set(ref(Revision))?` | operational | Required and nonempty for `purge-revisions`, absent otherwise. References metadata, never erased values. Retained purge records keep the referenced revision metadata rows until the record can be deleted. |
-| `decision` | `enum(approve, return, refuse, return-and-hide, remove, quarantine, lift-hold, restrict-account, lift-restriction, purge-revisions)` | operational | `refuse` closes a never-published submission without a public ID; `return` keeps a safe previous version public; `return-and-hide` moves the testimony to `awaiting-edit`; `quarantine` starts a legal hold; `lift-hold` ends it ([Testimony](Testimony.md#active-legal-hold-operational), rule 3); `restrict-account` and `lift-restriction` start and end an account restriction ([ADR 0025](../../decisions/0025-moderator-totp-and-recorded-destructive-actions.md)) |
+| `decision` | `enum(approve, return, refuse, return-and-hide, remove, quarantine, lift-hold, restrict-account, lift-restriction, purge-revisions)` | operational | `approve` publishes the reviewed candidate, or restores the retained safe approved revision after a mistaken hide; `refuse` closes a never-published submission without a public ID; `remove` withdraws a published testimony; `return` keeps a safe previous version public; `return-and-hide` moves the testimony to `awaiting-edit`; `quarantine` starts a legal hold; `lift-hold` ends it ([Testimony](Testimony.md#active-legal-hold-operational), rule 3); `restrict-account` and `lift-restriction` start and end an account restriction ([ADR 0025](../../decisions/0025-moderator-totp-and-recorded-destructive-actions.md)) |
 | `reason` | `text(1000)?` | operational | Contributor-facing explanation included in the statement of reasons. Cite the applicable publishing rule identifiers. Give actionable guidance on returns; for serious violations, use only the detail needed to explain the decision. |
 | `note` | `text(5000)?` | operational | Private moderator note. Must not copy the offending content (#41). |
 | `decided_by` | `line(100)` | operational | |
 | `decided_at` | `instant` | operational | |
+| `state` | `enum(applied, scheduled, cancelled)` | operational | Whether the decision's effect has taken place ([Deferred effects](#deferred-effects)) |
+| `effect_due_at` | `instant?` | operational | When a deferred irreversible effect falls due |
 | `statement_sent_at` | `instant?` | operational | Statement of reasons to the contributor (DSA art. 17, [legal research on DSA and hosting duties](../../research/legal-landscape.md#dsa-information-society-services-and-lcen-hosting-duties)) |
+
+| Field | Applied | Scheduled | Cancelled |
+| --- | --- | --- | --- |
+| `effect_due_at` | Optional, if the effect was deferred | Required | Required |
+
+Constraints:
+
+1. `state` is `scheduled` or `cancelled`, and `effect_due_at` is present, only for `refuse` and `remove`.
+2. `effect_due_at`, when present, is later than `decided_at`.
+
+## Deferred effects
+
+A decision whose effect cannot be undone by another decision takes its protective effect when recorded and its irreversible effect later ([ADR 0038](../../decisions/0038-defer-irreversible-moderation-effects.md)). In the first release these are `refuse` and `remove`. A secret purge and a disposal authorized under the illegal-content protocol are applied at once and recorded as `applied` without `effect_due_at`; every other decision is `applied` when recorded.
+
+1. `effect_due_at` is 37 days after `decided_at`: the 30-day review window plus 7 days of grace for a review request sent on the last day.
+2. While a `refuse` is `scheduled`, the submission is out of the review queue and private, and the contributor can cancel it but not edit it. While a `remove` is `scheduled`, the testimony is hidden in `awaiting-edit`, and the contributor can withdraw it but not edit it.
+3. The daily job applies each `scheduled` record whose `effect_due_at` has passed through the same domain operation as an immediate decision, then sets it `applied`. It skips a record whose target has an open `appeal` case ([OperatorCase](OperatorCase.md)).
+4. Two back-office operations exist on a `scheduled` record: cancel, which sets it `cancelled` and returns the item to review, and apply now, which applies it before its due date. The review request's case records why.
 
 For the action list and operator steps, see [moderate testimonies](../../procedures/moderate-testimonies.md). A purge record uses its private note for the field scope and tracking, not for the purged value.
 

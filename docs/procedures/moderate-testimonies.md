@@ -10,18 +10,27 @@ A submission, revision, or report; the testimony and its retained revisions; the
 2. Choose the narrowest named action that resolves the problem. Confirm its target revision and public effect. Record the decision and send the affected user the [decision email](../specs/data-model/ModerationRecord.md), including the required statement of reasons. Do not copy the offending content into guidance, notes or email. Check the case state and action outcome before treating the work as complete.
 3. If any revision contains a secret, use the purge steps below as well. A return alone does not erase any retained copy.
 
-| Action | Use and effect |
-| --- | --- |
-| Approve (`approve`) | Accept the reviewed revision for publication and edition use. |
-| Return (`return`) | Ask the contributor to correct the submission or edit. Keep a safe previous public version if there is one. |
-| Refuse (`refuse`) | Close a never-published submission after review. Clear its content under the retention rules; assign no public ID or tombstone. |
-| Return and hide (`return-and-hide`) | Hide a previously published testimony that has no safe version to show. It stays in `awaiting-edit` until a correction is approved or the testimony is withdrawn. |
-| Remove (`remove`) | Withdraw the testimony under the [deletion lifecycle](../specs/deletion-lifecycle.md), rather than rewrite it. |
-| Quarantine (`quarantine`) | Start a legal hold under the illegal-content protocol. The hold blocks access independently of testimony state. |
-| Lift hold (`lift-hold`) | End the hold when permitted. Apply the case outcome and any pending erasure before reopening access. |
-| Restrict account (`restrict-account`) | Start an account restriction when justified under the publishing rules. |
-| Lift restriction (`lift-restriction`) | End an account restriction. |
-| Purge exposed revisions (`purge-revisions`) | Record a separate erasure operation. It does not replace the review decision or authorize a moderator rewrite. |
+| Action | Use when | Effect |
+| --- | --- | --- |
+| Approve (`approve`) | The candidate meets the publishing rules, or a testimony was hidden by mistake (for example after an unfounded impersonation report) and its retained safe approved revision can be restored. | Publishes at once. |
+| Return (`return`) | A candidate has a correctable problem. The ordinary outcome. | At once. A safe approved version, if any, stays public. |
+| Return and hide (`return-and-hide`) | The published version itself has a correctable problem, or a plausible report needs checking. | Hides at once in `awaiting-edit` until a correction is approved or the testimony is withdrawn. |
+| Refuse (`refuse`) | A never-published submission that no correction can make publishable: spam, advertising, not a testimony, or content whose purpose breaks a rule. | Leaves the queue at once; deleted when the [deferred effect](../specs/data-model/ModerationRecord.md#deferred-effects) falls due, with no public ID or tombstone. |
+| Remove (`remove`) | A legal obligation to delete published content (a court decision, an authority's order, or disposal under the illegal-content protocol), or a published testimony whose whole substance breaks a rule so that no correction can fix it. | Hides at once; withdrawn under the [deletion lifecycle](../specs/deletion-lifecycle.md) when the deferred effect falls due, or at once when the protocol authorizes disposal. |
+| Quarantine (`quarantine`) | Only under the illegal-content protocol. | Starts a legal hold, which blocks access independently of testimony state. |
+| Lift hold (`lift-hold`) | Only under the illegal-content protocol. | Ends the hold. Apply the case outcome and any pending erasure before reopening access. |
+| Restrict account (`restrict-account`) | Repeated violations of the publishing rules, or spam. | Starts an account restriction. |
+| Lift restriction (`lift-restriction`) | The restriction is no longer justified, or a review upholds the contributor. | Ends an account restriction. |
+| Purge exposed revisions (`purge-revisions`) | A secret or credential in any retained revision. | A separate erasure at once. It does not replace the review decision or authorize a moderator rewrite. |
+
+These are the ordinary uses. An unusual case may need judgment: choose the least intrusive decision that resolves it and record why in the private note.
+
+### A review request arrives
+
+1. A review request usually arrives as a reply to a decision email. Register it in the back office as an `appeal` case against the decision on the same day it is read. Registering it suspends any scheduled refusal or removal ([deferred effects](../specs/data-model/ModerationRecord.md#deferred-effects)).
+2. Review the testimony again with the request's explanation, never on the same day as the original decision.
+3. For a scheduled refusal or removal, close the case with **cancel** when the request is upheld or the decision was a mistake, which returns the item to review, or with **apply now** when the review confirms it. For a decision already applied, record the outcome as a new decision, for example `approve` to restore a mistakenly hidden testimony or `lift-restriction`.
+4. Answer the requester with the reasons. A request read after a deferred effect has run is still answered, but the content can no longer be restored.
 
 ### A testimony contains a secret
 

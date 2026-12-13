@@ -7,7 +7,7 @@ One item of private back-office work, shown as a card ([back office](../back-off
 | Field | Type | Class | Notes |
 | --- | --- | --- | --- |
 | `id` | `id` | operational | |
-| `kind` | `enum(moderation, report, privacy, edition, service)` | operational | |
+| `kind` | `enum(moderation, report, appeal, privacy, edition, service)` | operational | `appeal`: a registered review request, which suspends any scheduled effect of the decision on the same target ([ModerationRecord](ModerationRecord.md#deferred-effects)) |
 | `target_public_id` | `public_id?` | operational | Safe locator where one exists |
 | `target_testimony` | `ref(Testimony, nullify)?` | operational | For never-published work; cleared if that testimony is deleted, and removed when the case ends |
 | `opened_at` | `instant` | operational | Actual receipt time for a request or report |

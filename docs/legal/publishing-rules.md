@@ -48,7 +48,7 @@ The exception: when the law or an authority requires discretion, for example dur
 
 ## Asking for a review
 
-You can ask for a review of any decision within 30 days, by replying to the decision email. We look at the testimony again, with your explanation, and answer with our reasons. A review is never done on the same day as the original decision. Until the Guestbook has a second moderator, the custodian handles reviews; a second reviewer is a decision deferred until after launch (#41; the moderation-failures research recommends it).
+You can ask for a review of any decision within 30 days, by replying to the decision email. We look at the testimony again, with your explanation, and answer with our reasons. If we decided not to publish a submission or to remove a published testimony, we keep it privately so that a review can still change the outcome: a removed testimony is hidden at once, and either is deleted 37 days after the decision, or after the review if you asked for one. You can cancel your submission or withdraw your testimony sooner, but you cannot edit it in the meantime. A review is never done on the same day as the original decision. Until the Guestbook has a second moderator, the custodian handles reviews; a second reviewer is a decision deferred until after launch (#41; the moderation-failures research recommends it).
 
 ## Reporting a published testimony
 

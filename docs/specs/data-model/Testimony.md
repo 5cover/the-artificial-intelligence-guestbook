@@ -100,11 +100,11 @@ stateDiagram-v2
 | `published` | `published` | contributor or moderator | An edit remains private until approved; a return leaves the previously approved version in place if safe ([Revision](Revision.md)). |
 | `published` | `awaiting-edit` | moderator | Hide the testimony for an ordinary correction or pending impersonation review. Clear the public revision pointer and retain the public ID and original publication time, and retain the archived revision unless a secret purge makes it unusable. |
 | `awaiting-edit` | `awaiting-edit` | contributor or moderator | The contributor submits a correction, or the moderator returns it for another edit. Nothing becomes public. |
-| `awaiting-edit` | `published` | moderator | Approve a correction, or explicitly restore a retained safe approved version if it was hidden in error and no correction remains necessary. Keep the public ID and original publication time. |
-| `published` or `awaiting-edit` | `withdrawn` | contributor or moderator | On verified withdrawal or a removal decision, run the deletion lifecycle and leave a tombstone. |
+| `awaiting-edit` | `published` | moderator | Approve a correction, or explicitly restore a retained safe approved version, by an `approve` decision targeting it, if it was hidden in error and no correction remains necessary. Keep the public ID and original publication time. |
+| `published` or `awaiting-edit` | `withdrawn` | contributor or moderator | On verified withdrawal, or when a scheduled removal falls due, run the deletion lifecycle and leave a tombstone. A removal first hides a published testimony in `awaiting-edit`; it withdraws at once only when the illegal-content protocol authorizes disposal ([deferred effects](ModerationRecord.md#deferred-effects)). |
 | `submitted` | deleted | system | Only if the latest revision was returned and the contributor did not edit it within the [retention period](../retention.md). |
 | `submitted` | deleted | contributor | Cancel a never-published submission. Clear its content and consent; no public tombstone is needed. A legal hold may delay erasure. |
-| `submitted` | deleted | moderator | Final refusal after review. Clear its content under the applicable retention rules; no public ID or tombstone is created. |
+| `submitted` | deleted | system | A scheduled final refusal falls due ([deferred effects](ModerationRecord.md#deferred-effects)). Until then the submission stays private and out of the review queue, and the contributor can cancel it. No public ID or tombstone is created. |
 | `submitted` | deleted | moderator | Remove a never-published testimony only when authorized under the illegal-content protocol. No public ID is assigned. |
 
 Invariants:
@@ -113,7 +113,8 @@ Invariants:
 2. **Public access rule:** testimony content is eligible only when its `state` is `published` and both `contributor_hiding` and `active_legal_hold` are absent. Only the approved public revision can be served. Apply this same rule to public pages, data endpoints, indexes, search and selection for new editions. Ineligible testimonies answer the same 404 at their URLs, except `withdrawn`, which answers 410 with the permanent tombstone ([identifiers](../identifiers.md#http-semantics-by-testimony-state)).
 3. No path leads from `withdrawn` back to `published`. A contributor who changes their mind submits a new testimony, which gets a new `public_id`; the withdrawn one no longer counts against the one-testimony rule because its account link is cleared.
 4. A withdrawal request on a testimony under legal hold is recorded and answered within the deadline, but executed only once the hold ends. Without a hold, withdrawal proceeds normally, including in `awaiting-edit`. Process a pending verified withdrawal before allowing public access again. Erasure can be limited where the data is needed for legal claims or a legal obligation (GDPR art. 17(3); to be confirmed in #41's open items).
-5. Consent records for submitted public revisions remain evidence while the testimony is published. A submitted correction uses its own age declaration and consent record; approving it applies the publication restrictions of that record without changing the consent evidence or captured identity of earlier revisions.
+5. While a refusal or removal is scheduled, the contributor cannot submit an edit ([deferred effects](ModerationRecord.md#deferred-effects)).
+6. Consent records for submitted public revisions remain evidence while the testimony is published. A submitted correction uses its own age declaration and consent record; approving it applies the publication restrictions of that record without changing the consent evidence or captured identity of earlier revisions.
 
 ## Active legal hold (operational)
 

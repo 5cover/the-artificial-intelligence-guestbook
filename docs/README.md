@@ -2,7 +2,7 @@
 
 Index of the project's documentation. Maintenance conventions and authority precedence are in [AGENTS.md](../AGENTS.md).
 
-See [project status](status.md) for the current phase, blockers and next action.
+See the [README's specifications and progress guidance](../README.md#specifications-and-progress) and the [public GitHub Project](https://github.com/users/5cover/projects/23) for current work.
 
 See the [delivery roadmap](roadmap.md) for the first-release boundary and deferred work.
 

@@ -1,6 +1,6 @@
 # Delivery roadmap
 
-This is the delivery boundary, not a second decision queue. Accepted ADRs and specifications govern launch behavior; deferred capabilities become work only when their trigger is met. Privacy rights and safe operator actions are never deferred merely because their self-service UI is.
+This is the delivery boundary, not a second decision queue or progress board. Accepted ADRs and specifications govern launch behavior; deferred capabilities become executable Project work only when their trigger is met. Privacy rights and safe operator actions are never deferred merely because their self-service UI is.
 
 ## Before public collection
 

@@ -2,6 +2,16 @@
 
 A human time capsule of the AI era. The archive is the primary deliverable; the web application is a replaceable front end ([ADR 0006](docs/decisions/0006-archive-first-replaceable-application.md)). Start with the [documentation index](docs/README.md).
 
+## Specifications and progress
+
+The repository is the source of truth for the product: the [constitution](docs/constitution/README.md), accepted [decisions](docs/README.md#decisions), [specifications](docs/README.md#specifications), [decision queue](docs/proposals/README.md#decision-queue) and [delivery roadmap](docs/roadmap.md). The roadmap keeps deliberately deferred capabilities with the event that would justify reconsidering them. These documents describe what the software must do, not how far implementation has progressed.
+
+The public [GitHub Project](https://github.com/users/5cover/projects/23) shows current progress on substantial, executable deliverables. Add an issue and Project item when work needs more than the current work session, a handoff, or an external dependency, and give it a concrete completion condition linked to the governing document. Do not create a card for an immediately completed task, a specification correction, a decision, or a deferred possibility. A legal text, operational procedure or context page may still be a tracked deliverable when its completion is a launch gate; its content remains in the repository.
+
+On the board, **In Progress** means actively being worked on, **Ready** means actionable next work, **Pending** means blocked by a named dependency, and **Idea** is a candidate executable deliverable that is not ready to start. Close completed issues and mark them **Done**; archive completed cards to keep the active view focused while retaining their history. Close a capability deferred out of the first release as not planned for now, link its roadmap trigger, and archive its card. Reopen or create executable work only when that trigger occurs. Do not copy specifications into issue descriptions or maintain a second progress report in `docs/`.
+
+For lower maintenance, enable the Project's built-in [closed-issue to Done workflow](https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations) and [automatic archiving](https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/archiving-items-automatically) for completed items after a short delay. Do not automatically add every repository issue: decisions, specification edits and immediately completed work are outside the active board. Until these workflows are enabled, update issue and Project state together when work changes state.
+
 ## Running it locally
 
 You need Python 3.12 or later, [uv](https://docs.astral.sh/uv/) and PostgreSQL 18. How this was installed without administrator rights is recorded in [local development](docs/operations/local-development.md).

@@ -14,7 +14,7 @@ Operator and publisher: Raphaël Bardini, a private individual in France. GDPR a
 
 ## Design and delivery workflow
 
-Read [project status](docs/status.md) before starting work. It is the living record of the current phase, what is settled, what is still open, and what comes next. Update it in the same commit when a decision opens, closes or is deferred, or when the phase, a blocker or the next action changes. Link to the decision queue, ADRs and specifications rather than duplicating their details.
+Read the [README's specifications and progress guidance](README.md#specifications-and-progress) and the [public Project](https://github.com/users/5cover/projects/23) for current work before starting. The repository holds binding decisions and specifications; the Project holds progress on substantial executable deliverables. If Project access is unavailable, inspect the linked issues and say that board status could not be verified. Do not infer requirements from issue descriptions when they conflict with the repository.
 
 Use this sequence for the current design pass:
 
@@ -37,7 +37,7 @@ Treat `app/` as an interpretation to evaluate, not a source of requirements. The
 Documentation records the project's current state, binding decisions and specifications, and the knowledge needed to operate and preserve the archive. It is not a transcript of deliberation. Keep durable outcomes in the repository; use version control for history rather than keeping every draft or explored alternative in the live docs.
 
 - Discuss proposals in chat or through the question tool. Do not add or commit proposal documents unless the owner asks for a durable artifact, such as a stabilized RFP.
-- Keep [project status](docs/status.md) to the current phase, blockers and next action, not a second decision ledger. List outstanding decisions in the [decision queue](docs/proposals/README.md) with what they block. Keep deferred choices separate, each with a trigger for reopening it; do not list settled implementation work as a decision. Index concluded studies apart from open choices; remove resolved queue items once their outcomes are recorded.
+- List outstanding decisions in the [decision queue](docs/proposals/README.md) with what they block. Keep deferred choices separate, each with a trigger for reopening it; do not list settled implementation work as a decision. Index concluded studies apart from open choices; remove resolved queue items once their outcomes are recorded. Current progress belongs on the Project, not in a second repository status document.
 - Record material accepted architecture and policy decisions in ADRs under `docs/decisions/`. Keep rationale and important rejected alternatives only when they explain a current choice. Do not record a recommendation as accepted without the owner's decision. When a later decision fully supersedes an ADR, transfer any surviving rule or rationale to the current document, update incoming references, and remove the obsolete ADR. Keep its number unused; Git retains its history. Amend a partly superseded ADR to describe only its live scope.
 - Update the binding specifications when decisions change required behavior. Record durable research findings in `docs/research/`. Issue threads can hold discussion; put the durable outcome in the appropriate document.
 
@@ -48,7 +48,6 @@ The agent working on the project is the primary custodian of the organization of
 | Path | Contents | Authority |
 | --- | --- | --- |
 | `docs/plans/main.md` | Founding plan. Requirements source. | Owner |
-| `docs/status.md` | Current phase, blockers and next action. | Informative only. |
 | `docs/constitution/` | Short authoritative principles (Phase A). | Highest. Changes need explicit owner approval. |
 | `docs/decisions/` | Architecture and policy decision records (ADRs). | Binding once Accepted. |
 | `docs/proposals/` | Decision queue and concluded, owner-requested studies such as the stack RFP. | Studies are nonbinding; current ADRs and specifications govern. |
@@ -101,10 +100,11 @@ Dated research documents in `docs/research/` keep the wording of their date and 
 
 ## Tracking
 
-- GitHub Project (public): <https://github.com/users/5cover/projects/23>
-- Issues live in this repository. Milestones map to plan phases A to G. Labels: `decision`, `research`, `legal`, `ops`, `area:*`, plus the GitHub defaults.
-- Status workflow: `Idea` (captured), `Ready` (specified enough to start), `In Progress`, `Pending` (blocked on a decision, an external party or another item), `Nope` (deliberately not doing, reason on the item), `Done`.
-- When starting work on an issue, set it to `In Progress`. When a document or commit completes it, close the issue and set `Done`. New work discovered along the way becomes a new issue rather than an unrecorded intention.
+- GitHub Project (public): <https://github.com/users/5cover/projects/23>. The boundary and status meanings are in the [README](README.md#specifications-and-progress).
+- Issues live in this repository. Milestones map to plan phases A to G. Labels: `decision`, `research`, `legal`, `ops`, `area:*`, plus the GitHub defaults. Historical decision and specification issues remain as records but are archived from the active Project view.
+- Create an issue and Project item only for a substantial executable deliverable that spans the current session, needs a handoff, or has an external dependency. Complete small tasks directly. Record specification changes, decisions and deferred possibilities in the appropriate repository documents, not as current-progress cards. An unfinished public/legal text, operational procedure or context page can be a tracked deliverable when it is a separate release gate.
+- `Idea` is an unready executable candidate; `Ready` is actionable; `In Progress` means work is actively happening; `Pending` has a named blocker; `Done` is completed; `Nope` means deliberately not doing the issue's work. Do not use `In Progress` for a phase-wide backlog. Link each item to its governing document and state its concrete completion condition without duplicating the specification.
+- When starting tracked work, set the item to `In Progress`. When it is complete, close the issue, set `Done` and archive the card. When deferring a capability, record its trigger in the roadmap or decision queue, close the issue as not planned for now, and archive its card. Reopen it only when the trigger occurs. Keep issue and Project state consistent at each transition; do not create an issue merely to record work that is already complete.
 - The `gh` CLI is used for project operations. Project node ID: `PVT_kwHOAmiDks4Brvf4`. Status field ID: `PVTSSF_lAHOAmiDks4Brvf4zhqAwAU`.
 - Set board statuses with `./scripts/set-project-status.ps1 -Status 'In Progress' -Issue 13, 14` (PowerShell). It retries the transient GitHub API failures that are common here.
 

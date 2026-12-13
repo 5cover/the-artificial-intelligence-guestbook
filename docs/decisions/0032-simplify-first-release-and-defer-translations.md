@@ -16,7 +16,7 @@ The first edition has no CSV copies of its index, path inventory or withdrawal l
 
 Live testimony pages and data use one authoritative public read boundary. Do not require separately generated live testimony files or reverse-proxy content caches at launch. Start discovery with chronology, search and a few useful combinable public filters. Keep a permanent URL and plain-text citation; defer the extra citation formats and quote-fragment anchors. Keep the testimony body prominent and optional metadata limited to fields that provide clear browsing or archival value.
 
-Keep email verification, pending caps and an intake limit. Do not require proof-of-work or an explicit MX-record check at launch; reconsider them if observed abuse warrants the cost to contributors. Keep immediate contributor hiding and full testimony withdrawal on the site. Handle narrower privacy requests through a documented email and back-office procedure, without self-service controls for each field.
+Keep email verification, one pending candidate per testimony and an intake limit. Do not require proof-of-work or an explicit MX-record check at launch; reconsider them if observed abuse warrants the cost to contributors. Keep immediate contributor hiding and full testimony withdrawal on the site. Handle narrower privacy requests through a documented email and back-office procedure, without self-service controls for each field.
 
 ## Consequences
 

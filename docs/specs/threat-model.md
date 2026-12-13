@@ -41,7 +41,7 @@ Stack-independent. Controls marked **(required)** are launch requirements; the r
 - **Account enumeration.** The sign-in form responds identically whether or not an account exists **(required)**.
 - **Session hijacking.** Secure, HttpOnly, SameSite cookies; session rotation at login; CSRF protection on every state-changing request; HTTPS only with HSTS **(required)**.
 - **Mass reporting.** Report counts never act as a vote and never edit, hide or remove a testimony. Urgent reports alert the custodian for manual triage ([reports](reports.md)).
-- **Disposable and mass accounts.** See ADR 0003: email verification, rate limits and pending caps. Revisit additional challenges only for observed abuse.
+- **Disposable and mass accounts.** See ADR 0003: email verification, rate limits and one pending candidate per testimony. Revisit additional challenges only for observed abuse.
 
 ### Administration
 
@@ -61,7 +61,7 @@ Stack-independent. Controls marked **(required)** are launch requirements; the r
 
 ### Availability and abuse at scale
 
-- **Flooding the moderation queue.** Pending caps per account, global intake throttle with an automatic "submissions paused" mode, and account restriction, which also refuses the account's pending candidate (ADR 0003).
+- **Flooding the moderation queue.** One testimony per account with one pending candidate, a configurable daily limit on first submissions, a manual switch that pauses first submissions, and account restriction, which also refuses the account's pending candidate (ADR 0003).
 - **Denial of service.** Public pages are cacheable and served by the reverse proxy; dynamic endpoints are rate-limited per hashed IP. A CDN would add a processor and usually a non-EU one, so none by default. If attacks justify one, prefer an EU provider and record it as an ADR.
 
 ### Server and supply chain

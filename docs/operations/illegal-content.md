@@ -163,7 +163,7 @@ The harm is documented. Gonzalez and Matias list anxiety, nightmares, fatigue an
 
 - [Moderation principles](../constitution/moderation-principles.md)
 - [Threat model](../specs/threat-model.md#content), and [data leaving the system](../specs/threat-model.md#data-leaving-the-system)
-- [ADR 0003, email magic-link authentication](../decisions/0003-email-magic-link-auth.md), for pending caps and account restriction
+- [ADR 0003, email magic-link authentication](../decisions/0003-email-magic-link-auth.md), for intake limits and account restriction
 - [Legal landscape research](../research/legal-landscape.md), sections 5 and 6
 - [Moderation failures research](../research/moderation-failures.md)
 

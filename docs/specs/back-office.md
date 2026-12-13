@@ -8,6 +8,10 @@ This is the operator contract for [ADR 0034](../decisions/0034-private-back-offi
 2. The back office is a set of tabs ([layout](#layout)). A status line may show backup freshness and the last successful retention run. An external alert reports a site outage that the back office cannot display.
 3. Each card opens a case with its current state, safe identifiers, source, receipt time, deadline where applicable, and history. Never expose held content by default.
 
+## Intake
+
+The back office holds the intake controls: a configurable daily limit on first submissions and a manual switch that pauses them. Neither starts automatically. A pause or a reached limit blocks first submissions only, never edits, hiding or withdrawal, and the contribution page says that submissions are paused without promising a date ([ADR 0031](../decisions/0031-no-public-moderation-turnaround-target.md)). Changing either control is a named action recorded on a service case.
+
 ## Layout
 
 Each tab is a split view: a single-column list of cards on the left, and the selected card's details and actions on the right. A card is one [OperatorCase](data-model/OperatorCase.md); an action moves it between tabs. A table is not used, because the many columns it would need dilute attention ([ADR 0039](../decisions/0039-staged-back-office-work.md)).

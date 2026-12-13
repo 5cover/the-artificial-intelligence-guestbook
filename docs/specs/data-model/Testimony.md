@@ -59,7 +59,9 @@ On the live testimony page, offer a short invitation to sign the guestbook befor
 
 The body is CommonMark 0.31.2 source text, of type `markdown(50000)`. The maximum of 50,000 characters stops abuse without constraining a long essay, and is reviewed if real testimonies approach it. The body is trimmed and has at least one non-whitespace character.
 
-The original language is the declared language of the selected approved revision, not a separate testimony field. A contributor may correct it while editing the body. The candidate's language remains private until approval; a returned edit leaves the current public language unchanged. Public HTML marks the rendered testimony with the approved revision's language.
+The original language is the declared language of the selected approved revision, not a separate testimony field. A contributor may correct it while editing the body.
+
+The contributor declares the testimony's main language from a selector of localized language names, preselected from the interface locale. "Other" accepts a free language name, which the custodian maps to a BCP 47 tag during review. A testimony that mixes languages, such as French text with English quotes, is tagged with its main language. The `mul` tag ("Multiple languages") is not offered: it names no language, so screen readers, search and font selection gain nothing from it, and W3C advises a specific tag instead ([Choosing a language tag](https://www.w3.org/International/questions/qa-choosing-language-tags)). Marking other-language passages inside a testimony is deferred ([roadmap](../../roadmap.md#deferred-capabilities)). The candidate's language remains private until approval; a returned edit leaves the current public language unchanged. Public HTML marks the rendered testimony with the approved revision's language.
 
 1. Only CommonMark is accepted, with no extensions (no tables, footnotes or task lists).
 2. Raw HTML is never rendered: the renderer runs with HTML disabled, so any HTML in the source shows as literal text.

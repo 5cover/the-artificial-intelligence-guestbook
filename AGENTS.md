@@ -96,6 +96,8 @@ The individual contribution is a **testimony** (plural "testimonies"; French "t√
 
 Public interface copy stays plain: "sign the guestbook", "leave a testimony", "read the guestbook", "time capsule". Methodology terms such as "corpus", "archival record" or "Zeitzeugnis" belong in methodology pages and internal documentation.
 
+"Minor" means a person under 18, the legal sense, as in Loi I&L art. 51 II. The parental-consent threshold is written "under 16" or "16 or over", never "minor" or "adult": the 16-or-over gate does not establish adulthood.
+
 Dated research documents in `docs/research/` keep the wording of their date and are not rewritten for terminology. Data model names should be consistent with [docs/specs/](docs/specs/).
 
 ## Tracking

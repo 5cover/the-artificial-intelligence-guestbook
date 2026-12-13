@@ -12,7 +12,6 @@ Operational, then minimal evidence.
 | `steps` | `list(enum(...))` | operational | Propagation checklist ([deletion lifecycle](../deletion-lifecycle.md#testimony-withdrawal-procedure)) |
 | `public_id` | `public_id?` | evidence | Kept after completion, with no account link ([legal research on withdrawal and archival editions](../../research/legal-landscape.md#right-to-erasure-withdrawal-and-archival-editions)) |
 | `completed_at` | `instant?` | evidence | |
-| `minor_at_collection` | `enum(yes, no, unknown)` | evidence | The 16-or-over gate does not establish adulthood; do not delay erasure while resolving an unknown age |
 
 Constraints:
 

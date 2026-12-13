@@ -48,7 +48,7 @@ The reverse proxy and the application are configured to log no raw IP address. A
 | 15 | Moderation records and notices about illegal content | No routine retention after the case and any applicable review period end. The review period ends 7 days after the 30-day review window, or when a registered review request concludes, if later ([ADR 0038](../decisions/0038-defer-irreversible-moderation-effects.md));  selected evidence only for a specific legal duty or concrete claim | Case closure, or end of applicable review period if later | Delete at closure or review-period end; delete held evidence when the basis ends | [ADR 0022](../decisions/0022-restore-journal-and-closed-case-deletion.md) |
 | 16 | Third-party notices (other) | 12 months | Outcome | Scheduled job | Accountability |
 | 17 | Withdrawal requests in progress | Until completion | Request | Deletion lifecycle | |
-| 18 | Withdrawal evidence (public ID, completion date, minor flag) | 5 years, then deleted. The public tombstone stays: it holds no personal data. | Completion | Scheduled job | Showing compliance |
+| 18 | Withdrawal evidence (public ID, completion date) | 5 years, then deleted. The public tombstone stays: it holds no personal data. | Completion | Scheduled job | Showing compliance |
 | 19 | Rate-limit counters | The counting window, at most 24 hours | Window start | Expiry | Security |
 | 20 | Application logs (no text, emails or raw IP addresses) | 14 days | Writing | Log rotation | Security, operations |
 | 21 | Reverse-proxy access logs (no raw IP addresses) | 14 days | Writing | Log rotation | Security, operations |

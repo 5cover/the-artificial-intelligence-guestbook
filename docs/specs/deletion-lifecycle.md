@@ -65,7 +65,7 @@ On a verified withdrawal, first disable affected hosted edition downloads and pe
 7. File removal requests with major search engines for the URL if it was indexed, and with the Internet Archive if it holds captures. These are manual steps for the custodian, listed in the job's output.
 8. Notify known mirror operators ([Withdrawal list and mirrors](#withdrawal-list-and-mirrors)).
 9. Acknowledge that live and hosted exposure is blocked. Keep the case open while a privacy revision or notification remains pending. Once project-controlled copies are corrected, confirm completion to the contributor, including what could not be guaranteed (places 13 to 15), then delete the correspondence (place 11).
-10. At completion keep the evidence record: `public_id`, `completed_at` and `minor_at_collection`, with no account link ([WithdrawalRequest](data-model/WithdrawalRequest.md)).
+10. At completion keep the evidence record: `public_id` and `completed_at`, with no account link. No age flag is kept: every erasure is handled at once without waiting for age evidence, which is what Loi I&L art. 51 II asks for people who were minors at collection ([WithdrawalRequest](data-model/WithdrawalRequest.md)).
 
 For a narrower correction, first block any affected public output, then publish an approved safe revision or omit the affected testimony and replace affected hosted editions. Record the request, verification, decision and follow-up in the back office. A new live revision does not silently rewrite an edition. Persist the replay instruction before erasure.
 

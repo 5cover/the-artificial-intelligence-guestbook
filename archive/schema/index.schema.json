@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://theaiguestbook.org/data/schema/0/index.schema.json",
+  "title": "Testimony index",
+  "description": "Metadata of every testimony in an edition (index.json) or currently eligible on the live site (/data/testimonies.json). Each entry is the testimony record without body, body_format, revisions and citation (docs/specs/archive-format.md, Index). Format version 0 (unstable).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format_version", "testimonies"],
+  "properties": {
+    "format_version": { "const": 0 },
+    "edition_id": {
+      "description": "Present in editions; absent from the live index.",
+      "$ref": "testimony.schema.json#/properties/edition_id"
+    },
+    "testimonies": {
+      "description": "Ordered by public ID, numerically.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/entry" }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "public_id",
+        "url",
+        "language",
+        "published_on",
+        "edition_period",
+        "licence",
+        "identity"
+      ],
+      "properties": {
+        "public_id": { "$ref": "testimony.schema.json#/$defs/public_id" },
+        "url": { "$ref": "testimony.schema.json#/properties/url" },
+        "language": { "$ref": "testimony.schema.json#/$defs/language" },
+        "published_on": { "$ref": "testimony.schema.json#/$defs/date" },
+        "edition_period": {
+          "$ref": "testimony.schema.json#/properties/edition_period"
+        },
+        "licence": { "$ref": "testimony.schema.json#/properties/licence" },
+        "identity": { "$ref": "testimony.schema.json#/$defs/identity" },
+        "authorship": { "$ref": "testimony.schema.json#/$defs/authorship" },
+        "structured": { "$ref": "testimony.schema.json#/$defs/structured" }
+      }
+    }
+  }
+}

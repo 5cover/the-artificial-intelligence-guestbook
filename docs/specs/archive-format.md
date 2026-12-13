@@ -40,13 +40,14 @@ the-ai-guestbook-2027.0/
     schema/
       README.txt                      field-by-field description in plain text
       testimony.schema.json           JSON Schema (draft 2020-12)
+      index.schema.json
       withdrawals.schema.json
       context.schema.json
       reference.schema.json
     testimonies/
       <public-id>.json                one record per testimony ([Testimony record](#testimony-record))
       <public-id>.txt                 plain-text rendering ([Plain-text rendering](#plain-text-rendering))
-    index.json                        list of testimonies with summary fields
+    index.json                        metadata of every included testimony ([Index](#index))
     withdrawals.json                  withdrawal list ([Withdrawal list](#withdrawal-list))
     context/
       <slug>.<language>.json          structured document and metadata
@@ -168,6 +169,10 @@ One JSON object per testimony, `data/testimonies/<public-id>.json`. Field names 
 
 The JSON Schema in `data/schema/testimony.schema.json` defines the record shape. The edition build additionally requires `edition_id`; the live record omits it. The example is not normative. The same schema validates both forms in the application's test suite ([Building and validating](#building-and-validating)).
 
+## Index
+
+`data/index.json` lists the metadata of every testimony in the edition: each entry is the testimony record without `body`, `body_format`, `revisions` and `citation`, ordered by public ID numerically, with `format_version` and `edition_id` once at the top. It carries no excerpt. The live `/data/testimonies.json` has the same shape without `edition_id`, for every currently eligible testimony ([identifiers](identifiers.md#data-urls)). `data/schema/index.schema.json` defines both.
+
 ## Plain-text rendering
 
 `data/testimonies/<public-id>.txt` is the human-readable copy, independent of JSON:
@@ -219,7 +224,7 @@ Nothing else is listed: no text, identity or reason ([deletion lifecycle](deleti
 
 1. The manifests and tag manifests follow RFC 8493, in SHA-512 (the BagIt default; domain research, section 4) and SHA-256.
 2. `tagmanifest-sha512.txt` is signed with an OpenPGP detached signature (RFC 9580), which libraries and archives recognize widely. The signature proves that an edition was published by the holder of the project key and not altered since; it proves neither the truth of the testimonies nor the date of the edition. The SHA-512 of `tagmanifest-sha512.txt` is also published in the editions registry and the repository, which gives a check that needs no key. The places where the public key and its fingerprint are published are listed in [identifiers](identifiers.md#edition-signing-key). Key custody and succession belong to #33.
-3. The project keeps a public registry of editions (`https://theaiguestbook.org/data/time-capsules.json`, also in the repository; [identifiers](identifiers.md#data-urls)). For every revision ever published, including disabled and superseded ones, it lists the edition ID, build date and state, and the completed `tar.gz` file name, byte size and SHA-512 digest, together with the SHA-256 of each manifest. A mirror can then tell exactly which revision it holds, even after the project has deleted it. The completed download's digest lives outside the bag.
+3. The project keeps a public registry of editions (`https://theaiguestbook.org/data/time-capsules.json`, also in the repository, defined by `archive/schema/registry.schema.json` and not included in the bags it describes; [identifiers](identifiers.md#data-urls)). For every revision ever published, including disabled and superseded ones, it lists the edition ID, build date and state, and the completed `tar.gz` file name, byte size and SHA-512 digest, together with the SHA-256 of each manifest. A mirror can then tell exactly which revision it holds, even after the project has deleted it. The completed download's digest lives outside the bag.
 4. The full file list of each edition, with sizes and SHA-256 digests, is published alongside the registry.
 
 ### Copies and fixity
@@ -266,7 +271,7 @@ It never records who moderated what.
 ## Building and validating
 
 1. The exporter reads only through the domain layer and the public allow-list (ADR 0006; [data model](data-model.md#conventions)). Selection uses the public access rule at a recorded snapshot instant, the receipt cutoff, and the latest approved public revision. Pending edits do not block the build ([ADR 0033](../decisions/0033-freeze-editions-and-separate-privacy-corrections.md)). Freeze the selected records so later live changes cannot silently change the edition. Recheck for privacy or safety restrictions before publication.
-2. Every testimony, withdrawal-list, context and reference JSON record is validated against its included schema. Resolve the context schema's authorship reference against the included testimony schema without a network request. Any failure stops the build.
+2. Every testimony, index, withdrawal-list, context and reference JSON record is validated against its included schema. Resolve the context schema's authorship reference against the included testimony schema without a network request. Any failure stops the build.
 3. The bag is validated with an independent BagIt implementation, not only the project's own code, for example the Library of Congress `bagit-python` library.
 4. Read the canonical records back from the bag and check that they match the frozen selection. Do not require a second database importer or byte-identical regeneration after metadata changes.
 5. The test suite asserts that no `private`, `operational` or `evidence` field name appears anywhere in the package.

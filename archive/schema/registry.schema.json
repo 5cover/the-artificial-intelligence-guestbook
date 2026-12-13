@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://theaiguestbook.org/data/schema/0/registry.schema.json",
+  "title": "Editions registry",
+  "description": "Every edition revision ever published, with its state and digests, at /data/time-capsules.json and in the repository. It lives outside the bags it describes (docs/specs/archive-format.md, Integrity and signature). Format version 0 (unstable).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format_version", "generated_on", "editions"],
+  "properties": {
+    "format_version": { "const": 0 },
+    "generated_on": { "$ref": "#/$defs/date" },
+    "editions": {
+      "description": "Every published revision, including disabled and superseded ones, in order of publication.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/edition" }
+    }
+  },
+  "$defs": {
+    "date": {
+      "description": "ISO 8601 calendar date, no time of day.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "edition_id": {
+      "description": "Edition identifier <cutoff-year>.<revision>; rehearsals are never registered.",
+      "type": "string",
+      "pattern": "^[0-9]{4}\\.[0-9]+$"
+    },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "sha512": { "type": "string", "pattern": "^[0-9a-f]{128}$" },
+    "edition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "edition_id",
+        "cutoff",
+        "built_on",
+        "snapshot_on",
+        "state",
+        "signing_key_fingerprint",
+        "tagmanifest_sha512",
+        "manifests",
+        "package"
+      ],
+      "properties": {
+        "edition_id": { "$ref": "#/$defs/edition_id" },
+        "cutoff": { "$ref": "#/$defs/date" },
+        "built_on": { "$ref": "#/$defs/date" },
+        "snapshot_on": { "$ref": "#/$defs/date" },
+        "supersedes": { "$ref": "#/$defs/edition_id" },
+        "state": {
+          "description": "Only a current revision may be downloaded.",
+          "enum": ["current", "disabled", "superseded"]
+        },
+        "signing_key_fingerprint": {
+          "description": "OpenPGP fingerprint of the key that signed this revision, uppercase hexadecimal without spaces.",
+          "type": "string",
+          "pattern": "^([0-9A-F]{40}|[0-9A-F]{64})$"
+        },
+        "tagmanifest_sha512": {
+          "description": "SHA-512 of the signed tagmanifest-sha512.txt.",
+          "$ref": "#/$defs/sha512"
+        },
+        "manifests": {
+          "description": "SHA-256 of each manifest and tag manifest in the bag.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "manifest-sha512.txt",
+            "manifest-sha256.txt",
+            "tagmanifest-sha512.txt",
+            "tagmanifest-sha256.txt"
+          ],
+          "properties": {
+            "manifest-sha512.txt": { "$ref": "#/$defs/sha256" },
+            "manifest-sha256.txt": { "$ref": "#/$defs/sha256" },
+            "tagmanifest-sha512.txt": { "$ref": "#/$defs/sha256" },
+            "tagmanifest-sha256.txt": { "$ref": "#/$defs/sha256" }
+          }
+        },
+        "package": {
+          "description": "The completed download.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["file_name", "size", "sha512"],
+          "properties": {
+            "file_name": {
+              "type": "string",
+              "pattern": "^the-ai-guestbook-[0-9]{4}\\.[0-9]+\\.tar\\.gz$"
+            },
+            "size": { "type": "integer", "minimum": 1 },
+            "sha512": { "$ref": "#/$defs/sha512" }
+          }
+        }
+      }
+    }
+  }
+}

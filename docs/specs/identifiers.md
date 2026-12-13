@@ -50,7 +50,7 @@ Every public resource has a machine-readable form at a URL separate from the int
 | Resource | Data URL | Content |
 | --- | --- | --- |
 | Testimony | `https://theaiguestbook.org/data/testimonies/<public-id>.json` | The testimony record in the edition schema ([archive format](archive-format.md#testimony-record)), for the current revision, without `edition_id` |
-| Testimony index | `https://theaiguestbook.org/data/testimonies.json` | Every currently eligible testimony with its summary fields; it is not the edition's frozen `index.json` |
+| Testimony index | `https://theaiguestbook.org/data/testimonies.json` | The metadata of every currently eligible testimony, without body or excerpt ([archive format](archive-format.md#index)); it is not the edition's frozen `index.json` |
 | Withdrawal list | `https://theaiguestbook.org/data/withdrawals.json` | As the edition's `withdrawals.json` ([archive format](archive-format.md#withdrawal-list)) |
 | Editions registry | `https://theaiguestbook.org/data/time-capsules.json` | Every edition revision ever published, with its state and digests ([archive format](archive-format.md#integrity-and-signature)) |
 | Edition packages | `https://theaiguestbook.org/data/time-capsules/<edition-id>/<file>` | The serialized package and its signature, available only while that revision is current and safe ([archive format](archive-format.md#serialization-for-download)) |

@@ -8,7 +8,7 @@ This is the delivery boundary, not a second decision queue or progress board. Ac
 - Complete French and English legal text, DPIA and pre-launch review.
 - Make the application reproducibly runnable and audit it against the settled contracts.
 - Provide a private back office and written operator paths for moderation, privacy requests, edition removal and recovery. No handwritten production SQL.
-- Rehearse withdrawal during an edition build, restore after a hide or withdrawal, and changed submissions awaiting parental confirmation.
+- Rehearse withdrawal during an edition build, restore after a hide or withdrawal, a first submitted candidate changed before publication after parent confirmation, and an under-16 correction using standing parent authorization.
 - Launch with originals in any language, the French and English interface, simple discovery, `llms.txt`, immediate hiding and full withdrawal, and a verifiable edition builder.
 
 ## Deferred capabilities

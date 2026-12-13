@@ -133,9 +133,9 @@ Editions are signed with one OpenPGP key ([archive format](archive-format.md#int
 | The repository documentation on editions | The fingerprint | |
 | Each edition's `README.txt` and `README.fr.txt` | The fingerprint, and where to get the key | Inside the signed package, so it confirms the key but cannot establish it alone |
 | The editions registry (`/data/time-capsules.json`) | The fingerprint of the key that signed each revision | Keeps old revisions verifiable after a key change |
-| The keys.openpgp.org keyserver and a Web Key Directory for `contact@theaiguestbook.org` | The public key | Standard discovery for OpenPGP tools. The Web Key Directory is specified by the IETF Internet-Draft `draft-koch-openpgp-webkey-service`, not an RFC, and serves static files under `/.well-known/openpgpkey/`, a well-known URI path in the sense of RFC 8615. |
 
 Rules:
 
 1. A new key is announced in all these places, signed by the old key where it is still available, and the registry records which key signed each revision.
 2. Key custody and succession belong to the succession arrangements (#33), like the backup key.
+3. Publishing the key on a keyserver or in a Web Key Directory is a [deferred decision](../proposals/README.md#deferred-decisions), to take when preparing the first real edition.

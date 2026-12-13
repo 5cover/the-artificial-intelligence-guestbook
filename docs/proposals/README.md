@@ -28,5 +28,6 @@ No current work is blocked by these choices. Reopen each when its trigger occurs
 | WAL archiving, for a recovery point finer than a day | Daily loss becomes unacceptable | [ADR 0015](../decisions/0015-backups-and-transactional-email.md), item 5 |
 | Moving the server away from OVHcloud | An account problem, or the project goes public at scale | [ADR 0014](../decisions/0014-provisional-vps-ovhcloud.md) |
 | A region filter | Enough testimonies give a region | [Browsing and filters](../specs/browsing-and-filters.md#filters-offered) |
+| Publishing the edition signing key on keys.openpgp.org and in a Web Key Directory for `contact@theaiguestbook.org`, or neither | Preparing the first real edition (2027.0) | [Identifiers](../specs/identifiers.md#edition-signing-key) |
 | Registry lock for the domain | Registrar risk increases or the ordinary lock proves insufficient | [Domain record](../operations/domain.md), "Pending" |
 | Detached testimony after account closure | Contributor need justifies a verified withdrawal path without an active account | [Delivery roadmap](../roadmap.md#deferred-capabilities) |

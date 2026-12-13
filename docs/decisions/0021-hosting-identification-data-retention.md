@@ -19,4 +19,4 @@ This supersedes D2 only in [ADR 0013](0013-legal-bases-and-minors.md).
 
 ## Consequences
 
-Before launch, map the actual fields collected by the application, proxy and processors to Articles 2 to 8, including what identifies the originating connection. Confirm uncertain mappings through the [privacy review](0007-privacy-review-path.md). Apply the resulting retention and access rules to closure, scheduled expiry, backups and recovery. This decision does not set retention for illegal-content case files.
+[ADR 0037](0037-first-release-identification-records.md) records the first-release mapping of the fields collected by the application, proxy and processors to Articles 2 to 8. Confirm uncertain mappings through the [privacy review](0007-privacy-review-path.md). Apply the resulting retention and access rules to closure, scheduled expiry, backups and recovery. This decision does not set retention for illegal-content case files.

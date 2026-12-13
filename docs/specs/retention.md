@@ -36,7 +36,7 @@ The reverse proxy and the application are configured to log no raw IP address. A
 | 2 | Contributor sessions | 30 days of inactivity | Last use | Session expiry | Service (6(1)(b)) |
 | 3 | Admin sessions | 12 hours | Sign-in | Session expiry | Security |
 | 4 | Account email of an active account | While the account exists | | Account closure | Service, and the withdrawal channel |
-| 5 | Account email after closure | 5 years in a restricted store, then deleted | End of user contract at closure | Scheduled job | Decree 2021-1362 art. 2 |
+| 5 | Account email after closure, with the account's creation and closure instants ([IdentificationRecord](data-model/IdentificationRecord.md) `account`) | 5 years in a restricted store, then deleted | End of user contract at closure | Scheduled job | Decree 2021-1362 art. 2 |
 | 6 | Accounts with nothing submitted | Deleted after 12 months without sign-in, after a notice email 30 days before. Nothing is kept in the restricted store, pending the legal review ([ADR 0036](../decisions/0036-create-accounts-at-first-sign-in.md)). | Last sign-in | Scheduled job | Storage limitation |
 | 8 | Submitted, unmoderated testimonies | Until a decision | Submission | Moderation | Consent |
 | 9 | Submitted testimonies never published, whose latest revision was returned, and their revisions | 6 months without an edit | Return | Scheduled job | Giving the contributor time to edit, and handling disputes about the decision |
@@ -61,8 +61,8 @@ The reverse proxy and the application are configured to log no raw IP address. A
 | 28 | Hosted editions | As published; superseded revisions deleted when a privacy revision is published | | Privacy revision | Consent; archival model |
 | 29 | Mirror-operator contacts | While they ask to be notified | Registration | On request | Legitimate interest |
 | 30 | Previously published testimonies in `awaiting-edit` | Indefinitely while hidden for a required correction, until an edit is approved or the testimony is withdrawn ([Revision](data-model/Revision.md), rule 6) | Hidden for correction | Deletion lifecycle on withdrawal | Consent (6(1)(a)); the contributor can still edit or withdraw |
-| 32 | Other collected account data covered by Article 3 | 1 year in a restricted store | Contract end or account closure, as applicable | Scheduled job | Decree 2021-1362 art. 3 |
-| 33 | Collected hosting connection data covered by Article 5 | 1 year in a restricted store | Each covered creation, edit or deletion | Scheduled job | Decree 2021-1362 arts. 5, 7 and 8 |
+| 32 | Other collected account data covered by Article 3. None is collected in the first release ([ADR 0037](../decisions/0037-first-release-identification-records.md)). | 1 year in a restricted store | Contract end or account closure, as applicable | Scheduled job | Decree 2021-1362 art. 3 |
+| 33 | Collected hosting connection data covered by Article 5: the account email and instant of each content operation by the contributor ([IdentificationRecord](data-model/IdentificationRecord.md) `create`, `edit`, `delete`) | 1 year in a restricted store | Each covered creation, edit or deletion | Scheduled job | Decree 2021-1362 arts. 5, 7 and 8 |
 | 34 | Back-office case and action history | While open, then the period of the linked moderation, notice or privacy record; service cases 12 months after closure | Case closure | Scheduled job | Operational traceability without a permanent global log |
 
 Rows 7 and 31 are retired; unsubmitted drafts stay in the contributor's browser ([ADR 0035](../decisions/0035-browser-only-drafts.md)). Rows keep their numbers because other documents cite them.
@@ -71,10 +71,6 @@ Rows 7 and 31 are retired; unsubmitted drafts stay in the contributor's browser 
 
 One daily job applies the schedule entries whose ending mechanism is a scheduled job. It reports to the custodian what it deleted, as counts, never as content. A job failure is an operational alert (#32). Log rotation and backup rotation are configured in the server and backup tool, and checked in the yearly drill ([deletion lifecycle](deletion-lifecycle.md#testing-and-drills)).
 
-## Open questions
-
-1. [ ] Map the data actually collected by the application, proxy and processors to the decree before launch, especially account identifiers and originating-connection data (rows 32 and 33). Verify routine logs can expire without removing required evidence.
-
 ## Account closure
 
-In the first release, closing an account withdraws its testimony before the account is closed. Keeping a published testimony after account closure is deferred ([roadmap](../roadmap.md#deferred-capabilities)). The restricted identification-data store follows its statutory clocks and cannot be used for sign-in or publication.
+In the first release, closing an account withdraws its testimony before the account is closed. Keeping a published testimony after account closure is deferred ([roadmap](../roadmap.md#deferred-capabilities)). Closure writes the account's identification record and deletes the account row ([ADR 0037](../decisions/0037-first-release-identification-records.md)). The restricted identification-data store follows its statutory clocks and cannot be used for sign-in or publication.

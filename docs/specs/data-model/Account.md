@@ -13,17 +13,17 @@ An account is created by its first successful sign-in, never by a sign-in reques
 | `created_at` | `instant` | private | The first successful sign-in |
 | `last_sign_in_at` | `instant` | private | |
 | `interface_locale` | `enum(en, fr)` | private | For emails; more locales later |
-| `state` | `enum(active, restricted, closed)` | operational | |
+| `state` | `enum(active, restricted)` | operational | |
 | `restriction_reason` | `line(200)?` | operational | Publishing rule cited (moderation principles, "Practice" 1) |
-| `closed_at` | `instant?` | private | Starts the retention clock ([retention schedule](../retention.md#schedule)) |
 
-| Field | Active | Restricted | Closed |
-| --- | --- | --- | --- |
-| `restriction_reason` | Absent | Required | Absent |
-| `closed_at` | Absent | Absent | Required |
+| Field | Active | Restricted |
+| --- | --- | --- |
+| `restriction_reason` | Absent | Required |
 
 Constraints:
 
-1. `last_sign_in_at` and `closed_at`, when present, are not earlier than `created_at`.
+1. `last_sign_in_at` is not earlier than `created_at`.
+
+Closing an account withdraws its testimony, writes the account's [IdentificationRecord](IdentificationRecord.md) and deletes the account row in the same operation ([ADR 0037](../../decisions/0037-first-release-identification-records.md)). No closed account is retained.
 
 No names, photos, phone numbers, postal addresses or identity-provider data are collected.

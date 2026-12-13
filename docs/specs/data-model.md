@@ -141,6 +141,7 @@ The filename is the model name used in `ref(...)` or in a named structured type.
 | --- | --- |
 | [Account](data-model/Account.md) | Account |
 | [SignInToken](data-model/SignInToken.md) | Sign-in token |
+| [IdentificationRecord](data-model/IdentificationRecord.md) | Restricted identification data required of hosting services |
 | [Testimony](data-model/Testimony.md) | Testimony |
 | [PublicIdentity](data-model/PublicIdentity.md) | Public identity |
 | [Revision](data-model/Revision.md) | Revisions, review and the public timeline |

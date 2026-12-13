@@ -68,7 +68,7 @@ On a verified withdrawal, first disable affected hosted edition downloads and pe
 
 For a narrower correction, first block any affected public output, then publish an approved safe revision or omit the affected testimony and replace affected hosted editions. Record the request, verification, decision and follow-up in the back office. A new live revision does not silently rewrite an edition. Persist the replay instruction before erasure.
 
-Account closure withdraws the testimony and then closes the account. Preserve the legally required identification data in the restricted store before deleting the active account. The account email expires five years after closure; the other covered categories follow their own clocks ([ADR 0021](../decisions/0021-hosting-identification-data-retention.md)). The closure and erasure confirmations explain what was deleted, what was retained, and why. The restricted data must not be used for sign-in or moderation.
+Account closure withdraws the testimony and then closes the account. Write the account's [IdentificationRecord](data-model/IdentificationRecord.md) before deleting the account row; content operation records were already written with each operation. The account email expires five years after closure; the other covered categories follow their own clocks ([ADR 0021](../decisions/0021-hosting-identification-data-retention.md)). The closure and erasure confirmations explain what was deleted, what was retained, and why. The restricted data must not be used for sign-in or moderation.
 
 ## Privacy revisions of editions
 

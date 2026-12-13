@@ -52,6 +52,7 @@ The authoritative principles are indexed in the [constitution](constitution/READ
 - [0034. Use a private back office with case-based action history](decisions/0034-private-back-office-and-action-history.md)
 - [0035. Keep unsubmitted drafts in the contributor's browser only](decisions/0035-browser-only-drafts.md)
 - [0036. Create accounts at the first successful sign-in](decisions/0036-create-accounts-at-first-sign-in.md)
+- [0037. Retain only already collected identification data in the first release](decisions/0037-first-release-identification-records.md)
 
 ## Proposals
 

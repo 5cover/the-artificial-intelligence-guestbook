@@ -150,7 +150,7 @@ The filename is the model name used in `ref(...)` or in a named structured type.
 | [ModerationRecord](data-model/ModerationRecord.md) | Moderation record |
 | [Notice](data-model/Notice.md) | Notice |
 | [WithdrawalRequest](data-model/WithdrawalRequest.md) | Withdrawal request |
-| [OperatorCase and ActionEvent](data-model/OperatorCase.md) | Private back-office work and action history |
+| [OperatorCase](data-model/OperatorCase.md) | Private back-office work, with its events |
 | [ContextDocument](data-model/ContextDocument.md) | Context document |
 | [ReferenceRecord](data-model/ReferenceRecord.md) | Reference record |
 | [Edition](data-model/Edition.md) | Edition |

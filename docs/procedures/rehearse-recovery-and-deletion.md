@@ -10,7 +10,7 @@ Before launch, a test account and an unpublished test testimony on the not yet o
 
 1. Before launch only: withdraw the test testimony and close the test account through the normal workflow. Check the outcome against every applicable place in the [deletion inventory](../specs/deletion-lifecycle.md#inventory-of-places), including places outside the project's control where removal cannot be guaranteed.
 2. Restore the backup onto a temporary machine, never onto production. Independently recover and verify the current journal, then replay every supported operation before making the restored service available. If the journal cannot be recovered, verified or replayed, keep the restored service offline.
-3. Verify that no withdrawn testimony, closed account, closed illegal-content file or purged secret has reappeared. For a published withdrawal, check the tombstone, search, caches, static renderings, withdrawal list and next edition build. For the pre-launch unpublished fixture, check that no public ID, tombstone or withdrawal-list entry was created.
+3. Verify that no withdrawn testimony, closed account, closed illegal-content file or purged secret has reappeared. Check that public IDs are not reused and that post-backup hiding still applies. For a published withdrawal, check the tombstone, search, public data, withdrawal list and next edition build. For the pre-launch unpublished fixture, check that no public ID, tombstone or withdrawal-list entry was created.
 4. Record the deletion checks, restore result and elapsed time in `docs/operations/`.
 
 ## Outputs and success

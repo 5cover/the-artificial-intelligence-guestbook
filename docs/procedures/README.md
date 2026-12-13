@@ -11,7 +11,8 @@ Each procedure states its inputs, ordered steps, outputs and success criteria. M
 | [Check the live service](check-live-service.md) | Daily, weekly and monthly service checks |
 | [Respond to service events](respond-to-service-events.md) | Handle submissions, requests, notices, abuse reports, advisories and alerts |
 | [Moderate testimonies](moderate-testimonies.md) | Choose a moderation action and purge secret-bearing revisions and copies |
-| [Publish privacy revisions](publish-privacy-revisions.md) | Batch verified withdrawals and replace affected hosted editions |
+| [Operate the private back office](operate-back-office.md) | Connect, review queues, perform named actions and inspect case history |
+| [Publish privacy revisions](publish-privacy-revisions.md) | Block unsafe downloads and replace affected hosted editions |
 | [Prepare the annual edition](prepare-annual-edition.md) | Prepare, build, validate, publish and verify a time capsule |
 | [Rehearse database recovery and testimony deletion](rehearse-recovery-and-deletion.md) | Verify withdrawal and backup recovery with erase-on-restore |
 | [Review the project's custody arrangements](review-custody.md) | Review retention, domain, support windows, succession and documentation |

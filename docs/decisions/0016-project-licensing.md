@@ -13,7 +13,7 @@ Issue: #43
 1. **Code:** MIT.
 2. **Documentation, context documents and reference records:** CC BY 4.0, including the plan and the constitution.
 3. **Website design:** templates and CSS are code, under MIT. A distinctive logo or illustrations, if any, are all rights reserved. The project's name and logo are not licensed for use as identifiers of another project.
-4. **Project translations of testimonies:** CC BY 4.0, crediting the original contributor (per their chosen identity) and the translator (a person, "the project", or the named machine system).
+4. **Future project translations of testimonies:** If the deferred capability is introduced, use CC BY 4.0 and credit the original contributor (per their chosen identity) and the translator (a person, "the project", or the named machine system). No such translations are hosted in the first release ([ADR 0032](0032-simplify-first-release-and-defer-translations.md)).
 5. **Editions as compilations:** CC BY 4.0 for the edition as a whole, including the sui generis database right (CC BY 4.0 sections 1 and 4).
 
 The REUSE specification is not adopted; the licence files and README state the current split without file-level metadata.
@@ -21,5 +21,5 @@ The REUSE specification is not adopted; the licence files and README state the c
 ## Consequences
 
 - `LICENSE` stays MIT; `LICENSE-docs` carries the CC BY 4.0 legal code for `docs/`; the README states which licence covers what.
-- Each edition's `data/LICENSE.txt` states one licence, CC BY 4.0, for the compilation, the testimonies, the context material and the translations, and excludes the name and logo ([archive format](../specs/archive-format.md#licence-file)).
+- Each first-release edition's `data/LICENSE.txt` states one licence, CC BY 4.0, for the compilation, the testimonies and the context material, and excludes the name and logo ([archive format](../specs/archive-format.md#licence-file)).
 - Anyone may republish the plan and the constitution with attribution.

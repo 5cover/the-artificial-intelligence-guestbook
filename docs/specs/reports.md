@@ -4,7 +4,7 @@ Issue: #41
 
 Basis: [publishing rules](../legal/publishing-rules.md); [illegal-content protocol](../operations/illegal-content.md); [Revision](data-model/Revision.md) and [Notice](data-model/Notice.md); [threat model](threat-model.md#availability-and-abuse-at-scale); DSA arts. 16 and 17 as summarized in the [legal research](../research/legal-landscape.md#dsa-information-society-services-and-lcen-hosting-duties); [moderation-failures research](../research/moderation-failures.md).
 
-Anyone can report a published testimony. Reports are requests for the custodian's attention, not votes: their number never decides an edit or removal. A single qualifying urgent report may trigger the separately capped automatic hiding described below, so a person or script cannot empty the guestbook by reporting everything while the custodian is asleep.
+Anyone can report a published testimony. Reports are requests for the custodian's attention, not votes: their number never decides an edit, hiding or removal.
 
 ## Reasons
 
@@ -31,7 +31,7 @@ The form asks for the reasons, the exact passage where relevant, and a statement
 ## Who can report, and limits
 
 1. A reporter gives an email address and confirms it through a link before the report enters the queue. This makes reports accountable and lets the custodian reply. Exception: reports of child sexual abuse material may be anonymous (DSA art. 16(2)(c)); they enter the queue at once.
-2. Rate limits, like submissions ([threat model](threat-model.md#availability-and-abuse-at-scale)): at most 3 confirmed reports per email address per day, and 10 per keyed IP hash per day. Proof-of-work applies as on the contribution form (ADR 0003).
+2. Rate limits, like submissions ([threat model](threat-model.md#availability-and-abuse-at-scale)): at most 3 confirmed reports per email address per day, and 10 per keyed IP hash per day.
 3. One report per reporter per testimony. Repeats are merged into the first.
 4. A reporter whose reports have repeatedly been found unfounded has later reports placed at the bottom of the queue, with the reason recorded. They are still read.
 5. Counts never decide anything. Ten reports of one testimony are read as one item with ten notices, not as a vote, because counts are cheap to fake.
@@ -41,11 +41,7 @@ The form asks for the reasons, the exact passage where relevant, and a statement
 1. A [Notice](data-model/Notice.md) record is created and the reporter receives an automatic acknowledgement (DSA art. 16(4)).
 2. The testimony enters the moderation queue at the report's priority, ahead of ordinary reviews of the same priority. Its current public revision, and any pending revisions, are reviewed against the reason given.
 3. **The testimony stays up** while it is reviewed. A report does not hide it.
-4. One exception, for the urgent reasons only. A confirmed report for child sexual abuse material, a threat or doxxing opens an [active legal hold](data-model/Testimony.md#active-legal-hold-operational) at once, subject to the caps below, until the custodian reviews it. A child sexual abuse material report permitted to proceed anonymously under [Who can report, and limits](#who-can-report-and-limits) does not wait for email confirmation. The hold hides the testimony without changing its lifecycle state. To bound abuse:
-   - at most one automatic hiding per reporter per 30 days;
-   - at most 3 automatic hidings across the whole site per day; beyond that, urgent reports are queued without hiding and the custodian is alerted;
-   - reverse automatic hiding as soon as the custodian finds the report unfounded and no independent basis for the hold remains. Ending the hold does not override a separate correction requirement.
-   The worst case of mass reporting is therefore three testimonies hidden for one night, not the guestbook.
+4. An urgent report alerts the custodian immediately. It never automatically hides content or opens a legal hold. The custodian uses the named hide or quarantine action after triage. The external alert remains necessary when the back office is unavailable.
 5. The custodian is alerted at once for urgent reports, and by a daily summary otherwise. A sudden rise in reports also triggers an alert, since it usually means a campaign.
 
 ## Decisions and deadlines

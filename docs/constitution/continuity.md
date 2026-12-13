@@ -14,7 +14,7 @@ The custodian commits to at least:
 - maintaining backups and testing restores;
 - checking that archive exports remain valid and recoverable;
 - reviewing external references for disappearance or material change;
-- maintaining the French and English interface text and handling problematic translations;
+- maintaining the French and English interface text, and handling project-authored context translations;
 - updating contextual material;
 - producing the annual edition and documenting corrections and withdrawals;
 - keeping the domain registered and project documentation current.

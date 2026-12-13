@@ -42,4 +42,4 @@ Rules:
 2. When one or more categories are selected, `partial` is required. `false` means the declared uses apply across the whole work; `true` means they apply only to specific parts. The contributor identifies those parts in the content itself when useful. The system does not store or infer spans.
 3. Detail fields are available only when at least one category is selected. Every detail is optional; contributors are not required to identify a provider, model, prompt or workflow.
 4. A published disclosure is the contributor's statement. The project does not verify, override or infer AI use and does not run AI-detection tools.
-5. A translation has its own translation provenance under the [multilingual principles](../../constitution/multilingual-principles.md). Translation provenance does not add an AI-use category to the source testimony automatically.
+5. The contributor's use of translation is an AI-use disclosure when applicable. Project-hosted testimony translations and their separate provenance are deferred ([ADR 0032](../../decisions/0032-simplify-first-release-and-defer-translations.md)).

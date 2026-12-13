@@ -41,7 +41,7 @@ The reverse proxy and the application are configured to log no raw IP address. A
 | 7 | Drafts never submitted | 90 days | Last edit | Scheduled job, after a reminder email at 60 days | Storage limitation |
 | 8 | Submitted, unmoderated testimonies | Until a decision | Submission | Moderation | Consent |
 | 9 | Submitted testimonies never published, whose latest revision was returned, and their revisions | 6 months without an edit | Return | Scheduled job | Giving the contributor time to edit, and handling disputes about the decision |
-| 10 | Published testimony, identity, disclosure, structured fields, translations | Until withdrawal or removal | Publication | Deletion lifecycle | Consent (6(1)(a), 9(2)(a)) |
+| 10 | Published testimony, identity, disclosure and structured fields | Until withdrawal or removal | Publication | Deletion lifecycle | Consent (6(1)(a), 9(2)(a)) |
 | 11 | Revision bodies other than the public, archived, pending and latest returned revisions | Deleted as soon as a revision is none of these | Review or edit | Review and edit handling | Informed review, and genuine removal by the contributor ([Revision](data-model/Revision.md), rule 7) |
 | 12 | Consent and age evidence | While the testimony is published, then a minimal record (public ID, dates, text versions accepted, consent path) for 5 years | Withdrawal | Scheduled job | Showing lawful processing; 5 years matches the general limitation period of French civil law (Code civil art. 2224) |
 | 13 | Parental verification data (parent email, confirmation link) | Until the consent is recorded | Request | Deleted at once | CNIL Recommendation 7 |
@@ -62,9 +62,9 @@ The reverse proxy and the application are configured to log no raw IP address. A
 | 28 | Hosted editions | As published; superseded revisions deleted when a privacy revision is published | | Privacy revision | Consent; archival model |
 | 29 | Mirror-operator contacts | While they ask to be notified | Registration | On request | Legitimate interest |
 | 30 | Previously published testimonies in `awaiting-edit` | Indefinitely while hidden for a required correction, until an edit is approved or the testimony is withdrawn ([Revision](data-model/Revision.md), rule 6) | Hidden for correction | Deletion lifecycle on withdrawal | Consent (6(1)(a)); the contributor can still edit or withdraw |
-| 31 | Withdrawal code hash and former-email HMAC of a detached testimony | While the testimony is published | Account closure | Deletion lifecycle on withdrawal | Enabling withdrawal (GDPR art. 17) |
 | 32 | Other collected account data covered by Article 3 | 1 year in a restricted store | Contract end or account closure, as applicable | Scheduled job | Decree 2021-1362 art. 3 |
 | 33 | Collected hosting connection data covered by Article 5 | 1 year in a restricted store | Each covered creation, edit or deletion | Scheduled job | Decree 2021-1362 arts. 5, 7 and 8 |
+| 34 | Back-office case and action history | While open, then the period of the linked moderation, notice or privacy record; service cases 12 months after closure | Case closure | Scheduled job | Operational traceability without a permanent global log |
 
 ## Scheduled jobs
 
@@ -74,18 +74,6 @@ One daily job applies the schedule entries whose ending mechanism is a scheduled
 
 1. [ ] Map the data actually collected by the application, proxy and processors to the decree before launch, especially account identifiers and originating-connection data (rows 32 and 33). Verify routine logs can expire without removing required evidence.
 
-## Closing an account while keeping the testimony
+## Account closure
 
-Forums often keep posts after account deletion and show them as written by a "deleted user". The same is possible here, but it is detaching, not anonymizing [inference, from GDPR recital 26 and art. 4(1)]:
-
-1. Removing the account link does not make the testimony anonymous data. The text, and any display name, can still identify its author, so it stays personal data. Its publication still rests on the consent given at submission (ADR 0013, D1), which remains valid until withdrawn. Detaching is therefore lawful, but GDPR keeps applying.
-2. The author keeps the right to withdraw. Without an account, authorship is proved by a withdrawal code issued at closure, or by control of the original mailbox, checked against a keyed HMAC kept with the testimony. If neither is available, the request cannot be verified, and the custodian does not try to judge it ([deletion lifecycle](deletion-lifecycle.md#requests)).
-3. Detaching never removes the identity the author chose. A contributor who wants their name gone as well asks for the identity fields to be withdrawn, which changes the testimony to anonymous and triggers a privacy revision of the editions that contain the name.
-4. The legal retention rules apply whether or not the testimony stays published (rows 5, 32 and 33). The restricted email is not used as a withdrawal channel.
-
-At account closure, the contributor chooses, with neither option preselected:
-
-- withdraw the testimony and close the account; or
-- keep the testimony published without an account, optionally made anonymous at the same time. The contributor receives the withdrawal code, and a plain warning that without the code or the original mailbox, a later withdrawal cannot be verified.
-
-The consent record (row 12) and the tombstone rules are unchanged.
+In the first release, closing an account withdraws its testimony before the account is closed. Keeping a published testimony after account closure is deferred ([roadmap](../roadmap.md#deferred-capabilities)). The restricted identification-data store follows its statutory clocks and cannot be used for sign-in or publication.

@@ -1,0 +1,29 @@
+# Private back office
+
+This is the operator contract for [ADR 0034](../decisions/0034-private-back-office-and-action-history.md). It serves one custodian; it is not a general content-management system.
+
+## Access and orientation
+
+1. The back office has a separate HTTP listener bound to the production host's loopback interface, with no public reverse-proxy route or inbound firewall opening. The operator forwards a local loopback port to that listener over SSH and visits the forwarded local address. The [operating procedure](../procedures/operate-back-office.md) gives the connection shape; the deployment runbook must supply tested host, account and port values before public collection. The sign-in email's one-time link targets the forwarded local address, never a public moderation URL. Sign-in also requires TOTP. All actions require authorization again on submission. Domain tables in the Django admin are read-only.
+2. The home screen lists pending submission and edit reviews, urgent reports, privacy requests, held testimonies, disabled editions awaiting replacement, and failed jobs. Show counts and the oldest waiting item. Backup freshness and the last successful retention run may be shown. An external alert reports a site outage that the back office cannot display.
+3. Each item opens a case with its current state, safe identifiers, source, receipt time, deadline where applicable, and action history. Never expose held content by default.
+
+## Moderation
+
+1. Open a pending submission or edit from the queue. Show the exact candidate revision and the safe approved baseline, if one exists, with a readable difference. Show identity, disclosure and public metadata that would be published. Display any report and hold without opening restricted text automatically.
+2. Choose approve, return for correction, final refusal, hide for correction, quarantine, lift hold, restrict account or lift restriction as permitted by the lifecycle. Give the rule and necessary guidance. Show the target and public effect before confirmation. The decision must verify that the candidate is still the latest; if the contributor changed it, refuse the action and reopen review.
+3. A secret purge is a separate named operation. It identifies affected revisions and derived copies without copying the secret into its history. It can block access immediately and queue an edition correction. Successful purge does not itself approve or reject a testimony.
+4. Show the resulting testimony state, public eligibility, notification state and pending follow-up. A failed operation stays on the case for retry.
+
+## Privacy requests and edition corrections
+
+1. The custodian reads every privacy email, including those that do not use the suggested template, and opens a case at its actual receipt time. Record the request type in plain terms, the affected testimony or edition, the response deadline, verification status and whether exposure needs immediate action. Do not copy unnecessary email contents into the case.
+2. Use named actions to hide live content, verify a request, withdraw a testimony, close an account, disable an affected edition download, record a safe replacement or omission, publish a privacy revision, and close the case with a response. These actions use the same domain operations as self-service withdrawal; they do not edit rows directly. A request can remain open while an edition replacement or backup expiry is pending.
+3. The case separates attempted actions from completed effects. It shows which live and hosted copies are blocked, which are corrected, what notification was sent, and what remains beyond project control. Do not mark completion merely because a job was queued.
+4. A narrower request may be fulfilled through a contributor edit plus edition correction, or another documented domain operation. No field-by-field self-service workflow is required. If the requested correction cannot be completed without exposing unsafe material, keep affected output unavailable and escalate the case for review.
+
+## Action history and retention
+
+Every consequential action records actor, UTC time, action, safe target identifier, rule or request reference, outcome, and remaining work in [OperatorCase and ActionEvent](data-model/OperatorCase.md). A failure and a retry are separate entries on the same case. Link existing moderation, notice, withdrawal and edition records; do not duplicate testimony text, erased values, secrets or email bodies. The current state is displayed separately from the history, so a recorded click never implies that the operation succeeded. Keep each case only for the applicable period in the [retention schedule](retention.md); minimal evidence may remain after the detailed case is erased. There is no permanent global audit log.
+
+Scheduled retention, backup and edition jobs produce results and alerts with enough identifiers to locate failed work while the case is active, without preserving deleted content. Rare recovery operations use documented project commands and write a procedure report. Neither the workbench nor an operator command requires handwritten SQL in production.

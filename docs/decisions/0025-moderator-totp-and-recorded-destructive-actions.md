@@ -15,7 +15,7 @@ A separate audit log would mostly duplicate the moderation records, and an appen
 ## Decision
 
 1. Moderators sign in with a magic link and a TOTP code. Passkeys are accepted as an alternative but not required. Recovery codes are generated at enrolment and kept in the password manager and the succession envelope. The TOTP secret is held by the authentication library, outside the domain model.
-2. Keeping the moderation area off the public internet, reached through an SSH tunnel or WireGuard, stays strongly recommended. It also makes a phished code or a stolen mailbox useless on its own.
+2. The first release keeps the back office off the public internet and reaches it through an SSH tunnel ([ADR 0034](0034-private-back-office-and-action-history.md)). This also reduces the value of a phished code or a stolen mailbox on its own.
 3. Revisit item 1 when a second moderator joins, or after any phishing attempt against the project.
 4. There is no separate audit log. Every destructive action goes through a path that leaves its own record:
    1. moderation decisions in ModerationRecord;
@@ -24,6 +24,8 @@ A separate audit log would mostly duplicate the moderation records, and an appen
    4. restores in the restore procedure's report.
 5. ModerationRecord gains a `lift-restriction` decision, which ends an account restriction, and an optional `account` reference, required for `restrict-account` and `lift-restriction`.
 6. The Django admin is read-only for domain tables. Changes to testimonies, revisions, accounts, consents, reports, notices and moderation records go through the recorded paths of item 4.
+
+[ADR 0034](0034-private-back-office-and-action-history.md) defines the private workbench and case history for these actions. It does not create a permanent content-bearing audit log.
 
 ## Consequences
 

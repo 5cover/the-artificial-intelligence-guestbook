@@ -29,4 +29,4 @@ No current work is blocked by these choices. Reopen each when its trigger occurs
 | Moving the server away from OVHcloud | An account problem, or the project goes public at scale | [ADR 0014](../decisions/0014-provisional-vps-ovhcloud.md) |
 | A region filter | Enough testimonies give a region | [Browsing and filters](../specs/browsing-and-filters.md#filters-offered) |
 | Registry lock for the domain | Registrar risk increases or the ordinary lock proves insufficient | [Domain record](../operations/domain.md), "Pending" |
-| Making a testimony anonymous when its account is closed | A contributor asks for it. Until then, the field withdrawal does it in two steps | [Retention schedule](../specs/retention.md#closing-an-account-while-keeping-the-testimony) |
+| Detached testimony after account closure | Contributor need justifies a verified withdrawal path without an active account | [Delivery roadmap](../roadmap.md#deferred-capabilities) |

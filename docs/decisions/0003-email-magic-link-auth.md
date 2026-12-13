@@ -16,9 +16,9 @@ The owner raised the risk of spam via temporary email addresses and asked whethe
 
 Contributors sign in with single-use, short-lived email magic links. No passwords, no OAuth for now. Defences, in layers:
 
-1. Reject sign-up from domains on a maintained disposable-email blocklist, and reject domains without valid MX records.
+1. Reconsider disposable-domain blocking and DNS checks only if observed abuse warrants their maintenance and exclusion cost ([ADR 0032](0032-simplify-first-release-and-defer-translations.md)).
 2. Nothing auto-publishes ([founding plan: Publication and moderation](../plans/main.md#publication-and-moderation)). Spam can only cost moderator attention, so protect that attention: cap pending testimonies per account, throttle global intake, and give the moderator bulk rejection and account suspension.
-3. A self-hosted, privacy-friendly proof-of-work challenge on sign-up and submission. No third-party tracking captcha.
+3. Proof-of-work is deferred under [ADR 0032](0032-simplify-first-release-and-defer-translations.md). Do not use a third-party tracking captcha.
 4. Per-account and per-hashed-IP rate limits with short retention.
 5. Outbound links in testimonies are marked `rel="ugc nofollow"`, removing the SEO incentive ([founding plan: Anti-abuse](../plans/main.md#anti-abuse)).
 
@@ -27,6 +27,6 @@ The account email is private, never published and never exported to archives.
 ## Consequences
 
 - Requires a transactional email provider (#10) and DNS authentication (SPF, DKIM, DMARC) on the project domain (#8).
-- The blocklist is a dependency to keep updated, which goes on the recurring duties list.
+- No blocklist maintenance or proof-of-work challenge is required at launch.
 - A contributor who uses a throwaway address loses the ability to authenticate a later withdrawal request; the sign-up page should say so plainly.
 - OAuth can be added later by a new ADR if abuse patterns justify it.

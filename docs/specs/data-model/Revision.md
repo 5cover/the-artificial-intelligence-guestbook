@@ -45,7 +45,7 @@ Rules:
 5. **Returning** marks the candidate `returned` and provides guidance. Keep the latest safe returned text only while it is the active correction candidate. Returning does not clear contributor hiding.
 6. **Returning on a published testimony** keeps the safe approved version or moves the testimony to `awaiting-edit` when it cannot remain public.
 7. **Body retention** is defined below.
-8. **Editions export `archived_revision` only for testimonies eligible for public access** ([public access rule](Testimony.md#state-transitions)), never unreviewed text. An edition keeps the revision it captured; a contributor who wants text removed from hosted editions asks for it, and a privacy revision follows ([deletion lifecycle](../deletion-lifecycle.md#requests)).
+8. **Editions export the latest approved public revision at the snapshot instant only for eligible testimonies** ([public access rule](Testimony.md#state-transitions)), never unreviewed text. An edition keeps the revision it captured; a contributor who wants text removed from hosted editions asks for a privacy correction ([deletion lifecycle](../deletion-lifecycle.md#requests)).
 9. **There is no moderator redaction.** The moderator never changes a contributor's text, so the public record never carries a "redacted" mark.
 10. **The public page** shows a short timeline, folded by default: one line per day, with the date and the summaries of that day's public revisions, ordered by `live_at`.
 11. Identity and structured fields are edited with the same flow and appear in the timeline as "details updated", without their old values.

@@ -101,14 +101,12 @@ Rule for open vocabularies: a vocabulary that describes the world cannot be comp
 | Enumeration | Codes and proposed labels | Open |
 | --- | --- | --- |
 | `IdentityMode` | `named` "Under my name"; `pseudonymous` "Under a pseudonym"; `anonymous` "Anonymously" | No: exhaustive by definition |
-| `AgeRange` | `18-24`, `25-34`, `35-44`, `45-54`, `55-64`, `65-74`, `75-plus` "75 and over" | No |
 | `OrganizationType` | `none` "No organization"; `self-employed` "Self-employed"; `company` "Company"; `public-sector` "Public sector"; `education` "Education or research"; `non-profit` "Non-profit"; `other` "Other" | Yes |
 | `RelationshipToAI` | `user` "I use AI"; `non-user` "I don't use AI"; `refuser` "I refuse to use AI"; `builder` "I build AI"; `researcher` "I study AI"; `affected-by` "I am affected by AI"; `unsure` "Unsure"; `other` "Other" | Yes |
 | `ActivityDomain` | See [Activity domains](#activity-domains) | Yes |
 | `AIUseFrequency` | `never` "I've never used it."; `tried` "I've tried it, but I don't use it now."; `rarely` "I use it rarely."; `sometimes` "I use it sometimes."; `often` "I use it often."; `almost_always` "I use it almost all the time."; `unsure` "I'm not sure." | No: present in this order |
 | `Attitude` | `enthusiastic` "Enthusiastic"; `positive` "Positive"; `mixed` "Mixed"; `indifferent` "Indifferent"; `negative` "Negative"; `hostile` "Hostile"; `unsure` "Unsure"; `other` "Other" | Yes |
 | `AIUse` | See [AI-use categories](data-model/AuthorshipDisclosure.md#ai-use-categories) | Yes: the contributor may report multiple kinds of use |
-| `TranslationProducer` | `contributor` "The contributor"; `project-human` "A person, for the project"; `machine` "Machine translation" | No: exhaustive by definition |
 
 #### Activity domains
 
@@ -144,10 +142,10 @@ The filename is the model name used in `ref(...)` or in a named structured type.
 | [Revision](data-model/Revision.md) | Revisions, review and the public timeline |
 | [AuthorshipDisclosure](data-model/AuthorshipDisclosure.md) | Authorship and AI-use disclosure |
 | [ConsentRecord](data-model/ConsentRecord.md) | Consent and age record |
-| [Translation](data-model/Translation.md) | Translation |
 | [ModerationRecord](data-model/ModerationRecord.md) | Moderation record |
 | [Notice](data-model/Notice.md) | Notice |
 | [WithdrawalRequest](data-model/WithdrawalRequest.md) | Withdrawal request |
+| [OperatorCase and ActionEvent](data-model/OperatorCase.md) | Private back-office work and action history |
 | [ContextDocument](data-model/ContextDocument.md) | Context document |
 | [ReferenceRecord](data-model/ReferenceRecord.md) | Reference record |
 | [Edition](data-model/Edition.md) | Edition |
@@ -170,7 +168,7 @@ The filename is the model name used in `ref(...)` or in a named structured type.
 ### Edition periods
 
 1. A testimony belongs to the period of its `received_at` instant: the period whose cutoff is the next 31 December, in UTC. This follows [founding plan: Annual archival editions](../plans/main.md#annual-archival-editions), where a submission received after the cutoff "becomes part of a subsequent archival period".
-2. Editions are cumulative: each holds every eligible testimony received up to its cutoff ([ADR 0026](../decisions/0026-cumulative-editions-and-rehearsal-cutoff.md)). An edition cannot be built while any testimony received up to its cutoff has a pending revision: the build refuses to start and lists them. The moderation queue therefore separates pending reviews of testimonies received up to the cutoff from those received after it, and shows the first group first, so that the edition's backlog is visible and cleared with priority. The edition is then built, for example in the following January.
+2. Editions are cumulative: each holds testimonies received up to the cutoff and eligible at the edition's snapshot instant ([ADR 0033](../decisions/0033-freeze-editions-and-separate-privacy-corrections.md)). Use the latest approved public revision at that instant. Pending edits do not block the build; unresolved first submissions are absent and can enter a later edition. Prioritize their review and state this coverage in the edition.
 3. The edition period is public, because readers and researchers need to know which time capsule a testimony belongs to. It reveals no more than the publication date already does.
 
 ### Retention
@@ -187,4 +185,4 @@ The domain defines public eligibility independently of persistence. The PostgreS
 
 Use a restricted database role for public reads, with access to the view but no direct access to private base tables. A view without that permission boundary is a query convention, not a database-enforced restriction. Verify that the adapter's results match the domain eligibility rule; the view does not replace the domain policy or couple business logic to SQL.
 
-A computed eligibility column alone is insufficient because callers can ignore it. Neither a view nor a computed column revokes already generated output: visibility changes must also invalidate caches and static renderings. Edition builders recheck eligibility before publishing a new package. Already published editions follow the separate hiding, withdrawal and privacy-revision rules.
+A computed eligibility column alone is insufficient because callers can ignore it. Neither a view nor a computed column revokes already generated output: visibility changes must also invalidate any public derivative. Edition builders recheck eligibility before publishing a new package. Already published editions follow the separate hiding, withdrawal and privacy-revision rules.

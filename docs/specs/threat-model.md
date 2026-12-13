@@ -38,8 +38,8 @@ Stack-independent. Controls marked **(required)** are launch requirements; the r
 - **Email security scanners consuming links.** Corporate mail filters often prefetch links, which would burn single-use tokens or log in the scanner. Opening the link shows a confirmation page, and login happens only on an explicit POST from that page **(required)**. Offering a short one-time code as an alternative to the link is recommended.
 - **Account enumeration.** The sign-in form responds identically whether or not an account exists **(required)**.
 - **Session hijacking.** Secure, HttpOnly, SameSite cookies; session rotation at login; CSRF protection on every state-changing request; HTTPS only with HSTS **(required)**.
-- **Mass reporting.** Report counts never act as a vote and never edit or remove a testimony. A qualifying urgent report may trigger only the separately capped automatic hiding in [reports](reports.md), bounded per reporter and per day.
-- **Disposable and mass accounts.** See ADR 0003: disposable-domain blocklist, MX check, proof-of-work, rate limits, pending caps.
+- **Mass reporting.** Report counts never act as a vote and never edit, hide or remove a testimony. Urgent reports alert the custodian for manual triage ([reports](reports.md)).
+- **Disposable and mass accounts.** See ADR 0003: email verification, rate limits and pending caps. Revisit additional challenges only for observed abuse.
 
 ### Administration
 
@@ -72,7 +72,7 @@ Stack-independent. Controls marked **(required)** are launch requirements; the r
 
 - **Export leakage of private fields.** Exports are built from an explicit allow-list of public fields. Every field in the data model is classified (public, private, operational), and a test fails if an unclassified field exists or a private field appears in an export **(required)**.
 - **Logs.** Application logs do not contain testimony text, emails or full IP addresses. Reverse-proxy logs have short retention. Retention may be constrained by law (legal research, section 6); the final values go in the retention schedule (#18).
-- **Unpublished content sent to third parties.** Unpublished testimonies are never sent to external services, including machine translation or AI tools. Only published testimonies may be machine-translated, and only through an EU processor under a DPA or a self-hosted system **(required)**.
+- **Unpublished content sent to third parties.** Unpublished testimonies are never sent to external services, including machine translation or AI tools **(required)**. Hosted testimony translations are out of scope for the first release.
 - **Provider access and legal requests.** EU-controlled processors with DPAs. A documented procedure for answering legal requests, including the right to challenge them and to inform the contributor where lawful. Contributors are told before submitting that confidentiality holds only to the extent French and EU law allow: lawful requests can reach the account email the project holds. In the Belfast Project, oral-history confidentiality promises were overridden by subpoenas ([archive-failures research](../research/archive-failures.md)).
 - **Identity documents arriving by email.** People sometimes send identity documents unasked, for example with a withdrawal request. They are never requested by default, and are deleted on receipt under the request record ([deletion lifecycle](deletion-lifecycle.md#requests)).
 - **Suspected illegal content held by the project.** An [active legal hold](data-model/Testimony.md#active-legal-hold-operational) quarantines the content without deleting it or changing its lifecycle state. It keeps text out of the moderation interface by default and follows the [illegal-content protocol](../operations/illegal-content.md).

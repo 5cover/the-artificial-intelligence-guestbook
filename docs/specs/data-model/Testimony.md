@@ -19,8 +19,6 @@ The primary object. **One testimony per account.** A contributor who has more to
 | `withdrawn_at` | `instant?` | private | Kept privately to schedule privacy revisions. Never public. |
 | `edition_period` | `year?` | public | The cutoff year of the period the testimony belongs to ([edition periods](../data-model.md#edition-periods)) |
 | `licence` | `enum(CC-BY-4.0)?` | public | Stored per testimony so a future change does not rewrite history (ADR 0009) |
-| `withdrawal_code_hash` | `hash?` | private | Keyed hash of the withdrawal code issued when the account is closed and the testimony kept ([deletion lifecycle](../deletion-lifecycle.md#requests)) |
-| `closed_account_email_hmac` | `hash?` | private | Keyed HMAC of the former account email, to verify control of that mailbox; never reversible into the address |
 
 Controlled values are the named enumerations in the [data model](../data-model.md#named-enumerations).
 
@@ -29,7 +27,7 @@ Attribution is not a stored string. It is derived from the selected revision's p
 | Field | Draft | Submitted | Published | Awaiting edit | Withdrawn |
 | --- | --- | --- | --- | --- | --- |
 | `public_id` | Absent | Absent | Required | Required | Required |
-| `account` | Required | Required | Optional | Optional | Absent |
+| `account` | Required | Required | Required | Required | Absent |
 | `active_legal_hold` | Absent | Optional | Optional | Optional | Absent |
 | `contributor_hiding` | Absent | Absent | Optional | Optional | Absent |
 | `public_revision` | Absent | Absent | Required | Absent | Absent |
@@ -39,9 +37,6 @@ Attribution is not a stored string. It is derived from the selected revision's p
 | `published_at` | Absent | Absent | Required | Required | Absent |
 | `withdrawn_at` | Absent | Absent | Absent | Absent | Required |
 | `licence` | Required | Required | Required | Required | Absent |
-| `withdrawal_code_hash`, `closed_account_email_hmac` | Absent | Absent | Optional if unlinked | Optional if unlinked | Absent |
-
-"Unlinked" means the testimony is no longer linked to an account.
 
 Constraints:
 
@@ -87,7 +82,7 @@ stateDiagram-v2
     draft --> submitted: submit
     submitted --> submitted: edit or return
     submitted --> published: first approval
-    submitted --> [*]: expire after return or remove under protocol
+    submitted --> [*]: cancel, refuse, expire after return or remove under protocol
     published --> published: edit, approval or return to safe version
     published --> awaiting_edit: hide for ordinary moderation
     published --> withdrawn: withdrawal or removal
@@ -102,7 +97,7 @@ stateDiagram-v2
 | none | `draft` | contributor | Assign `internal_id`. |
 | `draft` | `submitted` | contributor | Write consent and record language, receipt time and edition period. The first revision is pending. |
 | `submitted` | `submitted` | contributor or moderator | An edit adds a pending revision; a return leaves the testimony unpublished. |
-| `submitted` | `published` | moderator | Approve a revision, assign `public_id` and `published_at`, and update search and static renderings. |
+| `submitted` | `published` | moderator | Approve the consented revision, assign `public_id` and `published_at`, and update public discovery. |
 | `published` | `published` | contributor or moderator | An edit remains private until approved; a return leaves the previously approved version in place if safe ([Revision](Revision.md)). |
 | `published` | `awaiting-edit` | moderator | Hide the testimony for an ordinary correction or pending impersonation review. Clear the public revision pointer and retain the public ID and original publication time, and retain the archived revision unless a secret purge makes it unusable. |
 | `awaiting-edit` | `awaiting-edit` | contributor or moderator | The contributor submits a correction, or the moderator returns it for another edit. Nothing becomes public. |
@@ -110,12 +105,14 @@ stateDiagram-v2
 | `published` or `awaiting-edit` | `withdrawn` | contributor or moderator | On verified withdrawal or a removal decision, run the deletion lifecycle and leave a tombstone. |
 | `draft` | deleted | contributor or system | Discard or expire an abandoned draft. No public ID ever existed. |
 | `submitted` | deleted | system | Only if the latest revision was returned and the contributor did not edit it within the [retention period](../retention.md). |
+| `submitted` | deleted | contributor | Cancel a never-published submission. Clear its content and consent; no public tombstone is needed. A legal hold may delay erasure. |
+| `submitted` | deleted | moderator | Final refusal after review. Clear its content under the applicable retention rules; no public ID or tombstone is created. |
 | `submitted` | deleted | moderator | Remove a never-published testimony only when authorized under the illegal-content protocol. No public ID is assigned. |
 
 Invariants:
 
 1. A testimony has a `public_id` if and only if it has been published at least once.
-2. **Public access rule:** testimony content is eligible only when its `state` is `published` and both `contributor_hiding` and `active_legal_hold` are absent. Only the approved public revision can be served. Apply this same rule to public pages, data endpoints, translations, indexes, search, caches, static renderings and selection for new editions. Ineligible testimonies answer the same 404 at their URLs, except `withdrawn`, which answers 410 with the permanent tombstone ([identifiers](../identifiers.md#http-semantics-by-testimony-state)).
+2. **Public access rule:** testimony content is eligible only when its `state` is `published` and both `contributor_hiding` and `active_legal_hold` are absent. Only the approved public revision can be served. Apply this same rule to public pages, data endpoints, indexes, search and selection for new editions. Ineligible testimonies answer the same 404 at their URLs, except `withdrawn`, which answers 410 with the permanent tombstone ([identifiers](../identifiers.md#http-semantics-by-testimony-state)).
 3. No path leads from `withdrawn` back to `published`. A contributor who changes their mind submits a new testimony, which gets a new `public_id`; the withdrawn one no longer counts against the one-testimony rule because its account link is cleared.
 4. A withdrawal request on a testimony under legal hold is recorded and answered within the deadline, but executed only once the hold ends. Without a hold, withdrawal proceeds normally, including in `awaiting-edit`. Process a pending verified withdrawal before allowing public access again. Erasure can be limited where the data is needed for legal claims or a legal obligation (GDPR art. 17(3); to be confirmed in #41's open items).
 5. The consent record of the submission that led to publication is kept while the testimony is published.
@@ -124,8 +121,8 @@ Invariants:
 
 A testimony is quarantined when its `active_legal_hold` field is present. Quarantine is an access restriction under the [illegal-content protocol](../../operations/illegal-content.md), not a lifecycle state or a separate object. Each testimony has zero or one active hold and may have many moderation records over time. The active reference must point to a `quarantine` decision whose existing `testimony` reference points back to the same testimony.
 
-1. A moderator may open a hold on a `submitted`, `published` or `awaiting-edit` testimony. The system may open one only under the [automatic hiding rules](../reports.md#what-a-report-triggers). Starting an additional notice review does not create a second hold or replace the first record.
-2. Opening the hold writes the moderation record and sets the reference together. It keeps the lifecycle state, publication identity, revision pointers and revision contents intact. It blocks public and contributor access to the content and ordinary edits, reviews and expiry. The moderation interface shows metadata by default; access to the text follows the illegal-content protocol. Known project-controlled caches and static renderings are invalidated as part of hiding.
+1. A moderator may open a hold on a `submitted`, `published` or `awaiting-edit` testimony. A report alone never opens one. Starting an additional notice review does not create a second hold or replace the first record.
+2. Opening the hold writes the moderation record and sets the reference together. It keeps the lifecycle state, publication identity, revision pointers and revision contents intact. It blocks public and contributor access to the content and ordinary edits, reviews and expiry. The moderation interface shows metadata by default; access to the text follows the illegal-content protocol. Any public derivative is invalidated as part of hiding.
 3. An authorized release writes a `lift-hold` moderation record, citing the authorizing rule in `reason`, and clears the reference in the same transaction. It keeps the opening moderation record and does not itself change state or revisions. A hold is never cleared outside this decision ([ADR 0024](../../decisions/0024-lift-hold-decision-and-parental-link-lifetime.md)). An unfounded report therefore does not turn a submission into a publication or expose a testimony already awaiting an edit. If a correction or removal is required, apply the authorized outcome before release or atomically with it, so there is no window in which the unsafe version is public. Only the protocol may authorize disposal during a hold: leave a tombstone if previously published, otherwise delete without assigning a public ID.
 4. Keep the opening moderation record while it is referenced by an active hold, and keep it with its `lift-hold` record afterwards. Record the disposition under the moderation and evidence retention rules.
 

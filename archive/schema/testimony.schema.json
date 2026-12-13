@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://theaiguestbook.org/data/schema/0/testimony.schema.json",
   "title": "Testimony record",
-  "description": "One published testimony in an edition of The Artificial Intelligence Guestbook. Normative definition of docs/specs/archive-format.md section 3. Format version 0 (unstable).",
+  "description": "One published testimony in an edition or at the live data URL. Format version 0 (unstable).",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -49,11 +49,7 @@
     },
     "identity": { "$ref": "#/$defs/identity" },
     "authorship": { "$ref": "#/$defs/authorship" },
-    "structured": { "$ref": "#/$defs/structured" },
-    "translations": {
-      "type": "array",
-      "items": { "$ref": "#/$defs/translation" }
-    }
+    "structured": { "$ref": "#/$defs/structured" }
   },
   "$defs": {
     "public_id": {
@@ -88,18 +84,6 @@
       "properties": {
         "mode": { "enum": ["named", "pseudonymous", "anonymous"] },
         "display_name": { "type": "string", "minLength": 1 },
-        "age_range": {
-          "description": "Never present for minors (docs/specs/data-model.md section 2.4.1).",
-          "enum": [
-            "18-24",
-            "25-34",
-            "35-44",
-            "45-54",
-            "55-64",
-            "65-74",
-            "75-plus"
-          ]
-        },
         "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
         "region": { "type": "string", "minLength": 1 },
         "languages": {
@@ -199,17 +183,7 @@
           "maxLength": 1000
         },
         "comment": { "type": "string", "minLength": 1, "maxLength": 1000 }
-      },
-      "allOf": [
-        {
-          "if": {
-            "properties": { "uses": { "contains": { "const": "other" } } },
-            "required": ["uses"]
-          },
-          "then": {},
-          "else": { "not": { "required": ["uses_note"] } }
-        }
-      ]
+      }
     },
     "structured": {
       "type": "object",
@@ -245,35 +219,6 @@
         "prediction": { "type": "string", "minLength": 1 },
         "prediction_horizon": { "type": "integer", "minimum": 2026 }
       }
-    },
-    "translation": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "translation_id",
-        "language",
-        "body",
-        "source_revision",
-        "producer_kind",
-        "producer_name",
-        "created_on",
-        "reviewed"
-      ],
-      "properties": {
-        "translation_id": { "type": "string", "pattern": "^[a-z0-9]{1,16}$" },
-        "language": { "$ref": "#/$defs/language" },
-        "body": { "type": "string", "minLength": 1 },
-        "source_revision": { "type": "integer", "minimum": 1 },
-        "producer_kind": {
-          "enum": ["contributor", "project-human", "machine"]
-        },
-        "producer_name": { "type": "string", "minLength": 1 },
-        "created_on": { "$ref": "#/$defs/date" },
-        "reviewed": { "type": "boolean" },
-        "reviewed_on": { "$ref": "#/$defs/date" }
-      },
-      "if": { "properties": { "reviewed": { "const": true } } },
-      "then": { "required": ["reviewed_on"] }
     }
   }
 }

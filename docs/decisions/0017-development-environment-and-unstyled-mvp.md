@@ -28,7 +28,7 @@ Versions below were read from PyPI on 2026-11-20. The custodian's machine has Py
    - no framework and no build step for the MVP: plain ES modules;
    - no tracking or analytics, and no personal data stored in the browser.
 
-   Uses allowed in the MVP: the proof-of-work of ADR 0003 on sign-in, submission and reports, with a stricter rate limit as the fallback when JavaScript is off; converting displayed instants to the browser's time zone, with UTC in a tooltip (data model, section 1.3, rule 6), with UTC shown as is when JavaScript is off; copy-to-clipboard in the citation component; and a live preview in the editor, with the server-side preview as the fallback. Any other use, a framework or a build step needs a new decision.
+   Uses allowed in the MVP: converting displayed instants to the browser's time zone, with UTC in a tooltip (data model, section 1.3, rule 6), with UTC shown as is when JavaScript is off; copy-to-clipboard in the citation component; and a live preview in the editor, with the server-side preview as the fallback. Any other use, a framework or a build step needs a new decision.
 
 ## Consequences
 

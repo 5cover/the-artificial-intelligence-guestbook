@@ -42,7 +42,7 @@ We do not reject a testimony because we disagree with it, find it badly written,
    - it is not published.
 3. Except in the cases listed below, you receive the outcome by email. If we ask for a change or do not publish, the email gives the rule code, the reason, what to change, and how to ask for a review.
 4. We prefer the smallest change: we would rather ask you to change one name than refuse a whole testimony. We never change your words ourselves.
-5. Testimonies from contributors under 18 are read with particular care for personal details.
+5. We check all testimonies for exposed personal details. We apply the under-16 safeguards when the contributor declares that age band, but the 16-or-over gate does not tell us who is an adult.
 
 The exception: when the law or an authority requires discretion, for example during a criminal report, the message can be delayed or kept general.
 

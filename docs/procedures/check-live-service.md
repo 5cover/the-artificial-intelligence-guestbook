@@ -4,7 +4,7 @@ Readiness: Draft. External provider instructions remain unverified.
 
 ## Inputs
 
-Retention and backup job reports, registrar and host notification mailboxes, the moderation backlog, dependency update proposals, DMARC reports, and the maintained disposable-domain list.
+Retention and backup job reports, registrar and host notification mailboxes, the back-office status summary, dependency update proposals, and DMARC reports.
 
 ## Daily
 

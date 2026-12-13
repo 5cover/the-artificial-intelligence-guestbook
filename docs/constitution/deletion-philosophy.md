@@ -5,7 +5,7 @@ An archive wants to keep things. A person has the right to take back what they s
 ## Principles
 
 1. **Withdrawal is a practical right.** A contributor can request removal of their testimony through a simple, localized process, authenticated through their private account email. They do not need to justify it.
-2. **Deletion propagates.** Removing a testimony reaches every copy under the project's control: live pages, database, search index, translations, caches, moderation interfaces, generated files, hosted editions, and backups within a defined and published expiry window.
+2. **Deletion propagates.** Removing a testimony reaches every copy under the project's control: live pages, database, search index, any translations or generated files, hosted editions, and backups within a defined and published expiry window.
 3. **Designed for deletion.** The data model knows every place a piece of personal data lives, so deletion is a procedure rather than an investigation.
 4. **Tombstones carry no personal data.** The archive may keep a content-free record that an identifier once existed and was withdrawn, so that citations and editions stay consistent. A tombstone never retains the content, the public identity or metadata that could identify the contributor.
 5. **Editions are revised, not frozen.** Hosted editions containing withdrawn material are superseded by a privacy revision. Future editions exclude it.

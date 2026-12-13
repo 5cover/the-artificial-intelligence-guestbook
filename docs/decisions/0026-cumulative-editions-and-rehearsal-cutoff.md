@@ -11,7 +11,7 @@ The specifications did not say whether an edition holds every testimony so far o
 ## Decision
 
 1. Editions are cumulative. Each edition holds every testimony eligible under the public access rule and received up to its cutoff, whatever its edition period. The edition period still says which time capsule a testimony first belongs to.
-2. A build refuses to start while any testimony received up to its cutoff has a pending revision, not only those of the edition's own period.
+2. Superseded by [ADR 0033](0033-freeze-editions-and-separate-privacy-corrections.md): a pending edit does not block a build. The latest approved eligible revision is frozen at the edition snapshot instant.
 3. A regular edition's cutoff is 31 December of the year in its identifier. It is not configurable.
 4. A rehearsal's cutoff is given when it is built and may be any date before the build date. Its identifier uses the cutoff's year, for example `2026-rehearsal.1`.
 5. Edition selection takes the cutoff as a parameter, so tests can build editions at any cutoff from testimonies with chosen `received_at` instants.
@@ -21,4 +21,4 @@ Where rehearsals run and what data they use are left to #47.
 
 ## Consequences
 
-A reader needs only the latest edition to hold the whole archive, and each edition grows with the archive. The pending-review backlog that blocks a build covers every year, so post-publication edits of older testimonies must also be reviewed before each edition. Rehearsals can be run whenever the custodian is ready, without waiting for the calendar.
+A reader needs only the latest edition to hold the cumulative public archive at its snapshot. Pending first submissions may enter a later edition after approval. Rehearsals can be run whenever the custodian is ready, without waiting for the calendar.

@@ -13,7 +13,7 @@ The archive is the primary deliverable. This format is specified independently o
 1. **Plain and redundant.** Every testimony is present as structured data (JSON) and as plain text. A static HTML rendering is added for readers. Losing the ability to parse one form leaves the others.
 2. **Self-describing.** Each edition carries its own documentation, schema and licence. Nothing needed to understand it lives only on the website.
 3. **Public fields only.** An edition is built from the data model's allow-list of `public` fields ([field classification](data-model.md#field-classification)). Private, operational and evidence fields never enter it.
-4. **Verifiable.** Checksums cover every file; a signature covers the checksums.
+4. **Verifiable.** BagIt manifests cover every payload file and tag manifests cover the bag's tag files; a detached signature authenticates the SHA-512 tag manifest. The signature itself is verified separately and is not included in its own manifest.
 5. **Revisable for privacy.** An edition can be superseded by a privacy revision. Each revision is a complete, independent package.
 6. **Stable names.** File and field names come from the identifiers and the data model, and do not change between editions without a schema version change.
 
@@ -41,13 +41,9 @@ the-ai-guestbook-2027.0/
       README.txt                      field-by-field description in plain text
       testimony.schema.json           JSON Schema (draft 2020-12)
       withdrawals.schema.json
-      reference.schema.json
-      context.schema.json
     testimonies/
       <public-id>.json                one record per testimony ([Testimony record](#testimony-record))
       <public-id>.txt                 plain-text rendering ([Plain-text rendering](#plain-text-rendering))
-    all-testimonies.txt               every testimony's plain-text rendering in one file, in public-ID order ([Plain-text rendering](#plain-text-rendering))
-    all-testimonies.pdf               one PDF/A rendering of the whole edition ([Plain-text rendering](#plain-text-rendering))
     index.json                        list of testimonies with summary fields
     index.csv                         the same, for spreadsheets (RFC 4180)
     paths.csv                         every public ID ever published, with its path or "withdrawn"
@@ -59,8 +55,6 @@ the-ai-guestbook-2027.0/
       <slug>.<language>.md            source as authored, a derived copy (CommonMark)
     references/
       <slug>.json                     reference shelf records
-    snapshots/
-      <slug>/...                      optional reference snapshots compatible with the edition licence
     html/
       index.html                      static rendering, no JavaScript, relative links
       testimonies/<public-id>.html
@@ -80,24 +74,12 @@ Encoding rules for every file the project writes:
 ### Serialization for download
 
 1. The bag is serialized as a POSIX `tar` archive (pax format) compressed with gzip (RFC 1952), named `the-ai-guestbook-2027.0.tar.gz`. Both are readable by standard tools on every common system.
-2. Editions are built rarely and downloaded often, so compression favours size over time. Compression uses the strongest gzip-compatible encoder available. Zopfli, an encoder that writes standard gzip, typically a few percent smaller than `gzip -9`, at a much higher compression time; otherwise `gzip -9`. Any gzip decoder reads either.
-3. gzip cannot be given a larger dictionary: DEFLATE looks back at most 32 KiB (RFC 1951). Repeated content further apart than that is not deduplicated, so each rendering of a testimony costs roughly its own compressed size. To let gzip find repetitions where it can, tar members are ordered by testimony (the JSON record, plain text and HTML of one testimony are adjacent), not by directory.
-4. A second serialization of the same bag, `the-ai-guestbook-2027.0.tar.xz`, compressed with `xz -9e` (LZMA2 with a 64 MiB dictionary), which does deduplicate across renderings. It is offered next to the gzip file, not instead of it. Both are listed in the editions registry with their digests ([Integrity and signature](#integrity-and-signature)), and both unpack to the same bag.
-5. The download page, the editions registry and each edition's README explain the difference in plain words: the `.tar.gz` file opens with the most tools; the `.tar.xz` file is smaller but needs a tool that reads xz; both give the same files.
+2. The first release offers one gzip serialization. Use a standard gzip encoder and record the completed download's digest and size in the external editions registry. Additional compression formats and tuning are deferred ([delivery roadmap](../roadmap.md#deferred-capabilities)).
+3. Keep the serialization reproducible from the frozen bag. Tar member order and metadata are fixed by the builder and documented in `data/schema/README.txt`.
 
 ### Size
 
-Estimate, to watch rather than to engineer for [inference]. The figures exclude the PDF/A rendering, whose size depends on the selected tooling and fonts. Assumptions: an average of 1.25 bytes per character in UTF-8; per testimony, the JSON record, the plain-text file, its share of `all-testimonies.txt` and the HTML page each carry the body once, plus about 4 KB of metadata and markup in total. Prose compresses about 3 to 1 with gzip.
-
-| Case | Testimonies | Average length | Unpacked | `tar.gz` | `tar.xz` |
-| --- | --- | --- | --- | --- | --- |
-| Realistic first edition | 1,000 | 3,000 characters | about 20 MB | about 7 MB | about 2 to 3 MB |
-| Extreme | 10,000 | 50,000 characters (the maximum) | about 2.8 GB | about 1 GB | about 0.3 GB |
-
-1. With gzip, size grows linearly with the number of renderings: each rendering adds roughly its own compressed size, because copies of a testimony are further apart than the 32 KiB window except for short testimonies ([Serialization for download](#serialization-for-download)). With xz's large dictionary, an extra rendering of the same text costs mainly its markup, so most of the duplication disappears.
-2. The space needed to unpack equals the unpacked size, which stays reasonable even in the extreme case.
-3. The whole-edition PDF/A embeds fonts once. A per-testimony PDF would repeat fonts for each testimony and dominate the package.
-4. The actual sizes of both serializations are recorded in `provenance.json` and the editions registry, and reviewed at each edition.
+Watch the completed bag size and download size at each edition. Add another serialization only if observed size or reader needs justify maintaining and revising it.
 
 ### `bag-info.txt`
 
@@ -136,7 +118,7 @@ Bag rules ([archive-failures research](../research/archive-failures.md#format-an
 - its licences;
 - that every date is a Gregorian calendar date in UTC ([data model](data-model.md#time));
 - that display names are given by contributors and not verified ([reports](reports.md#impersonation));
-- the two downloads, and that they unpack to the same files ([Serialization for download](#serialization-for-download));
+- the single downloadable package ([Serialization for download](#serialization-for-download));
 - how to verify the package ([Integrity and signature](#integrity-and-signature)), and how to cite the edition and a testimony;
 - its relation to earlier revisions;
 - the withdrawal policy, including that copies distributed before a revision cannot be recalled.
@@ -166,7 +148,6 @@ One JSON object per testimony, `data/testimonies/<public-id>.json`. Field names 
   ],
   "identity": {
     "mode": "anonymous",
-    "age_range": "35-44",
     "country": "FR",
     "relationship_to_ai": ["user"]
   },
@@ -179,24 +160,11 @@ One JSON object per testimony, `data/testimonies/<public-id>.json`. Field names 
   "structured": {
     "ai_use_frequency": "often",
     "attitude": "mixed"
-  },
-  "translations": [
-    {
-      "translation_id": "t1",
-      "language": "en",
-      "body": "...",
-      "source_revision": 2,
-      "producer_kind": "machine",
-      "producer_name": "<system name and version>",
-      "created_on": "2027-03-20",
-      "reviewed": true,
-      "reviewed_on": "2027-03-22"
-    }
-  ]
+  }
 }
 ```
 
-The JSON Schema in `data/schema/testimony.schema.json` is normative. The example is not. The same schema validates every export in the application's test suite ([Building and validating](#building-and-validating)). Code types may be generated from it (ADR 0010, consequences).
+The JSON Schema in `data/schema/testimony.schema.json` defines the record shape. The edition build additionally requires `edition_id`; the live record omits it. The example is not normative. The same schema validates both forms in the application's test suite ([Building and validating](#building-and-validating)).
 
 ## Plain-text rendering
 
@@ -211,7 +179,6 @@ Published: 2027-03-14
 Revised: 2027-05-02 (Corrected a date)
 Language: fr
 By: Anonymous
-Age range: 35-44
 Country: FR
 AI use: Editing and proofreading; translation (applies to the whole testimony)
 Licence: CC BY 4.0
@@ -224,16 +191,11 @@ Deuxième paragraphe.
 
 ----
 
-Translation (en), machine translation by <system name and version>, reviewed 2027-03-22:
-
-...
 ```
 
 Labels in the plain-text and HTML renderings are in English, with the stable codes in parentheses, so that the codes stay interpretable without the schema.
 
-`data/all-testimonies.txt` concatenates the plain-text renderings of every testimony in the edition, in public-ID order, each preceded by a separator line, so that the whole edition can be read with nothing but a text viewer.
-
-`data/all-testimonies.pdf` renders the whole edition as one searchable Unicode PDF/A file, with fonts embedded once. The PDF/A part is selected with the build tooling, documented in `data/schema/README.txt`, and validated during the edition build. It is a derived reading copy, not a replacement for the canonical plain-text and JSON records. No XML rendering is required.
+Each testimony has a plain-text copy, and the static HTML index links to every included testimony. No whole-corpus text or PDF/A rendering is required in the first release.
 
 ## Withdrawal list
 
@@ -255,7 +217,7 @@ Nothing else is listed: no text, identity or reason ([deletion lifecycle](deleti
 
 1. The manifests and tag manifests follow RFC 8493, in SHA-512 (the BagIt default; domain research, section 4) and SHA-256.
 2. `tagmanifest-sha512.txt` is signed with an OpenPGP detached signature (RFC 9580), which libraries and archives recognize widely. The signature proves that an edition was published by the holder of the project key and not altered since; it proves neither the truth of the testimonies nor the date of the edition. The SHA-512 of `tagmanifest-sha512.txt` is also published in the editions registry and the repository, which gives a check that needs no key. The places where the public key and its fingerprint are published are listed in [identifiers](identifiers.md#edition-signing-key). Key custody and succession belong to #33.
-3. The project keeps a public registry of editions (`https://theaiguestbook.org/data/time-capsules.json`, also in the repository; [identifiers](identifiers.md#data-urls)). For every revision ever published, including superseded ones, it lists the edition ID, build date and state, and for both `tar.gz` and `tar.xz` their file name, byte size and SHA-512 digest, together with the SHA-256 of each manifest. A mirror can then tell exactly which revision it holds, even after the project has deleted it. The digests must live outside the bag, because a bag can be regenerated together with altered content (archive-failures research, section 4.2).
+3. The project keeps a public registry of editions (`https://theaiguestbook.org/data/time-capsules.json`, also in the repository; [identifiers](identifiers.md#data-urls)). For every revision ever published, including disabled and superseded ones, it lists the edition ID, build date and state, and the completed `tar.gz` file name, byte size and SHA-512 digest, together with the SHA-256 of each manifest. A mirror can then tell exactly which revision it holds, even after the project has deleted it. The completed download's digest lives outside the bag.
 4. The full file list of each edition, with sizes and SHA-256 digests, is published alongside the registry.
 
 ### Copies and fixity
@@ -279,11 +241,11 @@ Nothing else is listed: no text, identity or reason ([deletion lifecycle](deleti
 `data/LICENSE.txt` states, in plain language:
 
 - testimonies and their public metadata are licensed CC BY 4.0 by their contributors, with the attribution in each record (ADR 0009);
-- the licence of the compilation, the context material and the project's translations (CC BY 4.0, ADR 0016);
+- the licence of the compilation and the context material (CC BY 4.0, ADR 0016);
 - that the project's name and logo are not licensed;
 - that withdrawn testimonies are listed in `withdrawals.json`, and that mirror operators are asked to apply that list.
 
-Include a reference snapshot only if its redistribution under the edition's CC BY 4.0 licence is permitted, with any required attribution. Otherwise include only the reference record ([ADR 0020](../decisions/0020-reference-shelf.md)).
+Include reference records, not copies of external sources ([ADR 0020](../decisions/0020-reference-shelf.md)).
 
 ## Provenance
 
@@ -293,27 +255,26 @@ Include a reference snapshot only if its redistribution under the edition's CC B
 - the build date;
 - the commit of the application code and its Software Heritage identifier when available (domain research, section 3.5);
 - the format version;
-- the counts of testimonies, translations and withdrawals.
-- each published serialization (`tar.gz` and `tar.xz`), with its file name, byte size and SHA-512 digest;
-- the complete bag file list, with each member's byte size and SHA-256 digest.
+- the snapshot instant, receipt cutoff and counts of testimonies and withdrawals.
+
+It does not contain its own digest or any digest of a package that contains it. The manifests describe bag members; the external registry describes the final download.
 
 It never records who moderated what.
 
 ## Building and validating
 
-1. The exporter reads only through the domain layer and the public allow-list (ADR 0006; [data model](data-model.md#conventions)). New edition selection uses the [public access rule](data-model/Testimony.md#state-transitions). Editions are cumulative, and selection takes the cutoff as a parameter. It refuses to run while a testimony received up to the cutoff has a pending revision ([data model](data-model.md#edition-periods); [ADR 0026](../decisions/0026-cumulative-editions-and-rehearsal-cutoff.md)).
+1. The exporter reads only through the domain layer and the public allow-list (ADR 0006; [data model](data-model.md#conventions)). Selection uses the public access rule at a recorded snapshot instant, the receipt cutoff, and the latest approved public revision. Pending edits do not block the build ([ADR 0033](../decisions/0033-freeze-editions-and-separate-privacy-corrections.md)). Freeze the selected records so later live changes cannot silently change the edition. Recheck for privacy or safety restrictions before publication.
 2. Every record is validated against the schema. Any failure stops the build.
 3. The bag is validated with an independent BagIt implementation, not only the project's own code, for example the Library of Congress `bagit-python` library.
-4. Round-trip test: the edition is imported into an empty database and re-exported. The two packages must be identical apart from `Bagging-Date` and the signature.
+4. Read the canonical records back from the bag and check that they match the frozen selection. Do not require a second database importer or byte-identical regeneration after metadata changes.
 5. The test suite asserts that no `private`, `operational` or `evidence` field name appears anywhere in the package.
-6. The static HTML is checked to work from the file system with no network access. The whole-edition PDF is checked against its declared PDF/A part and for searchable Unicode text.
-7. Independent reader: before publication, the edition is read by a separate program written from `data/schema/README.txt` alone, in a different language from the exporter. It must reconstruct every testimony and the withdrawal list. Since the exporter is Python (ADR 0010), the reader is written in another language, for example TypeScript. This proves that the documentation, not the application, is sufficient (archive-failures research, section 4.2).
-8. The build is run manually by the custodian once a year, in two steps. On the server, a management command writes the unsigned bag, which contains public data only. On the custodian's own machine, the bag is validated (items 2 to 7), compressed ([Serialization for download](#serialization-for-download), which may take hours) and signed with the offline key ([Integrity and signature](#integrity-and-signature)). No private data reaches the custodian's machine, and the signing key never reaches the server.
-9. Yearly drill: one edition is restored from one copy into an empty directory, verified, and read by the independent reader. The elapsed time is recorded together with the result.
+6. Check that the static HTML works from the file system with no network access and that a person can read the plain-text files and schema documentation without the application.
+7. The build is run manually by the custodian once a year, in two steps. On the server, a management command writes the unsigned bag, which contains public data only. On the custodian's own machine, the bag is validated, compressed and signed with the offline key. No private data reaches the custodian's machine, and the signing key never reaches the server.
+8. Yearly drill: restore one edition from a copy into an empty directory, verify it, and read its records without the application. Record the result and elapsed time.
 
 ## Privacy revisions
 
-1. A privacy revision is a new, complete bag, `Y.(n+1)`, built from the same period, minus the withdrawn testimonies, which appear as tombstones in `withdrawals.json` and the HTML rendering ([deletion lifecycle](deletion-lifecycle.md#privacy-revisions-of-editions)). For a secret purge, follow the safe replacement or omission rule in the deletion lifecycle. Omission for a purge alone does not produce a tombstone.
+1. A privacy revision is a new, complete bag, `Y.(n+1)`, built from the frozen predecessor with only authorized corrections and derived renderings changed ([deletion lifecycle](deletion-lifecycle.md#privacy-revisions-of-editions)). Withdrawn testimonies appear as tombstones in `withdrawals.json` and the HTML rendering. A narrower correction or secret purge uses a safe approved replacement or omission; omission alone does not produce a tombstone.
 2. `Edition-Supersedes` names the previous revision. `CHANGELOG.txt` states the number of testimonies removed, never which ones.
 3. The superseded bag is deleted from project hosting, and its entry in the editions registry is marked `superseded`.
 4. Design note: each revision is a separate bag rather than a version inside one OCFL object, as the domain research had suggested. OCFL treats existing versions as immutable, which conflicts with deleting withdrawn content from earlier versions. Separate bags plus the editions registry give the same verifiability without a purge procedure.
@@ -322,4 +283,4 @@ It never records who moderated what.
 
 1. `format_version` is an integer, present in `bag-info.txt` and in every JSON file.
 2. Version 0 is unstable and may change until the rehearsal edition (#38). Version 1 is frozen at the first real edition (2027.0).
-3. After version 1, adding an optional field is allowed within a version. Renaming, removing or changing the meaning of a field requires a new version, and `schema/README.txt` lists every change since version 1.
+3. After version 1, any change to a record field or its schema requires a new format version. `schema/README.txt` lists changes between versions.

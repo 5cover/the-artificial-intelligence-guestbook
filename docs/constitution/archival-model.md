@@ -10,7 +10,7 @@
 
 ## What an edition contains
 
-Published testimonies, their public metadata and authorship declarations, translations intended for archival publication, contextual material, reference shelf records, relevant primary artifacts where redistribution is lawful, provenance information, documentation of the archive and its schema, manifests and checksums.
+Published testimonies, their public metadata and authorship declarations, contextual material, reference shelf records, provenance information, documentation of the archive and its schema, manifests and checksums. Translations and redistributable primary artifacts may be added when justified; neither is required in the first edition ([ADR 0032](../decisions/0032-simplify-first-release-and-defer-translations.md)).
 
 ## Properties
 
@@ -24,4 +24,4 @@ Published testimonies, their public metadata and authorship declarations, transl
 
 ## Not yet decided
 
-Exact formats, packaging, identifier syntax and where editions are deposited. Tracked in #13, #15, #38 and #39.
+An independent institutional deposit remains deferred ([decision queue](../proposals/README.md#deferred-decisions)). The package and identifiers are specified in [archive format](../specs/archive-format.md) and [identifiers](../specs/identifiers.md).

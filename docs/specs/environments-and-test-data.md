@@ -38,7 +38,7 @@ There is no staging environment. A restore drill uses a temporary restore machin
 Before the production service opens to the public:
 
 1. Empty the production database.
-2. Delete the backups and journal entries made before launch.
-3. Check that no seed or test data remains, and that the first public ID will be assigned to a real testimony.
+2. Keep pre-launch locked backups isolated and inaccessible until their normal expiry. Do not remove recovery instructions while any such backup is restorable. If the backup configuration cannot isolate this test data safely, finish the drill before the lock window and wait for expiry before public collection.
+3. Check that no seed or test data remains in the live database, that restoration cannot expose it, and that the first public ID will be assigned to a real testimony.
 
 From then on, production holds real data only.

@@ -37,6 +37,6 @@ Owner answers to the RFP's closing questions (2026-11-15):
   - admin: Django's admin on a restricted path, with a phishing-resistant second factor;
   - context pages: Markdown in the repository (the default) or a CMS such as Wagtail;
   - reverse proxy: Caddy or nginx;
-  - proof-of-work verifier: ALTCHA's server component or a custom verifier, with its licence checked;
+  - additional abuse challenge only if observed abuse warrants it ([ADR 0032](0032-simplify-first-release-and-defer-translations.md));
   - search for languages without a PostgreSQL stemmer: the "simple" configuration.
 - Revisit if Django's governance or security policy changes materially, or if the archive specification reveals a requirement the stack serves poorly.

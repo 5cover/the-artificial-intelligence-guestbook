@@ -19,16 +19,7 @@ Defined by [founding plan: Reference shelf](../../plans/main.md#reference-shelf)
 | `last_known_status` | `text` | public | Availability and any caveats |
 | `licence` | `text` | public | Resource licence or "not stated" |
 | `licence_source` | `url?` | public | Source for the licence information |
-| `snapshot_eligible` | `enum(yes, no, unknown)` | public | Whether a copy may be distributed under the edition's licence |
-| `local_snapshot` | `LocalSnapshot?` | public | Optional even when eligible; present only when a snapshot is included |
 | `notes` | `text` | public | Additional caveats or notes |
-
-`LocalSnapshot` is a structured value:
-
-| Field | Type | Class | Notes |
-| --- | --- | --- | --- |
-| `path` | `line` | public | Path within the edition |
-| `checksum` | `hash` | public | Digest of the snapshot |
 
 `languages` describes the external work, not the language of the shelf interface or description. List known available languages as distinct BCP 47 tags; omit the field if none are known. Language does not restrict inclusion.
 

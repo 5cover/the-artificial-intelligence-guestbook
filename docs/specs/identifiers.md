@@ -53,12 +53,11 @@ Every public resource has a machine-readable form at a URL separate from the int
 | Testimony index | `https://theaiguestbook.org/data/testimonies.json` | Every published testimony with its summary fields, as the edition's `index.json` |
 | Withdrawal list | `https://theaiguestbook.org/data/withdrawals.json` | As the edition's `withdrawals.json` ([archive format](archive-format.md#withdrawal-list)) |
 | Editions registry | `https://theaiguestbook.org/data/time-capsules.json` | Every edition revision ever published, with its state and digests ([archive format](archive-format.md#integrity-and-signature)) |
-| Edition packages | `https://theaiguestbook.org/data/time-capsules/<edition-id>/<file>` | The serialized packages and their signature ([archive format](archive-format.md#serialization-for-download)) |
+| Edition packages | `https://theaiguestbook.org/data/time-capsules/<edition-id>/<file>` | The serialized package and its signature, available only while that revision is current and safe ([archive format](archive-format.md#serialization-for-download)) |
 | Signing key | `https://theaiguestbook.org/data/signing-key.asc` | The OpenPGP public key that signs editions, ASCII-armoured, standalone ([Edition signing key](#edition-signing-key)) |
 | Context document | `https://theaiguestbook.org/data/context/<slug>.<language>.json` | The document and its metadata, as in editions |
 | Reference record | `https://theaiguestbook.org/data/references/<slug>.json` | As the edition's reference records |
 | Schemas | `https://theaiguestbook.org/data/schema/<format-version>/<name>.schema.json` | The JSON Schemas, also the `$id` of each schema |
-| Markdown views | The interface URL with `.md` appended, for example `https://theaiguestbook.org/context/<slug>.md` and `https://theaiguestbook.org/testimonies/<public-id>.md` | The source text of documentation, context pages and testimonies, following the llms.txt companion-page convention |
 
 Rules:
 
@@ -67,19 +66,18 @@ Rules:
 3. A withdrawn testimony's data URL answers `410 Gone` with `{"public_id": "<public-id>", "status": "withdrawn"}`. Other testimonies that are ineligible for public access answer the same `404` as the interface ([HTTP semantics by testimony state](#http-semantics-by-testimony-state)).
 4. Data URLs carry no version in the path. The format version is inside each document (`format_version`); a new format version publishes new schemas at a new schema URL.
 5. Data URLs send `Access-Control-Allow-Origin: *`, so that browser-based tools can read them.
-6. Interface pages point to their data form with `<link rel="alternate">` elements (`application/json` and `text/markdown`).
+6. Interface pages point to their JSON data form with `<link rel="alternate">`.
+7. A disabled or superseded edition download is unavailable, including through a direct package URL. Its registry entry and digests remain public with the state, but no stale cached package response may bypass the block.
 
 ### Discovery for programs and agents
 
 1. `/robots.txt` allows crawling of interface and data URLs, except private and authenticated paths.
-2. `/llms.txt` follows the llms.txt proposal (Jeremy Howard, 2024, an informal community convention, not a standard): an `h1`, a summary blockquote, and lists of links to the Markdown views of the public documentation and to the data URLs of [Data URLs](#data-urls). It contains nothing that a human reader cannot find in the same documentation: it is an index, not separate documentation for machines.
+2. `/llms.txt` is a short index of existing public context pages and data URLs. It contains nothing that a human reader cannot find in the same documentation and introduces no separate Markdown testimony copies.
 3. The methodology page documents the data URLs for people too, with examples, so that the human and machine descriptions are the same text.
 
 ### Deep links
 
-1. Each paragraph and heading of a rendered testimony has an anchor, `#p-<n>` for the `n`-th block. Anchors follow the current revision, so they are stable only until the next edit. The citation names the revision ([Citation](#citation)), and the timeline shows whether the text has changed since.
-2. For quotations that should survive edits, the interface offers to copy a link with a text fragment (`#:~:text=`), which browsers that support it resolve by content rather than position. Nothing on the server depends on it.
-3. Translations are addressed as `https://theaiguestbook.org/testimonies/<public-id>/translations/<translation-id>`, with the data form at `/data/testimonies/<public-id>.json` (translations are part of the record). Several translations per language are possible ([Translation](data-model/Translation.md)).
+The permanent testimony URL and revision number are the supported citation targets. Paragraph anchors and quote-link tooling are deferred; a privacy correction must not depend on preserving a quote target.
 
 ## HTTP semantics by testimony state
 
@@ -108,7 +106,7 @@ Rules:
 
 ## Citation
 
-A citation component offers three formats as tabs, with plain text open by default: plain text, BibTeX and Hayagriva YAML (the bibliography format of Typst). It appears on each testimony page and on each edition page; the testimony record also carries the plain-text form in `citation`. All three are generated from the public record, so any program can produce them the same way.
+A testimony page and edition page offer a plain-text citation. The testimony record carries its plain-text form in `citation`.
 
 Plain text:
 
@@ -116,38 +114,11 @@ Plain text:
 <attribution>, testimony <public-id>, revision <n>, The Artificial Intelligence Guestbook, <publication date of the revision, ISO 8601>. https://theaiguestbook.org/testimonies/<public-id>
 ```
 
-BibTeX (biblatex fields; the double braces keep a display name from being parsed into first and last names):
-
-```text
-@misc{aiguestbook-<public-id>,
-  author       = {{<attribution>}},
-  title        = {Testimony <public-id>},
-  howpublished = {The Artificial Intelligence Guestbook},
-  date         = {<publication date of the revision>},
-  version      = {<n>},
-  url          = {https://theaiguestbook.org/testimonies/<public-id>}
-}
-```
-
-Hayagriva:
-
-```yaml
-aiguestbook-<public-id>:
-  type: Web
-  title: Testimony <public-id>
-  author: <attribution>
-  date: <publication date of the revision>
-  publisher: The Artificial Intelligence Guestbook
-  url: https://theaiguestbook.org/testimonies/<public-id>
-  serial-number:
-    serial: <public-id>
-```
-
 Rules:
 
-1. `<attribution>` is the display name as given for named and pseudonymous testimonies, and "Anonymous" for anonymous ones, never with other identifying metadata ([Testimony](data-model/Testimony.md)). Display names are not split into first and last names. How each format renders single-word and multi-word display names is checked when the component is built.
+1. `<attribution>` is the display name as given for named and pseudonymous testimonies, and "Anonymous" for anonymous ones, never with other identifying metadata ([Testimony](data-model/Testimony.md)).
 2. The revision number tells a reader whether the text they find is the one cited; superseded text is not kept ([Revision](data-model/Revision.md)).
-3. When an edition is cited, the plain-text form ends with `Time capsule <edition-id>.` after a space, and the structured forms add the edition ID to the title.
+3. When an edition is cited, the plain-text form ends with `Time capsule <edition-id>.` after a space.
 
 ## Edition signing key
 

@@ -18,5 +18,5 @@ The plan requires that the archive can survive the application and that a future
 ## Consequences
 
 - The stack decision (#7) becomes less consequential: any stack that can implement the spec and its export is acceptable.
-- The export is part of the core, tested continuously, not an annual afterthought. A round-trip test (export, re-import or validate) is a requirement.
+- The export is part of the core, tested continuously, not an annual afterthought. Read canonical records back from a validated bag and compare them with the frozen source selection; a separate importer is not required for the first release.
 - Some duplication between the database schema and the archive schema is accepted as the price of independence.

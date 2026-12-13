@@ -4,6 +4,8 @@ Index of the project's documentation. Maintenance conventions and authority prec
 
 See [project status](status.md) for the current phase, blockers and next action.
 
+See the [delivery roadmap](roadmap.md) for the first-release boundary and deferred work.
+
 ## Plan
 
 - [Founding plan](plans/main.md): what the MVP must accomplish and under which constraints.
@@ -45,6 +47,9 @@ The authoritative principles are indexed in the [constitution](constitution/READ
 - [0029. Review edits and separate contributor hiding](decisions/0029-review-edits-and-separate-contributor-hiding.md) (#24)
 - [0030. Combine public filters and reduce identification risk before publication](decisions/0030-combine-public-filters.md) (#27)
 - [0031. Launch without a public moderation turnaround target](decisions/0031-no-public-moderation-turnaround-target.md) (#19, #33)
+- [0032. Keep the first release small and defer testimony translations](decisions/0032-simplify-first-release-and-defer-translations.md)
+- [0033. Freeze approved content for editions and separate privacy corrections](decisions/0033-freeze-editions-and-separate-privacy-corrections.md)
+- [0034. Use a private back office with case-based action history](decisions/0034-private-back-office-and-action-history.md)
 
 ## Proposals
 
@@ -72,6 +77,7 @@ The [decision queue and concluded studies](proposals/README.md) are indexed sepa
 - [Browsing, search and filters](specs/browsing-and-filters.md) (#27)
 - [Reports](specs/reports.md): how reports of published testimonies are received, prioritized, limited and decided, and how impersonation is handled.
 - [Environments and test data](specs/environments-and-test-data.md) (#47)
+- [Private back office](specs/back-office.md): queues, named actions, privacy work and action history.
 
 ## Operations
 

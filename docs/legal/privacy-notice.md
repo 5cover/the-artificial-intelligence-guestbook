@@ -1,10 +1,24 @@
 # Privacy notice
 
-Status: Draft (identification-data retention section only; not for publication)
+Status: Draft (incomplete; not for publication)
+
+## Privacy requests
+
+You can hide or withdraw your testimony immediately while signed in. To ask for access, a narrower correction or erasure, or help with another privacy concern, write to the contact address published with this notice. We read all requests, whether or not they follow this optional template:
+
+```text
+Subject: Privacy request - [access / correction / erasure / other]
+Testimony URL, if relevant:
+What I want changed or answered:
+Is any information currently public that needs to be hidden urgently?
+How I can be contacted for the response:
+```
+
+Do not include identity documents or copies of sensitive content unless we ask for the minimum information needed. We record the actual receipt time, respond within the applicable deadline, and explain what can and cannot be changed in copies beyond our control. An urgent exposure is blocked on our site and hosted downloads before a slower archival correction is completed.
 
 ## What we keep after account closure
 
-Closing your account deletes the account you use to sign in. You can choose whether to withdraw your testimony or leave it published without an account.
+Closing your account withdraws your testimony and deletes the account you use to sign in. Keeping a testimony published without an account is not part of the first release.
 
 French law requires us to keep some identification data separately. We keep your account email for five years after closure. Other covered account identifiers that we collect are kept for one year after closure. Covered connection data that we collect for creating, editing or deleting content is kept for one year after each operation. We keep this data to comply with [French law](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000044228912), not to sign you in, verify withdrawal requests or moderate your testimony. We disclose it only to competent authorities with a valid legal basis. We cannot erase data while the law still requires us to keep it.
 

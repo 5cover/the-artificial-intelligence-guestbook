@@ -13,14 +13,13 @@ Visitors choose what to look for: chronological browsing, full-text search and f
    - the original language;
    - the publication date, to the day (the testimony page shows the day anyway, so a coarser listing date would protect nothing);
    - the attribution chosen by the contributor;
-   - labels for any available translations.
 2. Order: by publication day, ties broken by public ID, never by submission order or any hidden score (R27.7).
 3. Pagination is by page number. There is no infinite scroll, so pages stay citable and archivable.
 4. The testimony page shows the publication day, for citation, but never a time of day.
 
 ## Full-text search
 
-1. PostgreSQL full-text search over the current public text and the published translations ([data model](data-model.md#search)). The `french` and `english` configurations are used for those languages, `simple` for others.
+1. PostgreSQL full-text search over the current public text ([data model](data-model.md#search)). The `french` and `english` configurations are used for those languages, `simple` for others.
 2. Matching is by the search engine's ranking within the results only. There is no popularity or engagement signal.
 3. No autocomplete or suggestions drawn from testimony text.
 4. Name search covers only display names that contributors chose to publish (R27.8). Nothing links an anonymous or pseudonymous testimony to an account or to other testimonies.
@@ -32,7 +31,7 @@ Filters let readers combine fields that are already public on testimony pages an
 
 ### Filters offered
 
-Offer filters that help readers explore the published collection. The candidates are original language, translation language, country, activity domain, relationship to AI, organization type, age range, self-described AI use, self-described attitude, AI-use disclosure categories, and edition period. A public field does not need a filter just because it has a controlled vocabulary. Free-text fields (profession, organization, region, and the `_note` fields) are reached through full-text search, not filters.
+Offer a small set of filters that helps readers explore the published collection. Start with original language, edition period and broad self-described relationship to AI; add other public fields only when collection size and reader need justify them. Offered filters combine freely. Free-text fields are reached through search, not filters. There are no hosted-translation filters in the first release.
 
 1. A filter value with no matching testimony is not offered. There is no other threshold.
 2. Filters combine freely with each other and with a search query.

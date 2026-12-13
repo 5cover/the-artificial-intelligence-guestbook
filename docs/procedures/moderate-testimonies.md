@@ -6,14 +6,15 @@ A submission, revision, or report; the testimony and its retained revisions; the
 
 ## Steps
 
-1. Check the content and the applicable rule. Identify whether the problem affects a pending revision only, a public or archived revision, or the account itself.
-2. Choose the narrowest action that resolves the problem. Record the decision and send the affected user the [decision email](../specs/data-model/ModerationRecord.md), including the required statement of reasons. Do not copy the offending content into guidance, notes or email.
+1. Connect to the [private back office](operate-back-office.md), open the case and inspect the exact candidate revision and any safe approved baseline. Check the content and the applicable rule. Identify whether the problem affects a pending revision only, a public or archived revision, or the account itself.
+2. Choose the narrowest named action that resolves the problem. Confirm its target revision and public effect. Record the decision and send the affected user the [decision email](../specs/data-model/ModerationRecord.md), including the required statement of reasons. Do not copy the offending content into guidance, notes or email. Check the case state and action outcome before treating the work as complete.
 3. If any revision contains a secret, use the purge steps below as well. A return alone does not erase any retained copy.
 
 | Action | Use and effect |
 | --- | --- |
 | Approve (`approve`) | Accept the reviewed revision for publication and edition use. |
 | Return (`return`) | Ask the contributor to correct the submission or edit. Keep a safe previous public version if there is one. |
+| Refuse (`refuse`) | Close a never-published submission after review. Clear its content under the retention rules; assign no public ID or tombstone. |
 | Return and hide (`return-and-hide`) | Hide a previously published testimony that has no safe version to show. It stays in `awaiting-edit` until a correction is approved or the testimony is withdrawn. |
 | Remove (`remove`) | Withdraw the testimony under the [deletion lifecycle](../specs/deletion-lifecycle.md), rather than rewrite it. |
 | Quarantine (`quarantine`) | Start a legal hold under the illegal-content protocol. The hold blocks access independently of testimony state. |

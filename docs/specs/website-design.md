@@ -1,35 +1,72 @@
 # Live website design
 
-This specification governs the live website, not the unstyled prototype or the plain offline HTML in editions. The archive is the primary deliverable; the website's visual design must remain replaceable without changing testimony or archive contracts.
+This specification governs the live website, not the unstyled prototype or the plain offline HTML in editions. The archive is the primary deliverable; presentation must remain replaceable without changing testimony or archive contracts.
 
-## Reading and visual hierarchy
+## Principles
 
-The interface is neutral and unassuming. Testimony text is the visual priority; navigation and metadata remain legible without competing with it. Use no shadows, blurs or animations, including theme transitions. The light theme starts with white `#fff` and near-black text `#111`. The dark theme starts with a muted green-black `#101816`, off-white text `#e8eee9` and border lines `#aebdb6`: enough hue to evoke a chalkboard without making green a prominent accent. These are starting tokens to evaluate against real testimony content, not a requirement to add a stronger brand color. Both themes must maintain readable contrast and visible keyboard focus.
+- Keep the interface neutral and unassuming. Testimony text has visual priority; navigation and metadata remain legible without competing with it.
+- Use no shadows, blurs or animations, including theme transitions.
+- Use semantic HTML and few classes. A class names a meaningful role or state, not a particular color, dimension or ruleset.
+- The site remains readable and functional without CSS or JavaScript.
 
-Use a small set of semantic surface levels to distinguish major areas, such as a header, form or control group, only where separation helps. Do not assign a new background level to every nested block. Links in prose remain visibly identifiable without relying on color alone. Buttons and menus use simple borders and clear active, hover, disabled and focus states. Privacy controls and settings may use dedicated pages. Tables and grids use horizontal separators rather than boxed cells.
+## Color and surfaces
 
-Use one restrained steel-blue accent: `#315f78` on light surfaces and `#9ac7d8` on dark surfaces. It is for links, selected states and focus, not broad backgrounds or decoration. Ordinary prose links are underlined at rest; hover and focus may strengthen the underline. Primary actions use an accent fill with white text in light mode or dark text in dark mode. Secondary actions retain the surface background, a visible border and the ordinary foreground. Destructive actions use explicit words and confirmation, not color alone. Buttons, menu items and inputs keep the same text scale and spacing rhythm; hover and pressed states change fill or border immediately, without transitions. Disabled controls remain legible and are not mistaken for active controls. Inputs have visible labels, borders and focus outlines. Menus are opaque surfaces with simple borders or horizontal separators, never floating cards with shadows.
+| Role | Light | Dark | Use |
+| --- | --- | --- | --- |
+| Canvas | #fff | #101816 | Main reading surface. The dark green-black is a muted chalkboard hue, not a prominent brand color. |
+| Text | #111 | #e8eee9 | Testimonies, interface labels and primary icons. |
+| Border | #707876 | #aebdb6 | Dividers, control outlines and off-white chalkboard lines. |
+| Accent | #315f78 | #9ac7d8 | Links, selected states and focus, not broad decoration. |
+| Raised surface | #f3f5f4 | #18221f | Major blocks such as navigation, a form or a control group when separation helps. |
+| Nested surface | #e9edeb | #202d29 | A second level only when a major block contains another distinct working area. |
 
-Start body text at the browser's default `1em` and use a `1.5` line height. Use a restrained type scale, initially `1`, `1.125`, `1.25` and `1.5`, with larger display text only where the page hierarchy needs it. Use a coherent spacing scale, initially `0.25`, `0.5`, `0.75`, `1`, `1.5`, `2` and `3` times the base size: root-relative units for page-wide rhythm and `em` for spacing that should follow a component's text size. Start control radii at `0.25em`; larger containers may use `0.5em`. Nested rounded surfaces use concentric radii: an inner radius does not exceed the outer radius minus their inset. Square corners are appropriate where no rounding is needed. Avoid arbitrary one-off dimensions.
+These are starting colors to evaluate against real testimony content. Keep contrast readable in both themes. Do not assign a new background level to every nested element. A surface level conveys structure, not importance or popularity.
 
-Testimony text uses the available reading width with responsive side gutters, not a fixed `ch` cap or centered narrow column. On small screens, retain comfortable gutters without horizontal scrolling. A reader-adjustable width control is not part of the first release. Styles for rendered CommonMark cover paragraphs, headings, lists, links, blockquotes, code and preformatted text, and horizontal rules. They share the site's type, spacing and color tokens while respecting the testimony's heading structure. The testimony renderer does not gain Markdown extensions for styling purposes.
+## Typography and layout
 
-## Themes and controls
+Self-host Noto Sans for the French and English interface and prepare the available Noto Sans script families, including CJK language variants, before launch. Noto is a coordinated collection of script-specific families, not one universal font file. Use web-appropriate subsets and `unicode-range` so a reader downloads only font files needed by text on the page. Font files and CSS are first-party static assets; the browser makes no font-service request. Use the approved revision's language tag for language-sensitive selection, especially CJK variants. System sans-serif fallback keeps unsupported characters readable and never blocks publication. No script field is added to the archive record for presentation.
+
+| Role | Starting rule | Use |
+| --- | --- | --- |
+| Body text | Browser-default 1em, line height 1.5 | Testimony and ordinary page prose. Preserve browser text-size preferences. |
+| Page heading | 1.5 times base size | Identify the page without overpowering the testimony. |
+| Section heading | 1.25 times base size | Divide major content areas. |
+| Minor heading | 1.125 times base size | Subsections where semantic headings are appropriate; do not enlarge every label. |
+| Inline gap | 0.25em | Space an icon from its label or closely related inline controls. |
+| Control padding | 0.5em vertically, 0.75em horizontally | Buttons, inputs and menu items; scale with their text. |
+| Group spacing | 1rem | Related fields or controls. |
+| Section spacing | 2rem | Distinct content sections; use more space only when hierarchy needs it. |
+| Page gutters | Responsive, at least 1rem | Keep text off viewport edges without centering it in a narrow column. |
+
+The testimony uses available width inside the page gutters, with no fixed `ch` cap or reader width setting in the first release. Avoid horizontal page scrolling on small screens; long unbroken content may scroll within its own area. Use root-relative spacing for page rhythm and `em` for dimensions that should follow local text size. Controls start with a 0.25em radius and larger containers may use 0.5em. Where rounded surfaces nest, the inner radius does not exceed the outer radius minus their inset. Square corners are fine when rounding adds nothing.
+
+## Elements and interaction
+
+| Element | Treatment |
+| --- | --- |
+| Prose link | Underlined at rest, in the accent color; hover and focus strengthen the underline. Never identify a link by color alone. |
+| Primary action | Solid accent fill with white text in light mode or dark text in dark mode. Reserve for the main action in a group. |
+| Secondary action | Surface fill, foreground text and a visible border. |
+| Destructive action | Explicit words and confirmation; color is not the only warning. |
+| Input and selector | Visible label, border, readable value and clear keyboard focus outline. |
+| Menu | Opaque surface with simple borders or horizontal separators, never a floating shadowed card. |
+| Table or grid | Horizontal separators, aligned content and clear headers; no full cell boxes. |
+| Disabled control | Legible but visibly unavailable, without looking selected or active. |
+
+Hover, pressed and selected states change fill, border or underline immediately, without transitions. Focus remains visible on every interactive element. Privacy controls and settings may use dedicated pages rather than dense overlays.
+
+The site uses one coherent set of semantic element styles for authored content and ordinary pages, not a separate Markdown stylesheet. Rendered testimony receives only context-specific rules needed for its place in the page, such as vertical rhythm; it does not have a different visual vocabulary. Do not enumerate Markdown constructs here or add renderer extensions for styling. The [testimony text format](data-model/Testimony.md#text-format) remains CommonMark without table extensions, so an authored table is not rendered as an HTML table. The table treatment above applies to site tables and grids.
+
+## Themes and language controls
 
 Offer system, light and dark modes in a three-state selector that stays visible at the top right of the page. System is the default and follows `prefers-color-scheme`, including changes while a page is open. An explicit light or dark choice overrides it and is saved in local storage. The selector uses icons with accessible names and exposes the selected state; it supports keyboard operation and a visible focus indicator. The portfolio selector is an interaction reference, not a code dependency.
 
-The page remains readable and functional without JavaScript. In that case the CSS follows the system preference and the override control may be unavailable, but it must not suggest a choice was saved. The theme script is a small first-party external file, with no inline script or event handler. Apply a stored override early enough to avoid an avoidable wrong-theme flash. Do not store testimony content or other personal data with the preference.
+Without JavaScript, the CSS follows the system preference and the page remains usable. The override control may be unavailable, but it must not suggest a choice was saved. Use a small first-party external theme script, no inline script or event handler, and apply a stored override early enough to avoid an avoidable wrong-theme flash. Do not store testimony content or other personal data with the preference.
 
-## Multilingual fonts
-
-Self-host Noto Sans for the French and English interface and prepare the available Noto Sans script families, including CJK language variants, before launch. Noto is a coordinated collection of script-specific families, not one universal font file. Prepare the web font inventory and CSS once rather than making every new testimony a font-deployment task. Use web-appropriate subsets and `unicode-range` so a reader downloads only font files needed by text on the page, not the whole collection. Use the declared language tag for language-sensitive selection, especially CJK variants. Keep a generic sans-serif fallback if a Noto font is unavailable or does not cover a character. Do not add a script field to the archive record for this presentation concern.
-
-Font files and CSS are first-party static assets. No browser request to a third-party font service is needed. Coverage is checked as part of the launch typography work, not at each publication. A script without an available Noto Sans face or an unsupported character remains readable through system fallback; this does not block publication.
-
-The selected approved revision supplies the contributor-declared language of the current original text. A contributor may update it when editing a testimony; the change is reviewed with the candidate revision and becomes public only on approval. The page marks the testimony text with its language tag. Mixed-language passages may still rely on character-level font fallback because CommonMark provides no language-span annotation. Interface language is independent of testimony metadata: start from the browser's language preference, with an explicit way to switch between French and English. Do not collect a contributor's other languages merely to choose the interface language.
+The selected approved revision supplies the contributor-declared language of the current original text. The page marks the testimony text with that language tag. Mixed-language passages may rely on character-level font fallback because CommonMark provides no language-span annotation. Interface language is independent of testimony metadata: start from the browser's preference, with an explicit way to switch between French and English. Do not collect a contributor's other languages merely to choose the interface language.
 
 ## CSS boundary and offline editions
 
-Use semantic HTML and style elements directly where their meaning is stable. Add classes only for meaningful roles or states, not to name a particular ruleset or layout value. Keep the stylesheet organized around tokens, base text, reading content and controls so it can be replaced without restructuring testimony markup. Native CSS features, including nesting, are sufficient; Sass is not required.
+Style semantic elements directly where their meaning is stable. Keep CSS organized around colors, type, layout and controls so it can be replaced without restructuring testimony markup. Native CSS features, including nesting, are sufficient; Sass is not required.
 
 Edition HTML remains plain, self-contained and readable from the file system without network access. It does not import the live site's stylesheet, theme selector or web fonts. The canonical testimony is still its source text and data record, not the live presentation.

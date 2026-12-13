@@ -8,7 +8,6 @@
 | `display_name` | `line(100)?` | public | For `named` and `pseudonymous` only |
 | `country` | `country?` | public | |
 | `region` | `line(100)?` | public | Shown on the testimony page as given; not a filter ([browsing and filters](../browsing-and-filters.md#filters-offered)) |
-| `languages` | `list(lang)?` | public | The languages the contributor lives in, distinct from the testimony's language. No duplicates. |
 | `profession` | `line(100)?` | public | |
 | `activity_domain` | `enum(ActivityDomain)?` | public | Optional single choice for browsing, independent of the free-text `profession` |
 | `organization` | `line(200)?` | public | |

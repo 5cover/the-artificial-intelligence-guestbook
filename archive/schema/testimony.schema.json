@@ -86,11 +86,6 @@
         "display_name": { "type": "string", "minLength": 1 },
         "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
         "region": { "type": "string", "minLength": 1 },
-        "languages": {
-          "type": "array",
-          "items": { "$ref": "#/$defs/language" },
-          "uniqueItems": true
-        },
         "profession": { "type": "string", "minLength": 1 },
         "activity_domain": {
           "enum": [

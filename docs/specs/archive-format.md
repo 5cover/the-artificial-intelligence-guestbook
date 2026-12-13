@@ -127,7 +127,7 @@ A collection that does not say what it holds cannot be trusted later (archive-fa
 
 ## Testimony record
 
-One JSON object per testimony, `data/testimonies/<public-id>.json`. Field names and values are the `public` fields of the [data model](data-model.md). Absent optional fields are omitted, never written as `null`, so that "not given" is unambiguous. `revisions` is the public timeline ([Revision](data-model/Revision.md)): revision numbers, dates and summaries only, never superseded text. `body` is the revision current at build time. `edition_id` is required in editions; the live data URL serves the same record without it ([identifiers](identifiers.md#data-urls)). There is no separate attribution field: attribution is `identity.mode` plus, for named and pseudonymous testimonies, `identity.display_name`. The `citation` string renders an anonymous testimony as "Anonymous".
+One JSON object per testimony, `data/testimonies/<public-id>.json`. Field names and values are the `public` fields of the [data model](data-model.md), with `body` and `language` supplied by the selected approved revision. Absent optional fields are omitted, never written as `null`, so that "not given" is unambiguous. `revisions` is the public timeline ([Revision](data-model/Revision.md)): revision numbers, dates and summaries only, never superseded text. `body` is the revision current at build time. `edition_id` is required in editions; the live data URL serves the same record without it ([identifiers](identifiers.md#data-urls)). There is no separate attribution field: attribution is `identity.mode` plus, for named and pseudonymous testimonies, `identity.display_name`. The `citation` string renders an anonymous testimony as "Anonymous".
 
 ```json
 {

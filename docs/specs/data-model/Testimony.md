@@ -12,7 +12,6 @@ The primary object. **One testimony per account.** A contributor who has more to
 | `contributor_hiding` | `enum(manual, until-approved)?` | operational | Absent when the contributor permits visibility. See [Contributor hiding](#contributor-hiding). |
 | `public_revision` | `ref(Revision)?` | public | The revision shown when public access is permitted ([Revision](Revision.md) and [state transitions](#state-transitions)) |
 | `archived_revision` | `ref(Revision)?` | public | The last approved revision, which editions export ([Revision](Revision.md), rule 8) |
-| `language` | `lang?` | public | Of the original text, declared by the contributor. |
 | `body` | derived | public | The body of `public_revision`; not stored on the testimony |
 | `received_at` | `instant?` | private | First submission. Decides the [edition period](../data-model.md#edition-periods). |
 | `published_at` | `instant?` | public as a date | First publication. Published and exported as its UTC date only, to limit correlation with events ([threat model](../threat-model.md#content)). |
@@ -32,7 +31,6 @@ Attribution is not a stored string. It is derived from the selected revision's p
 | `contributor_hiding` | Absent | Absent | Optional | Optional | Absent |
 | `public_revision` | Absent | Absent | Required | Absent | Absent |
 | `archived_revision` | Absent | Absent | Required | Optional | Absent |
-| `language` | Optional | Required | Required | Required | Absent |
 | `received_at`, `edition_period` | Absent | Required | Required | Required | Absent |
 | `published_at` | Absent | Absent | Required | Required | Absent |
 | `withdrawn_at` | Absent | Absent | Absent | Absent | Required |
@@ -59,7 +57,7 @@ On the live testimony page, offer a short invitation to sign the guestbook befor
 
 The body is CommonMark 0.31.2 source text, of type `markdown(50000)`. The maximum of 50,000 characters stops abuse without constraining a long essay, and is reviewed if real testimonies approach it. The body is trimmed and has at least one non-whitespace character.
 
-The contributor may correct the declared language while editing the body. The language change is reviewed with the candidate revision and becomes public only when that revision is approved; a returned edit leaves the current public language unchanged. Public HTML marks the rendered testimony with its declared language.
+The original language is the declared language of the selected approved revision, not a separate testimony field. A contributor may correct it while editing the body. The candidate's language remains private until approval; a returned edit leaves the current public language unchanged. Public HTML marks the rendered testimony with the approved revision's language.
 
 1. Only CommonMark is accepted, with no extensions (no tables, footnotes or task lists).
 2. Raw HTML is never rendered: the renderer runs with HTML disabled, so any HTML in the source shows as literal text.
@@ -97,7 +95,7 @@ stateDiagram-v2
 | From | To | Who | Effect |
 | --- | --- | --- | --- |
 | none | `draft` | contributor | Assign `internal_id`. |
-| `draft` | `submitted` | contributor | Write consent and record language, receipt time and edition period. The first revision is pending. |
+| `draft` | `submitted` | contributor | Write consent, receipt time and edition period. The first pending revision holds the body and its declared language. |
 | `submitted` | `submitted` | contributor or moderator | An edit adds a pending revision; a return leaves the testimony unpublished. |
 | `submitted` | `published` | moderator | Approve the consented revision, assign `public_id` and `published_at`, and update public discovery. |
 | `published` | `published` | contributor or moderator | An edit remains private until approved; a return leaves the previously approved version in place if safe ([Revision](Revision.md)). |

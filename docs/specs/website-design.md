@@ -26,7 +26,7 @@ Self-host Noto Sans for the French and English interface and prepare the availab
 
 Font files and CSS are first-party static assets. No browser request to a third-party font service is needed. Coverage is checked as part of the launch typography work, not at each publication. A script without an available Noto Sans face or an unsupported character remains readable through system fallback; this does not block publication.
 
-The `Testimony.language` tag is contributor-declared and remains the language of the current original text. A contributor may update it when editing a testimony; the change is reviewed with the candidate revision and becomes public only on approval. The page marks the testimony text with its language tag. Mixed-language passages may still rely on character-level font fallback because CommonMark provides no language-span annotation.
+The selected approved revision supplies the contributor-declared language of the current original text. A contributor may update it when editing a testimony; the change is reviewed with the candidate revision and becomes public only on approval. The page marks the testimony text with its language tag. Mixed-language passages may still rely on character-level font fallback because CommonMark provides no language-span annotation. Interface language is independent of testimony metadata: start from the browser's language preference, with an explicit way to switch between French and English. Do not collect a contributor's other languages merely to choose the interface language.
 
 ## CSS boundary and offline editions
 

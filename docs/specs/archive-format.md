@@ -227,7 +227,7 @@ Nothing else is listed: no text, identity or reason ([deletion lifecycle](deleti
    - the off-site backup storage at another provider (ADR 0015);
    - an offline copy on a drive kept by the custodian at home. Editions hold public data only, so this copy needs no encryption; it is replaced, like the others, when a privacy revision supersedes it.
 
-   Deposit with an independent institution (#42) is added as a fourth copy and a second custody when an agreement exists. Copies are about retrievability in 50 years; the database backups (ADR 0015) are about restoring the service today, and are not edition copies.
+   Deposit with an independent institution is added as a fourth copy and a second custody when an agreement exists ([deferred decision](../proposals/README.md#deferred-decisions)). Copies are about retrievability in 50 years; the database backups (ADR 0015) are about restoring the service today, and are not edition copies.
 
    An institutional deposit must permit privacy revisions and removal of superseded packages under a signed agreement. A revocable deposit is preferred to an irrevocable gift. Repositories retaining DOI records or withdrawn captures do not meet that requirement for editions with personal data ([institutional-custodians research](../research/institutional-custodians.md)).
 

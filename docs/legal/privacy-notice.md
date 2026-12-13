@@ -4,7 +4,7 @@ Status: Draft (incomplete; not for publication)
 
 ## Privacy requests
 
-You can hide or withdraw your testimony immediately while signed in. To ask for access, a narrower correction or erasure, or help with another privacy concern, write to the contact address published with this notice. We read all requests, whether or not they follow this optional template:
+You can hide your testimony immediately while signed in. To withdraw it or close your account, you confirm with a new sign-in link, unless you signed in during the last 15 minutes. To ask for access, a narrower correction or erasure, or help with another privacy concern, write to the contact address published with this notice. We read all requests, whether or not they follow this optional template:
 
 ```text
 Subject: Privacy request - [access / correction / erasure / other]

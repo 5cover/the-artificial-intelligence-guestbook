@@ -36,6 +36,7 @@ Stack-independent. Controls marked **(required)** are launch requirements; the r
 
 - **Magic-link token theft or replay.** Tokens are single-use, expire within 15 minutes, are stored only as hashes, and are invalidated on use **(required)**.
 - **Email security scanners consuming links.** Corporate mail filters often prefetch links, which would burn single-use tokens or log in the scanner. Opening the link shows a confirmation page, and login happens only on an explicit POST from that page **(required)**. Offering a short one-time code as an alternative to the link is recommended.
+- **Irreversible actions from a borrowed or stolen session.** Withdrawal and account closure require a fresh magic link or a sign-in within the last 15 minutes; hiding, which is reversible, does not **(required)**.
 - **Account enumeration.** The sign-in form responds identically whether or not an account exists **(required)**.
 - **Session hijacking.** Secure, HttpOnly, SameSite cookies; session rotation at login; CSRF protection on every state-changing request; HTTPS only with HSTS **(required)**.
 - **Mass reporting.** Report counts never act as a vote and never edit, hide or remove a testimony. Urgent reports alert the custodian for manual triage ([reports](reports.md)).

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://theaiguestbook.org/data/schema/0/context.schema.json",
+  "title": "Context document",
+  "description": "One language version of a context document. Format version 0 (unstable).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format_version",
+    "slug",
+    "language",
+    "title",
+    "body",
+    "published_on",
+    "sources"
+  ],
+  "properties": {
+    "format_version": { "const": 0 },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 100
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$"
+    },
+    "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "body": { "type": "string", "minLength": 1 },
+    "published_on": { "$ref": "#/$defs/date" },
+    "updated_on": { "$ref": "#/$defs/date" },
+    "reviewed_on": { "$ref": "#/$defs/date" },
+    "sources": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 1000 }
+    },
+    "authorship": { "$ref": "testimony.schema.json#/$defs/authorship" }
+  },
+  "$defs": {
+    "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+  }
+}

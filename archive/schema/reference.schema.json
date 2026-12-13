@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://theaiguestbook.org/data/schema/0/reference.schema.json",
+  "title": "Reference shelf record",
+  "description": "One project-authored reference record. Format version 0 (unstable).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format_version",
+    "slug",
+    "name",
+    "role",
+    "category",
+    "operator",
+    "homepage",
+    "description",
+    "verified_on",
+    "last_known_status",
+    "licence",
+    "notes"
+  ],
+  "properties": {
+    "format_version": { "const": 0 },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "name": { "type": "string", "minLength": 1 },
+    "role": { "type": "string", "minLength": 1 },
+    "category": { "type": "string", "minLength": 1 },
+    "operator": { "type": "string", "minLength": 1 },
+    "homepage": { "$ref": "#/$defs/url" },
+    "resource_url": { "$ref": "#/$defs/url" },
+    "description": { "type": "string", "minLength": 1 },
+    "languages": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$"
+      }
+    },
+    "verified_on": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "last_known_status": { "type": "string", "minLength": 1 },
+    "licence": { "type": "string", "minLength": 1 },
+    "licence_source": { "$ref": "#/$defs/url" },
+    "notes": { "type": "string", "minLength": 1 }
+  },
+  "$defs": {
+    "url": { "type": "string", "pattern": "^https?://", "maxLength": 2000 }
+  }
+}

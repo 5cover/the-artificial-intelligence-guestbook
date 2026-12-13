@@ -9,7 +9,7 @@ A third-party notice about published content (DSA art. 16, LCEN; #41).
 | `received_at` | `instant` | operational | |
 | `channel` | `enum(form, email, post, authority)` | operational | |
 | `reason` | `enum(csam, threat, doxxing, about-me, impersonation, secrets, defamation, other-illegal, harassment, spam, other)` | operational | The reason chosen on the form ([reports](../reports.md#reasons)) |
-| `priority` | `enum(urgent, high, normal, low)` | operational | Derived from the reason, lowered for repeatedly unfounded reporters |
+| `priority` | `enum(urgent, high, normal, low)` | operational | Derived from the reason; reporter history does not lower it ([reports](../reports.md#who-can-report-and-limits)) |
 | `confirmed_at` | `instant?` | operational | When the reporter confirmed their email; absent for anonymous reports of child sexual abuse material |
 | `testimony_public_id` | `public_id` | operational | |
 | `notifier_contact` | `text(1000)?` | operational | Only what the notifier gives and the procedure needs |

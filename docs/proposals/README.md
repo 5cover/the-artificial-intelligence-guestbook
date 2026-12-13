@@ -11,7 +11,12 @@ Open decisions are distinct from concluded studies. [AGENTS.md](../../AGENTS.md)
 
 ## Decision queue
 
-No product or architecture decisions are currently queued. Add any decisions reopened by the specification audit here with what they block. Deferred decisions are listed separately, with a trigger for reopening them.
+| Decision | Why it is open | Blocks |
+| --- | --- | --- |
+| Whether the first edition needs `index.csv`, `paths.csv` and `withdrawals.csv` in addition to JSON | The CSV files duplicate JSON, and `paths.csv` has no truthful path or withdrawal value for a temporarily hidden testimony. Removing them reduces build and privacy-revision work. | Freezing the first-edition package and builder contract |
+| Which age and consent path governs a correction after a contributor crosses the age-16 threshold | The specification records consent per submitted revision but does not say whether a later 16-or-over revision stays on the earlier parental path. | The correction form, parental confirmation, and publication checks |
+
+These are choices reopened by the final specification audit. The recommended answers are to omit the duplicate CSV exports from the first edition and apply the age band declared for each newly submitted revision, with the approved revision's consent path governing its public fields. Deferred decisions are listed separately below.
 
 Legal-text drafting (#19) and the pre-launch review (#34) are unfinished deliverables, not an unresolved choice of reviewer. See the [legal draft inventory](../README.md#legal-drafts) and [ADR 0007](../decisions/0007-privacy-review-path.md).
 

@@ -32,8 +32,8 @@ The form asks for the reasons, the exact passage where relevant, and a statement
 
 1. A reporter gives an email address and confirms it through a link before the report enters the queue. This makes reports accountable and lets the custodian reply. Exception: reports of child sexual abuse material may be anonymous (DSA art. 16(2)(c)); they enter the queue at once.
 2. Rate limits, like submissions ([threat model](threat-model.md#availability-and-abuse-at-scale)): at most 3 confirmed reports per email address per day, and 10 per keyed IP hash per day.
-3. One report per reporter per testimony. Repeats are merged into the first.
-4. A reporter whose reports have repeatedly been found unfounded has later reports placed at the bottom of the queue, with the reason recorded. They are still read.
+3. Keep one open review case per reporter per testimony. A repeat with new grounds creates a notice in that case and raises the case priority to the highest applicable reason; an urgent new reason still sends an immediate alert. A report after the earlier case closes opens a new case, so a newly disclosed secret or threat is not lost in an old no-action outcome.
+4. Repeatedly unfounded reports may be noted for manual triage, but reporter history never lowers a report's reason-based priority, suppresses an urgent alert or changes a response deadline. A new report may describe a real emergency even if earlier reports were unfounded.
 5. Counts never decide anything. Ten reports of one testimony are read as one item with ten notices, not as a vote, because counts are cheap to fake.
 
 ## What a report triggers

@@ -41,6 +41,8 @@ the-ai-guestbook-2027.0/
       README.txt                      field-by-field description in plain text
       testimony.schema.json           JSON Schema (draft 2020-12)
       withdrawals.schema.json
+      context.schema.json
+      reference.schema.json
     testimonies/
       <public-id>.json                one record per testimony ([Testimony record](#testimony-record))
       <public-id>.txt                 plain-text rendering ([Plain-text rendering](#plain-text-rendering))
@@ -50,9 +52,10 @@ the-ai-guestbook-2027.0/
     withdrawals.json                  withdrawal list ([Withdrawal list](#withdrawal-list))
     withdrawals.csv                   the same, as CSV
     context/
-      <slug>.<language>.html          context documents, canonical form
+      <slug>.<language>.json          structured document and metadata
+      <slug>.<language>.html          context documents, derived reading form
       <slug>.<language>.txt           plain-text rendering
-      <slug>.<language>.md            source as authored, a derived copy (CommonMark)
+      <slug>.<language>.md            canonical source as authored (CommonMark)
     references/
       <slug>.json                     reference shelf records
     html/
@@ -62,6 +65,8 @@ the-ai-guestbook-2027.0/
 ```
 
 Freeze the context pages reviewed for the edition's period, including their bibliographies, dates and any AI-use disclosures. The HTML and plain-text renderings include that information and can be read without the live site ([ADR 0019](../decisions/0019-context-pages.md)).
+
+Each context JSON record contains `format_version` and the public fields of [ContextDocument](data-model/ContextDocument.md), including the canonical Markdown `body`; the `.md` file contains that same body. Each reference JSON record contains `format_version` and the public fields of [ReferenceRecord](data-model/ReferenceRecord.md). Optional fields are omitted, not `null`. The context and reference schemas in `data/schema/` validate the edition records and the corresponding live data URLs. These files are generated from the same source records as the human renderings, not maintained separately.
 
 Encoding rules for every file the project writes:
 
@@ -114,7 +119,7 @@ Bag rules ([archive-failures research](../research/archive-failures.md#format-an
 - what the archive is;
 - the period and cutoff the edition covers;
 - how many testimonies it contains;
-- what it excludes: unmoderated, rejected and withdrawn testimonies, and all private data;
+- what it excludes: unmoderated and rejected testimony content, withdrawn testimony content, and all private data; withdrawal identifiers and content-free tombstones remain;
 - its licences;
 - that every date is a Gregorian calendar date in UTC ([data model](data-model.md#time));
 - that display names are given by contributors and not verified ([reports](reports.md#impersonation));
@@ -255,7 +260,7 @@ Include reference records, not copies of external sources ([ADR 0020](../decisio
 - the build date;
 - the commit of the application code and its Software Heritage identifier when available (domain research, section 3.5);
 - the format version;
-- the snapshot instant, receipt cutoff and counts of testimonies and withdrawals.
+- the UTC date of the private snapshot instant, receipt cutoff and counts of testimonies and withdrawals. The exact instant remains operational data and is not exported ([data model time rules](data-model.md#time)).
 
 It does not contain its own digest or any digest of a package that contains it. The manifests describe bag members; the external registry describes the final download.
 
@@ -264,7 +269,7 @@ It never records who moderated what.
 ## Building and validating
 
 1. The exporter reads only through the domain layer and the public allow-list (ADR 0006; [data model](data-model.md#conventions)). Selection uses the public access rule at a recorded snapshot instant, the receipt cutoff, and the latest approved public revision. Pending edits do not block the build ([ADR 0033](../decisions/0033-freeze-editions-and-separate-privacy-corrections.md)). Freeze the selected records so later live changes cannot silently change the edition. Recheck for privacy or safety restrictions before publication.
-2. Every record is validated against the schema. Any failure stops the build.
+2. Every testimony, withdrawal-list, context and reference JSON record is validated against its included schema. Resolve the context schema's authorship reference against the included testimony schema without a network request. Any failure stops the build.
 3. The bag is validated with an independent BagIt implementation, not only the project's own code, for example the Library of Congress `bagit-python` library.
 4. Read the canonical records back from the bag and check that they match the frozen selection. Do not require a second database importer or byte-identical regeneration after metadata changes.
 5. The test suite asserts that no `private`, `operational` or `evidence` field name appears anywhere in the package.

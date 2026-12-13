@@ -50,7 +50,7 @@ Every public resource has a machine-readable form at a URL separate from the int
 | Resource | Data URL | Content |
 | --- | --- | --- |
 | Testimony | `https://theaiguestbook.org/data/testimonies/<public-id>.json` | The testimony record in the edition schema ([archive format](archive-format.md#testimony-record)), for the current revision, without `edition_id` |
-| Testimony index | `https://theaiguestbook.org/data/testimonies.json` | Every published testimony with its summary fields, as the edition's `index.json` |
+| Testimony index | `https://theaiguestbook.org/data/testimonies.json` | Every currently eligible testimony with its summary fields; it is not the edition's frozen `index.json` |
 | Withdrawal list | `https://theaiguestbook.org/data/withdrawals.json` | As the edition's `withdrawals.json` ([archive format](archive-format.md#withdrawal-list)) |
 | Editions registry | `https://theaiguestbook.org/data/time-capsules.json` | Every edition revision ever published, with its state and digests ([archive format](archive-format.md#integrity-and-signature)) |
 | Edition packages | `https://theaiguestbook.org/data/time-capsules/<edition-id>/<file>` | The serialized package and its signature, available only while that revision is current and safe ([archive format](archive-format.md#serialization-for-download)) |
@@ -62,12 +62,13 @@ Every public resource has a machine-readable form at a URL separate from the int
 Rules:
 
 1. The data layer stops at the resource. There are no URLs into individual fields and no query language. A program reads the record and takes what it needs.
-2. Data URLs serve only `public` fields, through the same allow-list and exporter as the editions ([data model](data-model.md#field-classification)). Static files are regenerated or invalidated when the content or its public eligibility changes ([deletion lifecycle](deletion-lifecycle.md), place 5).
+2. Data URLs serve only `public` fields, through the same allow-list and exporter as the editions ([data model](data-model.md#field-classification)). They apply the live public access rule on every response; any deployed derivative is invalidated when content or eligibility changes ([deletion lifecycle](deletion-lifecycle.md), place 4).
 3. A withdrawn testimony's data URL answers `410 Gone` with `{"public_id": "<public-id>", "status": "withdrawn"}`. Other testimonies that are ineligible for public access answer the same `404` as the interface ([HTTP semantics by testimony state](#http-semantics-by-testimony-state)).
 4. Data URLs carry no version in the path. The format version is inside each document (`format_version`); a new format version publishes new schemas at a new schema URL.
 5. Data URLs send `Access-Control-Allow-Origin: *`, so that browser-based tools can read them.
 6. Interface pages point to their JSON data form with `<link rel="alternate">`.
 7. A disabled or superseded edition download is unavailable, including through a direct package URL. Its registry entry and digests remain public with the state, but no stale cached package response may bypass the block.
+8. The neutral testimony URL returns the same 404 or 410 as its localized forms for an ineligible or withdrawn testimony. It redirects to a localized page only while the testimony is eligible, so the permanent citation URL does not conceal a withdrawal behind a 302 response.
 
 ### Discovery for programs and agents
 
@@ -90,7 +91,7 @@ The permanent testimony URL and revision number are the supported citation targe
 ### Private author and moderation routes
 
 - `/account/testimony/` resolves the testimony from the authenticated contributor's account, not from a URL identifier. This is the route for drafting, following moderation and editing after publication. Access remains subject to the testimony's state and any active legal hold.
-- `/moderation/review/<handle>/` resolves the testimony from the keyed digest of its internal ID used by the prototype. Review and decision requests require moderator authorization every time. The handle is a locator, not a credential, and does not belong in public exports or citations.
+- The private back office resolves review cases by an opaque case locator. Review and decision requests require moderator authorization every time. The locator is not a credential and does not belong in public exports or citations; its generation is an implementation detail, not inherited from the prototype.
 
 ## Edition identifiers
 

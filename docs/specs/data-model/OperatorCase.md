@@ -16,7 +16,7 @@ Operational records for the private back office ([ADR 0034](../../decisions/0034
 | ActionEvent field | Type | Class | Notes |
 | --- | --- | --- | --- |
 | `case` | `ref(OperatorCase)` | operational | |
-| `actor` | `ref(Account)?` | operational | Absent for a named automated job |
+| `actor` | `line(100)?` | operational | Stable operator identifier, not an email address; absent for a named automated job. It is not a contributor-account reference that would be broken by account closure. |
 | `job_name` | `line(100)?` | operational | Required when actor is absent |
 | `at` | `instant` | operational | UTC |
 | `action` | `line(100)` | operational | Named domain or job operation |

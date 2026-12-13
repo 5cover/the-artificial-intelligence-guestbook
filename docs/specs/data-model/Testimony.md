@@ -115,7 +115,7 @@ Invariants:
 2. **Public access rule:** testimony content is eligible only when its `state` is `published` and both `contributor_hiding` and `active_legal_hold` are absent. Only the approved public revision can be served. Apply this same rule to public pages, data endpoints, indexes, search and selection for new editions. Ineligible testimonies answer the same 404 at their URLs, except `withdrawn`, which answers 410 with the permanent tombstone ([identifiers](../identifiers.md#http-semantics-by-testimony-state)).
 3. No path leads from `withdrawn` back to `published`. A contributor who changes their mind submits a new testimony, which gets a new `public_id`; the withdrawn one no longer counts against the one-testimony rule because its account link is cleared.
 4. A withdrawal request on a testimony under legal hold is recorded and answered within the deadline, but executed only once the hold ends. Without a hold, withdrawal proceeds normally, including in `awaiting-edit`. Process a pending verified withdrawal before allowing public access again. Erasure can be limited where the data is needed for legal claims or a legal obligation (GDPR art. 17(3); to be confirmed in #41's open items).
-5. The consent record of the submission that led to publication is kept while the testimony is published.
+5. Consent records for submitted public revisions remain evidence while the testimony is published. A submitted correction uses its own age declaration and consent record; approving it applies the publication restrictions of that record without changing the consent evidence or captured identity of earlier revisions.
 
 ## Active legal hold (operational)
 

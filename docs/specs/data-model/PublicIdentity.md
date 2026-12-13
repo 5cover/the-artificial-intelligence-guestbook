@@ -17,7 +17,7 @@
 Constraints:
 
 1. `(identity_mode = 'anonymous') = (display_name IS NULL)`.
-2. Domain layer, because it joins the consent record: a testimony whose consent record has `declared_age_band = 'under-16'` has `identity_mode` `anonymous` or `pseudonymous`, and no `link`, `organization`, `organization_type`, or `region` (ADR 0013, D5). A display name that looks like a real name is a moderator check, not a constraint.
+2. Domain layer, because it joins the consent record for the revision being approved: a revision whose `declared_age_band = 'under-16'` has `identity_mode` `anonymous` or `pseudonymous`, and no `link`, `organization`, `organization_type`, or `region` (ADR 0013, D5). A display name that looks like a real name is a moderator check, not a constraint. A later approved revision declared at 16 or over follows its own consent path; earlier editions keep the identity they captured.
 
 The first release does not collect or publish an age range for anyone. This avoids implying that the 16-or-over gate establishes adulthood. A contributor who wants to mention their age can do so in the text.
 

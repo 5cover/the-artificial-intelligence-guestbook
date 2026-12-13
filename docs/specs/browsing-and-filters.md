@@ -57,4 +57,4 @@ The interface cannot protect a combination of fields that the archive publishes.
 ## Editions
 
 1. Editions contain each testimony's public fields as published (archive format).
-2. `index.csv` and `index.json` list testimonies with their public fields. Aggregate statistics, if added, are computed from the same public data.
+2. `index.json` lists testimonies with their public fields. Aggregate statistics, if added, are computed from the same public data.

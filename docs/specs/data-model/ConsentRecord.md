@@ -2,7 +2,7 @@
 
 Evidence.
 
-Kept to show that publication was lawful (legal research, sections 2 to 4). One record per submission, and per correction.
+Kept to show that publication was lawful (legal research, sections 2 to 4). One record per submitted revision, including each submitted correction. Re-ask the age band at each submission. The consent path of the currently approved public revision governs its publication restrictions; older records remain evidence for their own revisions.
 
 | Field | Type | Class | Notes |
 | --- | --- | --- | --- |
@@ -19,8 +19,9 @@ Kept to show that publication was lawful (legal research, sections 2 to 4). One 
 
 Constraints:
 
-1. `(consent_path = 'parental') = (declared_age_band = 'under-16')`.
-2. `parental_consent_at IS NOT NULL` implies `consent_path = 'parental'`, and `(parental_consent_at IS NULL) = (parental_method IS NULL)`.
-3. Domain layer: a testimony on the parental path cannot be published before `parental_consent_at` is set for the exact revision sequence being approved. A changed candidate invalidates an outstanding parental link and requires new parental confirmation; an old confirmation cannot authorize it. The confirmation screen identifies the revision being approved and never silently substitutes newer text.
+1. `(testimony, revision_sequence)` is unique; the sequence identifies the exact submitted candidate even after its revision row is erased.
+2. `(consent_path = 'parental') = (declared_age_band = 'under-16')`.
+3. `parental_consent_at IS NOT NULL` implies `consent_path = 'parental'`, and `(parental_consent_at IS NULL) = (parental_method IS NULL)`.
+4. Domain layer: a revision on the parental path cannot be published before `parental_consent_at` is set for its exact sequence. A changed candidate invalidates an outstanding parental link and requires new parental confirmation; an old confirmation cannot authorize it. The confirmation screen identifies the revision being approved and never silently substitutes newer text.
 
 The parental flow and its threshold are decided in [ADR 0013](../../decisions/0013-legal-bases-and-minors.md) (#12, #17).

@@ -47,10 +47,7 @@ the-ai-guestbook-2027.0/
       <public-id>.json                one record per testimony ([Testimony record](#testimony-record))
       <public-id>.txt                 plain-text rendering ([Plain-text rendering](#plain-text-rendering))
     index.json                        list of testimonies with summary fields
-    index.csv                         the same, for spreadsheets (RFC 4180)
-    paths.csv                         every public ID ever published, with its path or "withdrawn"
     withdrawals.json                  withdrawal list ([Withdrawal list](#withdrawal-list))
-    withdrawals.csv                   the same, as CSV
     context/
       <slug>.<language>.json          structured document and metadata
       <slug>.<language>.html          context documents, derived reading form
@@ -110,7 +107,7 @@ Bag rules ([archive-failures research](../research/archive-failures.md#format-an
 
 - payload and tag manifests are written in both SHA-512 and SHA-256, so that either common validator can check the bag;
 - there is no `fetch.txt`: the bag is complete, and every payload file appears in every manifest;
-- canonical content is UTF-8 plain text, JSON, CSV and HTML. Testimony bodies are CommonMark 0.31.2 source text ([Testimony text format](data-model/Testimony.md#text-format)): they are canonical as plain text, readable without any rendering, and the variant is declared in every record (`body_format`), which answers the concern that Markdown has no single standard (archive-failures research, section 3.19). The HTML rendering is derived. No database dump or application-specific serialization is canonical.
+- canonical content is UTF-8 plain text and JSON. Testimony bodies are CommonMark 0.31.2 source text ([Testimony text format](data-model/Testimony.md#text-format)): they are canonical as plain text, readable without any rendering, and the variant is declared in every record (`body_format`), which answers the concern that Markdown has no single standard (archive-failures research, section 3.19). The HTML rendering is derived. No database dump or application-specific serialization is canonical. The first edition has no duplicate CSV exports ([ADR 0032](../decisions/0032-simplify-first-release-and-defer-translations.md)).
 
 ### README coverage statement
 

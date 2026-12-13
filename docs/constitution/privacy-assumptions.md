@@ -17,6 +17,6 @@ These are design assumptions, not legal conclusions. Their legal grounding is be
 11. **EU processing.** Personal data is processed and stored in the EU, with processors under written agreements.
 12. **Minors are included, carefully.** Young people may contribute. Where the law requires parental or guardian authorization, a distinct flow obtains it. The flow must be proportionate and must not pretend the problem does not exist.
 
-## Known open questions
+## Pre-launch validation
 
-The legal basis for each processing purpose, the treatment of special-category data, age thresholds by country, retention obligations that may apply to hosts of user content, and the interaction between withdrawal and any licence granted for archival redistribution. These are tracked in issues #11, #12, #17 and #18.
+The current design choices for legal bases, special-category data, the age threshold and parental path, hosting identification-data retention, and archival licensing and withdrawal are recorded in [ADR 0013](../decisions/0013-legal-bases-and-minors.md), [ADR 0021](../decisions/0021-hosting-identification-data-retention.md) and [ADR 0009](../decisions/0009-testimony-licensing.md). They remain design assumptions until the [pre-launch legal review](../decisions/0007-privacy-review-path.md) validates them; this section does not reopen those choices.

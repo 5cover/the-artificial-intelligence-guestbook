@@ -147,6 +147,7 @@ The filename is the model name used in `ref(...)` or in a named structured type.
 | [Revision](data-model/Revision.md) | Revisions, review and the public timeline |
 | [AuthorshipDisclosure](data-model/AuthorshipDisclosure.md) | Authorship and AI-use disclosure |
 | [ConsentRecord](data-model/ConsentRecord.md) | Consent and age record |
+| [ParentalRequest](data-model/ParentalRequest.md) | Pending parental confirmation |
 | [ModerationRecord](data-model/ModerationRecord.md) | Moderation record |
 | [Notice](data-model/Notice.md) | Notice |
 | [WithdrawalRequest](data-model/WithdrawalRequest.md) | Withdrawal request |

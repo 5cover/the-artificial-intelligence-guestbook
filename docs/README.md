@@ -39,7 +39,7 @@ The authoritative principles are indexed in the [constitution](constitution/READ
 - [0021. Retain identification data required of hosting services](decisions/0021-hosting-identification-data-retention.md) (#12, #18, #19)
 - [0022. Keep the erasure journal off-server and delete closed illegal-content files](decisions/0022-restore-journal-and-closed-case-deletion.md) (#16, #18, #33, #41)
 - [0023. Assign sequential public testimony IDs at first publication](decisions/0023-sequential-public-testimony-identifiers.md) (#15, #24)
-- [0024. Record the end of a legal hold, and keep 15-minute parental links](decisions/0024-lift-hold-decision-and-parental-link-lifetime.md) (#24, #41)
+- [0024. Record the end of a legal hold](decisions/0024-lift-hold-decision-and-parental-link-lifetime.md) (#24, #41)
 - [0025. TOTP for moderators, and destructive actions recorded where they happen](decisions/0025-moderator-totp-and-recorded-destructive-actions.md) (#20, #34)
 - [0026. Cumulative editions, and a cutoff chosen for each rehearsal](decisions/0026-cumulative-editions-and-rehearsal-cutoff.md) (#38)
 - [0027. Two environments, invented test data, and an empty production at launch](decisions/0027-environments-and-test-data.md) (#47)
@@ -57,6 +57,7 @@ The authoritative principles are indexed in the [constitution](constitution/READ
 - [0039. Stage back-office decisions and apply them as separate operations](decisions/0039-staged-back-office-work.md)
 - [0040. Moderators sign in without email](decisions/0040-moderator-sign-in-without-email.md)
 - [0041. Review unfamiliar languages with local machine translation](decisions/0041-review-unfamiliar-languages-locally.md)
+- [0042. Confirm parental authorization in parallel with moderation](decisions/0042-parallel-parental-confirmation.md)
 
 ## Proposals
 

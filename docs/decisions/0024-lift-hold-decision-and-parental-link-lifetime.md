@@ -1,4 +1,4 @@
-# 0024. Record the end of a legal hold, and keep 15-minute parental links
+# 0024. Record the end of a legal hold
 
 Status: Accepted (2026-11-30)
 
@@ -8,15 +8,13 @@ Issue: #24, #41
 
 A legal hold opens with a `quarantine` moderation record, which the testimony's `active_legal_hold` references ([Testimony](../specs/data-model/Testimony.md#active-legal-hold-operational)). Ending the hold cleared that reference and left no record of who ended it, when, or on what authority. The alternative, having the custodian clear holds by hand in the admin or the database, would put an untraced write on the most sensitive content the project holds, outside the moderation records.
 
-Parental confirmation links use the 15-minute magic-link lifetime of the [threat model](../specs/threat-model.md#authentication-and-accounts). A longer lifetime for parents would have amended that requirement for a single flow.
-
 ## Decision
 
 1. Add `lift-hold` to the moderation decisions. Ending a moderator-opened hold writes a `lift-hold` moderation record and clears `active_legal_hold` in the same transaction. The record cites the authorizing rule or protocol step in `reason`, may carry a private `note`, and records `decided_by` and `decided_at`. It does not change the lifecycle state or the revisions.
 2. Any correction, return or removal that the hold requires is its own moderation decision, recorded before the `lift-hold` or in the same transaction. The `quarantine` record and the `lift-hold` record together give the history of each hold.
 3. Holds are never cleared by hand outside this decision.
-4. Parental confirmation links keep the 15-minute lifetime. A parent whose link has expired asks for a new one, within the limit of 3 requests per parent address per day. The threat model is unchanged.
+4. Replaced by [ADR 0042](0042-parallel-parental-confirmation.md), which gives parental confirmation links the 30-day lifetime of their request.
 
 ## Consequences
 
-Every hold has a traceable end in the moderation records, which also record destructive actions under [ADR 0025](0025-moderator-totp-and-recorded-destructive-actions.md). The prototype must be changed to write `lift-hold`. Parents who do not act within 15 minutes need a second request; if that proves to be a frequent cause of failed consent, revisit item 4.
+Every hold has a traceable end in the moderation records, which also record destructive actions under [ADR 0025](0025-moderator-totp-and-recorded-destructive-actions.md). The prototype must be changed to write `lift-hold`.

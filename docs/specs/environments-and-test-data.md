@@ -23,7 +23,7 @@ There is no staging environment. A restore drill uses a temporary restore machin
 
 1. All test data is invented and lives in the repository: a seed command for local use, and fixtures for automated tests.
 2. The seed data is deterministic. Running it twice on an empty database gives the same result.
-3. It covers at least: every testimony state (submitted, published, awaiting edit, withdrawn); a testimony under legal hold; a restricted account; identification records from a closed account and from content operations; a contributor under 16 with parental consent; pending revisions; and testimonies received in several edition years, including on and around 31 December.
+3. It covers at least: every testimony state (submitted, published, awaiting edit, withdrawn); a testimony under legal hold; a restricted account; identification records from a closed account and from content operations; a contributor under 16 with parental consent; an approved first submission awaiting parental confirmation; pending revisions; and testimonies received in several edition years, including on and around 31 December.
 4. Fixtures set `received_at` and other instants explicitly, so that edition selection can be tested at any cutoff.
 
 ## Rehearsals and drills

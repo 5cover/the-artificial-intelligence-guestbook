@@ -16,6 +16,7 @@ Each tab is a split view: a single-column list of cards on the left, and the sel
 | --- | --- |
 | To do | Everything that needs the custodian, including failed operations |
 | Awaiting contributor | Returned candidates and testimonies awaiting an edit |
+| Awaiting parent | Approved first submissions waiting for parental confirmation, with the request's status and expiry ([ParentalRequest](data-model/ParentalRequest.md)) |
 | Scheduled | [Deferred decisions](data-model/ModerationRecord.md#deferred-effects) and upcoming automated expiries, with their due dates |
 | History | Closed cases, for their retention period |
 

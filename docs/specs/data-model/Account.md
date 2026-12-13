@@ -16,6 +16,8 @@ An account is created by its first successful sign-in, never by a sign-in reques
 | `state` | `enum(active, restricted)` | operational | |
 | `restriction_reason` | `line(200)?` | operational | Publishing rule cited (moderation principles, "Practice" 1) |
 
+A restricted account is read-and-delete only: it can sign in, view, hide, withdraw and close, and cannot submit or edit. A restriction lasts until a `lift-restriction` decision ([ModerationRecord](ModerationRecord.md)).
+
 | Field | Active | Restricted |
 | --- | --- | --- |
 | `restriction_reason` | Absent | Required |

@@ -46,8 +46,9 @@ Each card shows its kind, how long it has been waiting, its deadline where one a
 
 1. Open a pending submission or edit from the queue. Show the exact candidate revision and the safe approved baseline, if one exists, with a readable difference. Show identity, disclosure and public metadata that would be published. Display any report and hold without opening restricted text automatically.
 2. Choose approve, return for correction, final refusal, hide for correction, quarantine, lift hold, restrict account or lift restriction as permitted by the lifecycle. Give the rule and necessary guidance. Show the target and public effect before confirmation. The decision must verify that the candidate is still the latest; if the contributor changed it, refuse the action and reopen review. A refusal or removal shows the date its irreversible effect falls due ([deferred effects](data-model/ModerationRecord.md#deferred-effects)); until then the custodian can cancel it or apply it now. Registering a review request opens an `appeal` case on the same target, which suspends that effect until the case closes with one of those two operations.
-3. A secret purge is a separate named operation. It identifies affected revisions and derived copies without copying the secret into its history. It can block access immediately and queue an edition correction. Successful purge does not itself approve or reject a testimony.
-4. Show the resulting testimony state, public eligibility, notification state and pending follow-up. A failed operation stays on the case for retry.
+3. Restricting an account refuses its pending candidate, if any, with the same rule, and the statement of reasons says the restriction lasts until lifted and how to ask for a review. There is no separate bulk tool: with one testimony per account, restricting the abusive accounts is the bulk action.
+4. A secret purge is a separate named operation. It identifies affected revisions and derived copies without copying the secret into its history. It can block access immediately and queue an edition correction. Successful purge does not itself approve or reject a testimony.
+5. Show the resulting testimony state, public eligibility, notification state and pending follow-up. A failed operation stays on the case for retry.
 
 ## Privacy requests and edition corrections
 

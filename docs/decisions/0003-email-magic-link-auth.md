@@ -17,7 +17,7 @@ The owner raised the risk of spam via temporary email addresses and asked whethe
 Contributors sign in with single-use, short-lived email magic links. No passwords, no OAuth for now. Defences, in layers:
 
 1. Reconsider disposable-domain blocking and DNS checks only if observed abuse warrants their maintenance and exclusion cost ([ADR 0032](0032-simplify-first-release-and-defer-translations.md)).
-2. Nothing auto-publishes ([founding plan: Publication and moderation](../plans/main.md#publication-and-moderation)). Spam can only cost moderator attention, so protect that attention: cap pending testimonies per account, throttle global intake, and give the moderator bulk rejection and account suspension.
+2. Nothing auto-publishes ([founding plan: Publication and moderation](../plans/main.md#publication-and-moderation)). Spam can only cost moderator attention, so protect that attention: cap pending testimonies per account, throttle global intake, and give the moderator account restriction, which also refuses the account's pending submission; with one testimony per account, no separate bulk rejection tool is needed.
 3. Proof-of-work is deferred under [ADR 0032](0032-simplify-first-release-and-defer-translations.md). Do not use a third-party tracking captcha.
 4. Per-account and per-hashed-IP rate limits with short retention.
 5. Outbound links in testimonies are marked `rel="ugc nofollow"`, removing the SEO incentive ([founding plan: Anti-abuse](../plans/main.md#anti-abuse)).

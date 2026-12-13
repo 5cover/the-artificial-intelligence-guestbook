@@ -46,7 +46,7 @@ Stack-independent. Controls marked **(required)** are launch requirements; the r
 
 - **Admin takeover through the custodian's mailbox.** Moderator sign-in does not use email at all: it requires the SSH tunnel and a TOTP code with recovery codes, or a passkey ([ADR 0040](../decisions/0040-moderator-sign-in-without-email.md)) **(required)**. TOTP is not phishing-resistant; this is accepted while the only moderator is the owner, who reaches the back office only through an SSH tunnel, and is revisited when a second moderator joins ([ADR 0025](../decisions/0025-moderator-totp-and-recorded-destructive-actions.md)).
 - **Exposed admin surface.** The back office is not reachable from the public internet: it listens only on the production host's loopback interface and is reached through an SSH tunnel ([ADR 0034](../decisions/0034-private-back-office-and-action-history.md); [back office](back-office.md#access-and-orientation)) **(required)**.
-- **Destructive mistakes.** Destructive actions (delete, bulk reject, purge) require confirmation and go only through paths that leave their own record: moderation records, withdrawal request records, purge job output and restore reports. The Django admin is read-only for domain tables. There is no separate audit log, because one would keep traces of erased testimonies ([ADR 0025](../decisions/0025-moderator-totp-and-recorded-destructive-actions.md)). Deletion is recoverable from backups until the backup expiry window passes, which is consistent with the deletion lifecycle.
+- **Destructive mistakes.** Destructive actions (refusal, removal, purge) require confirmation and go only through paths that leave their own record: moderation records, withdrawal request records, purge job output and restore reports. The Django admin is read-only for domain tables. There is no separate audit log, because one would keep traces of erased testimonies ([ADR 0025](../decisions/0025-moderator-totp-and-recorded-destructive-actions.md)). Deletion is recoverable from backups until the backup expiry window passes, which is consistent with the deletion lifecycle.
 
 ### Content
 
@@ -60,7 +60,7 @@ Stack-independent. Controls marked **(required)** are launch requirements; the r
 
 ### Availability and abuse at scale
 
-- **Flooding the moderation queue.** Pending caps per account, global intake throttle with an automatic "submissions paused" mode, and bulk moderation tools (ADR 0003).
+- **Flooding the moderation queue.** Pending caps per account, global intake throttle with an automatic "submissions paused" mode, and account restriction, which also refuses the account's pending candidate (ADR 0003).
 - **Denial of service.** Public pages are cacheable and served by the reverse proxy; dynamic endpoints are rate-limited per hashed IP. A CDN would add a processor and usually a non-EU one, so none by default. If attacks justify one, prefer an EU provider and record it as an ADR.
 
 ### Server and supply chain

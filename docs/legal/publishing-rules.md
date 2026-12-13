@@ -63,7 +63,7 @@ We acknowledge every report that includes contact details, decide promptly, and 
 
 ## Repeated violations
 
-Accounts that repeatedly break these rules, or submit spam, can be restricted: they can no longer submit. We tell the account holder, give the reason, and explain how to ask for a review. Withdrawal of existing testimonies always remains possible.
+Accounts that repeatedly break these rules, or submit spam, can be restricted. A restricted account can still sign in, read its testimony, hide it, withdraw it and close the account, but can no longer submit or edit. A submission waiting for review is refused under the same rule. The restriction lasts until we lift it. We tell the account holder, give the reason, and explain how to ask for a review.
 
 ## Changes to these rules
 

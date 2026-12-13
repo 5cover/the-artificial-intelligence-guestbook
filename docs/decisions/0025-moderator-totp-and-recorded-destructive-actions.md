@@ -14,7 +14,7 @@ A separate audit log would mostly duplicate the moderation records, and an appen
 
 ## Decision
 
-1. Moderators sign in with a magic link and a TOTP code. Passkeys are accepted as an alternative but not required. Recovery codes are generated at enrolment and kept in the password manager and the succession envelope. The TOTP secret is held by the authentication library, outside the domain model.
+1. Moderators sign in with a TOTP code or a passkey, without email, as amended by [ADR 0040](0040-moderator-sign-in-without-email.md). Recovery codes are generated at enrolment and kept in the password manager and the succession envelope. The TOTP secret is held by the authentication library, outside the domain model.
 2. The first release keeps the back office off the public internet and reaches it through an SSH tunnel ([ADR 0034](0034-private-back-office-and-action-history.md)). This also reduces the value of a phished code or a stolen mailbox on its own.
 3. Revisit item 1 when a second moderator joins, or after any phishing attempt against the project.
 4. There is no separate audit log. Every destructive action goes through a path that leaves its own record:

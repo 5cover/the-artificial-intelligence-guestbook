@@ -55,6 +55,7 @@ The authoritative principles are indexed in the [constitution](constitution/READ
 - [0037. Retain only already collected identification data in the first release](decisions/0037-first-release-identification-records.md)
 - [0038. Defer the irreversible effects of moderation decisions](decisions/0038-defer-irreversible-moderation-effects.md)
 - [0039. Stage back-office decisions and apply them as separate operations](decisions/0039-staged-back-office-work.md)
+- [0040. Moderators sign in without email](decisions/0040-moderator-sign-in-without-email.md)
 
 ## Proposals
 

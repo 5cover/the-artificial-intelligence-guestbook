@@ -10,7 +10,7 @@ The specifications name moderation and privacy decisions but do not say how the 
 
 ## Decision
 
-Provide a small server-rendered back office in the application, reached through a documented SSH tunnel and protected by the moderator sign-in and TOTP of ADR 0025. The Django admin remains read-only for domain data. Every production change uses a named back-office action or a documented project command that calls the same domain operation. No routine task requires a handwritten SQL statement.
+Provide a small server-rendered back office in the application, reached through a documented SSH tunnel and protected by the moderator sign-in of ADR 0025, amended by [ADR 0040](0040-moderator-sign-in-without-email.md). The Django admin remains read-only for domain data. Every production change uses a named back-office action or a documented project command that calls the same domain operation. No routine task requires a handwritten SQL statement.
 
 The workbench lists pending submissions and edits, reports, privacy requests, held testimonies, disabled editions and failed jobs. Each case shows its current state and a minimal history of actions: actor, time, target identifier, action, reason or request reference, success or failure, and outstanding follow-up. It links to existing moderation, notice, withdrawal and edition records. It does not copy testimony text, secrets, email bodies or erased values into history. A failed action remains visible; retry is a new attempt on the same case. A decision is bound to the exact candidate revision reviewed and refuses a stale candidate. Destructive actions show their target and expected effects before confirmation.
 

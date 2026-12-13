@@ -135,6 +135,8 @@ What never to keep:
 
 ## Informing the contributor, and when not to
 
+While a legal hold is active, the contributor's account page shows only a neutral "temporarily unavailable while we review it" status, with no reason ([Testimony](../specs/data-model/Testimony.md#active-legal-hold-operational)).
+
 By default, tell the contributor the outcome and the rule applied, with a statement of reasons ([moderation principles](../constitution/moderation-principles.md), practice 5; [fetched](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2065), DSA art. 17(1) and (3)). The statement must give the facts relied on, the scope and duration, the legal or contractual basis, and the redress available.
 
 Hold the message, and consult the authority, in these cases:

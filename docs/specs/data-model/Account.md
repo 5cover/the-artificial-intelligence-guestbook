@@ -12,7 +12,7 @@ An account is created by its first successful sign-in, never by a sign-in reques
 | `email` | `unique email` | private | The only contact and withdrawal channel |
 | `created_at` | `instant` | private | The first successful sign-in |
 | `last_sign_in_at` | `instant` | private | |
-| `interface_locale` | `enum(en, fr)` | private | For emails; more locales later |
+| `interface_locale` | `enum(en, fr)` | private | Used for mail addressed to this account ([ADR 0043](../../decisions/0043-reviewable-bilingual-messages.md)); independent of the testimony language |
 | `state` | `enum(active, restricted)` | operational | |
 | `restriction_reason` | `line(200)?` | operational | Publishing rule cited (moderation principles, "Practice" 1) |
 

@@ -30,7 +30,7 @@ Treat `app/` as an interpretation to evaluate, not a source of requirements. The
 - The Django project is in `app/` (settings in `app/guestbook/`, one Django app per domain area). Tests sit beside each app in `app/<app>/tests/` and require PostgreSQL 17 or later. Production targets PostgreSQL 18.
 - Commands: `pnpm test` (pytest), `pnpm lint:py` (ruff check and format check), `pnpm fix:py`, `pnpm lint:docs` (Markdown style and offline local links), `pnpm lint:md`, `pnpm lint:docs:links`, `pnpm lint:json`. Run `pnpm lint:py` and `pnpm test` before each Python commit.
 - Every Django model field carries a classification and a conceptual type in its `db_comment`, for example `public | markdown(50000)?`. A test fails for any field without one ([data-model field classification](docs/specs/data-model.md#field-classification), rule 2).
-- Setup on the development machine, and the environment variables, are in the [README](README.md) and [local development](docs/operations/local-development.md).
+- The [local development guide](docs/operations/local-development.md) owns the shared setup, configuration and run commands. Keep Windows-specific installation in the [Windows setup guide](docs/operations/local-development-windows.md). The [README](README.md#running-it-locally) links to both.
 
 ## Knowledge lives in the repository
 

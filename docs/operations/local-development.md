@@ -1,34 +1,76 @@
-# Local development environment
+# Local development
 
-Last checked: 2026-11-20
+This guide starts from a clean checkout and a local PostgreSQL server. The commands work from the repository root on any supported platform. Use only synthetic testimonies and local credentials.
 
-How the development machine runs the application and its tests. Steps that need a choice of installer or path are recorded here so that a rebuild of the machine repeats them. The project's own commands are in the [README](../../README.md).
+## Prerequisites
 
-## Tools
+- Python 3.12 or later and [uv](https://docs.astral.sh/uv/).
+- PostgreSQL 17 or later, running locally, with the `psql` client available. Production targets PostgreSQL 18.
+- pnpm for repository lint commands only. Use the version declared in [package.json](../../package.json).
 
-| Tool | Version | Where it lives | How it was installed |
-| --- | --- | --- | --- |
-| uv | 0.13.9 | `%LOCALAPPDATA%\Microsoft\WinGet\Packages\astral-sh.uv_*`, hard links in `%USERPROFILE%\bin` | `winget install --id astral-sh.uv --exact --scope user`, then hard links for `uv.exe`, `uvx.exe` and `uvw.exe` |
-| Python | 3.12 | System installation, found by uv | Already present, not installed by this procedure |
-| PostgreSQL | 18.7 | `%LOCALAPPDATA%\PostgreSQL\18.7-2\pgsql`, executables and DLLs hard-linked in `%USERPROFILE%\bin` | The EDB binaries archive, see below |
-| PostgreSQL data | Cluster of PostgreSQL 18 | `%LOCALAPPDATA%\PostgreSQL\data-18` | `initdb`, see below |
+If you need to install or start the tools on Windows without administrator rights, follow the [Windows setup guide](local-development-windows.md) first.
 
-## PostgreSQL without administrator rights
+## Create the local database
 
-The Windows installer for PostgreSQL (`PostgreSQL.PostgreSQL.18` in winget) is an executable that installs a service and needs administrator rights. The binaries archive from EnterpriseDB runs without them:
+Open `psql` connected to the `postgres` database as your local cluster administrator. For a fresh setup, run the following in that session. The application role is not a superuser; `createdb` lets pytest create its separate test database. `\password` prompts for the new role's password without putting it in your SQL history.
 
-1. Download `postgresql-18.7-2-windows-x64-binaries.zip` from `https://get.enterprisedb.com/postgresql/` and extract it to `%LOCALAPPDATA%\PostgreSQL\18.7-2`.
-2. Check that `postgres.exe`, `initdb.exe`, `pg_ctl.exe` and `psql.exe` carry a valid Authenticode signature from EnterpriseDB Corporation. The archive has no published checksum to compare against.
-3. Hard-link the executables and DLLs of `pgsql\bin` into `%USERPROFILE%\bin`.
-4. The server finds its `share` and `lib` directories relative to the executable, so with hard-linked executables it looks in `%USERPROFILE%\share` and `%USERPROFILE%\lib`. Create directory junctions there (`New-Item -ItemType Junction`), pointing at `pgsql\share` and `pgsql\lib`. Junctions need no administrator rights. Without `lib`, the text search dictionaries (`dict_snowball`) cannot be created.
-5. Create the role under your admin user `create user guestbook_admin createdb password '{GUESTBOOK_ADMIN value}'`
-6. Create the database: `createdb -O guestbook_admin -e guestbook -E UTF8 -T template0`
-7. Initialize the cluster with SCRAM authentication, and keep the superuser password out of the repository. The password is generated, stored in the user environment variable `GUESTBOOK_DB_PASSWORD`, and given to `initdb` through a password file that is deleted afterwards. The cluster is created with `initdb -D <data directory> -U guestbook_admin -A scram-sha-256 -E UTF8 --no-locale --pwfile=<file>`.
-8. Start the server with `pg_ctl -D <data directory> -l <log file> start`. The server listens on 127.0.0.1 and ::1 only, and does not run as a service, so it stops at logout.
-9. Create the development database: `CREATE DATABASE guestbook ENCODING 'UTF8' TEMPLATE template0;`.
+```sql
+create role guestbook_admin with login createdb;
+\password guestbook_admin
+create database guestbook owner guestbook_admin encoding 'UTF8' template template0;
+```
 
-## Checks
+Check that the application role can connect. This reports the server version, not the client version.
 
-- `postgres --version` reports 18.7.
-- The `french`, `english` and `simple` text search configurations exist in the `guestbook` database.
-- The test suite connects to PostgreSQL and fails on any other server, so no test runs against SQLite.
+```text
+psql -h 127.0.0.1 -U guestbook_admin -d guestbook -c "show server_version;"
+```
+
+## Configure the checkout
+
+Copy [.env.example](../../.env.example) to `.env`, or edit the existing `.env` if you already have one. Set `GUESTBOOK_DB_PASSWORD` to the local application role's password. Remove the `GUESTBOOK_MODERATOR_EMAILS` placeholder or replace it with a comma-separated list of local test addresses. `.env` is ignored by Git.
+
+| Variable | Local configuration |
+| --- | --- |
+| `GUESTBOOK_DB_PASSWORD` | Password for the local PostgreSQL role. |
+| `GUESTBOOK_DB_USER` | Defaults to `guestbook_admin`. |
+| `GUESTBOOK_DB_NAME` | Defaults to `guestbook`. |
+| `GUESTBOOK_DB_HOST` | Defaults to `127.0.0.1`. |
+| `GUESTBOOK_DB_PORT` | Defaults to `5432`. |
+| `GUESTBOOK_DEBUG` | Use `1` for local development. |
+| `GUESTBOOK_SECRET_KEY` | Required when debug mode is off. |
+| `GUESTBOOK_MODERATOR_EMAILS` | Optional comma-separated list of addresses allowed to open `/moderation/`. |
+| `GUESTBOOK_PUBLIC_BASE_URL` | Use `http://127.0.0.1:8000` for local links. Tests always use the canonical URL. |
+| `GUESTBOOK_ALLOWED_HOSTS` | Defaults to `localhost,127.0.0.1`. |
+| `GUESTBOOK_FROM_EMAIL` | Defaults to `contact@theaiguestbook.org`. |
+| `GUESTBOOK_EMAIL_BACKEND` | Keep `django.core.mail.backends.console.EmailBackend` so local mail is printed to the terminal. This is also the default. |
+| `GUESTBOOK_ERASE_ON_RESTORE_FILE` | Optional path to the off-backup list of testimony IDs to erase again after a restore. Leave unset for normal local development. |
+
+## Install, migrate and test
+
+From the repository root, install the locked Python dependencies, apply migrations to the local database and run pytest. There is no separate application build step.
+
+```text
+uv sync --locked
+uv run --locked --env-file .env python app/manage.py migrate
+uv run --locked --env-file .env pytest
+```
+
+## Run the application
+
+```text
+uv run --locked --env-file .env python app/manage.py runserver 127.0.0.1:8000
+```
+
+Open <http://127.0.0.1:8000/> and check that <http://127.0.0.1:8000/testimonies/> loads. An empty listing is normal on a fresh database. To check sign-in, use an invented address and open the link printed in the terminal.
+
+## Run repository lint checks
+
+```text
+pnpm install --frozen-lockfile
+pnpm lint:py
+pnpm lint:docs
+pnpm lint:json
+```
+
+Run `pnpm fix:py` to apply the project's Python lint fixes and formatting.

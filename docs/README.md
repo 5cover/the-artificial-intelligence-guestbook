@@ -91,7 +91,8 @@ The [decision queue and concluded studies](proposals/README.md) are indexed sepa
 ## Operations
 
 - [Domain](operations/domain.md): non-secret record of the domain's registration and configuration.
-- [Local development environment](operations/local-development.md): how the development machine runs PostgreSQL 18 and uv without administrator rights.
+- [Local development](operations/local-development.md): shared database setup, configuration, tests and run commands.
+- [Windows setup without administrator rights](operations/local-development-windows.md): install and start the tools on the custodian's Windows machine.
 - [Illegal content, threats and third-party notices](operations/illegal-content.md): draft custodian protocol (#41).
 - [Recurring duties](operations/recurring-duties.md): when to run each custodial procedure, from daily checks to yearly drills (#33).
 

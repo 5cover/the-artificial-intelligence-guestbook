@@ -14,34 +14,9 @@ For lower maintenance, enable the Project's built-in [closed-issue to Done workf
 
 ## Running it locally
 
-You need Python 3.12 or later, [uv](https://docs.astral.sh/uv/) and PostgreSQL 17 or later. A PostgreSQL 18 setup without administrator rights is recorded in [local development](docs/operations/local-development.md).
+Start with the [local development guide](docs/operations/local-development.md) to create the database, configure `.env`, install dependencies, run the tests and start Django. The same project commands work across platforms; the prototype has no separate build step.
 
-Set the database password and a secret key in the environment. Variables may also be kept in a `.env` file, which is ignored by Git, and loaded with `uv run --env-file .env`.
-
-```text
-GUESTBOOK_DB_PASSWORD      password of the PostgreSQL user (required)
-GUESTBOOK_DB_USER          default guestbook_admin
-GUESTBOOK_DB_NAME          default guestbook
-GUESTBOOK_DB_HOST          default 127.0.0.1
-GUESTBOOK_DB_PORT          default 5432
-GUESTBOOK_SECRET_KEY       required unless GUESTBOOK_DEBUG=1
-GUESTBOOK_DEBUG            1 for local development only
-GUESTBOOK_MODERATOR_EMAILS comma-separated addresses that see the moderation queue
-GUESTBOOK_PUBLIC_BASE_URL  base of the links in emails and citations, default https://theaiguestbook.org; use http://127.0.0.1:8000 locally. Tests always use the canonical URL.
-GUESTBOOK_ALLOWED_HOSTS    default localhost,127.0.0.1
-GUESTBOOK_FROM_EMAIL       default contact@theaiguestbook.org
-GUESTBOOK_EMAIL_BACKEND    default console
-GUESTBOOK_ERASE_ON_RESTORE_FILE  file listing withdrawn testimony IDs, kept outside database backups (empty by default)
-```
-
-Then, from the repository root:
-
-```text
-uv run python app/manage.py migrate
-uv run python app/manage.py runserver
-```
-
-Outgoing email is printed to the console unless `GUESTBOOK_EMAIL_BACKEND` names another backend.
+If you need to install the tools on Windows without administrator rights, start with the [Windows setup guide](docs/operations/local-development-windows.md), then return to the general guide.
 
 ## Operations commands
 
@@ -56,16 +31,6 @@ uv run python app/manage.py export_edition 2027.0 <directory>
 - `purge_expired` deletes sign-in links and rate-limit counters older than 24 hours (retention schedule, rows 1 and 19).
 - `erase_on_restore` runs the deletion again for every testimony on the erase-on-restore list (deletion lifecycle, section 6).
 - `export_edition` writes an unsigned edition bag inside `<directory>`. It refuses to run before the cutoff of its period, and while a testimony of the period has a pending revision. Signing and compression happen on the custodian's machine (archive format, section 9).
-
-## Tests and linting
-
-```text
-pnpm test          # uv run pytest, against PostgreSQL
-pnpm lint:py       # ruff check and ruff format --check
-pnpm fix:py        # ruff fixes and formatting
-pnpm lint:md       # markdownlint
-pnpm lint:json     # prettier --check on JSON
-```
 
 ## Licences
 

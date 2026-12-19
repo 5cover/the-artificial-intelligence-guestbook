@@ -9,7 +9,7 @@ Visitors choose what to look for: chronological browsing, full-text search and f
 ## Browsing
 
 1. The default listing shows testimonies eligible under the [public access rule](data-model/Testimony.md#state-transitions), newest first. Each item shows:
-   - an excerpt;
+   - the opening text of the approved body, shown in full if it fits the [content card](website-design.md#content-cards);
    - the original language;
    - the publication date, to the day (the testimony page shows the day anyway, so a coarser listing date would protect nothing);
    - the attribution chosen by the contributor;

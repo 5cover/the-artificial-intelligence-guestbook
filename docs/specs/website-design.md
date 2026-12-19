@@ -57,6 +57,14 @@ Hover, pressed and selected states change fill, border or underline immediately,
 
 The site uses one coherent set of semantic element styles for authored content and ordinary pages, not a separate Markdown stylesheet. Rendered testimony receives only context-specific rules needed for its place in the page, such as vertical rhythm; it does not have a different visual vocabulary. Do not enumerate Markdown constructs here or add renderer extensions for styling. The [testimony text format](data-model/Testimony.md#text-format) remains CommonMark without table extensions, so an authored table is not rendered as an HTML table. The table treatment above applies to site tables and grids.
 
+## Content cards
+
+Use the same lightly bordered, rounded rectangle for testimonies and context pages in listings. Each card is one link to the full page, with a visible hover and keyboard focus state and no separate button or nested controls. Testimony cards show the chosen attribution, publication date, original language and opening text. Context cards show the page title, relevant metadata and opening text.
+
+Give cards a uniform height, starting at `18rem`, including padding and metadata. Let metadata wrap and clip only the text preview. At narrow widths or enlarged text sizes, increase the shared height if needed to keep metadata readable. Short text uses only the space it needs; leave the rest empty. When the preview is clipped, end it with an ellipsis. Do not add an ellipsis when the entire text fits.
+
+Use the author's own words for the preview. Testimony cards draw from the current approved body and use the same public access rule as the full testimony. Do not ask contributors for a card title or summary, and do not generate or store a separate summary. The full page is not height-limited.
+
 ## Themes and language controls
 
 Offer system, light and dark modes in a three-state selector that stays visible at the top right of the page. System is the default and follows `prefers-color-scheme`, including changes while a page is open. An explicit light or dark choice overrides it and is saved in local storage. The selector uses icons with accessible names and exposes the selected state; it supports keyboard operation and a visible focus indicator. The portfolio selector is an interaction reference, not a code dependency.

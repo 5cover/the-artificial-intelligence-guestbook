@@ -21,9 +21,11 @@ The Windows installer for PostgreSQL (`PostgreSQL.PostgreSQL.18` in winget) is a
 2. Check that `postgres.exe`, `initdb.exe`, `pg_ctl.exe` and `psql.exe` carry a valid Authenticode signature from EnterpriseDB Corporation. The archive has no published checksum to compare against.
 3. Hard-link the executables and DLLs of `pgsql\bin` into `%USERPROFILE%\bin`.
 4. The server finds its `share` and `lib` directories relative to the executable, so with hard-linked executables it looks in `%USERPROFILE%\share` and `%USERPROFILE%\lib`. Create directory junctions there (`New-Item -ItemType Junction`), pointing at `pgsql\share` and `pgsql\lib`. Junctions need no administrator rights. Without `lib`, the text search dictionaries (`dict_snowball`) cannot be created.
-5. Initialize the cluster with SCRAM authentication, and keep the superuser password out of the repository. The password is generated, stored in the user environment variable `GUESTBOOK_DB_PASSWORD`, and given to `initdb` through a password file that is deleted afterwards. The cluster is created with `initdb -D <data directory> -U guestbook_admin -A scram-sha-256 -E UTF8 --no-locale --pwfile=<file>`.
-6. Start the server with `pg_ctl -D <data directory> -l <log file> start`. The server listens on 127.0.0.1 and ::1 only, and does not run as a service, so it stops at logout.
-7. Create the development database: `CREATE DATABASE guestbook ENCODING 'UTF8' TEMPLATE template0;`.
+5. Create the role under your admin user `create user guestbook_admin createdb password '{GUESTBOOK_ADMIN value}'`
+6. Create the database: `createdb -O guestbook_admin -e guestbook -E UTF8 -T template0`
+7. Initialize the cluster with SCRAM authentication, and keep the superuser password out of the repository. The password is generated, stored in the user environment variable `GUESTBOOK_DB_PASSWORD`, and given to `initdb` through a password file that is deleted afterwards. The cluster is created with `initdb -D <data directory> -U guestbook_admin -A scram-sha-256 -E UTF8 --no-locale --pwfile=<file>`.
+8. Start the server with `pg_ctl -D <data directory> -l <log file> start`. The server listens on 127.0.0.1 and ::1 only, and does not run as a service, so it stops at logout.
+9. Create the development database: `CREATE DATABASE guestbook ENCODING 'UTF8' TEMPLATE template0;`.
 
 ## Checks
 

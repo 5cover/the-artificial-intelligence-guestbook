@@ -90,6 +90,46 @@ JSON files are formatted with Prettier: `pnpm fmt:json` writes, `pnpm lint:json`
 
 Run `pnpm lint:docs` before committing documentation. It checks Markdown style and local link destinations, including heading fragments, without fetching external URLs. `pnpm fix:md` applies mechanical style fixes. Review what `fix:md` changes: renumbering a list or removing a line break can change meaning. Source tags such as `[S12]` are plain text, so write two of them as `[S1] [S2]`, never `[S1][S2]`, which Markdown reads as a reference link.
 
+## Coding
+
+- Always write lowercase SQL.
+
+## Causal simplicity and proportionality
+
+Optimize for the ease with which the system can be understood, predicted, modified, and diagnosed.
+
+Keep the causal graph thin: minimize the number of mechanisms, representations, configuration sources, assumptions, and execution paths that must be considered to explain system behavior.
+
+Whenever introducing something new, ask whether it is necessary or merely convenient. Consider its benefit against the additional cognitive, operational, and maintenance costs it introduces.
+
+Prefer a single authoritative mechanism where sufficient. Do not introduce alternative ways to express the same intent without a concrete justification.
+
+Favor explicit behavior and traceable decisions. Do not silently compensate for missing prerequisites or invalid states.
+
+Apply KISS, YAGNI, and proportionality at the system level. Simplicity is not measured by file count, line count, or the absence of particular architectural patterns.
+
+### Illustrative examples
+
+The following examples illustrate the reasoning behind this convention. They are not blanket prohibitions and must not be mechanically generalized.
+
+- Environment variables: A mandatory environment variable must be supplied explicitly. Providing a fallback introduces another possible source of the effective value and can conceal a configuration error. Fail loudly instead. A default is appropriate when the variable is genuinely optional and the default represents intentional behavior.
+
+- File organization: Splitting a cohesive implementation across multiple files merely to follow a convention increases navigation and context-switching costs. Conversely, splitting responsibilities that are meaningfully independent can improve local reasoning.
+
+- Abstraction: Introducing a generic interface for a single concrete implementation may add indirection without solving an existing problem. An abstraction is justified when it captures a meaningful boundary or reduces overall complexity.
+
+- Alternative interfaces: Supporting multiple ways to express the same configuration or operation introduces additional interpretation, validation, and potentially precedence rules. Such alternatives are justified when they address distinct requirements rather than merely offering interchangeable conveniences.
+
+- Error handling: Silently recovering from an invalid configuration obscures the original failure. Recovering from an anticipated transient network failure, however, may be an explicit and necessary part of the system's intended behavior.
+
+- Dependencies: Adding a dependency for a trivial operation may introduce disproportionate maintenance and operational costs. Adding a well-established dependency for a complex problem may substantially reduce overall complexity and risk.
+
+### Decision criterion
+
+Do not ask whether a mechanism is generally considered good or bad practice. Ask whether it is justified here.
+
+The objective is not to eliminate complexity, but to ensure that every introduced complexity serves a purpose proportional to its cost.
+
 ## Terminology
 
 The individual contribution is a **testimony** (plural "testimonies"; French "témoignage") everywhere: interface, code, URLs, identifiers and documentation ([ADR 0011](docs/decisions/0011-testimony-in-the-interface.md)). "Voices" and "entry" were earlier wordings and must not reappear. Other terms: "contributor", "archival record", "edition" (public: "time capsule"), "context", "reference shelf".
@@ -122,3 +162,7 @@ Dated research documents in `docs/research/` keep the wording of their date and 
 ## Product guardrails
 
 Before adding a feature, apply the test in [founding plan: Product principle for future decisions](docs/plans/main.md#product-principle-for-future-decisions): does it make it easier to preserve, understand, discover or responsibly maintain human testimony? The scarce resource is custodial attention. The MVP has no comments, likes, follows, messaging, feeds, rankings or profiles ([No social network](docs/plans/main.md#no-social-network); [MVP exclusions](docs/plans/main.md#what-is-explicitly-not-required-for-the-mvp)).
+
+## /ignore/
+
+Use project directory /ignore/ in place of system temp directories for throwaway scripts and spikes, saved command output, and other transient files or bespoke one-time work. Everything in it is gitignored. Create the directory if it doesn't exist. Keep the files organized into task-based subdirectories to avoid conflicts. Do not remove anything you haven't created. Rationale: observable behavior and robustness.

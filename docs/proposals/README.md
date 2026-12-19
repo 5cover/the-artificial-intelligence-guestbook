@@ -11,7 +11,7 @@ Open decisions are distinct from concluded studies. [AGENTS.md](../../AGENTS.md)
 
 ## Decision queue
 
-- **Publication consent control and wording.** Decide whether one clearly labelled final confirmation can replace the checkbox while meeting the explicit consent requirement in [ADR 0013](../decisions/0013-legal-bases-and-minors.md#decision). Blocks finalizing the submission consent UI and copy in both languages.
+No product or architecture decisions are currently queued.
 
 Legal-text drafting (#19) and the pre-launch review (#34) are unfinished deliverables, not an unresolved choice of reviewer. See the [legal draft inventory](../README.md#legal-drafts) and [ADR 0007](../decisions/0007-privacy-review-path.md).
 

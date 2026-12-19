@@ -8,7 +8,7 @@ Kept to show that publication was lawful (legal research, sections 2 to 4). One 
 | --- | --- | --- | --- |
 | `testimony` | `ref(Testimony)` | evidence | A published testimony retains its tombstone row; delete consent records first if a never-published testimony is deleted. |
 | `revision` | `unique ref(Revision, nullify)?` | evidence | The exact submitted candidate while its revision row exists; cleared when that row is erased after withdrawal |
-| `publication_consent_at` | `instant` | evidence | The single publication statement, which is also the explicit consent to sensitive self-disclosure under GDPR art. 9(2)(a) (ADR 0013, D6). One field, so the two consents cannot diverge. |
+| `publication_consent_at` | `instant` | evidence | The final submission action next to the publication message, which records consent to publication and sensitive self-disclosure together ([ADR 0013](../../decisions/0013-legal-bases-and-minors.md), D6). |
 | `licence_grant_version` | `line(20)` | evidence | Version of the CC BY 4.0 plus project-grant text accepted (ADR 0009) |
 | `terms_version`, `privacy_notice_version` | `line(20)` | evidence | Versions shown at submission |
 | `consent_locale` | `enum(en, fr)` | evidence | Language of the texts shown |

@@ -89,6 +89,9 @@ def request_parental_link(testimony, parent_email):
 
 @transaction.atomic
 def confirm_parental_consent(link):
+    account = link.testimony.account
+    if account is None or link.email.lower() == account.email:
+        return False
     now = timezone.now()
     consent = (
         ConsentRecord.objects.filter(

@@ -163,6 +163,16 @@ def parental_request(request):
         form = ParentalEmailForm(request.POST)
         if form.is_valid():
             parent_email = form.cleaned_data["parent_email"]
+            if parent_email.lower() == account.email:
+                form.add_error(
+                    "parent_email",
+                    _(
+                        "Use an email address your parent or guardian controls, different from the one you signed in with."
+                    ),
+                )
+                return render(
+                    request, "testimonies/parental_request.html", {"form": form}
+                )
             allowed = limits.within_limit(
                 "parental-link",
                 hashing.email_key(parent_email),
@@ -194,9 +204,8 @@ def parental_confirm(request, token):
         form = ParentalConfirmForm(request.POST)
         if form.is_valid():
             link = magic_links.redeem(MagicLink.Purpose.PARENTAL, token)
-            if link is None:
+            if link is None or not services.confirm_parental_consent(link):
                 return render(request, "testimonies/link_invalid.html", status=404)
-            services.confirm_parental_consent(link)
             return render(request, "testimonies/parental_done.html")
     else:
         form = ParentalConfirmForm()

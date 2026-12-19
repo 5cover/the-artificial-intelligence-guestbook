@@ -3,6 +3,7 @@ import re
 import pytest
 from django.core import mail
 
+from accounts import magic_links
 from accounts.models import Account, MagicLink
 from testimonies.models import ConsentRecord, Testimony
 
@@ -208,6 +209,36 @@ def test_under_16_submission_goes_through_the_parental_path(client, contributor)
     assert consent.consent_path == "parental"
     assert consent.parental_consent_at is None
     assert Testimony.objects.get(account=contributor).state == "submitted"
+
+
+@pytest.mark.django_db
+def test_parental_request_rejects_the_contributor_email(client, contributor):
+    save(client)
+    client.post(SUBMIT_URL, submission(declared_age_band="under-16"))
+
+    response = client.post(
+        PARENTAL_URL, {"parent_email": f" {contributor.email.upper()} "}
+    )
+
+    assert response.status_code == 200
+    assert response.context["form"].errors["parent_email"]
+    assert not mail.outbox
+    assert not MagicLink.objects.filter(purpose=MagicLink.Purpose.PARENTAL).exists()
+
+
+@pytest.mark.django_db
+def test_existing_parental_link_to_the_contributor_cannot_confirm(client, contributor):
+    save(client)
+    client.post(SUBMIT_URL, submission(declared_age_band="under-16"))
+    testimony = Testimony.objects.get(account=contributor)
+    token = magic_links.issue(
+        MagicLink.Purpose.PARENTAL, contributor.email, testimony=testimony
+    )
+
+    response = client.post(f"/parental/{token}/", {"parental_statement": "on"})
+
+    assert response.status_code == 404
+    assert ConsentRecord.objects.get(testimony=testimony).parental_consent_at is None
 
 
 @pytest.mark.django_db

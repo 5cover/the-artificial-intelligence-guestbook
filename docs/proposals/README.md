@@ -12,7 +12,6 @@ Open decisions are distinct from concluded studies. [AGENTS.md](../../AGENTS.md)
 ## Decision queue
 
 - **Publication consent control and wording.** Decide whether one clearly labelled final confirmation can replace the checkbox while meeting the explicit consent requirement in [ADR 0013](../decisions/0013-legal-bases-and-minors.md#decision). Blocks finalizing the submission consent UI and copy in both languages.
-- **Parental authorization when the account and parent share an email address.** Decide how to handle shared mailboxes without treating mailbox access alone as parental authority, collecting identity documents or using a verification service ([ADR 0042](../decisions/0042-parallel-parental-confirmation.md)). Blocks finalizing the under-16 confirmation flow.
 
 Legal-text drafting (#19) and the pre-launch review (#34) are unfinished deliverables, not an unresolved choice of reviewer. See the [legal draft inventory](../README.md#legal-drafts) and [ADR 0007](../decisions/0007-privacy-review-path.md).
 

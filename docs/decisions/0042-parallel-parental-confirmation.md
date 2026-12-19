@@ -19,6 +19,7 @@ Under GDPR art. 7(3) whoever gave consent may withdraw it at any time, as easily
 5. A parent's withdrawal of authorization is a withdrawal of the testimony through the ordinary deletion lifecycle. The parent's confirmation receipt contains a withdrawal link, stored only as a token hash on the consent record, so possession of the link is the verification and no data about the parent is kept. A parent who lost it writes to the project: the custodian hides the testimony at once and asks the contributor through the account email. If the current approved revision was self-consented by a contributor since aged 16 or over, the withdrawal reaches only hosted editions that captured parental-path revisions, through a privacy revision.
 6. This amends ADR 0013 D5 on these points; its scope of authorization is unchanged.
 7. For parental authorization, do not request, collect or retain identity documents, and do not use a third-party identity verification service.
+8. The address for parental confirmation must differ from the contributor's sign-in address, ignoring case and surrounding whitespace. If the addresses match, ask for another address the parent or guardian controls. Without one, the submission cannot be published through this flow. A different address does not prove parental authority; review whether the remaining assurance is proportionate before launch.
 
 ## Consequences
 

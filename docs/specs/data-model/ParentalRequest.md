@@ -7,7 +7,7 @@ A pending request for a parent's or guardian's confirmation of a first submissio
 | Field | Type | Class | Notes |
 | --- | --- | --- | --- |
 | `revision` | `unique ref(Revision)` | operational | The exact candidate the parent is asked to confirm |
-| `parent_email` | `email` | private | Given by the contributor at submission |
+| `parent_email` | `email` | private | Given by the contributor at submission; must differ from the sign-in address, ignoring case and surrounding whitespace |
 | `token_hash` | `unique hash` | operational | Hash of the single-use link token. The token itself is never stored. |
 | `sent_at` | `instant` | operational | When the latest link was sent |
 | `expires_at` | `instant` | operational | 30 days after `sent_at` |
@@ -15,6 +15,7 @@ A pending request for a parent's or guardian's confirmation of a first submissio
 Constraints:
 
 1. `expires_at > sent_at`.
+2. The domain refuses to issue a request or accept a confirmation using the contributor's sign-in address. Tell the contributor to provide another address their parent or guardian controls.
 
 Rules:
 

@@ -16,6 +16,8 @@ An account is created by its first successful sign-in, never by a sign-in reques
 | `state` | `enum(active, restricted)` | operational | |
 | `restriction_reason` | `line(200)?` | operational | Publishing rule cited (moderation principles, "Practice" 1) |
 
+On the first successful sign-in, save the language of the sign-in confirmation page as `interface_locale`. While signed in, explicitly choosing a language with the site's language switch updates this preference. Following a localized link, a later sign-in, or a change to the browser's language does not overwrite it. The browser language only suggests the interface language on a neutral URL, as described in [ADR 0043](../../decisions/0043-reviewable-bilingual-messages.md).
+
 A restricted account is read-and-delete only: it can sign in, view, hide, withdraw and close, and cannot submit or edit. A restriction lasts until a `lift-restriction` decision ([ModerationRecord](ModerationRecord.md)).
 
 | Field | Active | Restricted |

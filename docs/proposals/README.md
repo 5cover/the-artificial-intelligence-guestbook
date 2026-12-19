@@ -11,7 +11,7 @@ Open decisions are distinct from concluded studies. [AGENTS.md](../../AGENTS.md)
 
 ## Decision queue
 
-- **Website localization and message organization.** Choose the website mechanism, how to review both versions of each transactional message, and locale selection for recipients without an account. Blocks finalizing the localization implementation (#28), not the prototype audit. The [requirements and rejected prototype approach](../decisions/0043-reviewable-bilingual-messages.md) are settled.
+No product or architecture decisions are currently queued.
 
 Legal-text drafting (#19) and the pre-launch review (#34) are unfinished deliverables, not an unresolved choice of reviewer. See the [legal draft inventory](../README.md#legal-drafts) and [ADR 0007](../decisions/0007-privacy-review-path.md).
 

@@ -5,3 +5,5 @@ os.environ.setdefault(
 )
 
 from guestbook.settings import *  # noqa: E402, F403
+
+PUBLIC_BASE_URL = "https://theaiguestbook.org"

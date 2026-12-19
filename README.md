@@ -14,7 +14,7 @@ For lower maintenance, enable the Project's built-in [closed-issue to Done workf
 
 ## Running it locally
 
-You need Python 3.12 or later, [uv](https://docs.astral.sh/uv/) and PostgreSQL 18. How this was installed without administrator rights is recorded in [local development](docs/operations/local-development.md).
+You need Python 3.12 or later, [uv](https://docs.astral.sh/uv/) and PostgreSQL 17 or later. A PostgreSQL 18 setup without administrator rights is recorded in [local development](docs/operations/local-development.md).
 
 Set the database password and a secret key in the environment. Variables may also be kept in a `.env` file, which is ignored by Git, and loaded with `uv run --env-file .env`.
 
@@ -27,7 +27,7 @@ GUESTBOOK_DB_PORT          default 5432
 GUESTBOOK_SECRET_KEY       required unless GUESTBOOK_DEBUG=1
 GUESTBOOK_DEBUG            1 for local development only
 GUESTBOOK_MODERATOR_EMAILS comma-separated addresses that see the moderation queue
-GUESTBOOK_PUBLIC_BASE_URL  base of the links in emails and citations, default https://theaiguestbook.org; use http://127.0.0.1:8000 locally
+GUESTBOOK_PUBLIC_BASE_URL  base of the links in emails and citations, default https://theaiguestbook.org; use http://127.0.0.1:8000 locally. Tests always use the canonical URL.
 GUESTBOOK_ALLOWED_HOSTS    default localhost,127.0.0.1
 GUESTBOOK_FROM_EMAIL       default contact@theaiguestbook.org
 GUESTBOOK_EMAIL_BACKEND    default console

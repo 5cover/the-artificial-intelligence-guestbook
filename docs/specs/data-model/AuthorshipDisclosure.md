@@ -15,7 +15,7 @@ The contributor may select any combination of the following categories. Codes ar
 | `editing-proofreading` | Editing and proofreading | Improving style or syntax, rephrasing, spelling, or grammar correction |
 | `other` | Other | AI use not covered by the categories above |
 
-No selected category means that the contributor declares no AI use. There is no explicit `none` or `undisclosed` value. Categories may be combined.
+Categories may be combined. Do not preselect any category. There is no explicit `none` or `undisclosed` category.
 
 ## Disclosure fields
 
@@ -38,7 +38,7 @@ The disclosure is optional. When present, it contains one or more selected categ
 
 Rules:
 
-1. When no AI-use category is selected, the disclosure is absent. The `partial` flag and all detail fields are absent as well.
+1. When no AI-use category is selected, `Revision.authorship` is null. The `partial` flag and all detail fields are absent. When the application presents AI involvement for that revision, it displays "Undisclosed" ("Non déclarée" in French), not "No AI used". Public JSON and edition JSON omit `authorship`; omission means no disclosure was given, not that no AI was used.
 2. When one or more categories are selected, `partial` is required. `false` means the declared uses apply across the whole work; `true` means they apply only to specific parts. The contributor identifies those parts in the content itself when useful. The system does not store or infer spans.
 3. Detail fields are available only when at least one category is selected. Every detail is optional; contributors are not required to identify a provider, model, prompt or workflow.
 4. A published disclosure is the contributor's statement. The project does not verify, override or infer AI use and does not run AI-detection tools.

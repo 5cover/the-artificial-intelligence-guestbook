@@ -121,6 +121,7 @@ Bag rules ([archive-failures research](../research/archive-failures.md#format-an
 - its licences;
 - that every date is a Gregorian calendar date in UTC ([data model](data-model.md#time));
 - that display names are given by contributors and not verified ([reports](reports.md#impersonation));
+- that a missing AI-use disclosure means the contributor did not disclose their use, not that they used no AI;
 - the single downloadable package ([Serialization for download](#serialization-for-download));
 - how to verify the package ([Integrity and signature](#integrity-and-signature)), and how to cite the edition and a testimony;
 - its relation to earlier revisions;

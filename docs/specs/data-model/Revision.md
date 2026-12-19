@@ -11,7 +11,7 @@ A testimony can be edited freely, anywhere in the text: a typo, a sentence in th
 | `body` | `markdown(50000)?` | public while shown, private otherwise | Null unless retained under [body retention](#body-retention-and-access) |
 | `language` | `lang?` | public while shown, private otherwise | Declared main language of this body ([Text format](Testimony.md#text-format)); the selected approved revision supplies the testimony's original language |
 | `identity` | `PublicIdentity?` | public while shown, private otherwise | [Public identity](PublicIdentity.md); kept with the body |
-| `authorship` | `AuthorshipDisclosure?` | public while shown, private otherwise | [AI-use disclosure](AuthorshipDisclosure.md) |
+| `authorship` | `AuthorshipDisclosure?` | public while shown, private otherwise | Null when no [AI-use disclosure](AuthorshipDisclosure.md) was given. |
 | `summary` | `line(200)?` | public | Optional "what changed" line written by the contributor |
 | `submitted_at` | `instant` | private | |
 | `live_at` | `instant?` | public as a date | When the revision became public, if it did |

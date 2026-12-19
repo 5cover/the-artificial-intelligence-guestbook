@@ -18,10 +18,11 @@ Under GDPR art. 7(3) whoever gave consent may withdraw it at any time, as easily
 4. If the current candidate is pending or approved and is not confirmed within 30 days of its latest request, the system deletes the submission and the parent's email and tells the contributor. The back-office case closes with the outcome "parental confirmation not received". There is no special resubmission flow: the contributor can submit again. A request for a returned candidate simply lapses; the return's own expiry applies.
 5. A parent's withdrawal of authorization is a withdrawal of the testimony through the ordinary deletion lifecycle. The parent's confirmation receipt contains a withdrawal link, stored only as a token hash on the consent record, so possession of the link is the verification and no data about the parent is kept. A parent who lost it writes to the project: the custodian hides the testimony at once and asks the contributor through the account email. If the current approved revision was self-consented by a contributor since aged 16 or over, the withdrawal reaches only hosted editions that captured parental-path revisions, through a privacy revision.
 6. This amends ADR 0013 D5 on these points; its scope of authorization is unchanged.
+7. For parental authorization, do not request, collect or retain identity documents, and do not use a third-party identity verification service.
 
 ## Consequences
 
 - Neither the parent nor the moderator waits for the other, at the cost of a second request when a confirmed candidate changes before publication.
-- A parent who reads their email late still has a working link, with the residual risk that anyone who obtains that email within 30 days can read the minor's unpublished text and confirm. Whoever controls that mailbox controls the consent anyway.
+- A parent who reads their email late still has a working link. The residual risk is that someone else with access to that email within 30 days can read the unpublished text and submit the confirmation. The link proves access to the mailbox, not parental authority.
 - A separate revocation record is unnecessary: the withdrawal request is the evidence.
 - A false withdrawal claim costs little, since the contributor can submit again, while ignoring a true one would continue processing without valid consent.

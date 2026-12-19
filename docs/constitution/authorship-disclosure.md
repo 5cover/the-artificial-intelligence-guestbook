@@ -4,7 +4,7 @@ The project is interested in how people communicate during the AI era, including
 
 ## Declaration
 
-Every testimony may carry an AI-use disclosure chosen by the contributor. It is a multi-select declaration of the kinds of AI use, not a single authorship category. No selected use means the contributor declares no AI use.
+Every testimony may carry an AI-use disclosure chosen by the contributor. It is a multi-select declaration of the kinds of AI use, not a single authorship category. No selected use means AI use was not disclosed. It does not mean the contributor declared that they used no AI.
 
 | Code | Meaning |
 | --- | --- |

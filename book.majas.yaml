@@ -1,0 +1,281 @@
+# $schema: https://raw.githubusercontent.com/5cover/majas/refs/heads/main/schemas/composition.schema.json
+root: .
+title: The Artificial Intelligence Guestbook - Prototype Source
+description: A human time capsule of the AI era.
+style:
+  hierarchy: descendants
+presentation:
+  lineNumbers: true
+  highlighting: true
+navigation:
+  toc: true
+  tocDepth: 3
+contents:
+  Project setup:
+    '': { path: null }
+    pyproject.toml:
+    package.json:
+    .env.example:
+    manage.py:
+      '': { path: app/manage.py }
+  Application framework:
+    '': { path: app/guestbook }
+    settings.py:
+    urls.py:
+    middleware.py:
+    constraints.py:
+    tests:
+      test_database.py:
+      test_classification.py:
+      __init__.py:
+    settings_test.py:
+    __init__.py:
+  Accounts and access:
+    '': { path: app/accounts }
+    Identity and session:
+      '': { path: null }
+      models.py:
+      session.py:
+      context_processors.py:
+      decorators.py:
+      tests:
+        test_models.py:
+    Sign-in and abuse controls:
+      '': { path: null }
+      hashing.py:
+      magic_links.py:
+      mail_domains.py:
+      data:
+        disposable-domains.txt:
+      limits.py:
+      proof_of_work.py:
+      tests:
+        test_mail_domains.py:
+        test_proof_of_work.py:
+    Access interface:
+      '': { path: null }
+      forms.py:
+      emails.py:
+      views.py:
+      urls.py:
+      templates:
+        accounts:
+          sign_in.html:
+          sign_in_link.html:
+          sign_in_sent.html:
+          sign_in_link_invalid.html:
+          sign_in_closed.html:
+          account.html:
+      tests:
+        test_sign_in.py:
+    Retention and schema history:
+      '': { path: null }
+      management:
+        commands:
+          purge_expired.py:
+          __init__.py:
+        __init__.py:
+      tests:
+        test_maintenance.py:
+        __init__.py:
+      migrations:
+        0001_initial.py:
+        0002_magiclink_testimony_and_more.py:
+        0003_alter_magiclink_purpose.py:
+        0004_magiclink_notice.py:
+        __init__.py:
+      __init__.py:
+  Testimony and contribution:
+    '': { path: app/testimonies }
+    Record and vocabulary:
+      '': { path: null }
+      vocabularies.py:
+      models.py:
+      tests:
+        test_constraints.py:
+    Draft to publication:
+      '': { path: null }
+      rendering.py:
+      services.py:
+      revisions.py:
+      forms.py:
+      views.py:
+      urls.py:
+      emails.py:
+      templates:
+        testimonies:
+          draft.html:
+          edit.html:
+          submit.html:
+          status.html:
+          link_invalid.html:
+          parental_request.html:
+          parental_confirm.html:
+          parental_done.html:
+      tests:
+        test_rendering.py:
+        test_contribution.py:
+        test_editing.py:
+    Withdrawal and erasure:
+      '': { path: null }
+      withdrawal.py:
+      withdrawal_views.py:
+      templates:
+        testimonies:
+          withdraw_request.html:
+          withdraw_sent.html:
+          withdraw_confirm.html:
+          withdraw_done.html:
+          withdraw_public.html:
+          close_account.html:
+          close_sent.html:
+          closure_confirm.html:
+          closure_done.html:
+      tests:
+        test_withdrawal.py:
+      management:
+        commands:
+          erase_on_restore.py:
+          __init__.py:
+        __init__.py:
+    Test support and schema history:
+      '': { path: null }
+      tests:
+        helpers.py:
+        __init__.py:
+      migrations:
+        0001_initial.py:
+        0002_withdrawalrequest.py:
+        __init__.py:
+      __init__.py:
+  Moderation:
+    '': { path: app/moderation }
+    Decisions and rules:
+      '': { path: null }
+      models.py:
+      rules.py:
+      keys.py:
+      diffs.py:
+      services.py:
+      tests:
+        test_diffs.py:
+    Review interface:
+      '': { path: null }
+      forms.py:
+      views.py:
+      urls.py:
+      emails.py:
+      templates:
+        moderation:
+          queue.html:
+          review.html:
+      tests:
+        test_review.py:
+        __init__.py:
+    Schema history:
+      '': { path: null }
+      migrations:
+        0001_initial.py:
+        0002_initial.py:
+        __init__.py:
+      __init__.py:
+  Reports and notices:
+    '': { path: app/reports }
+    Notice and response:
+      '': { path: null }
+      models.py:
+      services.py:
+      tests:
+        test_constraints.py:
+    Reporting interface:
+      '': { path: null }
+      forms.py:
+      views.py:
+      urls.py:
+      emails.py:
+      templates:
+        reports:
+          report_form.html:
+          report_confirm.html:
+          report_sent.html:
+          report_done.html:
+      tests:
+        test_reports.py:
+        __init__.py:
+    migrations:
+      0001_initial.py:
+      __init__.py:
+    __init__.py:
+  Public reading and data:
+    '': { path: app/publication }
+    Public record:
+      '': { path: null }
+      identifiers.py:
+      citation.py:
+      records.py:
+      presentation.py:
+      tests:
+        test_records.py:
+    Browsing and presentation:
+      '': { path: null }
+      browse.py:
+      views.py:
+      urls.py:
+      templates:
+        publication:
+          home.html:
+          listing.html:
+          testimony.html:
+          tombstone.html:
+          placeholder.html:
+      tests:
+        test_pages.py:
+    Machine-readable publication:
+      '': { path: null }
+      data.py:
+      data_views.py:
+      tests:
+        test_data.py:
+        __init__.py:
+      migrations:
+        __init__.py:
+      __init__.py:
+  Archival editions:
+    '': { path: null }
+    Export process:
+      '': { path: app/exports }
+      edition.py:
+      management:
+        commands:
+          export_edition.py:
+          __init__.py:
+        __init__.py:
+      tests:
+        test_export.py:
+        __init__.py:
+      templates:
+        exports:
+          index.html:
+          testimony.html:
+          tombstone.html:
+      migrations:
+        __init__.py:
+      __init__.py:
+    Archive contracts:
+      '': { path: archive/schema }
+      testimony.schema.json:
+      withdrawals.schema.json:
+      index.schema.json:
+      reference.schema.json:
+      context.schema.json:
+      registry.schema.json:
+  Shared presentation and support:
+    '': { path: null }
+    base.html:
+      '': { path: app/templates/base.html }
+    proof-of-work.js:
+      '': { path: app/guestbook/static/guestbook/proof-of-work.js }
+    conftest.py:
+      '': { path: app/conftest.py }
+    LICENSE:
+    LICENSE-docs:

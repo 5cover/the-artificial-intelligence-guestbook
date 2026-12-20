@@ -1,7 +1,7 @@
 {
   "name": "the-artificial-intelligence-guestbook",
   "private": true,
-  "packageManager": "pnpm@12.21.0",
+  "packageManager": "pnpm@12.30.1",
   "scripts": {
     "lint:md": "markdownlint-cli2",
     "lint:docs:links": "remark --no-config --use remark-validate-links --frail --no-stdout --quiet --no-color --ignore-pattern CLAUDE.md README.md AGENTS.md archive/README.md \"docs/**/*.md\"",
@@ -11,12 +11,14 @@
     "lint:json": "prettier --check \"**/*.json\"",
     "test": "uv run pytest",
     "lint:py": "uv run ruff check app && uv run ruff format --check app",
-    "fix:py": "uv run ruff check --fix app && uv run ruff format app"
+    "fix:py": "uv run ruff check --fix app && uv run ruff format app",
+    "book": "majas -4 comp -2 typ book.majas.yaml -o dist/book.majas.typ --out-preamble book"
   },
   "devDependencies": {
-    "markdownlint-cli2": "^0.24.1",
+    "majas": "^3.1.0",
+    "markdownlint-cli2": "^0.25.0",
     "markdownlint-rule-search-replace": "^1.2.0",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.3",
     "remark-cli": "^12.0.1",
     "remark-validate-links": "^13.1.0"
   }

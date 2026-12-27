@@ -1,0 +1,3 @@
+# Decisions awaiting owner review
+
+- Use `mdlint` for Markdown and offline local links, and `jsonvet` for JSON formatting, both locked and run through uv. This removes the pnpm and Node toolchain. The existing JSON schemas need no formatting changes. The rejected `mdrefcheck` treated citation text as broken links, and `json-lint-tools` interpreted noninteractive input as stdin instead of checking the named files. `mdlint` does not enforce the custom unnumbered-heading rule, and its bare-URL rule reports false positives on existing links, so these two conventions require review. This touches `pyproject.toml`, `uv.lock`, the documentation workflow, and development guidance.

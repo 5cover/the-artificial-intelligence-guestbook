@@ -28,7 +28,7 @@ Treat `app/` as an interpretation to evaluate, not a source of requirements. The
 ## Development
 
 - The Django project is in `app/` (settings in `app/guestbook/`, one Django app per domain area). Tests sit beside each app in `app/<app>/tests/` and require PostgreSQL 17 or later. Production targets PostgreSQL 18.
-- Commands: `pnpm test` (pytest), `pnpm lint:py` (ruff check and format check), `pnpm fix:py`, `pnpm lint:docs` (Markdown style and offline local links), `pnpm lint:md`, `pnpm lint:docs:links`, `pnpm lint:json`. Run `pnpm lint:py` and `pnpm test` before each Python commit.
+- Commands: `uv run --locked pytest`, `uv run --locked mypy`, `uv run --locked ruff check app`, `uv run --locked ruff format --check app`, `uv run --locked mdlint check .` and `uv run --locked jsonvet fmt --check archive/schema`. Run both Ruff checks and pytest before each Python commit. The prototype's existing type-check baseline is not yet clean.
 - Every Django model field carries a classification and a conceptual type in its `db_comment`, for example `public | markdown(50000)?`. A test fails for any field without one ([data-model field classification](docs/specs/data-model.md#field-classification), rule 2).
 - The [local development guide](docs/operations/local-development.md) owns the shared setup, configuration and run commands. Keep Windows-specific installation in the [Windows setup guide](docs/operations/local-development-windows.md). The [README](README.md#running-it-locally) links to both.
 
@@ -73,7 +73,7 @@ Directories that do not exist yet are created when their first document is writt
 
 ### Markdown
 
-All Markdown files are constrained to a tractable subset, enforced by markdownlint ([.markdownlint-cli2.jsonc](.markdownlint-cli2.jsonc)) locally, in the editor and in CI ([.github/workflows/markdownlint.yml](.github/workflows/markdownlint.yml)):
+Markdown follows the subset below. `mdlint` checks it locally and in CI ([.github/workflows/markdownlint.yml](.github/workflows/markdownlint.yml)), including offline local links. Its bare-URL rule is disabled because it reports existing inline link destinations as bare URLs; numbered section headings are not automatically checked. Both conventions still apply in review.
 
 - ATX headings (`#`), one top-level heading, first line a heading, no heading levels skipped; descriptive headings without manual section numbers, except numbered ADR titles;
 - `-` bullets indented by two spaces; ordered lists numbered `1.`, `2.`, `3.` from 1 in every list. Link to descriptive headings instead of citing section numbers in prose;
@@ -86,9 +86,9 @@ All Markdown files are constrained to a tractable subset, enforced by markdownli
 
 Diagrams are written in Mermaid (fenced as `mermaid`), never as text art. Use the diagram type that fits the content, for example `stateDiagram-v2` for states and transitions, `sequenceDiagram` for exchanges, `flowchart` only for flows and architectures; do not reduce everything to a generic flowchart.
 
-JSON files are formatted with Prettier: `pnpm fmt:json` writes, `pnpm lint:json` checks. Because the formatter owns the layout, JSON may be rewritten programmatically (parse, modify, serialize without indentation, then run `pnpm fmt:json`; Prettier keeps objects expanded when they already span several lines, so indented output would defeat its layout) rather than edited by text replacement.
+JSON schema files are formatted with `uv run --locked jsonvet fmt archive/schema`; append `--check` to check without writing.
 
-Run `pnpm lint:docs` before committing documentation. It checks Markdown style and local link destinations, including heading fragments, without fetching external URLs. `pnpm fix:md` applies mechanical style fixes. Review what `fix:md` changes: renumbering a list or removing a line break can change meaning. Source tags such as `[S12]` are plain text, so write two of them as `[S1] [S2]`, never `[S1][S2]`, which Markdown reads as a reference link.
+Run `uv run --locked mdlint check .` before committing documentation. It checks Markdown style and local link destinations, including heading fragments, without fetching external URLs. `uv run --locked mdlint check --fix .` applies mechanical style fixes. Review what the fixes change: renumbering a list or removing a line break can change meaning. Source tags such as `[S12]` are plain text, so write two of them as `[S1] [S2]`, never `[S1][S2]`, which Markdown reads as a reference link.
 
 ## Coding
 
@@ -105,6 +105,8 @@ Whenever introducing something new, ask whether it is necessary or merely conven
 Prefer a single authoritative mechanism where sufficient. Do not introduce alternative ways to express the same intent without a concrete justification.
 
 Favor explicit behavior and traceable decisions. Do not silently compensate for missing prerequisites or invalid states.
+
+The owner calls this a "dumb" convention: make behavior predictable and direct, without interpreting that as a prohibition on necessary validation or domain-specific rules. For comma-separated configuration, prefer splitting and rejecting empty elements to silently discarding them; specify separately whether an absent or entirely empty value is allowed.
 
 Apply KISS, YAGNI, and proportionality at the system level. Simplicity is not measured by file count, line count, or the absence of particular architectural patterns.
 

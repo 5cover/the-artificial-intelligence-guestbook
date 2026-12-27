@@ -6,7 +6,6 @@ This guide starts from a clean checkout and a local PostgreSQL server. The comma
 
 - Python 3.12 or later and [uv](https://docs.astral.sh/uv/).
 - PostgreSQL 17 or later, running locally, with the `psql` client available. Production targets PostgreSQL 18.
-- pnpm for repository lint commands only. Use the version declared in [package.json](../../package.json).
 
 If you need to install or start the tools on Windows without administrator rights, follow the [Windows setup guide](local-development-windows.md) first.
 
@@ -67,10 +66,13 @@ Open <http://127.0.0.1:8000/> and check that <http://127.0.0.1:8000/testimonies/
 ## Run repository lint checks
 
 ```text
-pnpm install --frozen-lockfile
-pnpm lint:py
-pnpm lint:docs
-pnpm lint:json
+uv run --locked ruff check app
+uv run --locked ruff format --check app
+uv run --locked mypy
+uv run --locked mdlint check .
+uv run --locked jsonvet fmt --check archive/schema
 ```
 
-Run `pnpm fix:py` to apply the project's Python lint fixes and formatting.
+Run `uv run --locked ruff check --fix app` and `uv run --locked ruff format app` to apply Python lint fixes and formatting.
+
+`uv run --locked mypy` runs strict mypy with the Django stubs plugin against `app/`, including tests and migrations, using the test settings module and the project's minimum Python version, 3.12. The current prototype predates this check and has an existing diagnostic baseline; a nonzero result does not by itself establish a runtime defect. The checker does not run the application or its tests.

@@ -64,6 +64,10 @@ The authoritative principles are indexed in the [constitution](constitution/READ
 
 The [decision queue and concluded studies](proposals/README.md) are indexed separately. Concluded studies remain readable evidence, not current rules.
 
+## Reviews
+
+- [Prototype review notes](REVIEW_NOTES.md): answers to the owner's source-reading questions and recommendations, not binding decisions.
+
 ## Research
 
 - [Custodial indie projects](research/custodial-indie-projects.md): how projects run by individuals handle continuity, abuse and GDPR, and what failed.

@@ -16,6 +16,9 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "django-stubs[compatible-mypy]>=6.1.4,<6.2",
+    "jsonvet>=4.1.1",
+    "mdlint>=0.6.0",
     "pytest>=9.2.0",
     "pytest-django>=4.14.0",
     "ruff>=0.17.6",
@@ -42,3 +45,62 @@ testpaths = ["app"]
 addopts = "--strict-markers -ra"
 # Testimony is a model, not a test class: only *Tests classes are collected.
 python_classes = ["*Tests"]
+
+[tool.mypy]
+files = ["app"]
+mypy_path = "app"
+plugins = ["mypy_django_plugin.main"]
+python_version = "3.12"
+strict = true
+
+[tool.django-stubs]
+django_settings_module = "guestbook.settings_test"
+
+[tool.mdlint]
+exclude = ["CLAUDE.md"]
+ignore = ["MD013", "MD034", "MDL001"]
+
+[tool.mdlint.rules.MD003]
+style = "atx"
+
+[tool.mdlint.rules.MD004]
+style = "dash"
+
+[tool.mdlint.rules.MD007]
+indent = 2
+
+[tool.mdlint.rules.MD009]
+br_spaces = 0
+
+[tool.mdlint.rules.MD024]
+siblings_only = true
+
+[tool.mdlint.rules.MD029]
+style = "ordered"
+
+[tool.mdlint.rules.MD035]
+style = "---"
+
+[tool.mdlint.rules.MD046]
+style = "fenced"
+
+[tool.mdlint.rules.MD048]
+style = "backtick"
+
+[tool.mdlint.rules.MD049]
+style = "asterisk"
+
+[tool.mdlint.rules.MD050]
+style = "asterisk"
+
+[tool.mdlint.rules.MD054]
+full = false
+collapsed = false
+shortcut = false
+url_inline = false
+
+[tool.mdlint.rules.MD055]
+style = "leading_and_trailing"
+
+[tool.mdlint.rules.MD060]
+style = "compact"

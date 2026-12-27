@@ -45,17 +45,17 @@ The agent working on the project is the primary custodian of the organization of
 
 ## Documentation hierarchy
 
-| Path | Contents | Authority |
-| --- | --- | --- |
-| `docs/plans/main.md` | Founding plan. Requirements source. | Owner |
-| `docs/constitution/` | Short authoritative principles (Phase A). | Highest. Changes need explicit owner approval. |
-| `docs/decisions/` | Architecture and policy decision records (ADRs). | Binding once Accepted. |
-| `docs/proposals/` | Decision queue and concluded, owner-requested studies such as the stack RFP. | Studies are nonbinding; current ADRs and specifications govern. |
-| `docs/research/` | Findings with sources. Dated. | Informative only. |
-| `docs/specs/` | Specifications: archive format, data model, lifecycle, threat model. | Binding for implementation. |
-| `docs/legal/` | Drafts of privacy notice, register, DPIA, mentions légales, consent texts. | Binding once published. |
-| `docs/operations/` | Service inventory, recurring duties calendar, incident protocols, succession arrangements and procedure results. | Binding for the custodian. |
-| `docs/procedures/` | How to run recurring duties, respond to events and repeat setups. State inputs, ordered steps, outputs and success criteria. State when any external facts were checked. | Binding when run. |
+| Path                 | Contents                                                                                                                                                                 | Authority                                                       |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
+| `docs/plans/main.md` | Founding plan. Requirements source.                                                                                                                                      | Owner                                                           |
+| `docs/constitution/` | Short authoritative principles (Phase A).                                                                                                                                | Highest. Changes need explicit owner approval.                  |
+| `docs/decisions/`    | Architecture and policy decision records (ADRs).                                                                                                                         | Binding once Accepted.                                          |
+| `docs/proposals/`    | Decision queue and concluded, owner-requested studies such as the stack RFP.                                                                                             | Studies are nonbinding; current ADRs and specifications govern. |
+| `docs/research/`     | Findings with sources. Dated.                                                                                                                                            | Informative only.                                               |
+| `docs/specs/`        | Specifications: archive format, data model, lifecycle, threat model.                                                                                                     | Binding for implementation.                                     |
+| `docs/legal/`        | Drafts of privacy notice, register, DPIA, mentions légales, consent texts.                                                                                               | Binding once published.                                         |
+| `docs/operations/`   | Service inventory, recurring duties calendar, incident protocols, succession arrangements and procedure results.                                                         | Binding for the custodian.                                      |
+| `docs/procedures/`   | How to run recurring duties, respond to events and repeat setups. State inputs, ordered steps, outputs and success criteria. State when any external facts were checked. | Binding when run.                                               |
 
 Keep the [recurring duties calendar](docs/operations/recurring-duties.md) focused on triggers, cadence and links to procedures. Put the sequence and handoffs in the procedure, and update the calendar when its timing or links change.
 
@@ -106,9 +106,9 @@ Prefer a single authoritative mechanism where sufficient. Do not introduce alter
 
 Favor explicit behavior and traceable decisions. Do not silently compensate for missing prerequisites or invalid states.
 
-The owner calls this a "dumb" convention: make behavior predictable and direct, without interpreting that as a prohibition on necessary validation or domain-specific rules. For comma-separated configuration, prefer splitting and rejecting empty elements to silently discarding them; specify separately whether an absent or entirely empty value is allowed.
-
 Apply KISS, YAGNI, and proportionality at the system level. Simplicity is not measured by file count, line count, or the absence of particular architectural patterns.
+
+Preserve the conceptual structure of the problem in the implementation. Identify recurring domain decisions, lifecycle guarantees and protocols before distributing behavior across framework components. Keep workflow orchestration visible, but do not require a reader to reconstruct the same policy independently from multiple request handlers. Introduce shared abstractions only when their shared semantics and boundaries are clear.
 
 ### Illustrative examples
 
@@ -134,9 +134,9 @@ The objective is not to eliminate complexity, but to ensure that every introduce
 
 ## Terminology
 
-The individual contribution is a **testimony** (plural "testimonies"; French "témoignage") everywhere: interface, code, URLs, identifiers and documentation ([ADR 0011](docs/decisions/0011-testimony-in-the-interface.md)). "Voices" and "entry" were earlier wordings and must not reappear. Other terms: "contributor", "archival record", "edition" (public: "time capsule"), "context", "reference shelf".
+The individual contribution is a **testimony** everywhere: interface, code, URLs, identifiers and documentation ([ADR 0011](docs/decisions/0011-testimony-in-the-interface.md)). "Voices" and "entry" were earlier wordings and must not reappear. Other terms: "contributor", "archival record", "edition" (public: "time capsule"), "context", "reference shelf".
 
-Public interface copy stays plain: "sign the guestbook", "leave a testimony", "read the guestbook", "time capsule". Methodology terms such as "corpus", "archival record" or "Zeitzeugnis" belong in methodology pages and internal documentation.
+Public interface copy stays plain: "sign the guestbook", "leave a testimony", "read the guestbook", "time capsule".
 
 "Minor" means a person under 18, the legal sense, as in Loi I&L art. 51 II. The parental-consent threshold is written "under 16" or "16 or over", never "minor" or "adult": the 16-or-over gate does not establish adulthood.
 
@@ -188,7 +188,7 @@ In the face of ambiguity, refuse the temptation to guess.
 There should be one-- and preferably only one --obvious way to do it.
 Although that way may not be obvious at first unless you're Dutch.
 Now is better than never.
-Although never is often better than *right* now.
+Although never is often better than _right_ now.
 If the implementation is hard to explain, it's a bad idea.
 If the implementation is easy to explain, it may be a good idea.
 Namespaces are one honking great idea -- let's do more of those!

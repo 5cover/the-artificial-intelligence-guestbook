@@ -9,9 +9,10 @@ Before launch, a test account and an unpublished test testimony on the not yet o
 ## Steps
 
 1. Before launch only: withdraw the test testimony and close the test account through the normal workflow. Check the outcome against every applicable place in the [deletion inventory](../specs/deletion-lifecycle.md#inventory-of-places), including places outside the project's control where removal cannot be guaranteed.
-2. Restore the backup onto a temporary machine, never onto production. Independently recover and verify the current journal, then replay every supported operation before making the restored service available. If the journal cannot be recovered, verified or replayed, keep the restored service offline.
+2. Restore the backup onto a temporary machine, never onto production. Independently recover and verify the current journal, then reconcile every required instruction before making the restored service available. Replay established instructions; investigate an ambiguous or incomplete instruction without assuming whether its database action committed. Check that the restored service remains offline while a required instruction is unresolved or the journal cannot be recovered, verified or replayed.
 3. Verify that no withdrawn testimony, closed account, closed illegal-content file or purged secret has reappeared. Check that public IDs are not reused and that post-backup hiding still applies. For a published withdrawal, check the tombstone, search, public data, withdrawal list and next edition build. For the pre-launch unpublished fixture, check that no public ID, tombstone or withdrawal-list entry was created.
-4. Record the deletion checks, restore result and elapsed time in `docs/operations/`.
+4. Exercise an interrupted external step: inspect its current stage and independent evidence, retain protective blocks, and record the reason for the chosen recovery action. Check separately that a missing or unverifiable journal prevents reopening. A current-step marker alone does not prove whether its action completed.
+5. Record the deletion checks, restore result and elapsed time in `docs/operations/`, without recording erased content.
 
 ## Outputs and success
 

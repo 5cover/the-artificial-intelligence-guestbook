@@ -21,6 +21,6 @@ Rules:
 
 1. Create the request with the first submission declared under 16, in parallel with moderation. Only a testimony never published needs one.
 2. A resend from the contributor's account page replaces `token_hash`, `sent_at` and `expires_at`, within 3 requests per parent address per day.
-3. A newer candidate replaces the request with one for that candidate, sent to the same address.
+3. A newer candidate invalidates the earlier candidate's link; a confirmation of the earlier candidate does not authorize the new one. If its request still exists, replace it with a request for the new candidate at the stored address. Otherwise ask the contributor to enter the parent's address again and create a request for the new candidate. Do not retain the earlier address solely to compare it; the new address need not match it. In either case apply the sign-in-address constraint and rate limit.
 4. Confirmation records `parental_consent_at`, `parental_method` and the parent's withdrawal token hash on the candidate's [ConsentRecord](ConsentRecord.md), then deletes the request. If the candidate is already approved, the same operation publishes it.
 5. At `expires_at`, if the candidate is pending or approved, the daily job deletes the submission and the request and tells the contributor. If the candidate was returned, only the request is deleted; a later edit sends a new one.

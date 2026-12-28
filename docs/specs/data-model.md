@@ -10,7 +10,7 @@ This model is conceptual. It names objects, fields, types, classifications, cons
 
 ### Field classification
 
-Every field belongs to exactly one class. The class decides where the field may go.
+Every field has exactly one class. The class identifies the maximum permitted exposure, not permission to publish every stored value or every representation. Object and revision eligibility, authorization and any stated transformations still apply. In particular, a `public` field of an unreviewed candidate is handled privately until that exact candidate is eligible; classification does not make it public by default.
 
 Class|Meaning|Rendered publicly|Exported to editions|Example
 -|-|-|-|-
@@ -22,8 +22,10 @@ Class|Meaning|Rendered publicly|Exported to editions|Example
 Rules:
 
 1. Exports and public views are built from an explicit allow-list of `public` fields. Nothing reaches them by default.
-2. A field without a class or a type is a defect. An automated test fails if any model field is unclassified, or if a non-`public` field appears in an export or public template ([threat model](threat-model.md#data-leaving-the-system)).
+2. A field without a class or a type is a defect. An automated test fails if any model field is unclassified, or if a value from a non-`public` field or an ineligible instance appears in an export or public template ([threat model](threat-model.md#data-leaving-the-system)). Checks identify the source object and field, not just a bare field name that another object may legitimately use.
 3. Changing a field's class or type is a data-model change and is recorded in this document.
+
+In a class column, `public while shown, private otherwise` denotes the single class `public` with a state-dependent access restriction: unpublished or otherwise ineligible values are private. `public as a date` denotes `public` with only the UTC date projection permitted publicly, never the source instant. These qualifiers do not authorize any other representation or bypass an object's eligibility rules. They describe the existing access contract, not a replacement for the four classes or a conclusion of the pending field-classification study.
 
 ### Conceptual types
 
@@ -108,7 +110,7 @@ Enumeration|Codes and proposed labels|Open
 `OrganizationType`|`none` "No organization"; `self-employed` "Self-employed"; `company` "Company"; `public-sector` "Public sector"; `education` "Education or research"; `non-profit` "Non-profit"; `other` "Other"|Yes
 `RelationshipToAI`|`user` "I use AI"; `non-user` "I don't use AI"; `refuser` "I refuse to use AI"; `builder` "I build AI"; `researcher` "I study AI"; `affected-by` "I am affected by AI"; `unsure` "Unsure"; `other` "Other"|Yes
 `ActivityDomain`|See [Activity domains](#activity-domains)|Yes
-`AIUseFrequency`|`never` "I've never used it."; `tried` "I've tried it, but I don't use it now."; `rarely` "I use it rarely."; `sometimes` "I use it sometimes."; `often` "I use it often."; `almost_always` "I use it almost all the time."; `unsure` "I'm not sure."|No: present in this order
+`AIUseFrequency`|`never` "I've never used it."; `tried` "I've tried it, but I don't use it now."; `rarely` "I use it rarely."; `sometimes` "I use it sometimes."; `often` "I use it often."; `almost-always` "I use it almost all the time."; `unsure` "I'm not sure."|No: present in this order
 `Attitude`|`enthusiastic` "Enthusiastic"; `positive` "Positive"; `mixed` "Mixed"; `indifferent` "Indifferent"; `negative` "Negative"; `hostile` "Hostile"; `unsure` "Unsure"; `other` "Other"|Yes
 `AIUse`|See [AI-use categories](data-model/AuthorshipDisclosure.md#ai-use-categories)|Yes: the contributor may report multiple kinds of use
 

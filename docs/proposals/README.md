@@ -14,10 +14,7 @@ Open decisions are distinct from concluded studies. [AGENTS.md](../../AGENTS.md)
 
 ## Decision queue
 
-The following questions were identified in the [system design assessment](../../findings/SYSTEM_DESIGN_ASSESSMENT.md). They do not block isolated experiments with synthetic data or settle a specification change.
-
-1. [ ] How is a new request to the same parent addressed after the only stored parent address has been deleted on confirmation or expiry? This blocks implementing the candidate-change branch of the parental flow as specified.
-2. [ ] What authority does an independently durable recovery instruction have if the associated database action did not commit, and what protective changes may remain after an operation is reported as failed? This blocks finalizing the withdrawal and recovery protocol and may require clarifying ADR 0039.
+No product or architecture decision is currently queued here. The field-by-field classification study requested in the [reading notes](../../findings/REVIEW_NOTES.md) remains to be completed before deciding whether to replace the existing classes. Recovery protocol implementation and its failure drills remain implementation work, not an accepted claim that the protocol has been proven.
 
 Legal-text drafting (#19) and the pre-launch review (#34) are unfinished deliverables, not an unresolved choice of reviewer. See the [legal draft inventory](../README.md#legal-drafts) and [ADR 0007](../decisions/0007-privacy-review-path.md).
 

@@ -152,7 +152,7 @@ Views, forms and templates|Reassess individually|They may retain presentation an
 
 ### Stable vocabulary and representation
 
-{read: ../docs/specs/data-model.md#conceptual-types; ../docs/specs/data-model.md#named-enumerations; ../archive/schema/testimony.schema.json} The general enum convention says lowercase ASCII with hyphens, but an explicitly specified AI-use code uses `almost_always`; the archive schema uses that spelling. Resolve whether the convention has an exception or needs revision. Do not silently normalize an existing archive contract. More generally, dates, source text, public identifiers, enumerations and optional values have specified representations; generate types or validators only where they preserve these explicit contracts and still test the real serialized output.
+{read: ../docs/specs/data-model.md#conceptual-types; ../docs/specs/data-model.md#named-enumerations; ../archive/schema/testimony.schema.json} The AI-use frequency code formerly used an underscore despite the hyphen convention. The owner resolved the discrepancy before implementation by changing the model and schema to `almost-always`, rather than retaining an exception. More generally, dates, source text, public identifiers, enumerations and optional values have specified representations; generate types or validators only where they preserve these explicit contracts and still test the real serialized output.
 
 ## Alternatives considered
 

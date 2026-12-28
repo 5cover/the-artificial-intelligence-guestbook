@@ -71,6 +71,7 @@ The [decision queue and concluded studies](proposals/README.md) are indexed sepa
 
 ## Research
 
+- [Stack framework experiments](research/2026-12-28-stack-framework-experiments.md): Ash, Apache Causeway, Django and TypeScript workflow evidence and limits.
 - [Custodial indie projects](research/custodial-indie-projects.md): how projects run by individuals handle continuity, abuse and GDPR, and what failed.
 - [Legal landscape](research/legal-landscape.md): GDPR, LCEN, DSA and copyright as they apply to the Guestbook. Research, not legal advice.
 - [Domain and persistence](research/domain-and-persistence.md): domain choice, registrars, succession, persistent identifiers and edition packaging.

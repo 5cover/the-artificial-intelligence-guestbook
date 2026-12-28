@@ -25,14 +25,14 @@ Method: RDAP lookups were run with curl on 2026-11-15 (times in UTC around 17:30
 
 ### TLD comparison
 
-| TLD | Operator and jurisdiction | Who may register | Term | Notes for permanence |
-| --- | --- | --- | --- | --- |
-| .org | Public Interest Registry (PIR), Reston, Virginia, USA [secondary] | Anyone | Gandi and others offer 1-10 years; the gTLD 10-year ceiling applies to gTLD registry agreements generally [secondary]. The .org-specific term was not confirmed. | The 2019 renewal of the .org registry agreement (ICANN listing dated 30 June 2019) removed the price caps [secondary]. PIR said at that time it had no specific plans for price increases and would give advance notice [secondary]. ICANN's board withheld consent to the 2020 sale to Ethos Capital on 30 April 2020 and the deal was terminated [secondary]. |
-| .com | Verisign (USA) | Anyone | Up to 10 years [secondary] | Verisign may raise the .com wholesale price by up to 7 percent in each of the final four years of each six-year period; the current cooperative agreement term runs to 30 November 2030 [secondary, Verisign 10-K summary]. The sources disagree on when the first increase may take effect (Verisign says the first two years of the term have no increase; NTIA cited 1 September 2026) [secondary]. |
-| .net | Verisign (USA) | Anyone | Not verified | Not researched further; the same registry operator as .com. Lower priority because .com and .org are the usual defaults. |
-| .fr | AFNIC, a French nonprofit association (naming charter, French jurisdiction) [verified on AFNIC site listings] | Holders resident in the EU, Iceland, Liechtenstein, Norway or Switzerland (individuals) or with a seat in those countries (companies) [secondary]. Sources differ: one says residence, another says "citizen or permanent resident". | 1 to 10 years [secondary, AFNIC charter 2025 summary] | Renewal is tacit by default unless the registrar asks for deletion [secondary, AFNIC charter]. A 30-day redemption period follows expiry [secondary]. The .fr zone has been DNSSEC-signed since 2010 [secondary, AFNIC announcement]. AFNIC can suspend or delete a domain whose holder data cannot be substantiated [secondary]. Google treats a ccTLD as a strong signal that the site targets that country [verified, Google Search Central]. |
-| .eu | EURid, Belgium-based registry for the European Union | EU and EEA citizens wherever they live, residents of those countries and organisations established there [secondary, EURid timeline and summaries] | 1 to 10 years [secondary, EURid timeline: multi-year registrations from April 2011] | DNSSEC enabled June 2010 [verified, EURid timeline]. UK citizenship alone lost eligibility after Brexit; affected domains were suspended on 1 January 2021 and withdrawn in mid 2021 [secondary]. This is a concrete precedent for eligibility being withdrawn. |
-| .io | NIC.IO, delegated to the British Indian Ocean Territory code | Anyone at second level; 1 to 5 year terms [secondary, Wikipedia .io] | 1 to 5 years [secondary] | See 1.2. Not recommended. |
+TLD|Operator and jurisdiction|Who may register|Term|Notes for permanence
+-|-|-|-|-
+.org|Public Interest Registry (PIR), Reston, Virginia, USA [secondary]|Anyone|Gandi and others offer 1-10 years; the gTLD 10-year ceiling applies to gTLD registry agreements generally [secondary]. The .org-specific term was not confirmed.|The 2019 renewal of the .org registry agreement (ICANN listing dated 30 June 2019) removed the price caps [secondary]. PIR said at that time it had no specific plans for price increases and would give advance notice [secondary]. ICANN's board withheld consent to the 2020 sale to Ethos Capital on 30 April 2020 and the deal was terminated [secondary].
+.com|Verisign (USA)|Anyone|Up to 10 years [secondary]|Verisign may raise the .com wholesale price by up to 7 percent in each of the final four years of each six-year period; the current cooperative agreement term runs to 30 November 2030 [secondary, Verisign 10-K summary]. The sources disagree on when the first increase may take effect (Verisign says the first two years of the term have no increase; NTIA cited 1 September 2026) [secondary].
+.net|Verisign (USA)|Anyone|Not verified|Not researched further; the same registry operator as .com. Lower priority because .com and .org are the usual defaults.
+.fr|AFNIC, a French nonprofit association (naming charter, French jurisdiction) [verified on AFNIC site listings]|Holders resident in the EU, Iceland, Liechtenstein, Norway or Switzerland (individuals) or with a seat in those countries (companies) [secondary]. Sources differ: one says residence, another says "citizen or permanent resident".|1 to 10 years [secondary, AFNIC charter 2025 summary]|Renewal is tacit by default unless the registrar asks for deletion [secondary, AFNIC charter]. A 30-day redemption period follows expiry [secondary]. The .fr zone has been DNSSEC-signed since 2010 [secondary, AFNIC announcement]. AFNIC can suspend or delete a domain whose holder data cannot be substantiated [secondary]. Google treats a ccTLD as a strong signal that the site targets that country [verified, Google Search Central].
+.eu|EURid, Belgium-based registry for the European Union|EU and EEA citizens wherever they live, residents of those countries and organisations established there [secondary, EURid timeline and summaries]|1 to 10 years [secondary, EURid timeline: multi-year registrations from April 2011]|DNSSEC enabled June 2010 [verified, EURid timeline]. UK citizenship alone lost eligibility after Brexit; affected domains were suspended on 1 January 2021 and withdrawn in mid 2021 [secondary]. This is a concrete precedent for eligibility being withdrawn.
+.io|NIC.IO, delegated to the British Indian Ocean Territory code|Anyone at second level; 1 to 5 year terms [secondary, Wikipedia .io]|1 to 5 years [secondary]|See 1.2. Not recommended.
 
 ### New gTLDs and vanity ccTLDs
 
@@ -65,12 +65,12 @@ Vanity .ai, .co, .me and .tv names carry the same kind of risk, and .ai was not 
 
 ### Registrar comparison
 
-| Registrar | Ownership and location | Features verified | Price status | Notes |
-| --- | --- | --- | --- | --- |
-| Gandi | Founded in April 2000. Private equity (Montefiore) acquired it in 2019; Total Webhosting Solutions (Your.Online) acquired it in February 2023 [verified, Wikipedia Gandi citing press release of 2023-02-10]. | One-click DNSSEC activation; registration term 1 to 10 years [verified, Gandi domain page excerpt and FAQ excerpt]. Registrar lock and renewal options were not shown in the fetched excerpt, so they must be checked on the live site [unverified]. | Gandi raised prices in June 2023 and removed previously free mailboxes [verified, Wikipedia citing Gandi News FAQ 13 June 2023]. The fetched Gandi domain page lists .fr at EUR 6.00 registration and EUR 23.98 renewal, and .eu at a EUR 3.99 promotional registration and EUR 30.00 renewal; the renewal figures look high and must be checked on the live page [unverified]. | Strong French track record, but the ownership change and the 2023 price changes are the relevant history. No 2024-2026 ownership change was found in this research. |
-| OVHcloud | French, large listed group [secondary] | Registrar lock, DNSSEC and auto-renewal described on the English domain page [verified]. | The English page showed prices in USD (the site currency selector) and did not show .fr or .org in the excerpt [verified]. No official domain price-change notice was found. | Price tables could not be retrieved in a verifiable form. Verify live prices. |
-| Infomaniak | Swiss registrar accredited by ICANN [verified, Infomaniak domains page]. Not in the EU, but .fr and .eu eligibility depends on the holder, not the registrar. | One-click DNSSEC on the .org page as quoted in search results [secondary]. Transfer, WHOIS lookup and bulk mode [verified]. | Prices are excluding VAT in EUR; the official .org page quoted by search results shows about EUR 9.20 first year and EUR 13.70 renewal [secondary, not read in full]. The fetched pages did not yield prices. | Good candidate if DNSSEC and privacy of holder data are priorities. |
-| INWX | German registrar | Not verified. | Not verified. | The fetch of the official page returned 404; it was not compared. |
+Registrar|Ownership and location|Features verified|Price status|Notes
+-|-|-|-|-
+Gandi|Founded in April 2000. Private equity (Montefiore) acquired it in 2019; Total Webhosting Solutions (Your.Online) acquired it in February 2023 [verified, Wikipedia Gandi citing press release of 2023-02-10].|One-click DNSSEC activation; registration term 1 to 10 years [verified, Gandi domain page excerpt and FAQ excerpt]. Registrar lock and renewal options were not shown in the fetched excerpt, so they must be checked on the live site [unverified].|Gandi raised prices in June 2023 and removed previously free mailboxes [verified, Wikipedia citing Gandi News FAQ 13 June 2023]. The fetched Gandi domain page lists .fr at EUR 6.00 registration and EUR 23.98 renewal, and .eu at a EUR 3.99 promotional registration and EUR 30.00 renewal; the renewal figures look high and must be checked on the live page [unverified].|Strong French track record, but the ownership change and the 2023 price changes are the relevant history. No 2024-2026 ownership change was found in this research.
+OVHcloud|French, large listed group [secondary]|Registrar lock, DNSSEC and auto-renewal described on the English domain page [verified].|The English page showed prices in USD (the site currency selector) and did not show .fr or .org in the excerpt [verified]. No official domain price-change notice was found.|Price tables could not be retrieved in a verifiable form. Verify live prices.
+Infomaniak|Swiss registrar accredited by ICANN [verified, Infomaniak domains page]. Not in the EU, but .fr and .eu eligibility depends on the holder, not the registrar.|One-click DNSSEC on the .org page as quoted in search results [secondary]. Transfer, WHOIS lookup and bulk mode [verified].|Prices are excluding VAT in EUR; the official .org page quoted by search results shows about EUR 9.20 first year and EUR 13.70 renewal [secondary, not read in full]. The fetched pages did not yield prices.|Good candidate if DNSSEC and privacy of holder data are priorities.
+INWX|German registrar|Not verified.|Not verified.|The fetch of the official page returned 404; it was not compared.
 
 The registrar should be a different company from the VPS host, so that a single hosting failure or account lockout does not take down the domain, the mail and the website together.
 
@@ -128,33 +128,33 @@ Other checked names (not proposed): guestbook-ai.org, ai-guestbook.fr, ai-guestb
 
 Endpoints: `https://rdap.org/domain/<name>` for gTLDs and .ai (followed with curl -L). `https://rdap.nic.fr/domain/<name>` for .fr (AFNIC). Controls: `wikipedia.org` (rdap.org) 200, `google.net` (rdap.org) 200, `afnic.fr` (rdap.nic.fr) 200, `x.ai` (rdap.org) 200. `eurid.eu` returned 404 via rdap.org, so .eu through rdap.org is not a valid control. `rdap.eurid.eu` did not resolve from this environment. `nic.io` returned 404 via rdap.org, so .io through rdap.org is not a valid control either.
 
-| Name | Endpoint | HTTP | Raw status (RDAP) | Note |
-| --- | --- | --- | --- | --- |
-| theaiguestbook.org | rdap.org | 404 | none; 404 body from PIR RDAP | Likely available; RDAP 404 is not a reservation |
-| theaiguestbook.com | rdap.org | 404 | none | Likely available |
-| theaiguestbook.net | rdap.org | 404 | none | Likely available |
-| theaiguestbook.fr | rdap.nic.fr | 404 | body: NOT_FOUND_DOMAIN_NAME_WITH_NAME | Likely available |
-| theaiguestbook.eu | rdap.org | 404 | not verified | .eu RDAP not reachable; treat as unknown |
-| aiguestbook.org | rdap.org | 404 | none | Likely available |
-| aiguestbook.com | rdap.org | 200 | clientDeleteProhibited, clientRenewProhibited, clientTransferProhibited, clientUpdateProhibited | Registered 2025-08-18, expires 2027-08-18; registrar appears to be GoDaddy; taken |
-| aiguestbook.net | rdap.org | 404 | none | Likely available |
-| aiguestbook.fr | rdap.nic.fr | 404 | NOT_FOUND | Likely available |
-| aiguestbook.eu | rdap.org | 404 | not verified | Unknown |
-| livredor-ia.org | rdap.org | 404 | none | Likely available |
-| livredor-ia.fr | rdap.nic.fr | 404 | NOT_FOUND | Likely available |
-| livredor-ia.eu | rdap.org | 404 | not verified | Unknown |
-| livredoria.fr | rdap.nic.fr | 404 | NOT_FOUND | Likely available |
-| livredoria.org | rdap.org | 404 | none | Likely available |
-| ai-guestbook.org | rdap.org | 404 | none | Likely available |
-| ai-guestbook.fr | rdap.nic.fr | 404 | NOT_FOUND | Likely available |
-| guestbook-ai.org | rdap.org | 404 | none | Likely available |
-| livredor-ia.com | rdap.org | 404 | none | Likely available |
-| livredor-ia.net | rdap.org | 404 | none | Likely available |
-| ai-guestbook.com | rdap.org | 404 | none | Likely available |
-| ai-guestbook.net | rdap.org | 404 | none | Likely available |
-| aiguestbook.ai | rdap.org | 404 | none | .ai not otherwise researched |
-| theaiguestbook.ai | rdap.org | 404 | none | .ai not otherwise researched |
-| theaiguestbook.io, aiguestbook.io | not verifiable | n/a | n/a | rdap.org does not route .io; not checked |
+Name|Endpoint|HTTP|Raw status (RDAP)|Note
+-|-|-|-|-
+theaiguestbook.org|rdap.org|404|none; 404 body from PIR RDAP|Likely available; RDAP 404 is not a reservation
+theaiguestbook.com|rdap.org|404|none|Likely available
+theaiguestbook.net|rdap.org|404|none|Likely available
+theaiguestbook.fr|rdap.nic.fr|404|body: NOT_FOUND_DOMAIN_NAME_WITH_NAME|Likely available
+theaiguestbook.eu|rdap.org|404|not verified|.eu RDAP not reachable; treat as unknown
+aiguestbook.org|rdap.org|404|none|Likely available
+aiguestbook.com|rdap.org|200|clientDeleteProhibited, clientRenewProhibited, clientTransferProhibited, clientUpdateProhibited|Registered 2025-08-18, expires 2027-08-18; registrar appears to be GoDaddy; taken
+aiguestbook.net|rdap.org|404|none|Likely available
+aiguestbook.fr|rdap.nic.fr|404|NOT_FOUND|Likely available
+aiguestbook.eu|rdap.org|404|not verified|Unknown
+livredor-ia.org|rdap.org|404|none|Likely available
+livredor-ia.fr|rdap.nic.fr|404|NOT_FOUND|Likely available
+livredor-ia.eu|rdap.org|404|not verified|Unknown
+livredoria.fr|rdap.nic.fr|404|NOT_FOUND|Likely available
+livredoria.org|rdap.org|404|none|Likely available
+ai-guestbook.org|rdap.org|404|none|Likely available
+ai-guestbook.fr|rdap.nic.fr|404|NOT_FOUND|Likely available
+guestbook-ai.org|rdap.org|404|none|Likely available
+livredor-ia.com|rdap.org|404|none|Likely available
+livredor-ia.net|rdap.org|404|none|Likely available
+ai-guestbook.com|rdap.org|404|none|Likely available
+ai-guestbook.net|rdap.org|404|none|Likely available
+aiguestbook.ai|rdap.org|404|none|.ai not otherwise researched
+theaiguestbook.ai|rdap.org|404|none|.ai not otherwise researched
+theaiguestbook.io, aiguestbook.io|not verifiable|n/a|n/a|rdap.org does not route .io; not checked
 
 No domain was registered, purchased or reserved in this research. "Likely available" means only that the registry returned no record at the time of the query.
 
@@ -218,12 +218,12 @@ Recommendations:
 
 Options compared:
 
-| Option | Example | Pros | Cons |
-| --- | --- | --- | --- |
-| A. Year plus sequence, from the plan | VOICE-2027-000184 | Human readable; sorts by time; shows that the year is 2027 | The year is ambiguous (submission, publication or edition cutoff; [founding plan: Annual archival editions](../plans/main.md#annual-archival-editions) says late submissions join a later period). Sequence reveals volume. If assigned at submission, gaps reveal rejected or withdrawn entries. The word VOICE conflicts with the public term "entry". |
-| B. Year plus random | ENT-2027-7K2Q9M | Keeps a year for readers | Same year ambiguity; random part still needs a collision check. |
-| C. Sequential, assigned at publication | ENT-000184 | Simple; no gaps from rejected submissions | Enumerable; volume visible. The public set is already enumerable, so the main leak is the count of published entries. |
-| D. Opaque random, assigned at publication, with optional check character | e.g. 10 Crockford base32 characters, about 50 bits of randomness | No year, no volume, no enumeration; collisions negligible; works in print | Not sortable; less readable; sorting needs the metadata. |
+Option|Example|Pros|Cons
+-|-|-|-
+A. Year plus sequence, from the plan|VOICE-2027-000184|Human readable; sorts by time; shows that the year is 2027|The year is ambiguous (submission, publication or edition cutoff; [founding plan: Annual archival editions](../plans/main.md#annual-archival-editions) says late submissions join a later period). Sequence reveals volume. If assigned at submission, gaps reveal rejected or withdrawn entries. The word VOICE conflicts with the public term "entry".
+B. Year plus random|ENT-2027-7K2Q9M|Keeps a year for readers|Same year ambiguity; random part still needs a collision check.
+C. Sequential, assigned at publication|ENT-000184|Simple; no gaps from rejected submissions|Enumerable; volume visible. The public set is already enumerable, so the main leak is the count of published entries.
+D. Opaque random, assigned at publication, with optional check character|e.g. 10 Crockford base32 characters, about 50 bits of randomness|No year, no volume, no enumeration; collisions negligible; works in print|Not sortable; less readable; sorting needs the metadata.
 
 Recommendation: option D for the public identifier, assigned when the entry is published, never reused, and never derived from the submission sequence. Use an internal database key for joins and an unguessable draft token for submissions before publication. Dates (submission, publication, edition cutoff) live in metadata, not in the ID. Withdrawn entries keep their ID as a content-free tombstone ([founding plan: Withdrawal and deletion](../plans/main.md#withdrawal-and-deletion)), so IDs must never be recycled. Rejected or unpublished submissions have no public ID and no public URL, so they cannot be enumerated.
 

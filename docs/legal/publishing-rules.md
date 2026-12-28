@@ -16,20 +16,20 @@ Names are not verified. A display name is what the contributor chose to give, an
 
 ## What we do not publish
 
-| Code | Rule | Usual action |
-| --- | --- | --- |
-| `illegal` | Content that is illegal under French or EU law, for example child sexual abuse material, incitement to hatred or violence, or apology of terrorism | Not published, and reported to the authorities where the law requires it |
-| `defamation` | Presenting as fact an allegation that damages the honour or reputation of an identifiable person (loi du 29 juillet 1881, art. 29) | We ask you to change the passage, for example to describe your own experience rather than accuse |
-| `threat` | Threats against a person or group | Not published; reported if there is a danger to life or safety |
-| `harassment` | Content whose purpose is to harass, demean or intimidate an identifiable person | Not published |
-| `third-party-privacy` | Private or sensitive information about another identifiable person: their health, address, contact details, workplace, or anything that could locate or expose them | We ask you to change the passage |
-| `identifying-details` | Details in your text and public fields that, taken together, could readily identify you when you chose to publish anonymously or under a pseudonym | We ask you to leave out a detail or make it less specific before publishing under that choice |
-| `secrets` | Passwords, keys, access tokens, personal identification numbers or similar secrets, yours or anyone else's | We ask you to remove the secret, and hide the testimony until you do |
-| `spam` | Automated, repeated or bulk submissions, or the same text posted again | Not published; repeated cases restrict the account |
-| `advertising` | Submissions whose main purpose is to promote a product, service, site or person, or to place links for search engines | Not published, or we ask you to remove the links |
-| `not-testimony` | Content that is not a testimony at all, for example random text, a test, or a document pasted without any account of the author's own experience | We ask you to change it, or it is not published |
-| `impersonation` | Publishing under the real name of someone else without their agreement | We ask you to use a pseudonym or to publish anonymously |
-| `false-disclosure` | Deliberately false answers to the AI-authorship question, as part of automated or bulk submission | Treated as `spam` |
+Code|Rule|Usual action
+-|-|-
+`illegal`|Content that is illegal under French or EU law, for example child sexual abuse material, incitement to hatred or violence, or apology of terrorism|Not published, and reported to the authorities where the law requires it
+`defamation`|Presenting as fact an allegation that damages the honour or reputation of an identifiable person (loi du 29 juillet 1881, art. 29)|We ask you to change the passage, for example to describe your own experience rather than accuse
+`threat`|Threats against a person or group|Not published; reported if there is a danger to life or safety
+`harassment`|Content whose purpose is to harass, demean or intimidate an identifiable person|Not published
+`third-party-privacy`|Private or sensitive information about another identifiable person: their health, address, contact details, workplace, or anything that could locate or expose them|We ask you to change the passage
+`identifying-details`|Details in your text and public fields that, taken together, could readily identify you when you chose to publish anonymously or under a pseudonym|We ask you to leave out a detail or make it less specific before publishing under that choice
+`secrets`|Passwords, keys, access tokens, personal identification numbers or similar secrets, yours or anyone else's|We ask you to remove the secret, and hide the testimony until you do
+`spam`|Automated, repeated or bulk submissions, or the same text posted again|Not published; repeated cases restrict the account
+`advertising`|Submissions whose main purpose is to promote a product, service, site or person, or to place links for search engines|Not published, or we ask you to remove the links
+`not-testimony`|Content that is not a testimony at all, for example random text, a test, or a document pasted without any account of the author's own experience|We ask you to change it, or it is not published
+`impersonation`|Publishing under the real name of someone else without their agreement|We ask you to use a pseudonym or to publish anonymously
+`false-disclosure`|Deliberately false answers to the AI-authorship question, as part of automated or bulk submission|Treated as `spam`
 
 We do not reject a testimony because we disagree with it, find it badly written, think its prediction is foolish, or believe it is wrong about AI.
 

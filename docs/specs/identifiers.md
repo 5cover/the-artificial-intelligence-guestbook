@@ -10,10 +10,10 @@ Identifiers belong to the archive, not to the application. They must survive red
 
 Every testimony has two identifiers.
 
-| Identifier | Assigned | Visibility | Purpose |
-| --- | --- | --- | --- |
-| Internal ID | When the testimony is first submitted | Private. Never in URLs, pages or exports. | Joins and references inside the operational store, independent of state ([founding plan: Internal objects the application should understand](../plans/main.md#internal-objects-the-application-should-understand)). |
-| Public ID | When the testimony is first published | Public, permanent. | Permanent link, citation, archival records, tombstones. |
+Identifier|Assigned|Visibility|Purpose
+-|-|-|-
+Internal ID|When the testimony is first submitted|Private. Never in URLs, pages or exports.|Joins and references inside the operational store, independent of state ([founding plan: Internal objects the application should understand](../plans/main.md#internal-objects-the-application-should-understand)).
+Public ID|When the testimony is first published|Public, permanent.|Permanent link, citation, archival records, tombstones.
 
 ### Public ID syntax
 
@@ -28,13 +28,13 @@ Accept only canonical ID spellings. Do not normalize or redirect variants such a
 
 ## URLs
 
-| Resource | Permanent URL | Notes |
-| --- | --- | --- |
-| Testimony | `https://theaiguestbook.org/testimonies/<public-id>` | Language-neutral. This is the form used in citations and archives. |
-| Testimony, localized interface | `https://theaiguestbook.org/<locale>/testimonies/<public-id>` | `<locale>` is `en` or `fr`, later more. Linked with `hreflang`. The neutral URL redirects (302, `Vary: Accept-Language`) to the visitor's preferred interface locale. |
-| Edition | `https://theaiguestbook.org/time-capsules/<edition-id>` | See [Edition identifiers](#edition-identifiers). |
-| Context document | `https://theaiguestbook.org/context/<slug>` | See [Context and reference identifiers](#context-and-reference-identifiers). |
-| Reference record | `https://theaiguestbook.org/references/<slug>` | See [Context and reference identifiers](#context-and-reference-identifiers). |
+Resource|Permanent URL|Notes
+-|-|-
+Testimony|`https://theaiguestbook.org/testimonies/<public-id>`|Language-neutral. This is the form used in citations and archives.
+Testimony, localized interface|`https://theaiguestbook.org/<locale>/testimonies/<public-id>`|`<locale>` is `en` or `fr`, later more. Linked with `hreflang`. The neutral URL redirects (302, `Vary: Accept-Language`) to the visitor's preferred interface locale.
+Edition|`https://theaiguestbook.org/time-capsules/<edition-id>`|See [Edition identifiers](#edition-identifiers).
+Context document|`https://theaiguestbook.org/context/<slug>`|See [Context and reference identifiers](#context-and-reference-identifiers).
+Reference record|`https://theaiguestbook.org/references/<slug>`|See [Context and reference identifiers](#context-and-reference-identifiers).
 
 Rules:
 
@@ -47,17 +47,17 @@ Rules:
 
 Every public resource has a machine-readable form at a URL separate from the interface, so that programs and agents never need to parse the interface, and a re-implementation of the interface leaves them unchanged (ADR 0006).
 
-| Resource | Data URL | Content |
-| --- | --- | --- |
-| Testimony | `https://theaiguestbook.org/data/testimonies/<public-id>.json` | The testimony record in the edition schema ([archive format](archive-format.md#testimony-record)), for the current revision, without `edition_id` |
-| Testimony index | `https://theaiguestbook.org/data/testimonies.json` | The metadata of every currently eligible testimony, without body or excerpt ([archive format](archive-format.md#index)); it is not the edition's frozen `index.json` |
-| Withdrawal list | `https://theaiguestbook.org/data/withdrawals.json` | As the edition's `withdrawals.json` ([archive format](archive-format.md#withdrawal-list)) |
-| Editions registry | `https://theaiguestbook.org/data/time-capsules.json` | Every edition revision ever published, with its state and digests ([archive format](archive-format.md#integrity-and-signature)) |
-| Edition packages | `https://theaiguestbook.org/data/time-capsules/<edition-id>/<file>` | The serialized package and its signature, available only while that revision is current and safe ([archive format](archive-format.md#serialization-for-download)) |
-| Signing key | `https://theaiguestbook.org/data/signing-key.asc` | The OpenPGP public key that signs editions, ASCII-armoured, standalone ([Edition signing key](#edition-signing-key)) |
-| Context document | `https://theaiguestbook.org/data/context/<slug>.<language>.json` | The document and its metadata, as in editions |
-| Reference record | `https://theaiguestbook.org/data/references/<slug>.json` | As the edition's reference records |
-| Schemas | `https://theaiguestbook.org/data/schema/<format-version>/<name>.schema.json` | The JSON Schemas, also the `$id` of each schema |
+Resource|Data URL|Content
+-|-|-
+Testimony|`https://theaiguestbook.org/data/testimonies/<public-id>.json`|The testimony record in the edition schema ([archive format](archive-format.md#testimony-record)), for the current revision, without `edition_id`
+Testimony index|`https://theaiguestbook.org/data/testimonies.json`|The metadata of every currently eligible testimony, without body or excerpt ([archive format](archive-format.md#index)); it is not the edition's frozen `index.json`
+Withdrawal list|`https://theaiguestbook.org/data/withdrawals.json`|As the edition's `withdrawals.json` ([archive format](archive-format.md#withdrawal-list))
+Editions registry|`https://theaiguestbook.org/data/time-capsules.json`|Every edition revision ever published, with its state and digests ([archive format](archive-format.md#integrity-and-signature))
+Edition packages|`https://theaiguestbook.org/data/time-capsules/<edition-id>/<file>`|The serialized package and its signature, available only while that revision is current and safe ([archive format](archive-format.md#serialization-for-download))
+Signing key|`https://theaiguestbook.org/data/signing-key.asc`|The OpenPGP public key that signs editions, ASCII-armoured, standalone ([Edition signing key](#edition-signing-key))
+Context document|`https://theaiguestbook.org/data/context/<slug>.<language>.json`|The document and its metadata, as in editions
+Reference record|`https://theaiguestbook.org/data/references/<slug>.json`|As the edition's reference records
+Schemas|`https://theaiguestbook.org/data/schema/<format-version>/<name>.schema.json`|The JSON Schemas, also the `$id` of each schema
 
 Rules:
 
@@ -82,11 +82,11 @@ The permanent testimony URL and revision number are the supported citation targe
 
 ## HTTP semantics by testimony state
 
-| State | Response at the testimony URL |
-| --- | --- |
-| Never existed, submitted, awaiting edit, hidden by the contributor, or under active legal hold | `404 Not Found`, identical in every case, so that state or hold cannot be probed. A hidden testimony may become public again, so it does not answer 410. |
-| Published with neither contributor hiding nor an active legal hold | `200 OK` under the [public access rule](data-model/Testimony.md#state-transitions) |
-| Withdrawn | `410 Gone`, with a content-free tombstone page: the ID, the fact of withdrawal, and nothing that identifies the contributor or the content |
+State|Response at the testimony URL
+-|-
+Never existed, submitted, awaiting edit, hidden by the contributor, or under active legal hold|`404 Not Found`, identical in every case, so that state or hold cannot be probed. A hidden testimony may become public again, so it does not answer 410.
+Published with neither contributor hiding nor an active legal hold|`200 OK` under the [public access rule](data-model/Testimony.md#state-transitions)
+Withdrawn|`410 Gone`, with a content-free tombstone page: the ID, the fact of withdrawal, and nothing that identifies the contributor or the content
 
 ### Private author and moderation routes
 
@@ -125,14 +125,14 @@ Rules:
 
 Editions are signed with one OpenPGP key ([archive format](archive-format.md#integrity-and-signature)). A signature is only as trustworthy as the reader's copy of the public key, so the key is published in several independent places, and its fingerprint wherever the key itself cannot go.
 
-| Place | What | Notes |
-| --- | --- | --- |
-| `https://theaiguestbook.org/data/signing-key.asc` | The public key, standalone | Data URL ([Data URLs](#data-urls)) |
-| The website's page on verifying editions | The fingerprint, a link to the key, and verification instructions | Human-readable counterpart of the data URL |
-| The repository, `keys/edition-signing-key.asc` | The public key | Versioned and mirrored with the repository, independent of the website |
-| The repository documentation on editions | The fingerprint | |
-| Each edition's `README.txt` and `README.fr.txt` | The fingerprint, and where to get the key | Inside the signed package, so it confirms the key but cannot establish it alone |
-| The editions registry (`/data/time-capsules.json`) | The fingerprint of the key that signed each revision | Keeps old revisions verifiable after a key change |
+Place|What|Notes
+-|-|-
+`https://theaiguestbook.org/data/signing-key.asc`|The public key, standalone|Data URL ([Data URLs](#data-urls))
+The website's page on verifying editions|The fingerprint, a link to the key, and verification instructions|Human-readable counterpart of the data URL
+The repository, `keys/edition-signing-key.asc`|The public key|Versioned and mirrored with the repository, independent of the website
+The repository documentation on editions|The fingerprint
+Each edition's `README.txt` and `README.fr.txt`|The fingerprint, and where to get the key|Inside the signed package, so it confirms the key but cannot establish it alone
+The editions registry (`/data/time-capsules.json`)|The fingerprint of the key that signed each revision|Keeps old revisions verifiable after a key change
 
 Rules:
 

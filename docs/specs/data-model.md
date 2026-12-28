@@ -12,12 +12,12 @@ This model is conceptual. It names objects, fields, types, classifications, cons
 
 Every field belongs to exactly one class. The class decides where the field may go.
 
-| Class | Meaning | Rendered publicly | Exported to editions | Example |
-| --- | --- | --- | --- | --- |
-| `public` | Chosen by the contributor or the project for publication | Yes, when the object is published | Yes | testimony text, display name |
-| `private` | About the contributor, needed to run the service, never published | No | Never | account email, text awaiting review |
-| `operational` | Needed to run, moderate or secure the service | No | Never | moderation notes, rate-limit counters |
-| `evidence` | Kept to show that a legal duty or consent was met | No | Never | consent timestamps and text versions |
+Class|Meaning|Rendered publicly|Exported to editions|Example
+-|-|-|-|-
+`public`|Chosen by the contributor or the project for publication|Yes, when the object is published|Yes|testimony text, display name
+`private`|About the contributor, needed to run the service, never published|No|Never|account email, text awaiting review
+`operational`|Needed to run, moderate or secure the service|No|Never|moderation notes, rate-limit counters
+`evidence`|Kept to show that a legal duty or consent was met|No|Never|consent timestamps and text versions
 
 Rules:
 
@@ -29,31 +29,31 @@ Rules:
 
 Every field has one of these types or a named structured value defined in the specification. A named structured value contains its own fields; unlike `ref(Object)`, it is not a reference to a separate record. The type fixes the allowed values and their form in editions.
 
-| Type | Values | PostgreSQL | In editions (JSON) |
-| --- | --- | --- | --- |
-| `id` | Opaque internal identifier, a positive integer | `bigint` identity | Never exported |
-| `ref(Object)` | Reference to another object's `id`; target deletion is blocked while referenced | `bigint` foreign key | Never exported |
-| `ref(Object, nullify)` | Reference to another object's `id`; deleting the target clears this reference | Nullable `bigint` foreign key | Never exported |
-| `public_id` | Canonical positive decimal identifier ([identifiers](identifiers.md#public-id-syntax)) | `text`, with a pattern check | String |
-| `text(max)` | Unicode text in NFC, line feeds allowed, no other control characters, 1 to `max` code points | `text`, with length and character checks | String |
-| `line(max)` | As `text(max)`, but without line feeds and without leading or trailing whitespace | `text`, with checks | String |
-| `markdown(max)` | As `text(max)`, interpreted as CommonMark 0.31.2 ([Testimony text format](data-model/Testimony.md#text-format)). The stored value is the source text. | `text`, with checks | String, the source text |
-| `nat` | Integer, 0 or more | `integer`, with a check | Integer |
-| `pos` | Integer, 1 or more | `integer`, with a check | Integer |
-| `year` | Gregorian year, 2026 or later | `smallint`, with a check | Integer |
-| `bool` | True or false | `boolean` | `true` or `false` |
-| `enum(a, b, ...)` | One of the listed codes. Codes are stable, lowercase ASCII with hyphens; labels are localized separately. Used for lifecycle and technical values. | `text`, with an `IN` check | String |
-| `enum(Name)` | A value of the named enumeration `Name`, defined once in [Named enumerations](#named-enumerations) and reused wherever it appears | `text`, with an `IN` check | String |
-| `set(enum)` | A set of codes, without order or duplicates | `text[]`, with checks | Array, sorted, unique items |
-| `set(ref(Object))` | A set of references to existing objects; target deletion is blocked while referenced | Child relation with foreign keys | Never exported |
-| `list(T)` | An ordered list of values of type `T` | `jsonb` or a child table | Array |
-| `instant` | A point in time, to the microsecond, in UTC ([Time](#time)) | `timestamptz` | Never exported |
-| `date` | A calendar date in the Gregorian calendar, as a UTC day ([Time](#time)) | `date` | `YYYY-MM-DD` |
-| `email` | An email address, lowercased, validated by the framework's validator | `text`, with a lowercase check | Never exported |
-| `url` | An absolute `https` or `http` URL, at most 2,000 characters | `text`, with checks | String |
-| `lang` | A BCP 47 language tag in canonical case | `text`, with a pattern check | String |
-| `country` | An ISO 3166-1 alpha-2 code, uppercase | `text`, with a pattern check | String |
-| `hash` | A keyed hash or digest, as bytes | `bytea` | Lowercase hexadecimal, where exported |
+Type|Values|PostgreSQL|In editions (JSON)
+-|-|-|-
+`id`|Opaque internal identifier, a positive integer|`bigint` identity|Never exported
+`ref(Object)`|Reference to another object's `id`; target deletion is blocked while referenced|`bigint` foreign key|Never exported
+`ref(Object, nullify)`|Reference to another object's `id`; deleting the target clears this reference|Nullable `bigint` foreign key|Never exported
+`public_id`|Canonical positive decimal identifier ([identifiers](identifiers.md#public-id-syntax))|`text`, with a pattern check|String
+`text(max)`|Unicode text in NFC, line feeds allowed, no other control characters, 1 to `max` code points|`text`, with length and character checks|String
+`line(max)`|As `text(max)`, but without line feeds and without leading or trailing whitespace|`text`, with checks|String
+`markdown(max)`|As `text(max)`, interpreted as CommonMark 0.31.2 ([Testimony text format](data-model/Testimony.md#text-format)). The stored value is the source text.|`text`, with checks|String, the source text
+`nat`|Integer, 0 or more|`integer`, with a check|Integer
+`pos`|Integer, 1 or more|`integer`, with a check|Integer
+`year`|Gregorian year, 2026 or later|`smallint`, with a check|Integer
+`bool`|True or false|`boolean`|`true` or `false`
+`enum(a, b, ...)`|One of the listed codes. Codes are stable, lowercase ASCII with hyphens; labels are localized separately. Used for lifecycle and technical values.|`text`, with an `IN` check|String
+`enum(Name)`|A value of the named enumeration `Name`, defined once in [Named enumerations](#named-enumerations) and reused wherever it appears|`text`, with an `IN` check|String
+`set(enum)`|A set of codes, without order or duplicates|`text[]`, with checks|Array, sorted, unique items
+`set(ref(Object))`|A set of references to existing objects; target deletion is blocked while referenced|Child relation with foreign keys|Never exported
+`list(T)`|An ordered list of values of type `T`|`jsonb` or a child table|Array
+`instant`|A point in time, to the microsecond, in UTC ([Time](#time))|`timestamptz`|Never exported
+`date`|A calendar date in the Gregorian calendar, as a UTC day ([Time](#time))|`date`|`YYYY-MM-DD`
+`email`|An email address, lowercased, validated by the framework's validator|`text`, with a lowercase check|Never exported
+`url`|An absolute `https` or `http` URL, at most 2,000 characters|`text`, with checks|String
+`lang`|A BCP 47 language tag in canonical case|`text`, with a pattern check|String
+`country`|An ISO 3166-1 alpha-2 code, uppercase|`text`, with a pattern check|String
+`hash`|A keyed hash or digest, as bytes|`bytea`|Lowercase hexadecimal, where exported
 
 A type followed by `?` is optional: the value may be absent. In PostgreSQL an absent value is `NULL`. In editions it is omitted, never written as `null` ([archive format](archive-format.md#testimony-record)). A type without `?` is required (`NOT NULL`).
 
@@ -102,59 +102,59 @@ Descriptive vocabularies, the ones contributors choose from to describe themselv
 
 Rule for open vocabularies: a vocabulary that describes the world cannot be complete, so it ends with `other`. A field using it may have a companion `<field>_note` of type `line(200)?`, an optional free-text comment independent of the value chosen: a contributor may choose `other` without a note, or any value with one to add precision. Include the note only when the field conveys enough information that both an explanation of `other` and additional detail are useful. Vocabularies that are closed by definition (a numeric scale, or categories defined by the constitution) have no `other`, and say why.
 
-| Enumeration | Codes and proposed labels | Open |
-| --- | --- | --- |
-| `IdentityMode` | `named` "Under my name"; `pseudonymous` "Under a pseudonym"; `anonymous` "Anonymously" | No: exhaustive by definition |
-| `OrganizationType` | `none` "No organization"; `self-employed` "Self-employed"; `company` "Company"; `public-sector` "Public sector"; `education` "Education or research"; `non-profit` "Non-profit"; `other` "Other" | Yes |
-| `RelationshipToAI` | `user` "I use AI"; `non-user` "I don't use AI"; `refuser` "I refuse to use AI"; `builder` "I build AI"; `researcher` "I study AI"; `affected-by` "I am affected by AI"; `unsure` "Unsure"; `other` "Other" | Yes |
-| `ActivityDomain` | See [Activity domains](#activity-domains) | Yes |
-| `AIUseFrequency` | `never` "I've never used it."; `tried` "I've tried it, but I don't use it now."; `rarely` "I use it rarely."; `sometimes` "I use it sometimes."; `often` "I use it often."; `almost_always` "I use it almost all the time."; `unsure` "I'm not sure." | No: present in this order |
-| `Attitude` | `enthusiastic` "Enthusiastic"; `positive` "Positive"; `mixed` "Mixed"; `indifferent` "Indifferent"; `negative` "Negative"; `hostile` "Hostile"; `unsure` "Unsure"; `other` "Other" | Yes |
-| `AIUse` | See [AI-use categories](data-model/AuthorshipDisclosure.md#ai-use-categories) | Yes: the contributor may report multiple kinds of use |
+Enumeration|Codes and proposed labels|Open
+-|-|-
+`IdentityMode`|`named` "Under my name"; `pseudonymous` "Under a pseudonym"; `anonymous` "Anonymously"|No: exhaustive by definition
+`OrganizationType`|`none` "No organization"; `self-employed` "Self-employed"; `company` "Company"; `public-sector` "Public sector"; `education` "Education or research"; `non-profit` "Non-profit"; `other` "Other"|Yes
+`RelationshipToAI`|`user` "I use AI"; `non-user` "I don't use AI"; `refuser` "I refuse to use AI"; `builder` "I build AI"; `researcher` "I study AI"; `affected-by` "I am affected by AI"; `unsure` "Unsure"; `other` "Other"|Yes
+`ActivityDomain`|See [Activity domains](#activity-domains)|Yes
+`AIUseFrequency`|`never` "I've never used it."; `tried` "I've tried it, but I don't use it now."; `rarely` "I use it rarely."; `sometimes` "I use it sometimes."; `often` "I use it often."; `almost_always` "I use it almost all the time."; `unsure` "I'm not sure."|No: present in this order
+`Attitude`|`enthusiastic` "Enthusiastic"; `positive` "Positive"; `mixed` "Mixed"; `indifferent` "Indifferent"; `negative` "Negative"; `hostile` "Hostile"; `unsure` "Unsure"; `other` "Other"|Yes
+`AIUse`|See [AI-use categories](data-model/AuthorshipDisclosure.md#ai-use-categories)|Yes: the contributor may report multiple kinds of use
 
 #### Activity domains
 
 A broad, self-described category for the contributor's principal activity, whether paid or unpaid. It describes what the contributor does, not their employer's industry, employment status or the testimony's topic. Preserve these stable codes and definitions in the edition's schema documentation. New codes must not change the meaning of existing ones.
 
-| Code | English label | Meaning |
-| --- | --- | --- |
-| `education` | Education and learning | Teaching, training, studying or supporting people who learn. |
-| `health-care` | Health and care | Providing health services or caring for people, including unpaid caregiving. |
-| `science` | Natural and social sciences | Studying the natural world or human societies through scientific inquiry. |
-| `technology` | Computing and technology | Developing or operating software, computing systems or digital services. |
-| `engineering` | Engineering and manufacturing | Designing or making physical products, equipment and production systems. |
-| `construction` | Construction and maintenance | Building, repairing or maintaining buildings and other physical structures. |
-| `agriculture-environment` | Agriculture, food production and the environment | Growing or raising food, managing land or caring for the natural environment. |
-| `transport-infrastructure` | Transport, energy and infrastructure | Moving people or goods, providing energy or operating essential infrastructure. |
-| `arts-media` | Arts, culture and media | Creating, producing or sharing artistic, cultural or journalistic work. |
-| `commerce-services` | Trade, hospitality and customer services | Selling goods or providing hospitality and other customer-facing services. |
-| `business-finance` | Business, finance and administration | Managing organizations or carrying out financial or administrative work. |
-| `law-public-service` | Law, government and public service | Practising law, working in government or delivering public services. |
-| `community` | Community and social services | Organizing community activity or providing social support. |
-| `other` | Other | The activity does not fit a listed category. |
+Code|English label|Meaning
+-|-|-
+`education`|Education and learning|Teaching, training, studying or supporting people who learn.
+`health-care`|Health and care|Providing health services or caring for people, including unpaid caregiving.
+`science`|Natural and social sciences|Studying the natural world or human societies through scientific inquiry.
+`technology`|Computing and technology|Developing or operating software, computing systems or digital services.
+`engineering`|Engineering and manufacturing|Designing or making physical products, equipment and production systems.
+`construction`|Construction and maintenance|Building, repairing or maintaining buildings and other physical structures.
+`agriculture-environment`|Agriculture, food production and the environment|Growing or raising food, managing land or caring for the natural environment.
+`transport-infrastructure`|Transport, energy and infrastructure|Moving people or goods, providing energy or operating essential infrastructure.
+`arts-media`|Arts, culture and media|Creating, producing or sharing artistic, cultural or journalistic work.
+`commerce-services`|Trade, hospitality and customer services|Selling goods or providing hospitality and other customer-facing services.
+`business-finance`|Business, finance and administration|Managing organizations or carrying out financial or administrative work.
+`law-public-service`|Law, government and public service|Practising law, working in government or delivering public services.
+`community`|Community and social services|Organizing community activity or providing social support.
+`other`|Other|The activity does not fit a listed category.
 
 ## Objects
 
 The filename is the model name used in `ref(...)` or in a named structured type.
 
-| Model | Contents |
-| --- | --- |
-| [Account](data-model/Account.md) | Account |
-| [SignInToken](data-model/SignInToken.md) | Sign-in token |
-| [IdentificationRecord](data-model/IdentificationRecord.md) | Restricted identification data required of hosting services |
-| [Testimony](data-model/Testimony.md) | Testimony |
-| [PublicIdentity](data-model/PublicIdentity.md) | Public identity |
-| [Revision](data-model/Revision.md) | Revisions, review and the public timeline |
-| [AuthorshipDisclosure](data-model/AuthorshipDisclosure.md) | Authorship and AI-use disclosure |
-| [ConsentRecord](data-model/ConsentRecord.md) | Consent and age record |
-| [ParentalRequest](data-model/ParentalRequest.md) | Pending parental confirmation |
-| [ModerationRecord](data-model/ModerationRecord.md) | Moderation record |
-| [Notice](data-model/Notice.md) | Notice |
-| [WithdrawalRequest](data-model/WithdrawalRequest.md) | Withdrawal request |
-| [OperatorCase](data-model/OperatorCase.md) | Private back-office work, with its events |
-| [ContextDocument](data-model/ContextDocument.md) | Context document |
-| [ReferenceRecord](data-model/ReferenceRecord.md) | Reference record |
-| [Edition](data-model/Edition.md) | Edition |
+Model|Contents
+-|-
+[Account](data-model/Account.md)|Account
+[SignInToken](data-model/SignInToken.md)|Sign-in token
+[IdentificationRecord](data-model/IdentificationRecord.md)|Restricted identification data required of hosting services
+[Testimony](data-model/Testimony.md)|Testimony
+[PublicIdentity](data-model/PublicIdentity.md)|Public identity
+[Revision](data-model/Revision.md)|Revisions, review and the public timeline
+[AuthorshipDisclosure](data-model/AuthorshipDisclosure.md)|Authorship and AI-use disclosure
+[ConsentRecord](data-model/ConsentRecord.md)|Consent and age record
+[ParentalRequest](data-model/ParentalRequest.md)|Pending parental confirmation
+[ModerationRecord](data-model/ModerationRecord.md)|Moderation record
+[Notice](data-model/Notice.md)|Notice
+[WithdrawalRequest](data-model/WithdrawalRequest.md)|Withdrawal request
+[OperatorCase](data-model/OperatorCase.md)|Private back-office work, with its events
+[ContextDocument](data-model/ContextDocument.md)|Context document
+[ReferenceRecord](data-model/ReferenceRecord.md)|Reference record
+[Edition](data-model/Edition.md)|Edition
 
 ## Design
 

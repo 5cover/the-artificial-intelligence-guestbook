@@ -10,19 +10,19 @@ A submission, revision, or report; the testimony and its retained revisions; the
 2. Choose the narrowest named action that resolves the problem. Confirm its target revision and public effect. Record the decision and send the affected user the [decision email](../specs/data-model/ModerationRecord.md), including the required statement of reasons. Do not copy the offending content into guidance, notes or email. Check the case state and action outcome before treating the work as complete.
 3. If any revision contains a secret, use the purge steps below as well. A return alone does not erase any retained copy.
 
-| Action | Use when | Effect |
-| --- | --- | --- |
-| Approve (`approve`) | The candidate meets the publishing rules, or a testimony was hidden by mistake (for example after an unfounded impersonation report) and its retained safe approved revision can be restored. | Publishes at once. |
-| Return (`return`) | A candidate has a correctable problem. The ordinary outcome. | At once. A safe approved version, if any, stays public. |
-| Unreviewable (`unreviewable`) | The custodian cannot assess the candidate safely even with [local translation](#reviewing-a-language-you-cannot-read). Not a sanction; cites no rule. | A never-published submission leaves the queue and is deleted when the deferred effect falls due; an edit is returned and the approved version stays. |
-| Return and hide (`return-and-hide`) | The published version itself has a correctable problem, or a plausible report needs checking. | Hides at once in `awaiting-edit` until a correction is approved or the testimony is withdrawn. |
-| Refuse (`refuse`) | A never-published submission that no correction can make publishable: spam, advertising, not a testimony, or content whose purpose breaks a rule. | Leaves the queue at once; deleted when the [deferred effect](../specs/data-model/ModerationRecord.md#deferred-effects) falls due, with no public ID or tombstone. |
-| Remove (`remove`) | A legal obligation to delete published content (a court decision, an authority's order, or disposal under the illegal-content protocol), or a published testimony whose whole substance breaks a rule so that no correction can fix it. | Hides at once; withdrawn under the [deletion lifecycle](../specs/deletion-lifecycle.md) when the deferred effect falls due, or at once when the protocol authorizes disposal. |
-| Quarantine (`quarantine`) | Only under the illegal-content protocol. | Starts a legal hold, which blocks access independently of testimony state. |
-| Lift hold (`lift-hold`) | Only under the illegal-content protocol. | Ends the hold. Apply the case outcome and any pending erasure before reopening access. |
-| Restrict account (`restrict-account`) | Repeated violations of the publishing rules, or spam. | Starts an account restriction. |
-| Lift restriction (`lift-restriction`) | The restriction is no longer justified, or a review upholds the contributor. | Ends an account restriction. |
-| Purge exposed revisions (`purge-revisions`) | A secret or credential in any retained revision. | A separate erasure at once. It does not replace the review decision or authorize a moderator rewrite. |
+Action|Use when|Effect
+-|-|-
+Approve (`approve`)|The candidate meets the publishing rules, or a testimony was hidden by mistake (for example after an unfounded impersonation report) and its retained safe approved revision can be restored.|Publishes at once.
+Return (`return`)|A candidate has a correctable problem. The ordinary outcome.|At once. A safe approved version, if any, stays public.
+Unreviewable (`unreviewable`)|The custodian cannot assess the candidate safely even with [local translation](#reviewing-a-language-you-cannot-read). Not a sanction; cites no rule.|A never-published submission leaves the queue and is deleted when the deferred effect falls due; an edit is returned and the approved version stays.
+Return and hide (`return-and-hide`)|The published version itself has a correctable problem, or a plausible report needs checking.|Hides at once in `awaiting-edit` until a correction is approved or the testimony is withdrawn.
+Refuse (`refuse`)|A never-published submission that no correction can make publishable: spam, advertising, not a testimony, or content whose purpose breaks a rule.|Leaves the queue at once; deleted when the [deferred effect](../specs/data-model/ModerationRecord.md#deferred-effects) falls due, with no public ID or tombstone.
+Remove (`remove`)|A legal obligation to delete published content (a court decision, an authority's order, or disposal under the illegal-content protocol), or a published testimony whose whole substance breaks a rule so that no correction can fix it.|Hides at once; withdrawn under the [deletion lifecycle](../specs/deletion-lifecycle.md) when the deferred effect falls due, or at once when the protocol authorizes disposal.
+Quarantine (`quarantine`)|Only under the illegal-content protocol.|Starts a legal hold, which blocks access independently of testimony state.
+Lift hold (`lift-hold`)|Only under the illegal-content protocol.|Ends the hold. Apply the case outcome and any pending erasure before reopening access.
+Restrict account (`restrict-account`)|Repeated violations of the publishing rules, or spam.|Starts an account restriction.
+Lift restriction (`lift-restriction`)|The restriction is no longer justified, or a review upholds the contributor.|Ends an account restriction.
+Purge exposed revisions (`purge-revisions`)|A secret or credential in any retained revision.|A separate erasure at once. It does not replace the review decision or authorize a moderator rewrite.
 
 These are the ordinary uses. An unusual case may need judgment: choose the least intrusive decision that resolves it and record why in the private note.
 

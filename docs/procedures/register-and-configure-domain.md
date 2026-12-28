@@ -14,27 +14,27 @@ The procedure has one part to do now (sections 1 to 7) and later phases to do wh
 
 OVHcloud is the selected registrar: it is French, so ADR 0008's "EU registrar" applies as written, and it was the cheapest of the three at selection.
 
-| | OVHcloud (chosen) | Infomaniak | Gandi |
-| --- | --- | --- | --- |
-| Country | France | Switzerland (EU adequacy decision) | France |
-| .org first year | Free with the current offer, then EUR 12.99 per year (seen by the owner on 2026-11-15; confirm in the cart whether VAT is included) | EUR 9.20 excl. VAT [1] | EUR 15.20 regular, EUR 7.99 promotional, excl. VAT [2] |
-| .org renewal per year | EUR 12.99 | EUR 13.70 excl. VAT [1] | EUR 31.98 excl. VAT [2] |
-| DNSSEC | Free option ("DNS sécurisé") | On by default [4] | Available [2] |
-| Account 2FA | TOTP app, U2F security key, 10 single-use backup codes [6] | TOTP, YubiKey, SMS [5] | Not verified |
-| Mail | One mailbox with the free hosting plan, DKIM set up automatically [7] [8] | One free address [1] | Free mailboxes removed in 2023 ([domain research](../research/domain-and-persistence.md#registrar-comparison)) |
+Property|OVHcloud (chosen)|Infomaniak|Gandi
+-|-|-|-
+Country|France|Switzerland (EU adequacy decision)|France
+.org first year|Free with the current offer, then EUR 12.99 per year (seen by the owner on 2026-11-15; confirm in the cart whether VAT is included)|EUR 9.20 excl. VAT [1]|EUR 15.20 regular, EUR 7.99 promotional, excl. VAT [2]
+.org renewal per year|EUR 12.99|EUR 13.70 excl. VAT [1]|EUR 31.98 excl. VAT [2]
+DNSSEC|Free option ("DNS sécurisé")|On by default [4]|Available [2]
+Account 2FA|TOTP app, U2F security key, 10 single-use backup codes [6]|TOTP, YubiKey, SMS [5]|Not verified
+Mail|One mailbox with the free hosting plan, DKIM set up automatically [7] [8]|One free address [1]|Free mailboxes removed in 2023 ([domain research](../research/domain-and-persistence.md#registrar-comparison))
 
 Consequence: ADR 0014 provisionally places the VPS at OVHcloud as well. A lockout or outage could therefore affect the domain, mailbox and site together; the accepted concentration risk is mitigated by separate off-site backups and transactional mail providers ([ADR 0014](../decisions/0014-provisional-vps-ovhcloud.md), [ADR 0015](../decisions/0015-backups-and-transactional-email.md)).
 
 ### What to take from the OVHcloud offer
 
-| Item | Take? | Why |
-| --- | --- | --- |
-| Domain `theaiguestbook.org` | Yes, for 1 year, with auto-renew | See [Register](#register). |
-| DNSSEC ("DNS sécurisé") | Yes | Free, and required by the [threat model](../specs/threat-model.md#custodian-accounts-and-domain). |
-| "Hébergement gratuit" (free 100M hosting) | Yes, mainly for its mailbox | 100 MB of space, SSL, FTP and one mailbox, free as long as the domain stays at OVHcloud, with no database [7]. The mailbox gives the project the contact address ADR 0004 requires (#45). The web space can hold an optional static placeholder page ([Mail and DNS records](#mail-and-dns-records)). |
-| "Starter" hosting | No | It is the same kind of shared web hosting, with 1 GB and two mailboxes. It cannot run the application either, and it costs EUR 2.59 per month after the first year. |
-| "CDN Basic" | No | Testimonies are text, traffic is low, and a CDN would add a processor. The [threat model](../specs/threat-model.md#availability-and-abuse-at-scale) excludes a CDN by default. |
-| Paid privacy, SSL, site builder or SEO add-ons | No | Not needed (sections 4 and 6). |
+Item|Take?|Why
+-|-|-
+Domain `theaiguestbook.org`|Yes, for 1 year, with auto-renew|See [Register](#register).
+DNSSEC ("DNS sécurisé")|Yes|Free, and required by the [threat model](../specs/threat-model.md#custodian-accounts-and-domain).
+"Hébergement gratuit" (free 100M hosting)|Yes, mainly for its mailbox|100 MB of space, SSL, FTP and one mailbox, free as long as the domain stays at OVHcloud, with no database [7]. The mailbox gives the project the contact address ADR 0004 requires (#45). The web space can hold an optional static placeholder page ([Mail and DNS records](#mail-and-dns-records)).
+"Starter" hosting|No|It is the same kind of shared web hosting, with 1 GB and two mailboxes. It cannot run the application either, and it costs EUR 2.59 per month after the first year.
+"CDN Basic"|No|Testimonies are text, traffic is low, and a CDN would add a processor. The [threat model](../specs/threat-model.md#availability-and-abuse-at-scale) excludes a CDN by default.
+Paid privacy, SSL, site builder or SEO add-ons|No|Not needed (sections 4 and 6).
 
 None of these hosting plans can run the Guestbook application. Shared web hosting serves files and PHP, the free plan has no database, and none provides the long-running process and PostgreSQL that every candidate stack needs ([stack RFP](../proposals/stack-rfp.md)). The application goes on the VPS ([ADR 0002](../decisions/0002-single-eu-vps.md)) whichever stack is chosen.
 
@@ -100,11 +100,11 @@ In the OVHcloud control panel, under "Web Cloud", "Noms de domaine", then your d
 
 If you do not want a mailbox yet, publish records that say "this domain sends no mail", so nobody can send convincing phishing as `@theaiguestbook.org`:
 
-| Name | Type | Value | Meaning |
-| --- | --- | --- | --- |
-| `@` | MX | `0 .` | Null MX (RFC 7505): the domain accepts no mail |
-| `@` | TXT | `v=spf1 -all` | No server may send mail for the domain |
-| `_dmarc` | TXT | `v=DMARC1; p=reject` | Receivers should reject mail that fails authentication |
+Name|Type|Value|Meaning
+-|-|-|-
+`@`|MX|`0 .`|Null MX (RFC 7505): the domain accepts no mail
+`@`|TXT|`v=spf1 -all`|No server may send mail for the domain
+`_dmarc`|TXT|`v=DMARC1; p=reject`|Receivers should reject mail that fails authentication
 
 `@` means the domain itself; some interfaces want an empty name instead. If the interface refuses `.` as an MX target, skip the null MX. These records are replaced when a mailbox is added.
 
@@ -179,11 +179,11 @@ Add the sending provider to SPF and publish its DKIM key alongside OVHcloud's. C
 
 These go into the operations calendar (#33):
 
-| Frequency | Check |
-| --- | --- |
-| Monthly | Read DMARC aggregate reports |
-| Yearly | RDAP expiry date, auto-renew on (domain and free hosting), card valid, OVHcloud 2FA still works, DNSSEC passes on dnsviz.net |
-| On any registrar email about ownership, prices or terms | Re-evaluate the registrar choice |
+Frequency|Check
+-|-
+Monthly|Read DMARC aggregate reports
+Yearly|RDAP expiry date, auto-renew on (domain and free hosting), card valid, OVHcloud 2FA still works, DNSSEC passes on dnsviz.net
+On any registrar email about ownership, prices or terms|Re-evaluate the registrar choice
 
 ## Troubleshooting
 

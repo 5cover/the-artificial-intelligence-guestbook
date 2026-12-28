@@ -6,14 +6,14 @@ An optional structured value. The constitutional principles are in [authorship d
 
 The contributor may select any combination of the following categories. Codes are stable archival values; labels are localized separately.
 
-| Code | English label | Meaning |
-| --- | --- | --- |
-| `research-ideation` | Research and ideation | Help finding concepts, brainstorming, or explaining complex subjects |
-| `structuring` | Structuring | Help developing an outline or logically structuring arguments |
-| `drafting` | Drafting | Generation of paragraphs, introductions, conclusions, or summaries |
-| `translation` | Translation | Translation of foreign-language sources or the contributor's own text |
-| `editing-proofreading` | Editing and proofreading | Improving style or syntax, rephrasing, spelling, or grammar correction |
-| `other` | Other | AI use not covered by the categories above |
+Code|English label|Meaning
+-|-|-
+`research-ideation`|Research and ideation|Help finding concepts, brainstorming, or explaining complex subjects
+`structuring`|Structuring|Help developing an outline or logically structuring arguments
+`drafting`|Drafting|Generation of paragraphs, introductions, conclusions, or summaries
+`translation`|Translation|Translation of foreign-language sources or the contributor's own text
+`editing-proofreading`|Editing and proofreading|Improving style or syntax, rephrasing, spelling, or grammar correction
+`other`|Other|AI use not covered by the categories above
 
 Categories may be combined. Do not preselect any category. There is no explicit `none` or `undisclosed` category.
 
@@ -21,20 +21,20 @@ Categories may be combined. Do not preselect any category. There is no explicit 
 
 The disclosure is optional. When present, it contains one or more selected categories, a required `partial` boolean, and any optional details:
 
-| Field | Type | Class | Notes |
-| --- | --- | --- | --- |
-| `uses` | `set(enum(AIUse))` | public | Non-empty set of selected uses |
-| `partial` | `bool` | public | Whether the selected uses apply only to specific parts of the content |
-| `uses_note` | `line(200)?` | public | Precision about the usage, or what the `other` use was |
-| `provider` | `line(100)?` | public | Provider, for example OpenAI or Anthropic |
-| `product` | `line(100)?` | public | Product, for example ChatGPT or Claude Code |
-| `model` | `line(100)?` | public | Model name |
-| `model_version` | `line(100)?` | public | Version, or a representative date when no version exists |
-| `mode_or_setting` | `line(200)?` | public | Mode or setting, when relevant |
-| `inputs` | `markdown(1000)?` | public | Information the AI system received or could access |
-| `workflow` | `markdown(1000)?` | public | Prompts or workflow description |
-| `changes_after` | `markdown(1000)?` | public | What the contributor changed afterward |
-| `comment` | `markdown(1000)?` | public | Other relevant comment |
+Field|Type|Class|Notes
+-|-|-|-
+`uses`|`set(enum(AIUse))`|public|Non-empty set of selected uses
+`partial`|`bool`|public|Whether the selected uses apply only to specific parts of the content
+`uses_note`|`line(200)?`|public|Precision about the usage, or what the `other` use was
+`provider`|`line(100)?`|public|Provider, for example OpenAI or Anthropic
+`product`|`line(100)?`|public|Product, for example ChatGPT or Claude Code
+`model`|`line(100)?`|public|Model name
+`model_version`|`line(100)?`|public|Version, or a representative date when no version exists
+`mode_or_setting`|`line(200)?`|public|Mode or setting, when relevant
+`inputs`|`markdown(1000)?`|public|Information the AI system received or could access
+`workflow`|`markdown(1000)?`|public|Prompts or workflow description
+`changes_after`|`markdown(1000)?`|public|What the contributor changed afterward
+`comment`|`markdown(1000)?`|public|Other relevant comment
 
 Rules:
 

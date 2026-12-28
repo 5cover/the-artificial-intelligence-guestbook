@@ -10,16 +10,16 @@ Each decision lists options and a recommendation. Uncertain legal points are mar
 
 ## D1. Legal basis for each processing purpose
 
-| Purpose | Recommended basis | Alternatives | Why |
-| --- | --- | --- | --- |
-| Account and email (sign-in, withdrawal channel) | Art. 6(1)(b), necessary for the service the person asks for | 6(1)(f) legitimate interest (security) | The account is objectively needed to contribute and to withdraw. Consent is wrong for something the user cannot refuse and still use the service (legal research, section 2). Uncertain whether "contract" fits a free service. 6(1)(f) is the fallback and gives the same practical result. |
-| Publishing the testimony | Art. 6(1)(a) consent | none | Consent is the only basis that fits unconditional withdrawal (legal research, section 2). |
-| Sensitive self-disclosure in the text | Art. 9(2)(a) explicit consent, for every submission | Art. 9(2)(e) "manifestly made public" | Any text may contain it, so the explicit consent is asked of everyone, as a separate statement. 9(2)(e) is a weak fallback after the CJEU's broad reading of indirect revelation (C-184/20). |
-| Optional public metadata | Art. 6(1)(a) consent, per field | none | Each field is withdrawable on its own (deletion lifecycle, section 1). |
-| Moderation records, notices | Art. 6(1)(f); 6(1)(c) where LCEN or DSA duties apply | none | |
-| Withdrawal evidence | Art. 6(1)(c) or (f) | none | Minimal record only (data model, section 2.12). |
-| Security logs, rate limits | Art. 6(1)(f) | none | Keyed hashes with a rotating salt; no raw IP addresses (data model, section 2.16). |
-| Archival editions | Consent at submission, plus the honest notice about mirrors | Art. 17(3)(d) archiving exemption | The archiving exemption needs art. 89 safeguards and a "serious impairment" test, and is risky for sensitive data. Recommended: no reliance on it; withdrawal is always honoured for copies under the project's control (deletion philosophy). |
+Purpose|Recommended basis|Alternatives|Why
+-|-|-|-
+Account and email (sign-in, withdrawal channel)|Art. 6(1)(b), necessary for the service the person asks for|6(1)(f) legitimate interest (security)|The account is objectively needed to contribute and to withdraw. Consent is wrong for something the user cannot refuse and still use the service (legal research, section 2). Uncertain whether "contract" fits a free service. 6(1)(f) is the fallback and gives the same practical result.
+Publishing the testimony|Art. 6(1)(a) consent|none|Consent is the only basis that fits unconditional withdrawal (legal research, section 2).
+Sensitive self-disclosure in the text|Art. 9(2)(a) explicit consent, for every submission|Art. 9(2)(e) "manifestly made public"|Any text may contain it, so the explicit consent is asked of everyone, as a separate statement. 9(2)(e) is a weak fallback after the CJEU's broad reading of indirect revelation (C-184/20).
+Optional public metadata|Art. 6(1)(a) consent, per field|none|Each field is withdrawable on its own (deletion lifecycle, section 1).
+Moderation records, notices|Art. 6(1)(f); 6(1)(c) where LCEN or DSA duties apply|none
+Withdrawal evidence|Art. 6(1)(c) or (f)|none|Minimal record only (data model, section 2.12).
+Security logs, rate limits|Art. 6(1)(f)|none|Keyed hashes with a rotating salt; no raw IP addresses (data model, section 2.16).
+Archival editions|Consent at submission, plus the honest notice about mirrors|Art. 17(3)(d) archiving exemption|The archiving exemption needs art. 89 safeguards and a "serious impairment" test, and is risky for sensitive data. Recommended: no reliance on it; withdrawal is always honoured for copies under the project's control (deletion philosophy).
 
 Not used: art. 6(1)(e), because a public task must be laid down by law and no law gives this archive one. Loi I&L art. 80 ("expression littéraire") is not relied on either, since its application to a testimony archive is untested (legal research, section 2).
 
@@ -39,11 +39,11 @@ Only data the operator actually collects is covered (art. 8).
 
 The notion is defined by reference: LCEN art. 6 I 2 points to DSA art. 3(g)(iii), "the storage of information provided by, and at the request of, a recipient of the service", within an information society service. The definition does cover any site that stores what its users submit, by design. So the question is not whether the Guestbook stores testimonies at contributors' request, which it does, but whether a free, non-commercial archive run by an individual is an information society service at all. That is the same question as D3, and the two answers must agree: assuming the DSA applies (D3) means assuming the decree applies too (legal research, section 6, follow-up of 2026-11-18).
 
-| Option | Effect |
-| --- | --- |
-| A. Assume the decree applies in full | Keep the account email one year after closure; collect and keep raw IP addresses at each submission for one year. More personal data, held longer, contrary to minimisation. |
-| B. Assume it does not apply | Simplest. If the assumption is wrong, the operator risks a penalty (LCEN art. 6 V B, up to one year and EUR 250,000) for failing to produce data to a judicial authority. |
-| C. Minimise on the merits, and comply cheaply with what remains (recommended) | Do not collect raw IP addresses at submission. They are not needed for the service: anti-abuse uses keyed, rotating hashes. Art. 5 then has nothing to apply to. Keep the account email for one year after closure in a restricted store, used for nothing else and disclosed only to a judicial authority on request. That covers art. 3 at a small privacy cost. Collect no civil identity, so art. 2 has nothing to apply to. Record the position and its reasoning in the DPIA. |
+Option|Effect
+-|-
+A. Assume the decree applies in full|Keep the account email one year after closure; collect and keep raw IP addresses at each submission for one year. More personal data, held longer, contrary to minimisation.
+B. Assume it does not apply|Simplest. If the assumption is wrong, the operator risks a penalty (LCEN art. 6 V B, up to one year and EUR 250,000) for failing to produce data to a judicial authority.
+C. Minimise on the merits, and comply cheaply with what remains (recommended)|Do not collect raw IP addresses at submission. They are not needed for the service: anti-abuse uses keyed, rotating hashes. Art. 5 then has nothing to apply to. Keep the account email for one year after closure in a restricted store, used for nothing else and disclosed only to a judicial authority on request. That covers art. 3 at a small privacy cost. Collect no civil identity, so art. 2 has nothing to apply to. Record the position and its reasoning in the DPIA.
 
 Owner: C accepted (2026-11-18), on the grounds that it is cheap.
 
@@ -65,11 +65,11 @@ The micro-enterprise exemption removes the heavier platform duties (art. 19). Th
 
 GDPR art. 8 lets each member state set the age of digital consent between 13 and 16. France sets 15, with joint consent below that (Loi I&L art. 45, CNIL Recommendation 4). [founding plan: Children and parental consent](../plans/main.md#children-and-parental-consent) wants a French contributor who can consent alone not to be forced through the parental flow. The member-state table in the legal research is secondary and partly inconsistent (Denmark, for example).
 
-| Option | Effect |
-| --- | --- |
-| A. 15 for everyone | Simple and matches the controller's law. But it may fall below the threshold of a contributor's own country (16 in several states), and the applicable-law question is uncertain. |
-| B. 16 for everyone | Safe everywhere in the EU, but forces 15-year-olds in France through the parental flow, contrary to [founding plan: Children and parental consent](../plans/main.md#children-and-parental-consent). |
-| C. Threshold by declared country of residence, from a verified table, with a default of 16 (recommended) | France: 15 (verified through the CNIL). Each other country gets its own threshold once it is verified against national law; until then it gets the GDPR default of 16. Non-EU residents get 16. |
+Option|Effect
+-|-
+A. 15 for everyone|Simple and matches the controller's law. But it may fall below the threshold of a contributor's own country (16 in several states), and the applicable-law question is uncertain.
+B. 16 for everyone|Safe everywhere in the EU, but forces 15-year-olds in France through the parental flow, contrary to [founding plan: Children and parental consent](../plans/main.md#children-and-parental-consent).
+C. Threshold by declared country of residence, from a verified table, with a default of 16 (recommended)|France: 15 (verified through the CNIL). Each other country gets its own threshold once it is verified against national law; until then it gets the GDPR default of 16. Non-EU residents get 16.
 
 Owner: B accepted (2026-11-18). GDPR art. 8(1) lets member states lower the age from 16 but never raise it, so 16 can never fall below a national threshold and needs no monitoring. No authoritative, maintained table of national thresholds was found. The cost is that French 15-year-olds go through the parental path. The per-country table below is not built.
 

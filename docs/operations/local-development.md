@@ -29,21 +29,21 @@ psql -h 127.0.0.1 -U guestbook_admin -d guestbook -c "show server_version;"
 
 Copy [.env.example](../../.env.example) to `.env`, or edit the existing `.env` if you already have one. Set `GUESTBOOK_DB_PASSWORD` to the local application role's password. Remove the `GUESTBOOK_MODERATOR_EMAILS` placeholder or replace it with a comma-separated list of local test addresses. `.env` is ignored by Git.
 
-| Variable | Local configuration |
-| --- | --- |
-| `GUESTBOOK_DB_PASSWORD` | Password for the local PostgreSQL role. |
-| `GUESTBOOK_DB_USER` | Defaults to `guestbook_admin`. |
-| `GUESTBOOK_DB_NAME` | Defaults to `guestbook`. |
-| `GUESTBOOK_DB_HOST` | Defaults to `127.0.0.1`. |
-| `GUESTBOOK_DB_PORT` | Defaults to `5432`. |
-| `GUESTBOOK_DEBUG` | Use `1` for local development. |
-| `GUESTBOOK_SECRET_KEY` | Required when debug mode is off. |
-| `GUESTBOOK_MODERATOR_EMAILS` | Optional comma-separated list of addresses allowed to open `/moderation/`. |
-| `GUESTBOOK_PUBLIC_BASE_URL` | Use `http://127.0.0.1:8000` for local links. Tests always use the canonical URL. |
-| `GUESTBOOK_ALLOWED_HOSTS` | Defaults to `localhost,127.0.0.1`. |
-| `GUESTBOOK_FROM_EMAIL` | Defaults to `contact@theaiguestbook.org`. |
-| `GUESTBOOK_EMAIL_BACKEND` | Keep `django.core.mail.backends.console.EmailBackend` so local mail is printed to the terminal. This is also the default. |
-| `GUESTBOOK_ERASE_ON_RESTORE_FILE` | Optional path to the off-backup list of testimony IDs to erase again after a restore. Leave unset for normal local development. |
+Variable|Local configuration
+-|-
+`GUESTBOOK_DB_PASSWORD`|Password for the local PostgreSQL role.
+`GUESTBOOK_DB_USER`|Defaults to `guestbook_admin`.
+`GUESTBOOK_DB_NAME`|Defaults to `guestbook`.
+`GUESTBOOK_DB_HOST`|Defaults to `127.0.0.1`.
+`GUESTBOOK_DB_PORT`|Defaults to `5432`.
+`GUESTBOOK_DEBUG`|Use `1` for local development.
+`GUESTBOOK_SECRET_KEY`|Required when debug mode is off.
+`GUESTBOOK_MODERATOR_EMAILS`|Optional comma-separated list of addresses allowed to open `/moderation/`.
+`GUESTBOOK_PUBLIC_BASE_URL`|Use `http://127.0.0.1:8000` for local links. Tests always use the canonical URL.
+`GUESTBOOK_ALLOWED_HOSTS`|Defaults to `localhost,127.0.0.1`.
+`GUESTBOOK_FROM_EMAIL`|Defaults to `contact@theaiguestbook.org`.
+`GUESTBOOK_EMAIL_BACKEND`|Keep `django.core.mail.backends.console.EmailBackend` so local mail is printed to the terminal. This is also the default.
+`GUESTBOOK_ERASE_ON_RESTORE_FILE`|Optional path to the off-backup list of testimony IDs to erase again after a restore. Leave unset for normal local development.
 
 ## Install, migrate and test
 

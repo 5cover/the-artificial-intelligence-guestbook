@@ -43,14 +43,14 @@
 
 ### Boundaries and responsibilities
 
-| Boundary | Responsibility | It does not establish |
-| --- | --- | --- |
-| Named domain operation | One comprehensible decision and its ordered workflow; authorization inputs, expected state and result | Database serialization, external durability or honest delivery by itself |
-| Domain policy and typed values | Permitted transitions, eligibility and cross-object invariants independent of Django | Authorization merely by being typed, or valid database state in the face of bypasses |
-| PostgreSQL adapter | Store state, lock or compare expected versions, enforce local checks, foreign keys and uniqueness | Atomicity with mail, the independent journal, file hosting or caches |
-| Public read view and restricted role | Restrict live public queries to eligible approved fields and rows | Removal of previously generated files, caches, downloaded editions or external mirrors |
-| Edition pipeline | Freeze an eligible public selection, build and validate the canonical package, coordinate release and registry | That a previously valid selection is still safe after a later restriction without a release gate |
-| Recovery journal and case work | Record enough independent, verifiable information for replay and show incomplete follow-up | That an append or attempted email alone is durable, completed or authorized |
+Boundary|Responsibility|It does not establish
+-|-|-
+Named domain operation|One comprehensible decision and its ordered workflow; authorization inputs, expected state and result|Database serialization, external durability or honest delivery by itself
+Domain policy and typed values|Permitted transitions, eligibility and cross-object invariants independent of Django|Authorization merely by being typed, or valid database state in the face of bypasses
+PostgreSQL adapter|Store state, lock or compare expected versions, enforce local checks, foreign keys and uniqueness|Atomicity with mail, the independent journal, file hosting or caches
+Public read view and restricted role|Restrict live public queries to eligible approved fields and rows|Removal of previously generated files, caches, downloaded editions or external mirrors
+Edition pipeline|Freeze an eligible public selection, build and validate the canonical package, coordinate release and registry|That a previously valid selection is still safe after a later restriction without a release gate
+Recovery journal and case work|Record enough independent, verifiable information for replay and show incomplete follow-up|That an append or attempted email alone is durable, completed or authorized
 
 {inferred: ../docs/specs/data-model.md#public-read-boundary; ../docs/specs/archive-format.md#building-and-validating (read)} The operational model and archive schema are distinct representations with explicit mapping because the archive must outlive the application. This duplication earns its cost. Within each boundary keep a single authority: the domain defines eligibility, the adapter's query and restricted role enforce it for public reads, and conformance tests compare the results. The database view is not an excuse to duplicate a different definition of eligibility in every caller.
 
@@ -62,11 +62,11 @@
 
 {inferred: specified two-gate rule (read)} Each operation should accept the exact candidate identity, serialize with competing operations on the same testimony, verify that it remains current and record only its own gate. A shared publication decision evaluates the current review, exact consent, applicable hold and hiding rules after either gate. A short PostgreSQL transaction with a consistent row-lock order or an equivalent compare-and-set protocol is a candidate; `atomic` without a concurrency protocol is not enough. This is a proposed design, not an assertion that the current models can implement it unchanged.
 
-| Scenario | Required observable result | Failure probe |
-| --- | --- | --- |
-| Parent confirms then moderator approves, or vice versa | Publish only after both events for the same current revision and when otherwise eligible | Test both orders, and simultaneous events on independent database connections; neither a double publication nor a lost final publication is acceptable |
-| A new edit replaces a candidate while an old link or review is open | Old authorization and review must not approve or publish the new candidate | Submit candidate B before confirming or approving A; assert A cannot authorize B |
-| A hold or manual hide is present when approval arrives | Approval does not remove a legal hold or manual hide | Approve while each restriction exists; public read stays blocked and the unrelated restriction remains |
+Scenario|Required observable result|Failure probe
+-|-|-
+Parent confirms then moderator approves, or vice versa|Publish only after both events for the same current revision and when otherwise eligible|Test both orders, and simultaneous events on independent database connections; neither a double publication nor a lost final publication is acceptable
+A new edit replaces a candidate while an old link or review is open|Old authorization and review must not approve or publish the new candidate|Submit candidate B before confirming or approving A; assert A cannot authorize B
+A hold or manual hide is present when approval arrives|Approval does not remove a legal hold or manual hide|Approve while each restriction exists; public read stays blocked and the unrelated restriction remains
 
 {read: ../docs/specs/data-model/Testimony.md; ../docs/specs/data-model/Revision.md} Assign a public revision number and exposure time at first actual public exposure, not merely when an approved revision is hidden. Test the transition where the last independent block is later cleared; it must not reuse a number or expose a stale candidate.
 
@@ -88,14 +88,14 @@
 
 {inferred: withdrawal and recovery requirements (read)} A candidate protocol is a case-linked operation with a stable operation ID and explicit phases: establish the applicable authorization and scope; block affected hosted output; persist and verify an independent replay instruction without erased content; commit the domain erasure and minimum evidence; update live derivatives and withdrawal list; persist and perform notifications and privacy-revision work; report the precise completed and pending stages. Retry phases idempotently and leave unresolved cases visible. This outline is intentionally not an implementation prescription until the journal intent question below is settled. In particular, recording an intent before the database commit does not automatically prove that executing it after restore is authorized, nor does a local database outbox survive total loss of the server.
 
-| Failure point | Safe behavior to demonstrate | Probe |
-| --- | --- | --- |
-| Hosted package cannot be blocked | Do not claim that hosted exposure is blocked; retain a visible urgent case and prevent any affected release | Make the hosting control fail and attempt download and acknowledgment |
-| Independent journal unavailable or unverified | Do not commit erasure that requires an instruction or claim its durable completion; do not reopen affected output | Inject a journal write or verification failure and restart |
-| Journal write succeeds, database commit fails or process disappears | Resolve the authorized intent without undoing a valid later action or silently executing an uncommitted request | Interrupt at the boundary, including simulated server loss; exercise the owner-selected intent semantics |
-| Email provider accepts a message, then sender crashes | The case reflects uncertainty and retry behavior; no claim of exactly-once delivery | Crash after acceptance before delivery status is saved; inspect duplicate and follow-up handling |
-| Restore uses a snapshot before withdrawal | Replay the independently recovered instruction before opening public or hosted access; repeated replay is safe | Restore an older snapshot, replay twice, and inspect live reads, search, files and case outcomes |
-| Journal missing, tampered with or incomplete at restore | Service and affected artifacts stay unavailable until safe recovery | Withhold or corrupt the journal and attempt reopening |
+Failure point|Safe behavior to demonstrate|Probe
+-|-|-
+Hosted package cannot be blocked|Do not claim that hosted exposure is blocked; retain a visible urgent case and prevent any affected release|Make the hosting control fail and attempt download and acknowledgment
+Independent journal unavailable or unverified|Do not commit erasure that requires an instruction or claim its durable completion; do not reopen affected output|Inject a journal write or verification failure and restart
+Journal write succeeds, database commit fails or process disappears|Resolve the authorized intent without undoing a valid later action or silently executing an uncommitted request|Interrupt at the boundary, including simulated server loss; exercise the owner-selected intent semantics
+Email provider accepts a message, then sender crashes|The case reflects uncertainty and retry behavior; no claim of exactly-once delivery|Crash after acceptance before delivery status is saved; inspect duplicate and follow-up handling
+Restore uses a snapshot before withdrawal|Replay the independently recovered instruction before opening public or hosted access; repeated replay is safe|Restore an older snapshot, replay twice, and inspect live reads, search, files and case outcomes
+Journal missing, tampered with or incomplete at restore|Service and affected artifacts stay unavailable until safe recovery|Withhold or corrupt the journal and attempt reopening
 
 {inferred: ../docs/specs/deletion-lifecycle.md#backups; ../docs/specs/identifiers.md (read)} Replay must distinguish operation and scope, not just carry a testimony ID. Exercise narrower corrections, closed accounts, legal restrictions, public-ID high-water marks and later lawful edits as well as complete withdrawal. A real infrastructure rehearsal must show independent key and journal recovery, correct operation order and fail-closed hosting; the local failing test above proves none of those.
 
@@ -105,28 +105,28 @@
 
 {inferred: snapshot and restriction requirements (read)} A database transaction at an unspecified isolation level does not necessarily give all reads the same snapshot. A consistent database freeze prevents a mixture of source moments, but it does not prevent a later withdrawal or hold while the bag is built or signed offline. Publication and restriction therefore need a shared, demonstrable release gate, not an uncoordinated check followed by a separate publish. The gate must be enforced by whatever actually controls downloads, not merely by an in-memory flag. Its exact mechanism depends on the hosting design and is an implementation investigation.
 
-| Scenario | Guarantee | Failure probe |
-| --- | --- | --- |
-| Approval or withdrawal commits while selection is read | Frozen records are consistent with one defined instant | Interleave reads and mutations on two database connections; compare the frozen set to the declared snapshot |
-| Validation or write fails | No invalid package is advertised or downloadable as complete | Inject record-schema, write and BagIt validation failures; inspect staging, registry and actual serving gate |
-| Restriction arrives after the last check but before enabling a package | Affected package is not released, or is made unavailable under the required gate | Interleave restriction and release at that exact boundary, not only before the check |
-| Privacy revision of an older edition | Only authorized records and their derived renderings change; unaffected records come from the frozen predecessor | Change an unrelated testimony on the live site, then create the correction and compare predecessor and successor |
-| A withdrawal affects one of two editions | The withdrawal list names editions that actually contained the testimony | Seed one included and one excluded edition, then check the exact membership list |
+Scenario|Guarantee|Failure probe
+-|-|-
+Approval or withdrawal commits while selection is read|Frozen records are consistent with one defined instant|Interleave reads and mutations on two database connections; compare the frozen set to the declared snapshot
+Validation or write fails|No invalid package is advertised or downloadable as complete|Inject record-schema, write and BagIt validation failures; inspect staging, registry and actual serving gate
+Restriction arrives after the last check but before enabling a package|Affected package is not released, or is made unavailable under the required gate|Interleave restriction and release at that exact boundary, not only before the check
+Privacy revision of an older edition|Only authorized records and their derived renderings change; unaffected records come from the frozen predecessor|Change an unrelated testimony on the live site, then create the correction and compare predecessor and successor
+A withdrawal affects one of two editions|The withdrawal list names editions that actually contained the testimony|Seed one included and one excluded edition, then check the exact membership list
 
 {inferred: ../docs/specs/deletion-lifecycle.md; ../docs/specs/archive-format.md (read)} Frozen public material can still contain personal information. Design storage, access, cleanup and invalidation for frozen selections, build staging, offline signing copies and superseded bags. Do not equate public-only with unlimited retention. Third-party copies and mirrors cannot be technically recalled by the project; the public withdrawal list and notifications are a communication mechanism, not guaranteed deletion.
 
 ## Which prototype parts to keep or replace
 
-| Part | Assessment | Evidence and condition |
-| --- | --- | --- |
-| Public-record mapping and schemas | Adapt selectively | [Record construction](../app/publication/records.py) uses explicit fields; verify every mapping and new schema, role boundary and retention requirement. The schema files are existing contracts, not merely prototype code. |
-| Markdown rendering | Candidate for reuse | [Rendering](../app/testimonies/rendering.py) includes sanitization and link handling; test current format, languages, security and offline archive rendering before reuse. |
-| Token issuance and consumption techniques | Reuse security properties, not all flows | [Magic-link handling](../app/accounts/magic_links.py) uses hashed tokens, expiry and row locking. Bind a token to the exact authorized operation and candidate where required. |
-| Database checks and tests | Adapt | [Models](../app/testimonies/models.py) and [tests](../app/testimonies/tests/) contain useful checks and behavioral scenarios. Reconcile each with the current conceptual model; a check on an old state does not establish a new one. |
-| Lifecycle and moderation orchestration | Redesign substantially | [Revisions](../app/testimonies/revisions.py), [moderation](../app/moderation/services.py) and [testimony services](../app/testimonies/services.py) embody older publication and parental flows, and their invariants cross modules. Preserve scenarios, not accidental control flow. |
-| Withdrawal, restore and effects | Replace the protocol | [Withdrawal](../app/testimonies/withdrawal.py) cannot express the current independent replay and hosted-output requirements; the focused experiment reproduced a replay gap. |
-| Edition selection and release | Redesign; evaluate writers separately | [Exporter](../app/exports/edition.py) demonstrates useful package-building operations but not the current freeze, validation and release protocol. |
-| Views, forms and templates | Reassess individually | They may retain presentation and input handling but are not authorities for state transitions. Authentication, accessibility, localization and current copy need separate checks. |
+Part|Assessment|Evidence and condition
+-|-|-
+Public-record mapping and schemas|Adapt selectively|[Record construction](../app/publication/records.py) uses explicit fields; verify every mapping and new schema, role boundary and retention requirement. The schema files are existing contracts, not merely prototype code.
+Markdown rendering|Candidate for reuse|[Rendering](../app/testimonies/rendering.py) includes sanitization and link handling; test current format, languages, security and offline archive rendering before reuse.
+Token issuance and consumption techniques|Reuse security properties, not all flows|[Magic-link handling](../app/accounts/magic_links.py) uses hashed tokens, expiry and row locking. Bind a token to the exact authorized operation and candidate where required.
+Database checks and tests|Adapt|[Models](../app/testimonies/models.py) and [tests](../app/testimonies/tests/) contain useful checks and behavioral scenarios. Reconcile each with the current conceptual model; a check on an old state does not establish a new one.
+Lifecycle and moderation orchestration|Redesign substantially|[Revisions](../app/testimonies/revisions.py), [moderation](../app/moderation/services.py) and [testimony services](../app/testimonies/services.py) embody older publication and parental flows, and their invariants cross modules. Preserve scenarios, not accidental control flow.
+Withdrawal, restore and effects|Replace the protocol|[Withdrawal](../app/testimonies/withdrawal.py) cannot express the current independent replay and hosted-output requirements; the focused experiment reproduced a replay gap.
+Edition selection and release|Redesign; evaluate writers separately|[Exporter](../app/exports/edition.py) demonstrates useful package-building operations but not the current freeze, validation and release protocol.
+Views, forms and templates|Reassess individually|They may retain presentation and input handling but are not authorities for state transitions. Authentication, accessibility, localization and current copy need separate checks.
 
 ## Specification issues requiring resolution or refinement
 

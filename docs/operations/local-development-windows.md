@@ -4,12 +4,12 @@ This guide records the custodian's Windows installation, last checked on 2026-11
 
 ## Tools
 
-| Tool | Recorded version | Location or installation method |
-| --- | --- | --- |
-| Python | 3.12 | Existing system installation, found by uv. |
-| uv | 0.13.9 | Installed with `winget install --id astral-sh.uv --exact --scope user` under `%LOCALAPPDATA%\Microsoft\WinGet\Packages\astral-sh.uv_*`. Hard links for `uv.exe`, `uvx.exe` and `uvw.exe` live in `%USERPROFILE%\bin`, which is on `PATH`. |
-| PostgreSQL | 18.7 | EnterpriseDB binaries extracted under `%LOCALAPPDATA%\PostgreSQL\18.7-2\pgsql`. |
-| PostgreSQL data | Cluster of PostgreSQL 18 | `%LOCALAPPDATA%\PostgreSQL\data-18`. |
+Tool|Recorded version|Location or installation method
+-|-|-
+Python|3.12|Existing system installation, found by uv.
+uv|0.13.9|Installed with `winget install --id astral-sh.uv --exact --scope user` under `%LOCALAPPDATA%\Microsoft\WinGet\Packages\astral-sh.uv_*`. Hard links for `uv.exe`, `uvx.exe` and `uvw.exe` live in `%USERPROFILE%\bin`, which is on `PATH`.
+PostgreSQL|18.7|EnterpriseDB binaries extracted under `%LOCALAPPDATA%\PostgreSQL\18.7-2\pgsql`.
+PostgreSQL data|Cluster of PostgreSQL 18|`%LOCALAPPDATA%\PostgreSQL\data-18`.
 
 ## Install and start PostgreSQL
 

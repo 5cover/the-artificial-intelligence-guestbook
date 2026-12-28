@@ -2,32 +2,32 @@
 
 A testimony can be edited freely, anywhere in the text: a typo, a sentence in the middle, or a new chapter. Edits are not limited to addenda. Every edit is just an edit: there is no separate "request changes" step. The revision, which holds the content, is the unit of review. The public history stays visible as a timeline of dated revisions, but superseded text is not kept once it has been reviewed, so that a contributor can genuinely remove something, such as personal data added by mistake.
 
-| Field | Type | Class | Notes |
-| --- | --- | --- | --- |
-| `testimony` | `ref(Testimony)` | operational | Delete revision rows first if a never-published testimony is deleted. |
-| `sequence` | `pos` | operational | Order of saving, per testimony |
-| `revision_number` | `pos?` | public | Assigned when the revision first becomes public, in order; never reused, because citations name it ([identifiers](../identifiers.md#citation)) |
-| `state` | `enum(pending, approved, returned)` | operational | Review state, independent of the testimony state |
-| `body` | `markdown(50000)?` | public while shown, private otherwise | Null unless retained under [body retention](#body-retention-and-access) |
-| `language` | `lang?` | public while shown, private otherwise | Declared main language of this body ([Text format](Testimony.md#text-format)); the selected approved revision supplies the testimony's original language |
-| `identity` | `PublicIdentity?` | public while shown, private otherwise | [Public identity](PublicIdentity.md); kept with the body |
-| `authorship` | `AuthorshipDisclosure?` | public while shown, private otherwise | Null when no [AI-use disclosure](AuthorshipDisclosure.md) was given. |
-| `summary` | `line(200)?` | public | Optional "what changed" line written by the contributor |
-| `submitted_at` | `instant` | private | |
-| `live_at` | `instant?` | public as a date | When the revision became public, if it did |
-| `reviewed_at` | `instant?` | operational | |
-| `review_record` | `ref(ModerationRecord)?` | operational | For an active returned candidate: the record with rule, reason and guidance. Clear before deleting an inactive record at its retention limit. |
-| `relationship_to_ai` | `set(enum(RelationshipToAI))?` | public | Must not invite sensitive disclosure ([legal research on special-category data](../../research/legal-landscape.md#special-category-data-art-9)) |
-| `ai_use_frequency` | `enum(AIUseFrequency)?` | public | Optional self-description, not measured usage. Ask "What best describes your use of AI?" Use the enum labels without numeric thresholds. Leaving it blank is distinct from answering `unsure`. |
-| `attitude` | `enum(Attitude)?`, self-described | public | Structured field. |
-| `tools_used` | `list(line(100))?` | public | Structured field. |
-| `prediction` | `text(2000)?`, free text "to leave on record" | public | Structured field. |
-| `prediction_horizon` | `year?` | public | Structured field. |
+Field|Type|Class|Notes
+-|-|-|-
+`testimony`|`ref(Testimony)`|operational|Delete revision rows first if a never-published testimony is deleted.
+`sequence`|`pos`|operational|Order of saving, per testimony
+`revision_number`|`pos?`|public|Assigned when the revision first becomes public, in order; never reused, because citations name it ([identifiers](../identifiers.md#citation))
+`state`|`enum(pending, approved, returned)`|operational|Review state, independent of the testimony state
+`body`|`markdown(50000)?`|public while shown, private otherwise|Null unless retained under [body retention](#body-retention-and-access)
+`language`|`lang?`|public while shown, private otherwise|Declared main language of this body ([Text format](Testimony.md#text-format)); the selected approved revision supplies the testimony's original language
+`identity`|`PublicIdentity?`|public while shown, private otherwise|[Public identity](PublicIdentity.md); kept with the body
+`authorship`|`AuthorshipDisclosure?`|public while shown, private otherwise|Null when no [AI-use disclosure](AuthorshipDisclosure.md) was given.
+`summary`|`line(200)?`|public|Optional "what changed" line written by the contributor
+`submitted_at`|`instant`|private
+`live_at`|`instant?`|public as a date|When the revision became public, if it did
+`reviewed_at`|`instant?`|operational
+`review_record`|`ref(ModerationRecord)?`|operational|For an active returned candidate: the record with rule, reason and guidance. Clear before deleting an inactive record at its retention limit.
+`relationship_to_ai`|`set(enum(RelationshipToAI))?`|public|Must not invite sensitive disclosure ([legal research on special-category data](../../research/legal-landscape.md#special-category-data-art-9))
+`ai_use_frequency`|`enum(AIUseFrequency)?`|public|Optional self-description, not measured usage. Ask "What best describes your use of AI?" Use the enum labels without numeric thresholds. Leaving it blank is distinct from answering `unsure`.
+`attitude`|`enum(Attitude)?`, self-described|public|Structured field.
+`tools_used`|`list(line(100))?`|public|Structured field.
+`prediction`|`text(2000)?`, free text "to leave on record"|public|Structured field.
+`prediction_horizon`|`year?`|public|Structured field.
 
-| Field | Pending | Approved | Returned |
-| --- | --- | --- | --- |
-| `reviewed_at` | Absent | Required | Required |
-| `review_record` | Optional | Optional | Required while this is the active returned candidate; otherwise optional |
+Field|Pending|Approved|Returned
+-|-|-|-
+`reviewed_at`|Absent|Required|Required
+`review_record`|Optional|Optional|Required while this is the active returned candidate; otherwise optional
 
 Constraints:
 
@@ -58,10 +58,10 @@ Rules:
 
 A body is null by default after it ceases to have an active use. Keep it only if it is the current approved baseline for display, export or correction, the latest submitted candidate awaiting review, or the latest returned candidate still available for correction. A legal hold preserves material in scope without making it available in ordinary views. A [secret purge](../../procedures/moderate-testimonies.md#a-testimony-contains-a-secret) overrides ordinary retention; if preservation is required, block access and complete erasure when allowed. Clear identity and other superseded revision payload when no longer needed, except for the public timeline metadata below.
 
-| Audience | What is available |
-| --- | --- |
-| Public | Current approved content only when eligible; prior publicly exposed revision numbers, dates and safe summaries. No old bodies, prior field values or private edit count. Published editions retain their captured approved versions unless revised for privacy. |
-| Contributor | Current approved version and their active edit or returned candidate, with its status and guidance, subject to access restrictions. No private revision-history browser. |
-| Moderator | Retained safe baseline and current candidate, with their diff where both exist, and private revision metadata for review. No erased bodies or ordinary access to held content. |
+Audience|What is available
+-|-
+Public|Current approved content only when eligible; prior publicly exposed revision numbers, dates and safe summaries. No old bodies, prior field values or private edit count. Published editions retain their captured approved versions unless revised for privacy.
+Contributor|Current approved version and their active edit or returned candidate, with its status and guidance, subject to access restrictions. No private revision-history browser.
+Moderator|Retained safe baseline and current candidate, with their diff where both exist, and private revision metadata for review. No erased bodies or ordinary access to held content.
 
 The operational revision rows retain sequence, state, timestamps and review references as applicable, even when their bodies are null, until deletion under the lifecycle. Ten saved edits can leave ten revision rows without retaining ten bodies or exposing ten events to readers.

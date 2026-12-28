@@ -2,39 +2,39 @@
 
 The primary object. **One testimony per account.** A contributor who has more to say edits their testimony ([Revision](Revision.md)) rather than adding another, so the guestbook does not turn into a blogging platform, and the number of testimonies tracks the number of people who took part. Signing in with another address remains possible, so the count is an indicator, not a proof.
 
-| Field | Type | Class | Notes |
-| --- | --- | --- | --- |
-| `internal_id` | `unique id` | private | Assigned at first submission; stable for the object's whole life ([identifiers](../identifiers.md#testimony-identifiers)) |
-| `public_id` | `unique public_id?` | public | Assigned at first publication; never reused ([identifiers](../identifiers.md#public-id-syntax)) |
-| `account` | `unique ref(Account)?` | private | Never public, never exported. Clear on withdrawal before account closure. |
-| `state` | `enum(submitted, published, awaiting-edit, withdrawn)` | operational | See [State transitions](#state-transitions) |
-| `active_legal_hold` | `ref(ModerationRecord)?` | operational | Points to the moderation record that opened the current hold ([Active legal hold (operational)](#active-legal-hold-operational)) |
-| `contributor_hiding` | `enum(manual, until-approved)?` | operational | Absent when the contributor permits visibility. See [Contributor hiding](#contributor-hiding). |
-| `public_revision` | `ref(Revision)?` | public | The revision shown when public access is permitted ([Revision](Revision.md) and [state transitions](#state-transitions)); clear before deleting the revision |
-| `archived_revision` | `ref(Revision)?` | public | The last approved revision, which editions export ([Revision](Revision.md), rule 8); clear before deleting the revision |
-| `body` | derived | public | The body of `public_revision`; not stored on the testimony |
-| `received_at` | `instant?` | private | First submission. Decides the [edition period](../data-model.md#edition-periods). |
-| `published_at` | `instant?` | public as a date | First publication. Published and exported as its UTC date only, to limit correlation with events ([threat model](../threat-model.md#content)). |
-| `withdrawn_at` | `instant?` | private | Kept privately to schedule privacy revisions. Never public. |
-| `edition_period` | `year?` | public | The cutoff year of the period the testimony belongs to ([edition periods](../data-model.md#edition-periods)) |
-| `licence` | `enum(CC-BY-4.0)?` | public | Stored per testimony so a future change does not rewrite history (ADR 0009) |
+Field|Type|Class|Notes
+-|-|-|-
+`internal_id`|`unique id`|private|Assigned at first submission; stable for the object's whole life ([identifiers](../identifiers.md#testimony-identifiers))
+`public_id`|`unique public_id?`|public|Assigned at first publication; never reused ([identifiers](../identifiers.md#public-id-syntax))
+`account`|`unique ref(Account)?`|private|Never public, never exported. Clear on withdrawal before account closure.
+`state`|`enum(submitted, published, awaiting-edit, withdrawn)`|operational|See [State transitions](#state-transitions)
+`active_legal_hold`|`ref(ModerationRecord)?`|operational|Points to the moderation record that opened the current hold ([Active legal hold (operational)](#active-legal-hold-operational))
+`contributor_hiding`|`enum(manual, until-approved)?`|operational|Absent when the contributor permits visibility. See [Contributor hiding](#contributor-hiding).
+`public_revision`|`ref(Revision)?`|public|The revision shown when public access is permitted ([Revision](Revision.md) and [state transitions](#state-transitions)); clear before deleting the revision
+`archived_revision`|`ref(Revision)?`|public|The last approved revision, which editions export ([Revision](Revision.md), rule 8); clear before deleting the revision
+`body`|derived|public|The body of `public_revision`; not stored on the testimony
+`received_at`|`instant?`|private|First submission. Decides the [edition period](../data-model.md#edition-periods).
+`published_at`|`instant?`|public as a date|First publication. Published and exported as its UTC date only, to limit correlation with events ([threat model](../threat-model.md#content)).
+`withdrawn_at`|`instant?`|private|Kept privately to schedule privacy revisions. Never public.
+`edition_period`|`year?`|public|The cutoff year of the period the testimony belongs to ([edition periods](../data-model.md#edition-periods))
+`licence`|`enum(CC-BY-4.0)?`|public|Stored per testimony so a future change does not rewrite history (ADR 0009)
 
 Controlled values are the named enumerations in the [data model](../data-model.md#named-enumerations).
 
 Attribution is not a stored string. It is derived from the selected revision's public identity ([PublicIdentity](PublicIdentity.md)): `identity_mode` and, for named and pseudonymous testimonies, `display_name`. An anonymous testimony has no attribution value at all, and interfaces and citations render it with the localized label "Anonymous" or "Anonyme". A pseudonymous contributor who calls themselves "Anonymous" therefore stays distinguishable from an anonymous testimony in the data. The rendered attribution string of ADR 0009 is produced from these fields at display and export time.
 
-| Field | Submitted | Published | Awaiting edit | Withdrawn |
-| --- | --- | --- | --- | --- |
-| `public_id` | Absent | Required | Required | Required |
-| `account` | Required | Required | Required | Absent |
-| `active_legal_hold` | Optional | Optional | Optional | Absent |
-| `contributor_hiding` | Absent | Optional | Optional | Absent |
-| `public_revision` | Absent | Required | Absent | Absent |
-| `archived_revision` | Absent | Required | Optional | Absent |
-| `received_at`, `edition_period` | Required | Required | Required | Absent |
-| `published_at` | Absent | Required | Required | Absent |
-| `withdrawn_at` | Absent | Absent | Absent | Required |
-| `licence` | Required | Required | Required | Absent |
+Field|Submitted|Published|Awaiting edit|Withdrawn
+-|-|-|-|-
+`public_id`|Absent|Required|Required|Required
+`account`|Required|Required|Required|Absent
+`active_legal_hold`|Optional|Optional|Optional|Absent
+`contributor_hiding`|Absent|Optional|Optional|Absent
+`public_revision`|Absent|Required|Absent|Absent
+`archived_revision`|Absent|Required|Optional|Absent
+`received_at`, `edition_period`|Required|Required|Required|Absent
+`published_at`|Absent|Required|Required|Absent
+`withdrawn_at`|Absent|Absent|Absent|Required
+`licence`|Required|Required|Required|Absent
 
 Constraints:
 
@@ -44,10 +44,10 @@ Constraints:
 
 Follow the [founding plan's submission format](../../plans/main.md#submission-format) and the [mission's invitation to anybody](../../constitution/mission.md#who-may-contribute). Put the following guidance next to the writing area as visible text that remains while the contributor types, not as placeholder text. The question is an invitation, not something contributors have to answer.
 
-| Language | Time capsule prompt | Reassurance |
-| --- | --- | --- |
-| English | Imagine someone opening this time capsule decades from now. What would you like them to know about living in the AI era today? | A few sentences are enough. You don't need to be an expert or even use AI. A detail from your daily life belongs here just as much as a long account. |
-| French | Imaginez que quelqu'un ouvre cette capsule temporelle dans quelques décennies. Qu'aimeriez-vous lui raconter de ce que vous vivez aujourd'hui, à l'ère de l'IA ? | Quelques phrases suffisent. Pas besoin d'être spécialiste ni d'utiliser l'IA. Un détail de votre quotidien a autant sa place ici qu'un long récit. |
+Language|Time capsule prompt|Reassurance
+-|-|-
+English|Imagine someone opening this time capsule decades from now. What would you like them to know about living in the AI era today?|A few sentences are enough. You don't need to be an expert or even use AI. A detail from your daily life belongs here just as much as a long account.
+French|Imaginez que quelqu'un ouvre cette capsule temporelle dans quelques décennies. Qu'aimeriez-vous lui raconter de ce que vous vivez aujourd'hui, à l'ère de l'IA ?|Quelques phrases suffisent. Pas besoin d'être spécialiste ni d'utiliser l'IA. Un détail de votre quotidien a autant sa place ici qu'un long récit.
 
 Put the writing area before optional structured fields. Group those fields separately and make it clear they can be skipped. Keep required publication choices distinct. Do not set a target word count or use length as a measure of a testimony's value.
 
@@ -94,21 +94,21 @@ stateDiagram-v2
     withdrawn --> [*]
 ```
 
-| From | To | Who | Effect |
-| --- | --- | --- | --- |
-| none | `submitted` | contributor | Assign `internal_id`; write consent, receipt time and edition period. The first pending revision holds the body and its declared language. |
-| `submitted` | `submitted` | contributor or moderator | An edit adds a pending revision; a return leaves the testimony unpublished. |
-| `submitted` | `published` | moderator, or the parent's confirmation | Approve the consented revision, assign `public_id` and `published_at`, and update public discovery. On the parental path, approval and the parent's confirmation of the same revision are both required, and whichever comes second publishes ([ParentalRequest](ParentalRequest.md)). |
-| `published` | `published` | contributor or moderator | An edit remains private until approved; a return leaves the previously approved version in place if safe ([Revision](Revision.md)). |
-| `published` | `awaiting-edit` | moderator | Hide the testimony for an ordinary correction or pending impersonation review. Clear the public revision pointer and retain the public ID and original publication time, and retain the archived revision unless a secret purge makes it unusable. |
-| `awaiting-edit` | `awaiting-edit` | contributor or moderator | The contributor submits a correction, or the moderator returns it for another edit. Nothing becomes public. |
-| `awaiting-edit` | `published` | moderator | Approve a correction, or explicitly restore a retained safe approved version, by an `approve` decision targeting it, if it was hidden in error and no correction remains necessary. Keep the public ID and original publication time. |
-| `published` or `awaiting-edit` | `withdrawn` | contributor or moderator | On verified withdrawal, or when a scheduled removal falls due, run the deletion lifecycle and leave a tombstone. A removal first hides a published testimony in `awaiting-edit`; it withdraws at once only when the illegal-content protocol authorizes disposal ([deferred effects](ModerationRecord.md#deferred-effects)). |
-| `submitted` | deleted | system | Only if the latest revision was returned and the contributor did not edit it within the [retention period](../retention.md), after a reminder email 30 days before. |
-| `submitted` | deleted | system | On the parental path, the current candidate is pending or approved and its parental request expired unconfirmed after 30 days ([ParentalRequest](ParentalRequest.md)). The contributor is told and can submit again. |
-| `submitted` | deleted | contributor | Cancel a never-published submission. Clear its content and consent; no public tombstone is needed. A legal hold may delay erasure. |
-| `submitted` | deleted | system | A scheduled final refusal or `unreviewable` closure falls due ([deferred effects](ModerationRecord.md#deferred-effects)). Until then the submission stays private and out of the review queue, and the contributor can cancel it. No public ID or tombstone is created. |
-| `submitted` | deleted | moderator | Remove a never-published testimony only when authorized under the illegal-content protocol. No public ID is assigned. |
+From|To|Who|Effect
+-|-|-|-
+none|`submitted`|contributor|Assign `internal_id`; write consent, receipt time and edition period. The first pending revision holds the body and its declared language.
+`submitted`|`submitted`|contributor or moderator|An edit adds a pending revision; a return leaves the testimony unpublished.
+`submitted`|`published`|moderator, or the parent's confirmation|Approve the consented revision, assign `public_id` and `published_at`, and update public discovery. On the parental path, approval and the parent's confirmation of the same revision are both required, and whichever comes second publishes ([ParentalRequest](ParentalRequest.md)).
+`published`|`published`|contributor or moderator|An edit remains private until approved; a return leaves the previously approved version in place if safe ([Revision](Revision.md)).
+`published`|`awaiting-edit`|moderator|Hide the testimony for an ordinary correction or pending impersonation review. Clear the public revision pointer and retain the public ID and original publication time, and retain the archived revision unless a secret purge makes it unusable.
+`awaiting-edit`|`awaiting-edit`|contributor or moderator|The contributor submits a correction, or the moderator returns it for another edit. Nothing becomes public.
+`awaiting-edit`|`published`|moderator|Approve a correction, or explicitly restore a retained safe approved version, by an `approve` decision targeting it, if it was hidden in error and no correction remains necessary. Keep the public ID and original publication time.
+`published` or `awaiting-edit`|`withdrawn`|contributor or moderator|On verified withdrawal, or when a scheduled removal falls due, run the deletion lifecycle and leave a tombstone. A removal first hides a published testimony in `awaiting-edit`; it withdraws at once only when the illegal-content protocol authorizes disposal ([deferred effects](ModerationRecord.md#deferred-effects)).
+`submitted`|deleted|system|Only if the latest revision was returned and the contributor did not edit it within the [retention period](../retention.md), after a reminder email 30 days before.
+`submitted`|deleted|system|On the parental path, the current candidate is pending or approved and its parental request expired unconfirmed after 30 days ([ParentalRequest](ParentalRequest.md)). The contributor is told and can submit again.
+`submitted`|deleted|contributor|Cancel a never-published submission. Clear its content and consent; no public tombstone is needed. A legal hold may delay erasure.
+`submitted`|deleted|system|A scheduled final refusal or `unreviewable` closure falls due ([deferred effects](ModerationRecord.md#deferred-effects)). Until then the submission stays private and out of the review queue, and the contributor can cancel it. No public ID or tombstone is created.
+`submitted`|deleted|moderator|Remove a never-published testimony only when authorized under the illegal-content protocol. No public ID is assigned.
 
 Invariants:
 

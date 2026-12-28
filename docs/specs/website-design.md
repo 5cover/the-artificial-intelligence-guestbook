@@ -11,14 +11,14 @@ This specification governs the live website, not the unstyled prototype or the p
 
 ## Color and surfaces
 
-| Role | Light | Dark | Use |
-| --- | --- | --- | --- |
-| Canvas | #fff | #101816 | Main reading surface. The dark green-black is a muted chalkboard hue, not a prominent brand color. |
-| Text | #111 | #e8eee9 | Testimonies, interface labels and primary icons. |
-| Border | #707876 | #aebdb6 | Dividers, control outlines and off-white chalkboard lines. |
-| Accent | #315f78 | #9ac7d8 | Links, selected states and focus, not broad decoration. |
-| Raised surface | #f3f5f4 | #18221f | Major blocks such as navigation, a form or a control group when separation helps. |
-| Nested surface | #e9edeb | #202d29 | A second level only when a major block contains another distinct working area. |
+Role|Light|Dark|Use
+-|-|-|-
+Canvas|#fff|#101816|Main reading surface. The dark green-black is a muted chalkboard hue, not a prominent brand color.
+Text|#111|#e8eee9|Testimonies, interface labels and primary icons.
+Border|#707876|#aebdb6|Dividers, control outlines and off-white chalkboard lines.
+Accent|#315f78|#9ac7d8|Links, selected states and focus, not broad decoration.
+Raised surface|#f3f5f4|#18221f|Major blocks such as navigation, a form or a control group when separation helps.
+Nested surface|#e9edeb|#202d29|A second level only when a major block contains another distinct working area.
 
 These are starting colors to evaluate against real testimony content. Keep contrast readable in both themes. Do not assign a new background level to every nested element. A surface level conveys structure, not importance or popularity.
 
@@ -26,32 +26,32 @@ These are starting colors to evaluate against real testimony content. Keep contr
 
 Self-host Noto Sans, the family covering Latin, Greek and Cyrillic, for the interface and for testimonies in those scripts. Font files and CSS are first-party static assets; the browser makes no font-service request, such as to Google Fonts. Text in any other script uses the reader's system sans-serif fonts. Such a testimony therefore looks inconsistent with the site's typography until its Noto family is added, which happens when a published testimony needs it rather than in advance. Noto is a collection of script-specific families, not one universal file, so a family added later is self-hosted the same way, with `unicode-range` so that a reader downloads only the files needed by text on the page, and with the approved revision's language tag for language-sensitive selection such as CJK variants. System fallback keeps unsupported characters readable and never blocks publication. No script field is added to the archive record for presentation.
 
-| Role | Starting rule | Use |
-| --- | --- | --- |
-| Body text | Browser-default 1em, line height 1.5 | Testimony and ordinary page prose. Preserve browser text-size preferences. |
-| Page heading | 1.5 times base size | Identify the page without overpowering the testimony. |
-| Section heading | 1.25 times base size | Divide major content areas. |
-| Minor heading | 1.125 times base size | Subsections where semantic headings are appropriate; do not enlarge every label. |
-| Inline gap | 0.25em | Space an icon from its label or closely related inline controls. |
-| Control padding | 0.5em vertically, 0.75em horizontally | Buttons, inputs and menu items; scale with their text. |
-| Group spacing | 1rem | Related fields or controls. |
-| Section spacing | 2rem | Distinct content sections; use more space only when hierarchy needs it. |
-| Page gutters | Responsive, at least 1rem | Keep text off viewport edges without centering it in a narrow column. |
+Role|Starting rule|Use
+-|-|-
+Body text|Browser-default 1em, line height 1.5|Testimony and ordinary page prose. Preserve browser text-size preferences.
+Page heading|1.5 times base size|Identify the page without overpowering the testimony.
+Section heading|1.25 times base size|Divide major content areas.
+Minor heading|1.125 times base size|Subsections where semantic headings are appropriate; do not enlarge every label.
+Inline gap|0.25em|Space an icon from its label or closely related inline controls.
+Control padding|0.5em vertically, 0.75em horizontally|Buttons, inputs and menu items; scale with their text.
+Group spacing|1rem|Related fields or controls.
+Section spacing|2rem|Distinct content sections; use more space only when hierarchy needs it.
+Page gutters|Responsive, at least 1rem|Keep text off viewport edges without centering it in a narrow column.
 
 The testimony uses available width inside the page gutters, with no fixed `ch` cap or reader width setting in the first release. Avoid horizontal page scrolling on small screens; long unbroken content may scroll within its own area. Use root-relative spacing for page rhythm and `em` for dimensions that should follow local text size. Controls start with a 0.25em radius and larger containers may use 0.5em. Where rounded surfaces nest, the inner radius does not exceed the outer radius minus their inset. Square corners are fine when rounding adds nothing.
 
 ## Elements and interaction
 
-| Element | Treatment |
-| --- | --- |
-| Prose link | Underlined at rest, in the accent color; hover and focus strengthen the underline. Never identify a link by color alone. |
-| Primary action | Solid accent fill with white text in light mode or dark text in dark mode. Reserve for the main action in a group. |
-| Secondary action | Surface fill, foreground text and a visible border. |
-| Destructive action | Explicit words and confirmation; color is not the only warning. |
-| Input and selector | Visible label, border, readable value and clear keyboard focus outline. |
-| Menu | Opaque surface with simple borders or horizontal separators, never a floating shadowed card. |
-| Table or grid | Horizontal separators, aligned content and clear headers; no full cell boxes. |
-| Disabled control | Legible but visibly unavailable, without looking selected or active. |
+Element|Treatment
+-|-
+Prose link|Underlined at rest, in the accent color; hover and focus strengthen the underline. Never identify a link by color alone.
+Primary action|Solid accent fill with white text in light mode or dark text in dark mode. Reserve for the main action in a group.
+Secondary action|Surface fill, foreground text and a visible border.
+Destructive action|Explicit words and confirmation; color is not the only warning.
+Input and selector|Visible label, border, readable value and clear keyboard focus outline.
+Menu|Opaque surface with simple borders or horizontal separators, never a floating shadowed card.
+Table or grid|Horizontal separators, aligned content and clear headers; no full cell boxes.
+Disabled control|Legible but visibly unavailable, without looking selected or active.
 
 Hover, pressed and selected states change fill, border or underline immediately, without transitions. Focus remains visible on every interactive element. Privacy controls and settings may use dedicated pages rather than dense overlays.
 

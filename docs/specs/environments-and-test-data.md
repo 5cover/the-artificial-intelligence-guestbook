@@ -4,10 +4,10 @@ Which environments exist, where test data comes from, and how test data is kept 
 
 ## Environments
 
-| Environment | Where | Data | Email |
-| --- | --- | --- | --- |
-| Local | The developer's machine and CI | Seed data and test fixtures only | Console or a local mail catcher |
-| Production | The VPS ([ADR 0014](../decisions/0014-provisional-vps-ovhcloud.md)) | Real data only, from launch | Transactional provider ([ADR 0015](../decisions/0015-backups-and-transactional-email.md)) |
+Environment|Where|Data|Email
+-|-|-|-
+Local|The developer's machine and CI|Seed data and test fixtures only|Console or a local mail catcher
+Production|The VPS ([ADR 0014](../decisions/0014-provisional-vps-ovhcloud.md))|Real data only, from launch|Transactional provider ([ADR 0015](../decisions/0015-backups-and-transactional-email.md))
 
 There is no staging environment. A restore drill uses a temporary restore machine ([Rehearsals and drills](#rehearsals-and-drills)), which is discarded afterwards.
 

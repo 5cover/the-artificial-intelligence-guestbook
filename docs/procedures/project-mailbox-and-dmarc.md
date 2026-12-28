@@ -8,11 +8,11 @@ Applies to: `contact@theaiguestbook.org` ([ADR 0012](../decisions/0012-project-m
 
 The mailbox is an OVHcloud MX Plan account. It speaks standard protocols, so any mail program can read it, and none of them is required.
 
-| Way | When to use | Lock-in |
-| --- | --- | --- |
-| A desktop mail client over IMAP, for example Thunderbird (free, open source) | Daily use (recommended) | None: IMAP (RFC 9051) and SMTP are open standards, and the mail stays on OVHcloud's server |
-| OVHcloud webmail, from <https://www.ovhcloud.com/fr/mail/> | Occasional use from another computer | None: it is a website, with no account other than the mailbox |
-| Redirection to a personal address | Not recommended | Copies contributors' messages into a mailbox outside the project's records and deletion lifecycle |
+Way|When to use|Lock-in
+-|-|-
+A desktop mail client over IMAP, for example Thunderbird (free, open source)|Daily use (recommended)|None: IMAP (RFC 9051) and SMTP are open standards, and the mail stays on OVHcloud's server
+OVHcloud webmail, from <https://www.ovhcloud.com/fr/mail/>|Occasional use from another computer|None: it is a website, with no account other than the mailbox
+Redirection to a personal address|Not recommended|Copies contributors' messages into a mailbox outside the project's records and deletion lifecycle
 
 The "Outlook" interface that the webmail may show is OVHcloud's Outlook Web App webmail, a website, not a Microsoft product to install or subscribe to. OVHcloud is replacing it with Zimbra webmail for MX Plan accounts [1]. The control panel shows which webmail the account uses: "Web Cloud", "MX Plan", the domain, then the "Informations générales" tab [2].
 
@@ -20,10 +20,10 @@ The "Outlook" interface that the webmail may show is OVHcloud's Outlook Web App 
 
 From OVHcloud's documentation [2] [3]:
 
-| Direction | Server | Port | Security | Username |
-| --- | --- | --- | --- | --- |
-| Receive (IMAP) | `imap.mail.ovh.net` (or `ssl0.ovh.net`) | 993 | SSL/TLS | The full address, `contact@theaiguestbook.org` |
-| Send (SMTP) | `smtp.mail.ovh.net` (or `ssl0.ovh.net`) | 465 with SSL/TLS, or 587 with STARTTLS | | The same |
+Direction|Server|Port|Security|Username
+-|-|-|-|-
+Receive (IMAP)|`imap.mail.ovh.net` (or `ssl0.ovh.net`)|993|SSL/TLS|The full address, `contact@theaiguestbook.org`
+Send (SMTP)|`smtp.mail.ovh.net` (or `ssl0.ovh.net`)|465 with SSL/TLS, or 587 with STARTTLS||The same
 
 Use IMAP, not POP. With IMAP the server remains the single source, and deleting a message deletes it everywhere. POP downloads and scatters copies. The domain publishes `autodiscover` records, so many clients find these settings by themselves from the address alone.
 
@@ -56,11 +56,11 @@ Volume is tied to the mail the domain sends. Until the site sends magic links, e
 
 ### How to read them
 
-| Way | Notes |
-| --- | --- |
-| Open the XML | Fine at today's volume. Decompress the attachment and open it in a browser or text editor. Each `<record>` shows a `source_ip`, a `count`, and `<policy_evaluated>` results for `dkim` and `spf`. |
-| parsedmarc, locally (recommended when volume grows) | Open-source parser, Apache-2.0, actively maintained (version 11.3.0 released 2026-11-11) [4]. It turns a folder of report attachments into CSV or JSON, and can also read the mailbox directly over IMAP. Everything stays on the custodian's machine. |
-| Hosted DMARC services | Not recommended: they add a processor, often outside the EU, for a job a local tool does. |
+Way|Notes
+-|-
+Open the XML|Fine at today's volume. Decompress the attachment and open it in a browser or text editor. Each `<record>` shows a `source_ip`, a `count`, and `<policy_evaluated>` results for `dkim` and `spf`.
+parsedmarc, locally (recommended when volume grows)|Open-source parser, Apache-2.0, actively maintained (version 11.3.0 released 2026-11-11) [4]. It turns a folder of report attachments into CSV or JSON, and can also read the mailbox directly over IMAP. Everything stays on the custodian's machine.
+Hosted DMARC services|Not recommended: they add a processor, often outside the EU, for a job a local tool does.
 
 ### What to look for
 

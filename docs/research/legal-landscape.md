@@ -82,8 +82,8 @@ On the editorial/hosting line, the CJEU in C-291/13 Papasavvas (14 September 201
 
 Requested by the owner, who recalled that no physical address is needed.
 
-- Current text of art. 1-1 II, as quoted from Legifrance in search results: "Les personnes éditant à titre non professionnel un service de communication au public en ligne peuvent ne tenir à la disposition du public, pour préserver leur anonymat, que le nom, la dénomination ou la raison sociale et l'adresse du fournisseur de services d'hébergement, sous réserve d'avoir communiqué à ce fournisseur les éléments d'identification personnelle mentionnés au I du présent article." [S, quotation of the Legifrance text; Legifrance chapter page: https://www.legifrance.gouv.fr/codes/section_lc/JORFTEXT000000801164/LEGISCTA000006117684/]
-- A lawyer's guide confirms the route, says the identification data "ne peuvent être divulguées que sur réquisition de l'autorité judiciaire", and proposes this wording: "ce site est édité à titre non professionnel par un particulier qui a communiqué à son hébergeur l'ensemble de ses éléments d'identification personnelle", followed by the host's name, address and phone number [S, https://www.simonnetavocat.fr/mentions-legales-dun-site-internet-obligations-sanctions-et-modele/].
+- Current text of art. 1-1 II, as quoted from Legifrance in search results: "Les personnes éditant à titre non professionnel un service de communication au public en ligne peuvent ne tenir à la disposition du public, pour préserver leur anonymat, que le nom, la dénomination ou la raison sociale et l'adresse du fournisseur de services d'hébergement, sous réserve d'avoir communiqué à ce fournisseur les éléments d'identification personnelle mentionnés au I du présent article." [S, quotation of the Legifrance text; Legifrance chapter page: <https://www.legifrance.gouv.fr/codes/section_lc/JORFTEXT000000801164/LEGISCTA000006117684/>]
+- A lawyer's guide confirms the route, says the identification data "ne peuvent être divulguées que sur réquisition de l'autorité judiciaire", and proposes this wording: "ce site est édité à titre non professionnel par un particulier qui a communiqué à son hébergeur l'ensemble de ses éléments d'identification personnelle", followed by the host's name, address and phone number [S, <https://www.simonnetavocat.fr/mentions-legales-dun-site-internet-obligations-sanctions-et-modele/>].
 - The same section of the LCEN provides that, when a non-professional publisher stayed anonymous, a right-of-reply request goes to the host, which forwards it [S, same Legifrance quotation].
 - Practical guides agree that the route is closed to professionals, including micro-entrepreneurs, and some argue that advertising, affiliate links or any commercial activity makes a site professional. That second point is a guide's interpretation, not the text [S].
 
@@ -108,15 +108,15 @@ Remaining uncertainty [inference]: no source discusses a non-professional publis
 
 Recommended mapping (for the self-review; each row to be confirmed by the DPIA):
 
-| Data | Recommended basis | Notes |
-| --- | --- | --- |
-| Account and email (login by magic link) | Art. 6(1)(b) for the account the user asks for, or art. 6(1)(f) for account security | Email is needed to authenticate and to process withdrawal. Art. 6(1)(b) is arguable only if the account is objectively necessary to provide the requested service [N for EDPB 2/2019 reasoning]. Consent is not appropriate for a login the user cannot avoid. |
-| Testimony text (publication) | Art. 6(1)(a) consent plus art. 9(2)(a) explicit consent where special categories are present | Consent is the only basis that fits withdrawal. Legitimate interest for publication is weak once the text is archived and mirrored. |
-| Optional public metadata (name, age range, country, region, language, profession, organisation, relationship to AI, link) | Art. 6(1)(a) consent | Each field optional. Withdraw one field without withdrawing the whole entry where practicable. |
-| Moderation records | Art. 6(1)(f) legitimate interest; art. 6(1)(c) where LCEN or DSA duties apply | Moderation records for illegal content may be legal obligations under the DSA notice and action and statement-of-reasons framework (section 5). |
-| Withdrawal records | Art. 6(1)(c) (demonstrating compliance) or art. 6(1)(f) | Keep the minimum: a request date and a non-reversible identifier, not the content. |
-| Security and server logs | Art. 6(1)(f) (security of processing, GDPR art. 32 [N]) and art. 6(1)(c) where decree 2021-1362 applies | See section 6 for the decree's retention periods. |
-| Email delivery logs | Art. 6(1)(f) | Keep short. |
+Data|Recommended basis|Notes
+-|-|-
+Account and email (login by magic link)|Art. 6(1)(b) for the account the user asks for, or art. 6(1)(f) for account security|Email is needed to authenticate and to process withdrawal. Art. 6(1)(b) is arguable only if the account is objectively necessary to provide the requested service [N for EDPB 2/2019 reasoning]. Consent is not appropriate for a login the user cannot avoid.
+Testimony text (publication)|Art. 6(1)(a) consent plus art. 9(2)(a) explicit consent where special categories are present|Consent is the only basis that fits withdrawal. Legitimate interest for publication is weak once the text is archived and mirrored.
+Optional public metadata (name, age range, country, region, language, profession, organisation, relationship to AI, link)|Art. 6(1)(a) consent|Each field optional. Withdraw one field without withdrawing the whole entry where practicable.
+Moderation records|Art. 6(1)(f) legitimate interest; art. 6(1)(c) where LCEN or DSA duties apply|Moderation records for illegal content may be legal obligations under the DSA notice and action and statement-of-reasons framework (section 5).
+Withdrawal records|Art. 6(1)(c) (demonstrating compliance) or art. 6(1)(f)|Keep the minimum: a request date and a non-reversible identifier, not the content.
+Security and server logs|Art. 6(1)(f) (security of processing, GDPR art. 32 [N]) and art. 6(1)(c) where decree 2021-1362 applies|See section 6 for the decree's retention periods.
+Email delivery logs|Art. 6(1)(f)|Keep short.
 
 Art. 6(1)(e) and Art. 89 are not a basis for this operator. A public task must be laid down by law (art. 6(3) [F]). No legal mandate names a private guestbook as a public archive. Public-interest archiving under art. 89 is a safeguard, and invoking it is not a substitute for a basis. A private individual should treat its archive as a voluntary service, and the archival editions as a consent-based and legitimate-interest publication.
 
@@ -166,12 +166,12 @@ Consent must satisfy art. 7 and be freely given, specific, informed and unambigu
 
 Member state thresholds (secondary; verify each against national law before use):
 
-| Age | Member states (per a secondary comparison) |
-| --- | --- |
-| 13 | Belgium, Estonia, Finland, Latvia, Malta, Portugal, Sweden |
-| 14 | Austria, Bulgaria, Cyprus, Italy, Lithuania, Spain |
-| 15 | Czechia, France, Greece, Slovenia; Denmark listed as 15 in one source (from 2024) and 13 in older sources (conflict) |
-| 16 | Croatia, Germany, Hungary, Ireland, Luxembourg, Netherlands, Poland, Romania, Slovakia |
+Age|Member states (per a secondary comparison)
+-|-
+13|Belgium, Estonia, Finland, Latvia, Malta, Portugal, Sweden
+14|Austria, Bulgaria, Cyprus, Italy, Lithuania, Spain
+15|Czechia, France, Greece, Slovenia; Denmark listed as 15 in one source (from 2024) and 13 in older sources (conflict)
+16|Croatia, Germany, Hungary, Ireland, Luxembourg, Netherlands, Poland, Romania, Slovakia
 
 [S, from a comparison page; the source was itself inconsistent on Denmark and some entries were garbled. Germany's 16 is by default, with no specific national rule confirmed. Verify each row.]
 
@@ -264,17 +264,17 @@ Asked by the owner, who doubted that the notion applies: if it did, every site w
 
 What the texts say:
 
-- LCEN art. 6 I 2, consolidated text in force on 2026-11-18: "On entend par fournisseur de "services d'hébergement" toute personne fournissant les services définis au iii du même paragraphe g", that is, DSA art. 3(g)(iii) [F, Legifrance, https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000054744218].
-- DSA art. 3(g)(iii): "a 'hosting' service, consisting of the storage of information provided by, and at the request of, a recipient of the service". Art. 3(g) makes every intermediary service an "information society service", and art. 3(a) defines that term by reference to directive 2015/1535 art. 1(1)(b), a service "normally provided for remuneration" (section 5) [F, from a compilation of the DSA text, https://lawplayer.com/eu/article/32022R2065/art_3; the official EUR-Lex text could not be fetched from this network].
+- LCEN art. 6 I 2, consolidated text in force on 2026-11-18: "On entend par fournisseur de "services d'hébergement" toute personne fournissant les services définis au iii du même paragraphe g", that is, DSA art. 3(g)(iii) [F, Legifrance, <https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000054744218>].
+- DSA art. 3(g)(iii): "a 'hosting' service, consisting of the storage of information provided by, and at the request of, a recipient of the service". Art. 3(g) makes every intermediary service an "information society service", and art. 3(a) defines that term by reference to directive 2015/1535 art. 1(1)(b), a service "normally provided for remuneration" (section 5) [F, from a compilation of the DSA text, <https://lawplayer.com/eu/article/32022R2065/art_3>; the official EUR-Lex text could not be fetched from this network].
 - LCEN art. 6 V A, which the decree implements, applies to "les personnes dont l'activité consiste à fournir des services d'accès à internet ou des services d'hébergement" [F, summary of the Legifrance page]. Decree art. 1 refers to the persons mentioned "aux 1 et 2 du I" of art. 6, that is, access and hosting providers [S, Legifrance text quoted in search results].
 - Before the SREN law, art. 6 I 2 defined hosts directly, as the persons who provide, "même à titre gratuit", storage of messages supplied by recipients for making available to the public [S: partial quotation in a 2022 article; the words "même à titre gratuit" come from recollection of the old text, not re-read]. SREN replaced this with the reference to the DSA.
-- Art. 6 was amended again by loi no. 2026-813 of 24 August 2026 on protecting minors from the risks of social networks, in force since 26 August 2026 [F, Legifrance amendment note]. The consolidated article now defines online social networking services, app stores and software applications (I 5 to 7) [F, summary]. Which paragraphs that law changed was not read. Its main measure, a ban on social networks for under-15s, was struck down by the Conseil constitutionnel (decision 2026-911 DC of 14 August 2026), and the government notified a new bill to the European Commission on 2026-09-14 [S, https://www.labase-lextenso.fr/breves/jo-reseaux-sociaux-publication-de-la-loi-visant-a-proteger-les-mineurs-amputee-de-sa-principale-mesure-BREVEBO531, and search summaries]. That new bill should be watched for D4 and D5 of the [legal bases proposal](../proposals/legal-bases-and-minors.md).
+- Art. 6 was amended again by loi no. 2026-813 of 24 August 2026 on protecting minors from the risks of social networks, in force since 26 August 2026 [F, Legifrance amendment note]. The consolidated article now defines online social networking services, app stores and software applications (I 5 to 7) [F, summary]. Which paragraphs that law changed was not read. Its main measure, a ban on social networks for under-15s, was struck down by the Conseil constitutionnel (decision 2026-911 DC of 14 August 2026), and the government notified a new bill to the European Commission on 2026-09-14 [S, <https://www.labase-lextenso.fr/breves/jo-reseaux-sociaux-publication-de-la-loi-visant-a-proteger-les-mineurs-amputee-de-sa-principale-mesure-BREVEBO531>, and search summaries]. That new bill should be watched for D4 and D5 of the [legal bases proposal](../proposals/legal-bases-and-minors.md).
 
 Analysis [inference, no source discusses this case]:
 
 1. The premise of the owner's objection is right: the definition is broad by design. Any site that stores what its users submit is hosting that content in the definition's words, whatever else it does. Under the old French text, which said "même à titre gratuit", that included free hobby forums and comment sections, and the decree bound them in principle. Breadth therefore does not show that the notion does not apply. That small sites rarely act on the decree is an impression, not a sourced fact; the question only becomes concrete when a judge requisitions identification data, for example after a defamation complaint about a testimony.
 2. Offering an export plays no role. Storage at the user's request is what makes a host.
-3. The real gate comes before the definition. Since SREN, a host must provide an information society service, which requires an economic activity (section 5). Husovec reads non-profit status as irrelevant (Wikipedia is in scope as an economic activity) but leaves purely non-profit services uncertain [S, https://husovec.eu/wp-content/uploads/2023/07/SSRN-Chapter-9.pdf]. SREN may thus have narrowed the French notion of host: the old wording reached free hobby sites, the new one reaches them only if they are information society services.
+3. The real gate comes before the definition. Since SREN, a host must provide an information society service, which requires an economic activity (section 5). Husovec reads non-profit status as irrelevant (Wikipedia is in scope as an economic activity) but leaves purely non-profit services uncertain [S, <https://husovec.eu/wp-content/uploads/2023/07/SSRN-Chapter-9.pdf>]. SREN may thus have narrowed the French notion of host: the old wording reached free hobby sites, the new one reaches them only if they are information society services.
 4. A second argument: art. 6 V A targets persons "dont l'activité consiste à fournir" hosting services. The Guestbook's activity is publishing an edited archive, with pre-publication moderation that makes the operator the publisher of the published text (section 1). But drafts and submissions under review are stored at the contributor's request, which is hosting in the plain words of the definition. This argument is weaker than the third.
 5. Consistency with D3 of the legal bases proposal: D3 assumes that the DSA applies, which means the Guestbook is an information society service providing a hosting service. That assumption also makes it a host under LCEN art. 6 I 2, and so within the decree. The coherent positions are either "an information society service: DSA arts. 14, 16 and 17 and the decree apply" or "not one: neither applies, and only the publisher duties of LCEN art. 1-1 remain". Taking the first for the DSA and the second for the decree is not coherent.
 
@@ -427,21 +427,21 @@ Analysis [inference, no source discusses this case]:
 
 These are recommendations, not legal minima, unless marked. Where a legal minimum exists it is quoted from section 6.
 
-| Data category | Recommended retention | Legal anchor |
-| --- | --- | --- |
-| Unfinished drafts never submitted | Delete after a fixed inactivity period (for example 30 to 90 days) | Art. 5(1)(e) [F]; period is a recommendation |
-| Account email and login data | While the account is active; if decree 2021-1362 applies, one year after account closure (art. 3) | Decree art. 3 [F] (applicability uncertain) |
-| Civil identity data, if ever collected | Five years after contract end if decree applies (art. 2) | Decree art. 2 [F]; avoid collecting if not needed |
-| Connection and IP data at content creation, if collected | One year from creation (art. 5) if decree applies | Decree art. 5 [F] |
-| Submitted testimony and public metadata | Until withdrawal or deletion, then removed from all systems | Art. 5(1)(e) [F]; art. 17 [F] |
-| Pre-publication moderation notes | Until decision, then short period (for example 12 months) unless a dispute | Art. 5(1)(e) [F]; period is a recommendation |
-| Withdrawal and deletion records (minimal) | Request date and non-reversible identifier, for the limitation period of any claim | Art. 6(1)(c)/(f) [N]; period to be confirmed |
-| Parental consent record | While the minor's entry is held, plus the limitation period | Art. 8 [F]; period a recommendation |
-| Age and parental verification data | Delete after verification | CNIL Recommendation 7 [F] |
-| Security and server logs (without IP addresses if not required) | Short (for example 30 to 90 days) unless decree applies | Art. 6(1)(f) [N]; decree art. 5 if applicable |
-| Email delivery logs | Short (for example 30 days) | Art. 6(1)(f) [N]; period a recommendation |
-| Backups | Rotation period documented (for example 30 to 90 days) with erase-on-restore | No CNIL rule read [S]; recommendation |
-| Archival editions | Retained as published; revised editions reflect withdrawals | [founding plan: Archive downloads](../plans/main.md#archive-downloads) [F for plan]; art. 17(3)(d) uncertain |
+Data category|Recommended retention|Legal anchor
+-|-|-
+Unfinished drafts never submitted|Delete after a fixed inactivity period (for example 30 to 90 days)|Art. 5(1)(e) [F]; period is a recommendation
+Account email and login data|While the account is active; if decree 2021-1362 applies, one year after account closure (art. 3)|Decree art. 3 [F] (applicability uncertain)
+Civil identity data, if ever collected|Five years after contract end if decree applies (art. 2)|Decree art. 2 [F]; avoid collecting if not needed
+Connection and IP data at content creation, if collected|One year from creation (art. 5) if decree applies|Decree art. 5 [F]
+Submitted testimony and public metadata|Until withdrawal or deletion, then removed from all systems|Art. 5(1)(e) [F]; art. 17 [F]
+Pre-publication moderation notes|Until decision, then short period (for example 12 months) unless a dispute|Art. 5(1)(e) [F]; period is a recommendation
+Withdrawal and deletion records (minimal)|Request date and non-reversible identifier, for the limitation period of any claim|Art. 6(1)(c)/(f) [N]; period to be confirmed
+Parental consent record|While the minor's entry is held, plus the limitation period|Art. 8 [F]; period a recommendation
+Age and parental verification data|Delete after verification|CNIL Recommendation 7 [F]
+Security and server logs (without IP addresses if not required)|Short (for example 30 to 90 days) unless decree applies|Art. 6(1)(f) [N]; decree art. 5 if applicable
+Email delivery logs|Short (for example 30 days)|Art. 6(1)(f) [N]; period a recommendation
+Backups|Rotation period documented (for example 30 to 90 days) with erase-on-restore|No CNIL rule read [S]; recommendation
+Archival editions|Retained as published; revised editions reflect withdrawals|[founding plan: Archive downloads](../plans/main.md#archive-downloads) [F for plan]; art. 17(3)(d) uncertain
 
 ## Self-review checklist and documents to produce before launch
 

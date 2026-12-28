@@ -25,15 +25,15 @@ Legal-text drafting (#19) and the pre-launch review (#34) are unfinished deliver
 
 No current work is blocked by these choices. Reopen each when its trigger occurs, which may be before or after launch.
 
-| Decision | Trigger | Where |
-| --- | --- | --- |
-| Institution for deposit of editions, as a fourth copy and second custody | There are testimonies to deposit | [Archive format](../specs/archive-format.md#copies-and-fixity); [institutional custodians](../research/institutional-custodians.md) |
-| Whether documentation and schemas are deposited on Zenodo | Same as above | [Institutional custodians](../research/institutional-custodians.md) |
-| Who reviews moderation appeals | A second moderator joins | [Publishing rules](../legal/publishing-rules.md), "Asking for a review" |
-| A standby transactional mail provider | Sign-in outages become a problem | [ADR 0015](../decisions/0015-backups-and-transactional-email.md), item 6 |
-| WAL archiving, for a recovery point finer than a day | Daily loss becomes unacceptable | [ADR 0015](../decisions/0015-backups-and-transactional-email.md), item 5 |
-| Moving the server away from OVHcloud | An account problem, or the project goes public at scale | [ADR 0014](../decisions/0014-provisional-vps-ovhcloud.md) |
-| A region filter | Enough testimonies give a region | [Browsing and filters](../specs/browsing-and-filters.md#filters-offered) |
-| Publishing the edition signing key on keys.openpgp.org and in a Web Key Directory for `contact@theaiguestbook.org`, or neither | Preparing the first real edition (2027.0) | [Identifiers](../specs/identifiers.md#edition-signing-key) |
-| Registry lock for the domain | Registrar risk increases or the ordinary lock proves insufficient | [Domain record](../operations/domain.md), "Pending" |
-| Detached testimony after account closure | Contributor need justifies a verified withdrawal path without an active account | [Delivery roadmap](../roadmap.md#deferred-capabilities) |
+Decision|Trigger|Where
+-|-|-
+Institution for deposit of editions, as a fourth copy and second custody|There are testimonies to deposit|[Archive format](../specs/archive-format.md#copies-and-fixity); [institutional custodians](../research/institutional-custodians.md)
+Whether documentation and schemas are deposited on Zenodo|Same as above|[Institutional custodians](../research/institutional-custodians.md)
+Who reviews moderation appeals|A second moderator joins|[Publishing rules](../legal/publishing-rules.md), "Asking for a review"
+A standby transactional mail provider|Sign-in outages become a problem|[ADR 0015](../decisions/0015-backups-and-transactional-email.md), item 6
+WAL archiving, for a recovery point finer than a day|Daily loss becomes unacceptable|[ADR 0015](../decisions/0015-backups-and-transactional-email.md), item 5
+Moving the server away from OVHcloud|An account problem, or the project goes public at scale|[ADR 0014](../decisions/0014-provisional-vps-ovhcloud.md)
+A region filter|Enough testimonies give a region|[Browsing and filters](../specs/browsing-and-filters.md#filters-offered)
+Publishing the edition signing key on keys.openpgp.org and in a Web Key Directory for `contact@theaiguestbook.org`, or neither|Preparing the first real edition (2027.0)|[Identifiers](../specs/identifiers.md#edition-signing-key)
+Registry lock for the domain|Registrar risk increases or the ordinary lock proves insufficient|[Domain record](../operations/domain.md), "Pending"
+Detached testimony after account closure|Contributor need justifies a verified withdrawal path without an active account|[Delivery roadmap](../roadmap.md#deferred-capabilities)

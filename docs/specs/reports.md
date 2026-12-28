@@ -10,19 +10,19 @@ Anyone can report a published testimony. Reports are requests for the custodian'
 
 The report form asks for one reason. Each maps to a publishing rule, so that the decision cites the same code.
 
-| Reason shown to the reporter | Rule | Priority |
-| --- | --- | --- |
-| Child sexual abuse material | `illegal` | Urgent |
-| A threat to someone's life or safety | `threat` | Urgent |
-| It exposes someone's address, contact details or other identifying information | `third-party-privacy` (doxxing) | Urgent |
-| It is about me, or names me, and exposes my private life | `third-party-privacy` | High |
-| Someone is publishing under my name, or under the name of a person I represent | `impersonation` | High |
-| It contains a password, key or other secret | `secrets` | High |
-| It makes false or damaging accusations against an identifiable person | `defamation` | Normal |
-| Other illegal content: hatred, terrorism | `illegal` | Normal |
-| Harassment | `harassment` | Normal |
-| Spam, advertising, or not a testimony | `spam`, `advertising`, `not-testimony` | Low |
-| Something else | none | Low |
+Reason shown to the reporter|Rule|Priority
+-|-|-
+Child sexual abuse material|`illegal`|Urgent
+A threat to someone's life or safety|`threat`|Urgent
+It exposes someone's address, contact details or other identifying information|`third-party-privacy` (doxxing)|Urgent
+It is about me, or names me, and exposes my private life|`third-party-privacy`|High
+Someone is publishing under my name, or under the name of a person I represent|`impersonation`|High
+It contains a password, key or other secret|`secrets`|High
+It makes false or damaging accusations against an identifiable person|`defamation`|Normal
+Other illegal content: hatred, terrorism|`illegal`|Normal
+Harassment|`harassment`|Normal
+Spam, advertising, or not a testimony|`spam`, `advertising`, `not-testimony`|Low
+Something else|none|Low
 
 A contributor who wants to change or remove their own testimony is sent to editing or withdrawal instead, which need no report.
 

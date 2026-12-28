@@ -8,15 +8,15 @@ The goal is that deletion is a procedure, not an investigation (deletion philoso
 
 ## Requests
 
-| Request | Who | Scope |
-| --- | --- | --- |
-| Withdraw a testimony | The contributor | The testimony, its versions, identity, disclosure, structured fields and active consent data, except minimal time-limited evidence. Immediate self-service withdrawal is available. |
-| Correct or erase narrower information | The contributor or another data subject | Request by email or the general privacy path. Use a new revision and, if a hosted edition still exposes the information, a privacy correction or omission. No field-by-field self-service UI is required. |
-| Close the account | The contributor | The account's testimony (withdrawn as above), then the account |
-| Removal after a notice or a later finding | The moderator | As a testimony withdrawal, after the testimony has been hidden for the review window, unless the illegal-content protocol authorizes immediate disposal ([deferred effects](data-model/ModerationRecord.md#deferred-effects)); the cause is recorded privately |
-| Erasure of data collected from a minor | The contributor, as a minor or later as an adult | As a testimony withdrawal, handled "dans les meilleurs délais" (Loi I&L art. 51 II, [legal research on minors](../research/legal-landscape.md#minors-gdpr-art-8-loi-il-arts-45-and-51)). No adult's approval is needed. |
-| Withdraw parental authorization | The parent of a contributor who declared under 16 | As a testimony withdrawal, verified by the withdrawal link in the parent's confirmation receipt, or by writing to the project ([ConsentRecord](data-model/ConsentRecord.md), constraint 5). If the current approved revision is self-consented at 16 or over, only the hosted editions that captured parental-path revisions are corrected. |
-| Other data-subject rights | Anyone | Access, rectification and objection follow the documented privacy request path; no template wording is mandatory. An access request is answered with the archive of the back office's [compile subject data](back-office.md#access-requests) action. |
+Request|Who|Scope
+-|-|-
+Withdraw a testimony|The contributor|The testimony, its versions, identity, disclosure, structured fields and active consent data, except minimal time-limited evidence. Immediate self-service withdrawal is available.
+Correct or erase narrower information|The contributor or another data subject|Request by email or the general privacy path. Use a new revision and, if a hosted edition still exposes the information, a privacy correction or omission. No field-by-field self-service UI is required.
+Close the account|The contributor|The account's testimony (withdrawn as above), then the account
+Removal after a notice or a later finding|The moderator|As a testimony withdrawal, after the testimony has been hidden for the review window, unless the illegal-content protocol authorizes immediate disposal ([deferred effects](data-model/ModerationRecord.md#deferred-effects)); the cause is recorded privately
+Erasure of data collected from a minor|The contributor, as a minor or later as an adult|As a testimony withdrawal, handled "dans les meilleurs délais" (Loi I&L art. 51 II, [legal research on minors](../research/legal-landscape.md#minors-gdpr-art-8-loi-il-arts-45-and-51)). No adult's approval is needed.
+Withdraw parental authorization|The parent of a contributor who declared under 16|As a testimony withdrawal, verified by the withdrawal link in the parent's confirmation receipt, or by writing to the project ([ConsentRecord](data-model/ConsentRecord.md), constraint 5). If the current approved revision is self-consented at 16 or over, only the hosted editions that captured parental-path revisions are corrected.
+Other data-subject rights|Anyone|Access, rectification and objection follow the documented privacy request path; no template wording is mandatory. An access request is answered with the archive of the back office's [compile subject data](back-office.md#access-requests) action.
 
 Verify a contributor request through a magic link to the current account email. Self-service withdrawal and account closure require that verification at the time of the request: a fresh magic link, or a sign-in within the last 15 minutes. An older session is not enough for an irreversible request. Hiding needs only a signed-in session and takes effect at once ([Contributor hiding](data-model/Testimony.md#contributor-hiding)). Account closure withdraws the testimony in the first release, so there is no detached published testimony requiring a separate recovery credential. For another data subject's request, use only proportionate verification appropriate to the requested disclosure or change; do not ask for identity documents by default. A request that cannot be verified still receives a reasoned response within the deadline.
 
@@ -30,25 +30,25 @@ Deadline: without undue delay and within one month of receipt (GDPR art. 12(3), 
 
 ## Inventory of places
 
-| # | Place | What it may hold | Under project control | Removed by | Delay |
-| --- | --- | --- | --- | --- | --- |
-| 1 | PostgreSQL rows | Everything in the data model | Yes | Deletion job ([Testimony withdrawal procedure](#testimony-withdrawal-procedure), step 2) | Immediate |
-| 2 | PostgreSQL storage remnants | Dead row versions and WAL segments still on disk | Yes | Normal autovacuum and WAL recycling | Hours to days. The database volume is encrypted at rest, so remnants are not readable from a detached disk. |
-| 3 | Search vectors | Derived text | Yes | Derived in the database, so deleted with the row | Immediate |
-| 4 | Public pages and data | Live testimony page, listings, search and data response | Yes | Public eligibility check on every response; invalidate any deployed derivative | Immediate |
-| 5 | Hosted editions | Edition packages served for download | Yes | Disable an unsafe package immediately, then issue a privacy revision ([Privacy revisions of editions](#privacy-revisions-of-editions)) | Access blocked immediately; replacement within the request deadline |
-| 6 | Withdrawal list | Public IDs of withdrawn testimonies | Yes | Not removed: it is the mechanism ([Withdrawal list and mirrors](#withdrawal-list-and-mirrors)) | Updated immediately |
-| 7 | Back-office case history | Safe identifiers and action outcomes, never erased content | Yes | Retention schedule, row 34 | At linked case expiry |
-| 8 | Backups | Database dumps and file backups, encrypted | Yes | Expiry by rotation, plus erase-on-restore ([Backups](#backups)) | At most 30 days (ADR 0015) |
-| 9 | Application and proxy logs | URLs with the public ID, timestamps, hashed or no IP addresses; never text or emails | Yes | Log rotation | Retention schedule (#18) |
-| 10 | Email provider | The account email and message metadata for sign-in and notification emails | Under contract (processor) | The provider's retention, set in the DPA | Per provider (#10) |
-| 11 | Project mailbox | Correspondence with the contributor about the request | Yes | Deleted when the request is complete, except the minimal evidence record | Upon completion |
-| 12 | Custodian's own devices | The mail client's synced copy of the project mailbox (IMAP), and an access-request archive between its download and its sending ([back office](back-office.md#access-requests)); otherwise nothing by policy, with no local exports or copies of unpublished content | Yes | Deletion on the server over IMAP, which the client mirrors; the access-request archive is deleted once attached to the reply; the disk is encrypted ([mailbox procedure](../procedures/project-mailbox-and-dmarc.md#rules-for-the-custodians-computer)) | At the next sync; the archive once sent |
-| 13 | Search engines | Cached copies and snippets | No | The 410 response, plus removal requests through the engines' own tools | Days to weeks, not guaranteed |
-| 14 | Web archives (Internet Archive, BnF dépôt légal) | Captures of published pages | No | Exclusion request where the archive offers one. The BnF's handling of erasure is unverified ([domain research](../research/domain-and-persistence.md)). | Not guaranteed |
-| 15 | Third-party mirrors and downloads of editions | Full editions | No | The withdrawal list, and notification of known mirrors ([Withdrawal list and mirrors](#withdrawal-list-and-mirrors)) | Not guaranteed |
-| 16 | Off-server erase-on-restore journal | Stable target identifiers and replay metadata | Yes | Pruning after affected backups expire ([Backups](#backups)) | Until no restorable backup can undo the erasure |
-| 17 | Contributor's browser | An autosaved, never submitted draft ([ADR 0035](../decisions/0035-browser-only-drafts.md)) | No: never sent to the project | Deleted on submission, by the discard button, or by the form 7 days after its last change | At most 7 days after the last change, once the form loads again |
+\#|Place|What it may hold|Under project control|Removed by|Delay
+-|-|-|-|-|-
+1|PostgreSQL rows|Everything in the data model|Yes|Deletion job ([Testimony withdrawal procedure](#testimony-withdrawal-procedure), step 2)|Immediate
+2|PostgreSQL storage remnants|Dead row versions and WAL segments still on disk|Yes|Normal autovacuum and WAL recycling|Hours to days. The database volume is encrypted at rest, so remnants are not readable from a detached disk.
+3|Search vectors|Derived text|Yes|Derived in the database, so deleted with the row|Immediate
+4|Public pages and data|Live testimony page, listings, search and data response|Yes|Public eligibility check on every response; invalidate any deployed derivative|Immediate
+5|Hosted editions|Edition packages served for download|Yes|Disable an unsafe package immediately, then issue a privacy revision ([Privacy revisions of editions](#privacy-revisions-of-editions))|Access blocked immediately; replacement within the request deadline
+6|Withdrawal list|Public IDs of withdrawn testimonies|Yes|Not removed: it is the mechanism ([Withdrawal list and mirrors](#withdrawal-list-and-mirrors))|Updated immediately
+7|Back-office case history|Safe identifiers and action outcomes, never erased content|Yes|Retention schedule, row 34|At linked case expiry
+8|Backups|Database dumps and file backups, encrypted|Yes|Expiry by rotation, plus erase-on-restore ([Backups](#backups))|At most 30 days (ADR 0015)
+9|Application and proxy logs|URLs with the public ID, timestamps, hashed or no IP addresses; never text or emails|Yes|Log rotation|Retention schedule (#18)
+10|Email provider|The account email and message metadata for sign-in and notification emails|Under contract (processor)|The provider's retention, set in the DPA|Per provider (#10)
+11|Project mailbox|Correspondence with the contributor about the request|Yes|Deleted when the request is complete, except the minimal evidence record|Upon completion
+12|Custodian's own devices|The mail client's synced copy of the project mailbox (IMAP), and an access-request archive between its download and its sending ([back office](back-office.md#access-requests)); otherwise nothing by policy, with no local exports or copies of unpublished content|Yes|Deletion on the server over IMAP, which the client mirrors; the access-request archive is deleted once attached to the reply; the disk is encrypted ([mailbox procedure](../procedures/project-mailbox-and-dmarc.md#rules-for-the-custodians-computer))|At the next sync; the archive once sent
+13|Search engines|Cached copies and snippets|No|The 410 response, plus removal requests through the engines' own tools|Days to weeks, not guaranteed
+14|Web archives (Internet Archive, BnF dépôt légal)|Captures of published pages|No|Exclusion request where the archive offers one. The BnF's handling of erasure is unverified ([domain research](../research/domain-and-persistence.md)).|Not guaranteed
+15|Third-party mirrors and downloads of editions|Full editions|No|The withdrawal list, and notification of known mirrors ([Withdrawal list and mirrors](#withdrawal-list-and-mirrors))|Not guaranteed
+16|Off-server erase-on-restore journal|Stable target identifiers and replay metadata|Yes|Pruning after affected backups expire ([Backups](#backups))|Until no restorable backup can undo the erasure
+17|Contributor's browser|An autosaved, never submitted draft ([ADR 0035](../decisions/0035-browser-only-drafts.md))|No: never sent to the project|Deleted on submission, by the discard button, or by the form 7 days after its last change|At most 7 days after the last change, once the form loads again
 
 Places 13 to 15 are outside the project's control. Place 17 never reaches the project and holds nothing about a submitted testimony. Contributors are told so before they submit (deletion philosophy, principle 6), using the wording drafted in the [legal research on withdrawal and archival editions](../research/legal-landscape.md#right-to-erasure-withdrawal-and-archival-editions).
 

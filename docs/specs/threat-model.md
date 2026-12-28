@@ -8,17 +8,17 @@ Stack-independent. Controls marked **(required)** are launch requirements; the r
 
 ## Assets
 
-| Asset | Why it matters | Where it lives |
-| --- | --- | --- |
-| Unpublished testimonies | Potentially sensitive self-disclosure not yet consented to publication; may contain third-party data or secrets awaiting moderation | Database, backups |
-| Account emails | The only link between a person and their testimonies; enables withdrawal and could de-anonymize anonymous testimonies | Database, backups, email provider logs |
-| Moderation records, text awaiting review | Contain exactly what was judged unfit to publish | Database, backups |
-| Privacy and withdrawal requests | Reveal who asked for what | Database, mailbox, backups |
-| Admin access | Full control over all of the above | App, VPS |
-| Custodian accounts | Email, registrar, VPS provider, backup provider, GitHub, DNS. Each one can take over the project | External providers |
-| Backup encryption keys and edition signing keys | Confidentiality of backups; authenticity of editions | Offline, escrow |
-| Published archive and editions | Integrity and availability; the project's purpose | Database, static files, mirrors |
-| The domain | Every permanent URL depends on it | Registrar, DNS |
+Asset|Why it matters|Where it lives
+-|-|-
+Unpublished testimonies|Potentially sensitive self-disclosure not yet consented to publication; may contain third-party data or secrets awaiting moderation|Database, backups
+Account emails|The only link between a person and their testimonies; enables withdrawal and could de-anonymize anonymous testimonies|Database, backups, email provider logs
+Moderation records, text awaiting review|Contain exactly what was judged unfit to publish|Database, backups
+Privacy and withdrawal requests|Reveal who asked for what|Database, mailbox, backups
+Admin access|Full control over all of the above|App, VPS
+Custodian accounts|Email, registrar, VPS provider, backup provider, GitHub, DNS. Each one can take over the project|External providers
+Backup encryption keys and edition signing keys|Confidentiality of backups; authenticity of editions|Offline, escrow
+Published archive and editions|Integrity and availability; the project's purpose|Database, static files, mirrors
+The domain|Every permanent URL depends on it|Registrar, DNS
 
 ## Adversaries
 

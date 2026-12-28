@@ -45,17 +45,17 @@ The agent working on the project is the primary custodian of the organization of
 
 ## Documentation hierarchy
 
-| Path                 | Contents                                                                                                                                                                 | Authority                                                       |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
-| `docs/plans/main.md` | Founding plan. Requirements source.                                                                                                                                      | Owner                                                           |
-| `docs/constitution/` | Short authoritative principles (Phase A).                                                                                                                                | Highest. Changes need explicit owner approval.                  |
-| `docs/decisions/`    | Architecture and policy decision records (ADRs).                                                                                                                         | Binding once Accepted.                                          |
-| `docs/proposals/`    | Decision queue and concluded, owner-requested studies such as the stack RFP.                                                                                             | Studies are nonbinding; current ADRs and specifications govern. |
-| `docs/research/`     | Findings with sources. Dated.                                                                                                                                            | Informative only.                                               |
-| `docs/specs/`        | Specifications: archive format, data model, lifecycle, threat model.                                                                                                     | Binding for implementation.                                     |
-| `docs/legal/`        | Drafts of privacy notice, register, DPIA, mentions légales, consent texts.                                                                                               | Binding once published.                                         |
-| `docs/operations/`   | Service inventory, recurring duties calendar, incident protocols, succession arrangements and procedure results.                                                         | Binding for the custodian.                                      |
-| `docs/procedures/`   | How to run recurring duties, respond to events and repeat setups. State inputs, ordered steps, outputs and success criteria. State when any external facts were checked. | Binding when run.                                               |
+Path|Contents|Authority
+-|-|-
+`docs/plans/main.md`|Founding plan. Requirements source.|Owner
+`docs/constitution/`|Short authoritative principles (Phase A).|Highest. Changes need explicit owner approval.
+`docs/decisions/`|Architecture and policy decision records (ADRs).|Binding once Accepted.
+`docs/proposals/`|Decision queue and concluded, owner-requested studies such as the stack RFP.|Studies are nonbinding; current ADRs and specifications govern.
+`docs/research/`|Findings with sources. Dated.|Informative only.
+`docs/specs/`|Specifications: archive format, data model, lifecycle, threat model.|Binding for implementation.
+`docs/legal/`|Drafts of privacy notice, register, DPIA, mentions légales, consent texts.|Binding once published.
+`docs/operations/`|Service inventory, recurring duties calendar, incident protocols, succession arrangements and procedure results.|Binding for the custodian.
+`docs/procedures/`|How to run recurring duties, respond to events and repeat setups. State inputs, ordered steps, outputs and success criteria. State when any external facts were checked.|Binding when run.
 
 Keep the [recurring duties calendar](docs/operations/recurring-duties.md) focused on triggers, cadence and links to procedures. Put the sequence and handoffs in the procedure, and update the calendar when its timing or links change.
 
@@ -115,15 +115,10 @@ Preserve the conceptual structure of the problem in the implementation. Identify
 The following examples illustrate the reasoning behind this convention. They are not blanket prohibitions and must not be mechanically generalized.
 
 - Environment variables: A mandatory environment variable must be supplied explicitly. Providing a fallback introduces another possible source of the effective value and can conceal a configuration error. Fail loudly instead. A default is appropriate when the variable is genuinely optional and the default represents intentional behavior.
-
 - File organization: Splitting a cohesive implementation across multiple files merely to follow a convention increases navigation and context-switching costs. Conversely, splitting responsibilities that are meaningfully independent can improve local reasoning.
-
 - Abstraction: Introducing a generic interface for a single concrete implementation may add indirection without solving an existing problem. An abstraction is justified when it captures a meaningful boundary or reduces overall complexity.
-
 - Alternative interfaces: Supporting multiple ways to express the same configuration or operation introduces additional interpretation, validation, and potentially precedence rules. Such alternatives are justified when they address distinct requirements rather than merely offering interchangeable conveniences.
-
 - Error handling: Silently recovering from an invalid configuration obscures the original failure. Recovering from an anticipated transient network failure, however, may be an explicit and necessary part of the system's intended behavior.
-
 - Dependencies: Adding a dependency for a trivial operation may introduce disproportionate maintenance and operational costs. Adding a well-established dependency for a complex problem may substantially reduce overall complexity and risk.
 
 ### Decision criterion

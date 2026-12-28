@@ -13,18 +13,18 @@ This is the delivery boundary, not a second decision queue or progress board. Ac
 
 ## Deferred capabilities
 
-| Capability | Interim path | Reopen when |
-| --- | --- | --- |
-| Hosted testimony translations | Preserve originals and language tags; explain when an original cannot be safely reviewed | Reader demand, language variety and review capacity justify translation; specify invalidation and erasure first |
-| More self-service privacy controls, including a change of account email | Accept any request by email or the general privacy path, then use a tracked back-office action | Repeated requests make the manual path a bottleneck |
-| Detached testimony after account closure | Keep account closure and testimony withdrawal explicit; handle exceptions through a privacy request | Contributors request preservation without an account and the verification path is ready |
-| Language spans inside a testimony | Tag the testimony with its main language; other-language passages are read with its rules | Real testimonies contain enough other-language passages that their pronunciation matters. Candidate syntax is a bracketed span restricted to `lang`, such as Pandoc's `[text]{lang=en}`, which moves `body_format` away from plain CommonMark 0.31.2 |
-| Extra public metadata and filters | Use a few useful public fields and search | Real testimony volume and reader needs justify a field without disproportionate identification risk |
-| Extra citation and quote tools | Permanent URL and plain-text citation | Reader demand justifies additional formats or deep links |
-| Extra archive renderings and compression | One verified gzip BagIt package, JSON, text and offline HTML | Rehearsal size or reader needs justify PDF/A, xz, a whole-corpus copy or compression tuning |
-| External-resource snapshots | Keep reference records with verified links and metadata | A concrete preservation need and a compatible redistribution licence justify copies |
-| Extra abuse challenges | Email confirmation, one pending candidate per testimony, a daily limit on first submissions, a manual pause and pre-publication review | Observed abuse defeats those controls |
-| Automated content signals | Every submission and edit is read before publication | Volume makes careful reading impractical and a maintained local library exists; signals inform reading and never replace it |
-| Extra dashboard views | Small status summary plus external failure alerts | An incident exposes a concrete visibility gap |
+Capability|Interim path|Reopen when
+-|-|-
+Hosted testimony translations|Preserve originals and language tags; explain when an original cannot be safely reviewed|Reader demand, language variety and review capacity justify translation; specify invalidation and erasure first
+More self-service privacy controls, including a change of account email|Accept any request by email or the general privacy path, then use a tracked back-office action|Repeated requests make the manual path a bottleneck
+Detached testimony after account closure|Keep account closure and testimony withdrawal explicit; handle exceptions through a privacy request|Contributors request preservation without an account and the verification path is ready
+Language spans inside a testimony|Tag the testimony with its main language; other-language passages are read with its rules|Real testimonies contain enough other-language passages that their pronunciation matters. Candidate syntax is a bracketed span restricted to `lang`, such as Pandoc's `[text]{lang=en}`, which moves `body_format` away from plain CommonMark 0.31.2
+Extra public metadata and filters|Use a few useful public fields and search|Real testimony volume and reader needs justify a field without disproportionate identification risk
+Extra citation and quote tools|Permanent URL and plain-text citation|Reader demand justifies additional formats or deep links
+Extra archive renderings and compression|One verified gzip BagIt package, JSON, text and offline HTML|Rehearsal size or reader needs justify PDF/A, xz, a whole-corpus copy or compression tuning
+External-resource snapshots|Keep reference records with verified links and metadata|A concrete preservation need and a compatible redistribution licence justify copies
+Extra abuse challenges|Email confirmation, one pending candidate per testimony, a daily limit on first submissions, a manual pause and pre-publication review|Observed abuse defeats those controls
+Automated content signals|Every submission and edit is read before publication|Volume makes careful reading impractical and a maintained local library exists; signals inform reading and never replace it
+Extra dashboard views|Small status summary plus external failure alerts|An incident exposes a concrete visibility gap
 
 The [decision queue](proposals/README.md#deferred-decisions) retains choices that need a future owner decision. This roadmap tracks already-decided work and deliberate v1 exclusions.

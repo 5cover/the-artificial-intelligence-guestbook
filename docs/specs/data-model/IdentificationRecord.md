@@ -4,12 +4,12 @@ Private, restricted.
 
 The restricted store of identification data retained under LCEN art. 6(V)(A) and Decree 2021-1362 ([ADR 0021](../../decisions/0021-hosting-identification-data-retention.md)). Its first-release contents follow [ADR 0037](../../decisions/0037-first-release-identification-records.md): only data the service already collects.
 
-| Field | Type | Class | Notes |
-| --- | --- | --- | --- |
-| `kind` | `enum(account, create, edit, delete)` | private | `account`: the account email retained at closure. `create`, `edit`, `delete`: a content operation by the contributor. |
-| `email` | `email` | private | The account email at the time of the event |
-| `account_created_at` | `instant?` | private | For `account` only |
-| `at` | `instant` | private | The closure instant for `account`; the operation instant otherwise |
+Field|Type|Class|Notes
+-|-|-|-
+`kind`|`enum(account, create, edit, delete)`|private|`account`: the account email retained at closure. `create`, `edit`, `delete`: a content operation by the contributor.
+`email`|`email`|private|The account email at the time of the event
+`account_created_at`|`instant?`|private|For `account` only
+`at`|`instant`|private|The closure instant for `account`; the operation instant otherwise
 
 Constraints:
 

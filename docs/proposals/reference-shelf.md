@@ -17,24 +17,24 @@ Research date: 2026-11-15. Source tags: [fetched] means the page was opened with
 
 The table explains the fields used in the candidate research. The [data model section 2.14](../specs/data-model.md) defines the binding format.
 
-| Field | Meaning | Basis |
-| --- | --- | --- |
-| `slug` | Lowercase ASCII identifier, matching `[a-z0-9]+(-[a-z0-9]+)*`, permanent once published. | Identifiers section 5 and [founding plan: Reference shelf](../plans/main.md#reference-shelf). |
-| `name` | The resource's name as it appears on its own pages. | Constitution principle 3. |
-| `role` | What the resource is for, in one phrase. | [founding plan: Reference shelf](../plans/main.md#reference-shelf). |
-| `category` | One of the categories in [Candidate records](#candidate-records). Used to group the shelf and to show gaps. | Added. |
-| `operator` | The organisation or person that runs the resource, with the page that says so. | Added, as the brief asks. Operators change, and a record needs to show who ran the resource when it was verified. |
-| `homepage` | The landing page of the resource or its project. | Constitution principle 3. |
-| `resource_url` | The URL of the specific resource described. | Constitution principle 3. |
-| `description` | Two or three sentences on what the resource contains, with facts taken from the page. | Constitution principle 3. |
-| `languages` | Known available languages of the external work, as BCP 47 tags. Omitted when unknown. | Data model section 2.14. |
-| `verified_on` | Date of the last successful read of `resource_url`. | Data model section 2.14 and constitution principle 3 ("date verified"). |
-| `last_known_status` | `live`, `live, partly read` or `unverified`, plus any fact a later reader needs, such as a closing date. | Added, as the brief asks. |
-| `licence` | The licence or terms that govern the content, quoted or closely paraphrased, or "not stated". | Data model section 2.14. |
-| `licence_source` | The URL where the licence statement was read. | Added. A licence without its source cannot be checked again. |
-| `snapshot_eligible` | In published records, `yes`, `no` or `unknown`: whether the copy can be distributed under the edition's licence. Older candidate notes discuss the source's own terms, not that compatibility. | Data model section 2.14. |
-| `local_snapshot` | Path and checksum in an edition, or `null`. | Data model section 2.14. This proposal makes no snapshots, so every record is `null`. |
-| `notes` | Caveats, access limits, conflicts between sources and what was not read. | Constitution principle 3. |
+Field|Meaning|Basis
+-|-|-
+`slug`|Lowercase ASCII identifier, matching `[a-z0-9]+(-[a-z0-9]+)*`, permanent once published.|Identifiers section 5 and [founding plan: Reference shelf](../plans/main.md#reference-shelf).
+`name`|The resource's name as it appears on its own pages.|Constitution principle 3.
+`role`|What the resource is for, in one phrase.|[founding plan: Reference shelf](../plans/main.md#reference-shelf).
+`category`|One of the categories in [Candidate records](#candidate-records). Used to group the shelf and to show gaps.|Added.
+`operator`|The organisation or person that runs the resource, with the page that says so.|Added, as the brief asks. Operators change, and a record needs to show who ran the resource when it was verified.
+`homepage`|The landing page of the resource or its project.|Constitution principle 3.
+`resource_url`|The URL of the specific resource described.|Constitution principle 3.
+`description`|Two or three sentences on what the resource contains, with facts taken from the page.|Constitution principle 3.
+`languages`|Known available languages of the external work, as BCP 47 tags. Omitted when unknown.|Data model section 2.14.
+`verified_on`|Date of the last successful read of `resource_url`.|Data model section 2.14 and constitution principle 3 ("date verified").
+`last_known_status`|`live`, `live, partly read` or `unverified`, plus any fact a later reader needs, such as a closing date.|Added, as the brief asks.
+`licence`|The licence or terms that govern the content, quoted or closely paraphrased, or "not stated".|Data model section 2.14.
+`licence_source`|The URL where the licence statement was read.|Added. A licence without its source cannot be checked again.
+`snapshot_eligible`|In published records, `yes`, `no` or `unknown`: whether the copy can be distributed under the edition's licence. Older candidate notes discuss the source's own terms, not that compatibility.|Data model section 2.14.
+`local_snapshot`|Path and checksum in an edition, or `null`.|Data model section 2.14. This proposal makes no snapshots, so every record is `null`.
+`notes`|Caveats, access limits, conflicts between sources and what was not read.|Constitution principle 3.
 
 ## Selection criteria
 

@@ -16,13 +16,13 @@ The back office holds the intake controls: a configurable daily limit on first s
 
 Each tab is a split view: a single-column list of cards on the left, and the selected card's details and actions on the right. A card is one [OperatorCase](data-model/OperatorCase.md); an action moves it between tabs. A table is not used, because the many columns it would need dilute attention ([ADR 0039](../decisions/0039-staged-back-office-work.md)).
 
-| Tab | Contents |
-| --- | --- |
-| To do | Everything that needs the custodian, including failed operations |
-| Awaiting contributor | Returned candidates and testimonies awaiting an edit |
-| Awaiting parent | Approved first submissions waiting for parental confirmation, with the request's status and expiry ([ParentalRequest](data-model/ParentalRequest.md)) |
-| Scheduled | [Deferred decisions](data-model/ModerationRecord.md#deferred-effects) and upcoming automated expiries, with their due dates |
-| History | Closed cases, for their retention period |
+Tab|Contents
+-|-
+To do|Everything that needs the custodian, including failed operations
+Awaiting contributor|Returned candidates and testimonies awaiting an edit
+Awaiting parent|Approved first submissions waiting for parental confirmation, with the request's status and expiry ([ParentalRequest](data-model/ParentalRequest.md))
+Scheduled|[Deferred decisions](data-model/ModerationRecord.md#deferred-effects) and upcoming automated expiries, with their due dates
+History|Closed cases, for their retention period
 
 The Scheduled tab reads the same queries as the daily job ([retention schedule](retention.md#scheduled-jobs)), so what it shows is what will run.
 

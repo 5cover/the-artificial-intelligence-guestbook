@@ -107,31 +107,31 @@ What never to keep:
 
 ## Whom to report to
 
-| Recipient | Use it for | Address | Verification |
-| --- | --- | --- | --- |
-| Police or gendarmerie, emergency | Immediate danger to life or safety | Call 17 (police) or 112 (European emergency number) | 17 [fetched](https://www.police-nationale.interieur.gouv.fr/actualite/contenus-illicites-sur-internet-comment-fonctionne-portail-officiel-pharos); 112 [fetched](https://lannuaire.service-public.gouv.fr/centres-contact/R12069) |
-| PHAROS, run by the OCLCTIC | Child sexual abuse, threats, endangering people, incitement, hate, terrorism, doxxing with a direct risk | Current address to be verified. The 2014 hotline guide gives internet-signalement.gouv.fr. The police page says the platform is reached through the Ma Sécurité site | Address not confirmed on 2026-11-15: the portal returned an empty response. Platform described [fetched](https://www.police-nationale.interieur.gouv.fr/actualite/contenus-illicites-sur-internet-comment-fonctionne-portail-officiel-pharos) |
-| Point de Contact, run by the AFA | Child sexual exploitation, hate speech, terrorist content, orientation in doubt | <https://www.pointdecontact.net/signaler/> | [fetched](https://www.pointdecontact.net/); member of INHOPE [fetched](https://www.pointdecontact.net/) |
-| INHOPE | Information on the hotline network; not a reporting route for the custodian | <https://www.inhope.org/EN> | [fetched](https://www.inhope.org/EN) |
-| CNIL, personal data breach notification | Breach of personal data within 72 hours | <https://notifications.cnil.fr/notifications/> | [fetched](https://www.cnil.fr/fr/services-en-ligne/notifier-une-violation-de-donnees-personnelles) |
-| Local police or gendarmerie station | Private disputes between individuals | Local station | [search](https://www.police-nationale.interieur.gouv.fr/actualite/contenus-illicites-sur-internet-comment-fonctionne-portail-officiel-pharos) |
-| Hosting provider abuse contact | Hosting-level abuse and outages | To be entered from the hosting provider's contract | [inference](../research/moderation-failures.md#child-sexual-abuse-material-on-a-federated-network) |
-| Registrar abuse desk (OVHcloud) | Reports the registrar forwards about the domain. They must be answered quickly: an unanswered report can lead to the suspension of the domain, as happened to a Mastodon instance | Reports arrive at the registrar account's notification address ([domain record](domain.md)). That address must be read at least daily. | [inference](../research/moderation-failures.md) |
+Recipient|Use it for|Address|Verification
+-|-|-|-
+Police or gendarmerie, emergency|Immediate danger to life or safety|Call 17 (police) or 112 (European emergency number)|17 [fetched](https://www.police-nationale.interieur.gouv.fr/actualite/contenus-illicites-sur-internet-comment-fonctionne-portail-officiel-pharos); 112 [fetched](https://lannuaire.service-public.gouv.fr/centres-contact/R12069)
+PHAROS, run by the OCLCTIC|Child sexual abuse, threats, endangering people, incitement, hate, terrorism, doxxing with a direct risk|Current address to be verified. The 2014 hotline guide gives internet-signalement.gouv.fr. The police page says the platform is reached through the Ma Sécurité site|Address not confirmed on 2026-11-15: the portal returned an empty response. Platform described [fetched](https://www.police-nationale.interieur.gouv.fr/actualite/contenus-illicites-sur-internet-comment-fonctionne-portail-officiel-pharos)
+Point de Contact, run by the AFA|Child sexual exploitation, hate speech, terrorist content, orientation in doubt|<https://www.pointdecontact.net/signaler/>|[fetched](https://www.pointdecontact.net/); member of INHOPE [fetched](https://www.pointdecontact.net/)
+INHOPE|Information on the hotline network; not a reporting route for the custodian|<https://www.inhope.org/EN>|[fetched](https://www.inhope.org/EN)
+CNIL, personal data breach notification|Breach of personal data within 72 hours|<https://notifications.cnil.fr/notifications/>|[fetched](https://www.cnil.fr/fr/services-en-ligne/notifier-une-violation-de-donnees-personnelles)
+Local police or gendarmerie station|Private disputes between individuals|Local station|[search](https://www.police-nationale.interieur.gouv.fr/actualite/contenus-illicites-sur-internet-comment-fonctionne-portail-officiel-pharos)
+Hosting provider abuse contact|Hosting-level abuse and outages|To be entered from the hosting provider's contract|[inference](../research/moderation-failures.md#child-sexual-abuse-material-on-a-federated-network)
+Registrar abuse desk (OVHcloud)|Reports the registrar forwards about the domain. They must be answered quickly: an unanswered report can lead to the suspension of the domain, as happened to a Mastodon instance|Reports arrive at the registrar account's notification address ([domain record](domain.md)). That address must be read at least daily.|[inference](../research/moderation-failures.md)
 
 ## Deadlines
 
-| Obligation | Deadline | Source |
-| --- | --- | --- |
-| Acknowledge a notice that gives contact details | Promptly | [fetched](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2065), DSA art. 16(4) |
-| Tell the notifier the decision and the redress options | Promptly | [fetched](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2065), DSA art. 16(5) |
-| Give the contributor a statement of reasons | No later than when the restriction takes effect | [fetched](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2065), DSA art. 17(2) |
-| Inform law enforcement of a suspected threat to life or safety | Promptly | [fetched](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2065), DSA art. 18(1) |
-| Inform the competent authorities of reported listed offences | Promptly | [fetched, summarised](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049577522), LCEN art. 6 IV A |
-| Remove child sexual abuse images on an OCLCTIC request | 24 hours | [fetched, summarised](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000801164), LCEN art. 6-1 I |
-| Answer a data subject request, such as withdrawal or erasure | One month, extendable by two months with reasons | [fetched](https://gdpr-info.eu/art-12-gdpr/), GDPR art. 12(3) |
-| Notify a personal data breach to the supervisory authority | 72 hours where feasible | [fetched](https://gdpr-info.eu/art-33-gdpr/), GDPR art. 33(1) |
-| Appeal window offered to contributors | 30 days | [Publishing rules](../legal/publishing-rules.md#asking-for-a-review); the choice is a design decision [inference] |
-| Report to the hotline | Immediately after qualification | [fetched](https://www.pointdecontact.net/wp-content/uploads/2023/10/2014-04-guide_pedopornographie.pdf), section "Le traitement" |
+Obligation|Deadline|Source
+-|-|-
+Acknowledge a notice that gives contact details|Promptly|[fetched](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2065), DSA art. 16(4)
+Tell the notifier the decision and the redress options|Promptly|[fetched](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2065), DSA art. 16(5)
+Give the contributor a statement of reasons|No later than when the restriction takes effect|[fetched](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2065), DSA art. 17(2)
+Inform law enforcement of a suspected threat to life or safety|Promptly|[fetched](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2065), DSA art. 18(1)
+Inform the competent authorities of reported listed offences|Promptly|[fetched, summarised](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049577522), LCEN art. 6 IV A
+Remove child sexual abuse images on an OCLCTIC request|24 hours|[fetched, summarised](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000801164), LCEN art. 6-1 I
+Answer a data subject request, such as withdrawal or erasure|One month, extendable by two months with reasons|[fetched](https://gdpr-info.eu/art-12-gdpr/), GDPR art. 12(3)
+Notify a personal data breach to the supervisory authority|72 hours where feasible|[fetched](https://gdpr-info.eu/art-33-gdpr/), GDPR art. 33(1)
+Appeal window offered to contributors|30 days|[Publishing rules](../legal/publishing-rules.md#asking-for-a-review); the choice is a design decision [inference]
+Report to the hotline|Immediately after qualification|[fetched](https://www.pointdecontact.net/wp-content/uploads/2023/10/2014-04-guide_pedopornographie.pdf), section "Le traitement"
 
 ## Informing the contributor, and when not to
 

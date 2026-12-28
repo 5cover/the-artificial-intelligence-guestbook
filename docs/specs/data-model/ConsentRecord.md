@@ -4,19 +4,19 @@ Evidence.
 
 Kept to show that publication was lawful (legal research, sections 2 to 4). One record per submitted revision, including each submitted correction. Re-ask the age band at each submission. The consent path of the currently approved public revision governs its publication restrictions; older records remain evidence for their own revisions.
 
-| Field | Type | Class | Notes |
-| --- | --- | --- | --- |
-| `testimony` | `ref(Testimony)` | evidence | A published testimony retains its tombstone row; delete consent records first if a never-published testimony is deleted. |
-| `revision` | `unique ref(Revision, nullify)?` | evidence | The exact submitted candidate while its revision row exists; cleared when that row is erased after withdrawal |
-| `publication_consent_at` | `instant` | evidence | The final submission action next to the publication message, which records consent to publication and sensitive self-disclosure together ([ADR 0013](../../decisions/0013-legal-bases-and-minors.md), D6). |
-| `licence_grant_version` | `line(20)` | evidence | Version of the CC BY 4.0 plus project-grant text accepted (ADR 0009) |
-| `terms_version`, `privacy_notice_version` | `line(20)` | evidence | Versions shown at submission |
-| `consent_locale` | `enum(en, fr)` | evidence | Language of the texts shown |
-| `declared_age_band` | `enum(under-16, 16-or-over)` | evidence | Single threshold (ADR 0013, D4). Not the exact age. |
-| `consent_path` | `enum(self, parental)` | evidence | |
-| `parental_consent_at` | `instant?` | evidence | Set only on the first revision directly confirmed by a parent. That authorization covers publishing this testimony on the public website and in downloadable editions, including later approved edits. |
-| `parental_method` | `enum(email-link)?` | evidence | Set with direct parent confirmation. The parent's email lives only in the [ParentalRequest](ParentalRequest.md), deleted once confirmation completes (CNIL Recommendation 7, legal research section 4). |
-| `parent_withdrawal_token_hash` | `unique hash?` | operational | Hash of the withdrawal link in the parent's confirmation receipt ([ADR 0042](../../decisions/0042-parallel-parental-confirmation.md)). The token itself is never stored. Cleared when the testimony is withdrawn. |
+Field|Type|Class|Notes
+-|-|-|-
+`testimony`|`ref(Testimony)`|evidence|A published testimony retains its tombstone row; delete consent records first if a never-published testimony is deleted.
+`revision`|`unique ref(Revision, nullify)?`|evidence|The exact submitted candidate while its revision row exists; cleared when that row is erased after withdrawal
+`publication_consent_at`|`instant`|evidence|The final submission action next to the publication message, which records consent to publication and sensitive self-disclosure together ([ADR 0013](../../decisions/0013-legal-bases-and-minors.md), D6).
+`licence_grant_version`|`line(20)`|evidence|Version of the CC BY 4.0 plus project-grant text accepted (ADR 0009)
+`terms_version`, `privacy_notice_version`|`line(20)`|evidence|Versions shown at submission
+`consent_locale`|`enum(en, fr)`|evidence|Language of the texts shown
+`declared_age_band`|`enum(under-16, 16-or-over)`|evidence|Single threshold (ADR 0013, D4). Not the exact age.
+`consent_path`|`enum(self, parental)`|evidence
+`parental_consent_at`|`instant?`|evidence|Set only on the first revision directly confirmed by a parent. That authorization covers publishing this testimony on the public website and in downloadable editions, including later approved edits.
+`parental_method`|`enum(email-link)?`|evidence|Set with direct parent confirmation. The parent's email lives only in the [ParentalRequest](ParentalRequest.md), deleted once confirmation completes (CNIL Recommendation 7, legal research section 4).
+`parent_withdrawal_token_hash`|`unique hash?`|operational|Hash of the withdrawal link in the parent's confirmation receipt ([ADR 0042](../../decisions/0042-parallel-parental-confirmation.md)). The token itself is never stored. Cleared when the testimony is withdrawn.
 
 Constraints:
 

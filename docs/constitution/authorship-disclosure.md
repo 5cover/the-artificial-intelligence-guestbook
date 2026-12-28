@@ -6,14 +6,14 @@ The project is interested in how people communicate during the AI era, including
 
 Every testimony may carry an AI-use disclosure chosen by the contributor. It is a multi-select declaration of the kinds of AI use, not a single authorship category. No selected use means AI use was not disclosed. It does not mean the contributor declared that they used no AI.
 
-| Code | Meaning |
-| --- | --- |
-| `research-ideation` | Research and ideation |
-| `structuring` | Structuring |
-| `drafting` | Drafting |
-| `translation` | Translation |
-| `editing-proofreading` | Editing and proofreading |
-| `other` | Other |
+Code|Meaning
+-|-
+`research-ideation`|Research and ideation
+`structuring`|Structuring
+`drafting`|Drafting
+`translation`|Translation
+`editing-proofreading`|Editing and proofreading
+`other`|Other
 
 The contributor may select more than one use. The disclosure separately states whether the selected uses apply only to specific parts of the testimony. When that is the case, the contributor may identify those parts in the text; the archive does not formalize content spans.
 

@@ -4,22 +4,22 @@ Public, project-authored.
 
 Defined by [founding plan: Reference shelf](../../plans/main.md#reference-shelf) and [ADR 0020](../../decisions/0020-reference-shelf.md).
 
-| Field | Type | Class | Notes |
-| --- | --- | --- | --- |
-| `slug` | `unique line` | public | [Identifiers](../identifiers.md#context-and-reference-identifiers) |
-| `name` | `line` | public | Resource name |
-| `role` | `line` | public | What the resource is for |
-| `category` | `line` | public | Grouping label |
-| `operator` | `line` | public | Responsible person or organization |
-| `homepage` | `url` | public | |
-| `resource_url` | `url?` | public | Address of the specific resource |
-| `description` | `text` | public | What the resource contains |
-| `languages` | `list(lang)?` | public | Known languages of the external work |
-| `verified_on` | `date` | public | Last successful verification |
-| `last_known_status` | `text` | public | Availability and any caveats |
-| `licence` | `text` | public | Resource licence or "not stated" |
-| `licence_source` | `url?` | public | Source for the licence information |
-| `notes` | `text` | public | Additional caveats or notes |
+Field|Type|Class|Notes
+-|-|-|-
+`slug`|`unique line`|public|[Identifiers](../identifiers.md#context-and-reference-identifiers)
+`name`|`line`|public|Resource name
+`role`|`line`|public|What the resource is for
+`category`|`line`|public|Grouping label
+`operator`|`line`|public|Responsible person or organization
+`homepage`|`url`|public
+`resource_url`|`url?`|public|Address of the specific resource
+`description`|`text`|public|What the resource contains
+`languages`|`list(lang)?`|public|Known languages of the external work
+`verified_on`|`date`|public|Last successful verification
+`last_known_status`|`text`|public|Availability and any caveats
+`licence`|`text`|public|Resource licence or "not stated"
+`licence_source`|`url?`|public|Source for the licence information
+`notes`|`text`|public|Additional caveats or notes
 
 `languages` describes the external work, not the language of the shelf interface or description. List known available languages as distinct BCP 47 tags; omit the field if none are known. Language does not restrict inclusion.
 

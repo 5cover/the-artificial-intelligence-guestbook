@@ -2,9 +2,12 @@
 
 Open decisions are distinct from concluded studies. [AGENTS.md](../../AGENTS.md) defines when to record a decision and where binding outcomes belong.
 
-## Concluded studies
+## Study under review
 
 - [Stack RFP](stack-rfp.md)
+
+## Concluded studies
+
 - [Infrastructure comparison](infrastructure.md)
 - [Legal bases, retention duty and minors](legal-bases-and-minors.md)
 - [Reference shelf candidate catalog](reference-shelf.md)

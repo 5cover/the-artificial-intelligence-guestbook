@@ -165,6 +165,44 @@ Edition selection and rendered package|An edition freezes eligible content at a 
 
 {inferred: the examples above (inferred)} A read-time view is one way to avoid storing a dependent value. A generated or materialized representation, search index, cache or external artifact can still be justified by operational needs, but it introduces a maintenance or refresh obligation unless the database mechanism itself guarantees it. Record the authority, update and invalidation mechanism, what happens when it fails, and any recovery path. There is no measured query or update cost in this study; evaluate performance separately with representative data before choosing a materialization.
 
+## Concrete simplification recommendations
+
+{inferred: ../docs/specs/data-model/Testimony.md; ../docs/specs/data-model/Revision.md; ../docs/specs/data-model/Edition.md; ../docs/specs/data-model/Account.md; ../docs/specs/data-model/ConsentRecord.md; ../docs/specs/data-model/ParentalRequest.md (read); operation analysis above (inferred)} These are recommendations for the owner, not accepted model changes. Each identifies a write or consistency obligation that can disappear, the conditions under which it is safe, and the behavior and evidence that must remain. They do not authorize a change to the public archive format.
+
+### Derive the public revision from the baseline
+
+{read: ../docs/specs/data-model/Testimony.md; ../docs/specs/data-model/Revision.md} In `published`, `public_revision` and `archived_revision` point to the same revision. In the other testimony states `public_revision` is absent, while `archived_revision` can remain in `awaiting-edit`.
+
+{inferred: the current presence matrix and revision pointer rule (read)} Remove the independently stored `public_revision`; derive the public selection from the testimony state, the retained approved baseline and the existing eligibility rule. Keep one baseline reference for this first change, without deciding that it is the final representation. This removes the equality invariant and the extra pointer updates on approval and moderation hiding. The public view must still exclude contributor hiding and legal holds; a published testimony still needs a safe approved body. The baseline reference remains subject to ownership, approval and content guarantees.
+
+{inferred: ../docs/specs/archive-format.md#testimony-record; ../docs/specs/data-model/Testimony.md (read)} No public or edition field needs to disappear: the selected revision still supplies the same body, language and identity. Check first publication, pending edits, ordinary moderation hiding, contributor hiding, legal holds, restoration, purge and withdrawal. Then compare removing the remaining baseline against the highest-approved-sequence query. Do that second removal only if all permitted restoration histories make the selection derivable; otherwise the explicit selection records an independent decision.
+
+### Derive the testimony's edition period
+
+{read: ../docs/specs/data-model/Testimony.md; ../docs/specs/data-model.md#edition-periods; ../archive/schema/testimony.schema.json} `edition_period` is the UTC year of `received_at`; both are absent on the withdrawn tombstone. The public testimony schema nevertheless requires `edition_period`.
+
+{inferred: those model and schema rules (read)} Keep `received_at` as the authoritative instant and calculate `edition_period` for domain reads and exports instead of maintaining a second mutable operational value. Submission no longer writes two facts that must agree, and there is no separate period to clear at withdrawal. Continue exporting the same public year; never expose the private instant. Verify UTC year boundaries, including an instant near midnight and 31 December, withdrawal, and the actual live and edition output. A query or generated value used for indexing is an implementation choice with unmeasured cost, not a second application-maintained source of truth.
+
+### Derive an edition's cutoff from its identifier
+
+{read: ../docs/specs/data-model/Edition.md; ../docs/specs/identifiers.md#edition-identifiers; ../archive/schema/registry.schema.json} Published edition identifiers have the form `<cutoff-year>.<revision>` and the cutoff is 31 December of that year. The public registry includes both identifier and cutoff.
+
+{inferred: edition identifier and cutoff rules (read)} Use a single authoritative cutoff year and revision for an actual edition; derive the identifier and 31 December cutoff from them, or derive cutoff from a validated identifier. Do not maintain independently editable values for both. Publication still emits both fields in the existing registry and package metadata. Rehearsals accept a chosen cutoff and are not published Edition records, so they must not be forced into the annual-edition derivation. Validate identifier parsing, supported years, privacy revisions and the distinction between cutoff and snapshot instant before selecting a physical representation.
+
+### Consider deriving account restriction state from its required reason
+
+{read: ../docs/specs/data-model/Account.md; ../docs/specs/data-model/ModerationRecord.md} Account state has only `active` and `restricted`; `restriction_reason` is absent in the first and required in the second. Restriction and lifting are recorded moderation decisions.
+
+{inferred: account state and presence rules (read)} Consider making the presence of the current restriction reason the one stored restriction fact and deriving `active` or `restricted` from it. Restrict and lift would then set or clear one current fact rather than synchronize a state and a reason. Keep the moderation decisions and authorization rules; the derived status does not establish that a restriction or lift was authorized. The trade-off is that the meaning of a null reason becomes security-sensitive, and the explicit lifecycle state may be easier for a custodian to understand. This is a smaller, less compelling simplification than the revision selection and period; retain the state if that clarity or a future independent state is needed. Verify read-and-delete permissions and races before changing it.
+
+### Do not derive evidence or deadlines from today's policy by default
+
+{read: ../docs/specs/data-model/ConsentRecord.md; ../docs/specs/data-model/ParentalRequest.md; ../docs/specs/data-model/SignInToken.md; ../docs/specs/data-model/Notice.md; ../docs/specs/data-model/ContextDocument.md} The model currently equates parental consent path with the under-16 declaration; it also sets token expiration from a stated duration and notice priority from reason. A context document's last history date equals `updated_on` when history exists, but the specification does not require history whenever `updated_on` exists.
+
+{inferred: those fields and lifecycle rules (read)} Do not remove `consent_path` just because the current mapping is one-to-one without first settling how the path used at submission remains intelligible if policy changes. Do not replace an issued request's deadline with creation time plus a mutable current duration unless existing links retain their originally promised deadline. Likewise, deriving notice priority from today's reason mapping could change how an already received notice is treated; establish whether that is intended. Do not infer `updated_on` solely from optional history without first resolving the allowed case where the date exists and history does not. These are possible future simplifications, not current recommendations to erase evidence, reinterpret deadlines or invent missing history.
+
+{inferred: ../docs/specs/data-model/Testimony.md; ../docs/specs/data-model/Revision.md; ../docs/specs/archive-format.md (read)} Keep `published_at`, `live_at`, public revision numbers, licence, consent and moderation evidence, and frozen edition content: they record historical events, grants or decisions that current state cannot reliably reconstruct. Keep legal hold and contributor hiding distinct; one cannot be derived from or cleared by the other. The model already derives attribution and testimony body, so those are existing simplifications, not additional fields to remove.
+
 ## What protects the remaining invariants
 
 Guarantee|Proposed authority|Limit and failure behavior

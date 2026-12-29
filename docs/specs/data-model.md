@@ -63,6 +63,10 @@ A type followed by `?` is optional: the value may be absent. In PostgreSQL an ab
 
 Prefix a type with `unique` followed by a space when no two records of the same object type may have the same value for that field. On an optional type, such as `unique ref(Account)?`, uniqueness applies only to present values; any number of records may omit the field. Do not repeat single-field uniqueness in notes or constraints. Keep uniqueness of a combination of fields in the constraints, since it does not make any member individually unique.
 
+Prefix a type with `derived` when the field is computed from its stated source facts and cannot be written independently. Its type, classification, presence and export rules still apply. The model specifies the result, not a particular query, database-generated column or other implementation mechanism. A derived reference does not prescribe a separately stored foreign key. Its source facts and their constraints must provide the stated relationship. Independently maintained copies must not become competing authorities.
+
+Test each derived field against its source facts, including changes and absence, and test the actual public and edition outputs where it is exported. A derived field does not bypass eligibility, authorization or permitted transformations.
+
 `text`, `line` and `markdown` without a `(max)` use the same format rules but specify no field-specific length limit.
 
 Lengths in `text(max)`, `line(max)` and `markdown(max)` count Unicode code points, not bytes, so that scripts outside ASCII are not penalized. The storage cost of the worst case is bounded anyway: at most 4 bytes per code point, 200 KB for a 50,000-code-point body. A user-perceived character made of several code points (some emoji and combined accents) counts as several.

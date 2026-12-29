@@ -10,13 +10,13 @@ Field|Type|Class|Notes
 `state`|`enum(submitted, published, awaiting-edit, withdrawn)`|operational|See [State transitions](#state-transitions)
 `active_legal_hold`|`ref(ModerationRecord)?`|operational|Points to the moderation record that opened the current hold ([Active legal hold (operational)](#active-legal-hold-operational))
 `contributor_hiding`|`enum(manual, until-approved)?`|operational|Absent when the contributor permits visibility. See [Contributor hiding](#contributor-hiding).
-`public_revision`|`ref(Revision)?`|public|The revision shown when public access is permitted ([Revision](Revision.md) and [state transitions](#state-transitions)); clear before deleting the revision
-`archived_revision`|`ref(Revision)?`|public|The last approved revision, which editions export ([Revision](Revision.md), rule 8); clear before deleting the revision
-`body`|derived|public|The body of `public_revision`; not stored on the testimony
+`public_revision`|`derived ref(Revision)?`|public|In `published`, `archived_revision`; absent otherwise. Shown only when public access is permitted ([state transitions](#state-transitions)).
+`archived_revision`|`ref(Revision)?`|public|The retained approved baseline; editions select it only while the testimony is eligible ([Revision](Revision.md), rule 8). Clear before deleting the revision.
+`body`|`derived markdown(50000)?`|public|The body of `public_revision`; absent when the reference is absent.
 `received_at`|`instant?`|private|First submission. Decides the [edition period](../data-model.md#edition-periods).
 `published_at`|`instant?`|public as a date|First publication. Published and exported as its UTC date only, to limit correlation with events ([threat model](../threat-model.md#content)).
 `withdrawn_at`|`instant?`|private|Kept privately to schedule privacy revisions. Never public.
-`edition_period`|`year?`|public|The cutoff year of the period the testimony belongs to ([edition periods](../data-model.md#edition-periods))
+`edition_period`|`derived year?`|public|The UTC year of `received_at` when present; absent otherwise ([edition periods](../data-model.md#edition-periods)).
 `licence`|`enum(CC-BY-4.0)?`|public|Stored per testimony so a future change does not rewrite history (ADR 0009)
 
 Controlled values are the named enumerations in the [data model](../data-model.md#named-enumerations).
@@ -35,10 +35,6 @@ Field|Submitted|Published|Awaiting edit|Withdrawn
 `published_at`|Absent|Required|Required|Absent
 `withdrawn_at`|Absent|Absent|Absent|Required
 `licence`|Required|Required|Required|Absent
-
-Constraints:
-
-1. when present, `edition_period` equals the UTC year of `received_at` ([edition periods](../data-model.md#edition-periods)).
 
 ## Writing a testimony
 
@@ -96,11 +92,11 @@ stateDiagram-v2
 
 From|To|Who|Effect
 -|-|-|-
-none|`submitted`|contributor|Assign `internal_id`; write consent, receipt time and edition period. The first pending revision holds the body and its declared language.
+none|`submitted`|contributor|Assign `internal_id`; write consent and receipt time. The edition period is derived from receipt time. The first pending revision holds the body and its declared language.
 `submitted`|`submitted`|contributor or moderator|An edit adds a pending revision; a return leaves the testimony unpublished.
 `submitted`|`published`|moderator, or the parent's confirmation|Approve the consented revision, assign `public_id` and `published_at`, and update public discovery. On the parental path, approval and the parent's confirmation of the same revision are both required, and whichever comes second publishes ([ParentalRequest](ParentalRequest.md)).
 `published`|`published`|contributor or moderator|An edit remains private until approved; a return leaves the previously approved version in place if safe ([Revision](Revision.md)).
-`published`|`awaiting-edit`|moderator|Hide the testimony for an ordinary correction or pending impersonation review. Clear the public revision pointer and retain the public ID and original publication time, and retain the archived revision unless a secret purge makes it unusable.
+`published`|`awaiting-edit`|moderator|Hide the testimony for an ordinary correction or pending impersonation review. The derived public revision becomes absent. Retain the public ID and original publication time, and retain the archived revision unless a secret purge makes it unusable.
 `awaiting-edit`|`awaiting-edit`|contributor or moderator|The contributor submits a correction, or the moderator returns it for another edit. Nothing becomes public.
 `awaiting-edit`|`published`|moderator|Approve a correction, or explicitly restore a retained safe approved version, by an `approve` decision targeting it, if it was hidden in error and no correction remains necessary. Keep the public ID and original publication time.
 `published` or `awaiting-edit`|`withdrawn`|contributor or moderator|On verified withdrawal, or when a scheduled removal falls due, run the deletion lifecycle and leave a tombstone. A removal first hides a published testimony in `awaiting-edit`; it withdraws at once only when the illegal-content protocol authorizes disposal ([deferred effects](ModerationRecord.md#deferred-effects)).
@@ -124,7 +120,7 @@ Invariants:
 A testimony is quarantined when its `active_legal_hold` field is present. Quarantine is an access restriction under the [illegal-content protocol](../../operations/illegal-content.md), not a lifecycle state or a separate object. Each testimony has zero or one active hold and may have many moderation records over time. The active reference must point to a `quarantine` decision whose existing `testimony` reference points back to the same testimony.
 
 1. A moderator may open a hold on a `submitted`, `published` or `awaiting-edit` testimony. A report alone never opens one. Starting an additional notice review does not create a second hold or replace the first record.
-2. Opening the hold writes the moderation record and sets the reference together. It keeps the lifecycle state, publication identity, revision pointers and revision contents intact. It blocks public and contributor access to the content and ordinary edits, reviews and expiry. The contributor's account page shows only a neutral status, "Temporarily unavailable while we review it" ("Temporairement indisponible pendant notre examen"), with no reason, so the page itself never tips anyone off. The moderation interface shows metadata by default; access to the text follows the illegal-content protocol. Any public derivative is invalidated as part of hiding.
+2. Opening the hold writes the moderation record and sets the reference together. It keeps the lifecycle state, publication identity, archived revision and revision contents intact. It blocks public and contributor access to the content and ordinary edits, reviews and expiry. The contributor's account page shows only a neutral status, "Temporarily unavailable while we review it" ("Temporairement indisponible pendant notre examen"), with no reason, so the page itself never tips anyone off. The moderation interface shows metadata by default; access to the text follows the illegal-content protocol. Any public derivative is invalidated as part of hiding.
 3. An authorized release writes a `lift-hold` moderation record, citing the authorizing rule in `reason`, and clears the reference in the same transaction. It keeps the opening moderation record and does not itself change state or revisions. A hold is never cleared outside this decision ([ADR 0024](../../decisions/0024-lift-hold-decision-and-parental-link-lifetime.md)). An unfounded report therefore does not turn a submission into a publication or expose a testimony already awaiting an edit. If a correction or removal is required, apply the authorized outcome before release or atomically with it, so there is no window in which the unsafe version is public. Only the protocol may authorize disposal during a hold: leave a tombstone if previously published, otherwise delete without assigning a public ID.
 4. Keep the opening moderation record while it is referenced by an active hold, and keep it with its `lift-hold` record afterwards. Record the disposition under the moderation and evidence retention rules.
 

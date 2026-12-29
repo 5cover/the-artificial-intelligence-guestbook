@@ -5,7 +5,7 @@ Public.
 Field|Type|Class|Notes
 -|-|-|-
 `edition_id`|`unique line(30)`, pattern `<cutoff-year>.<revision>`|public|[Identifiers](../identifiers.md#edition-identifiers)
-`cutoff`|`date`|public|Last `received_at` date included
+`cutoff`|`derived date`|public|31 December of the year in `edition_id`; last `received_at` date included
 `built_at`|`instant`|public as a date
 `snapshot_at`|`instant`|public as a date|Frozen selection instant, distinct from the receipt cutoff ([ADR 0033](../../decisions/0033-freeze-editions-and-separate-privacy-corrections.md))
 `supersedes`|`line(30)?`|public|The previous revision, if any
@@ -16,7 +16,6 @@ Field|Type|Class|Notes
 Constraints:
 
 1. the UTC date of `built_at` is later than `cutoff`.
-2. `cutoff` is 31 December of the year in `edition_id`.
 
 Rehearsals are not editions: they produce no Edition record and are never published or served ([ADR 0026](../../decisions/0026-cumulative-editions-and-rehearsal-cutoff.md)).
 

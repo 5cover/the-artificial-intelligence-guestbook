@@ -19,7 +19,7 @@ Visitors choose what to look for: chronological browsing, full-text search and f
 
 ## Full-text search
 
-1. PostgreSQL full-text search over the current public text ([data model](data-model.md#search)). The `french` and `english` configurations are used for those languages, `simple` for others.
+1. Search the current public text using the [data model's full-text search rules](data-model.md#search).
 2. Matching is by the search engine's ranking within the results only. There is no popularity or engagement signal.
 3. No autocomplete or suggestions drawn from testimony text.
 4. Name search covers only display names that contributors chose to publish (R27.8). Nothing links an anonymous or pseudonymous testimony to an account or to other testimonies.

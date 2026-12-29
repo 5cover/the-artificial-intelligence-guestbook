@@ -34,10 +34,10 @@ The domain|Every permanent URL depends on it|Registrar, DNS
 
 ### Authentication and accounts
 
-- **Magic-link token theft or replay.** Tokens are single-use, expire within 15 minutes, are stored only as hashes, and are invalidated on use **(required)**.
+- **Magic-link token theft or replay.** Apply the [sign-in token controls](data-model/SignInToken.md) **(required)**.
 - **Email security scanners consuming links.** Corporate mail filters often prefetch links, which would burn single-use tokens or log in the scanner. Opening the link shows a confirmation page, and login happens only on an explicit POST from that page **(required)**. Offering a short one-time code as an alternative to the link is recommended.
-- **Parental confirmation link theft.** A parental link opens no session: it shows one revision and authorizes one act. It is single-use, stored only as a hash, confirmed by an explicit POST, valid for the 30 days of its request, and invalidated by a resend or a newer candidate ([ADR 0042](../decisions/0042-parallel-parental-confirmation.md)) **(required)**. Anyone who obtains the email within that period could read the minor's unpublished text and confirm; whoever controls that mailbox controls the consent anyway.
-- **Irreversible actions from a borrowed or stolen session.** Withdrawal and account closure require a fresh magic link or a sign-in within the last 15 minutes; hiding, which is reversible, does not **(required)**.
+- **Parental confirmation link theft.** Apply the [parental confirmation link controls](../decisions/0042-parallel-parental-confirmation.md) **(required)**. Anyone who obtains the email within the request's validity period could read the minor's unpublished text and confirm; whoever controls that mailbox controls the consent anyway.
+- **Irreversible actions from a borrowed or stolen session.** Apply the [request verification rules](deletion-lifecycle.md#requests), including the distinction between irreversible actions and hiding **(required)**.
 - **Account enumeration.** The sign-in form responds identically whether or not an account exists **(required)**.
 - **Session hijacking.** Secure, HttpOnly, SameSite cookies; session rotation at login; CSRF protection on every state-changing request; HTTPS only with HSTS **(required)**.
 - **Mass reporting.** Report counts never act as a vote and never edit, hide or remove a testimony. Urgent reports alert the custodian for manual triage ([reports](reports.md)).
@@ -51,7 +51,7 @@ The domain|Every permanent URL depends on it|Registrar, DNS
 
 ### Content
 
-- **Stored XSS through testimonies.** Testimonies are CommonMark source, rendered with raw HTML disabled, no images, links limited to `http` and `https`, and the output passed through an allow-list sanitizer ([Testimony text format](data-model/Testimony.md#text-format)) **(required)**. No user-supplied HTML is ever rendered **(required)**. A strict Content-Security-Policy with no inline scripts **(required)**.
+- **Stored XSS through testimonies.** Apply the [testimony text format and rendering controls](data-model/Testimony.md#text-format) **(required)**. No user-supplied HTML is ever rendered **(required)**. A strict Content-Security-Policy with no inline scripts **(required)**.
 - **Link abuse and SEO spam.** Outbound links carry `rel="ugc nofollow noopener"` **(required)**. The review view shows the target of every link in the candidate.
 - **Unicode abuse.** Text is normalized to NFC. Bidirectional control characters and combining marks are not stripped, because legitimate right-to-left text must survive; the review view shows bidirectional control characters visibly, so they cannot disguise text from the moderator.
 - **Secrets and credentials in testimonies.** The moderator reads every submission and edit before publication. There is no automated content flagging in the first release: the obvious local library, detect-secrets, had no release after May 2024 (1.5.0, [PyPI](https://pypi.org/project/detect-secrets/), checked 2026-12-13). A maintained local library may later add signals, never replace reading ([roadmap](../roadmap.md#deferred-capabilities)). Secrets found are purged ([moderation procedure](../procedures/moderate-testimonies.md#a-testimony-contains-a-secret)).
@@ -72,7 +72,7 @@ The domain|Every permanent URL depends on it|Registrar, DNS
 
 ### Data leaving the system
 
-- **Export leakage of private fields.** Exports are built from an explicit allow-list of permitted publishable fields and projections. Every field in the data model has an explained policy, and tests detect missing policies and disallowed output **(required)**.
+- **Export leakage of private fields.** Apply the [field policies and output checks](data-model.md#field-policies) **(required)**.
 - **Logs.** Application logs do not contain testimony text, emails or full IP addresses. Reverse-proxy logs have short retention. Retention may be constrained by law (legal research, section 6); the final values go in the retention schedule (#18).
 - **Unpublished content sent to third parties.** Unpublished testimonies are never sent to external services, including machine translation or AI tools **(required)**. Machine translation running locally on the custodian's own machine is not an external service and may inform review ([ADR 0041](../decisions/0041-review-unfamiliar-languages-locally.md)). Hosted testimony translations are out of scope for the first release.
 - **Provider access and legal requests.** EU-controlled processors with DPAs. A documented procedure for answering legal requests, including the right to challenge them and to inform the contributor where lawful. Contributors are told before submitting that confidentiality holds only to the extent French and EU law allow: lawful requests can reach the account email the project holds. In the Belfast Project, oral-history confidentiality promises were overridden by subpoenas ([archive-failures research](../research/archive-failures.md)).

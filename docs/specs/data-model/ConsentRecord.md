@@ -6,9 +6,9 @@ Kept to show that publication was lawful (legal research, sections 2 to 4). One 
 
 ## Policies
 
-`evidence(consent)` covers consent and age evidence used to show lawful publication. It is not public or exported. Authorized consent and compliance operations use it. It is kept while the testimony is published, then only minimal evidence for [`five-years`](../data-model.md#named-durations) after withdrawal ([retention](../retention.md#schedule), row 12). The revision reference is cleared when its row is erased.
+`evidence(consent)` covers consent and age evidence used to show lawful publication. It is not public or exported. Authorized consent and compliance operations use it. Its reduction and retention follow [retention](../retention.md#schedule), row 12.
 
-`managed(parent-withdrawal)` covers the hash used to verify a parental withdrawal through the receipt link. It is not public or exported and is cleared when the testimony is withdrawn.
+`managed(parent-withdrawal)` covers the non-public hash used to verify a parental withdrawal through the receipt link. Its clearing rule is in the field notes.
 
 Personal data: Consent and age evidence can relate to the contributor or parent through the testimony and revision; reduction does not by itself establish anonymity.
 

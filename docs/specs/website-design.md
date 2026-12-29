@@ -59,7 +59,7 @@ The site uses one coherent set of semantic element styles for authored content a
 
 ## Content cards
 
-Use the same lightly bordered, rounded rectangle for testimonies and context pages in listings. Each card is one link to the full page, with a visible hover and keyboard focus state and no separate button or nested controls. Testimony cards show the chosen attribution, publication date, original language and opening text. Context cards show the page title, relevant metadata and opening text.
+Use the same lightly bordered, rounded rectangle for testimonies and context pages in listings. Each card is one link to the full page, with a visible hover and keyboard focus state and no separate button or nested controls. Testimony card contents follow the [browsing specification](browsing-and-filters.md#browsing). Context cards show the page title, relevant metadata and opening text.
 
 Give cards a uniform height, starting at `18rem`, including padding and metadata. Let metadata wrap and clip only the text preview. At narrow widths or enlarged text sizes, increase the shared height if needed to keep metadata readable. Short text uses only the space it needs; leave the rest empty. When the preview is clipped, end it with an ellipsis. Do not add an ellipsis when the entire text fits.
 

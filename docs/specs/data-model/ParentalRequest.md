@@ -6,7 +6,7 @@ A pending request for a parent's or guardian's confirmation of a first submissio
 
 ## Policies
 
-`ephemeral(parental)` covers the address, link hash and request data needed for parental confirmation. It is not public or exported. The service uses the request to send and verify the link; the parent can access the exact candidate through the link, not the stored hash. The request is deleted on confirmation, replacement or expiry, at most [`thirty-days`](../data-model.md#named-durations) after the latest link was sent ([retention](../retention.md#schedule), row 13).
+`ephemeral(parental)` covers the address, link hash and request data needed for parental confirmation. It is not public or exported. The service uses the request to send and verify the link; the parent can access the exact candidate through the link, not the stored hash. Retention and deletion follow [retention](../retention.md#schedule), row 13.
 
 Personal data: The parent email is contact data; the associated request can relate to the parent and contributor.
 
@@ -16,7 +16,7 @@ Field|Type|Policy|Notes
 `parent_email`|`email`|`ephemeral(parental)`|Given by the contributor at submission; must differ from the sign-in address, ignoring case and surrounding whitespace
 `token_hash`|`unique hash`|`ephemeral(parental)`|Hash of the single-use link token. The token itself is never stored.
 `sent_at`|`instant`|`ephemeral(parental)`|When the latest link was sent
-`expires_at`|`instant`|`ephemeral(parental)`|`thirty-days` after `sent_at`
+`expires_at`|`instant`|`ephemeral(parental)`|[`parental-confirmation-validity`](../data-model.md#named-durations) after `sent_at`
 
 Constraints:
 

@@ -8,7 +8,7 @@ An account is created by its first successful sign-in, never by a sign-in reques
 
 ## Policies
 
-`managed(account)` covers account service and restriction data. It is not public or exported; account and authorized restriction operations use it, and the contributor sees only the account information those operations permit. The account is deleted at closure; an account with nothing submitted is deleted after [`one-year`](../data-model.md#named-durations) without sign-in, after notice [`thirty-days`](../data-model.md#named-durations) before. Closure writes a separate identification record. See [retention](../retention.md#schedule), rows 4-6.
+`managed(account)` covers account service and restriction data. It is not public or exported; account and authorized restriction operations use it, and the contributor sees only the account information those operations permit. Retention and deletion follow [retention](../retention.md#schedule), rows 4-6, and the closure rule below.
 
 Personal data: The email is contact data; other account data can relate to the contributor through the account.
 

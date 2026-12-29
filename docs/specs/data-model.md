@@ -30,16 +30,25 @@ Rules:
 
 ### Named durations
 
-Policies and retention rules may reuse these durations. A duration is a value, not by itself a retention policy: the rule using it must say when its clock starts, what invalidates or ends the data, the cleanup mechanism and any applicable hold. Identical duration values do not make purposes or access rights interchangeable. The former 12-month and one-year rules use the same named duration; their separate triggers and exceptions remain in force.
+Policies and retention rules reuse these durations by purpose, not by the number of days or years. A duration is not by itself a retention policy: the rule using it must say when its clock starts, what invalidates or ends the data, the cleanup mechanism and any applicable hold. Equal values do not make unrelated purposes or access rights interchangeable.
 
 Name|Duration|Existing use
 -|-|-
-`quarter-hour`|15 minutes|Sign-in link validity
-`day`|24 hours|Maximum sign-in token cleanup window and maximum rate-limit counting window
-`thirty-days`|30 days|Parental confirmation link and backup rotation windows
-`six-months`|6 months|Returned never-published submission inactivity period
-`one-year`|1 year (12 months)|Ordinary moderation, notice and inactive-account rules where specified; covered content-operation identification record
-`five-years`|5 years|Covered account identification and specified evidence retention
+`sign-in-validity`|15 minutes|Sign-in link validity
+`sign-in-cleanup-limit`|24 hours|Maximum sign-in token cleanup window
+`rate-limit-max-window`|24 hours|Maximum rate-limit counting window
+`parental-confirmation-validity`|30 days|Parental confirmation link and request
+`advance-notice`|30 days|Account and returned-submission reminders where specified
+`error-report-retention`|30 days|Error reports
+`backup-retention`|30 days|Backup rotation and object-lock window
+`returned-submission-grace`|6 months|Returned never-published submission inactivity period
+`inactive-account-grace`|1 year|Inactive account with no submission
+`routine-case-retention`|1 year|Ordinary moderation, notice and service-case records where specified
+`correspondence-retention-limit`|1 year|Other project mailbox correspondence
+`other-account-identification-retention`|1 year|Other covered account data, if collected
+`content-operation-identification-retention`|1 year|Covered content-operation identification records
+`closed-account-identification-retention`|5 years|Account identification record after closure
+`compliance-evidence-retention`|5 years|Specified consent and withdrawal evidence
 
 The named values consolidate existing durations without changing their current triggers or periods. A policy can select another explicit duration when justified; it must explain the difference. Physical cleanup after a validity deadline does not extend the validity of a credential. The [retention schedule](retention.md#schedule) records the data categories, clock triggers and mechanisms; do not infer those from the duration name.
 
@@ -97,7 +106,7 @@ No field in the model needs a real number. If one ever does, it uses `numeric`, 
 4. A public or exported date derived from an instant, such as the publication date, is the UTC calendar date of that instant. Fields whose policy permits only the date are exported under the same name with `_at` replaced by `_on`, for example `published_at` as `published_on`.
 5. Public data carries dates, never times of day ([threat model](threat-model.md#content)). Because a date without a time cannot be converted to another time zone, public pages show the UTC date as is, with "UTC" stated in a tooltip or a note. A testimony published shortly after midnight in Paris therefore carries the previous day's date. The methodology page says so.
 6. Private views of the contributor's own account and testimonies show exact instants converted to the browser's time zone, with the UTC value in a tooltip. The conversion happens in the browser and is never sent back.
-7. Editions state in their README that every date is a Gregorian calendar date in UTC ([archive format](archive-format.md#readme-coverage-statement)).
+7. Edition README date wording follows the [archive format](archive-format.md#readme-coverage-statement).
 
 ### Constraints
 
@@ -182,7 +191,7 @@ Model|Contents
 
 ### General rules
 
-- **Rate-limit counters:** keyed by account or by a keyed hash of the IP address, with a salt rotated at least daily, so stored keys cannot be reversed into addresses. Retention is the counting window only, at most 24 hours.
+- **Rate-limit counters:** keyed by account or by a keyed hash of the IP address, with a salt rotated at least daily, so stored keys cannot be reversed into addresses. Retention follows the counting window in the [schedule](retention.md#schedule), row 19.
 - **Derived identifiers:** any value derived from an email or IP address is a keyed HMAC, whose key is held outside the database, never a plain hash. An unkeyed hash of a small input space can be reversed ([privacy research](../research/privacy-failures.md), R14.3).
 - **No uploads:** the MVP accepts text only, so there are no images or documents whose metadata (EXIF, GPS, document properties) could identify the contributor. If uploads are ever added, that metadata must be stripped and files re-encoded at intake (R14.4).
 - **Sessions:** framework-managed, server-side and revocable.

@@ -6,7 +6,7 @@ One item of private back-office work, shown as a card ([back office](../back-off
 
 ## Field policy
 
-`managed(case)`: Non-public back-office case and event data used to coordinate work and record outcomes. The case and events are retained and deleted together under the linked case policy in the [retention schedule](../retention.md). Access follows the [back-office specification](../back-office.md); event content is minimized as stated below.
+`managed(case)`: Non-public back-office case and event data used to coordinate work and record outcomes. Access follows the [back-office specification](../back-office.md); event content and retention follow the rules below.
 
 Personal data: Case targets, actor identifiers and event descriptions can relate to identifiable people, depending on the case and linkage.
 

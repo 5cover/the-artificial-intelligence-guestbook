@@ -281,9 +281,9 @@ It never records who moderated what.
 
 ## Privacy revisions
 
-1. A privacy revision is a new, complete bag, `Y.(n+1)`, built from the frozen predecessor with only authorized corrections and derived renderings changed ([deletion lifecycle](deletion-lifecycle.md#privacy-revisions-of-editions)). Withdrawn testimonies appear as tombstones in `withdrawals.json` and the HTML rendering. A narrower correction or secret purge uses a safe approved replacement or omission; omission alone does not produce a tombstone.
+1. A privacy revision is a new, complete bag, `Y.(n+1)`, following the [privacy revision rules](deletion-lifecycle.md#privacy-revisions-of-editions). Withdrawn testimonies appear as tombstones in `withdrawals.json` and the HTML rendering.
 2. `Edition-Supersedes` names the previous revision. `CHANGELOG.txt` states the number of testimonies removed, never which ones.
-3. The superseded bag is deleted from project hosting, and its entry in the editions registry is marked `superseded`.
+3. Mark the superseded bag's entry in the editions registry `superseded`; deletion from hosting follows the [privacy revision rules](deletion-lifecycle.md#privacy-revisions-of-editions).
 4. Design note: each revision is a separate bag rather than a version inside one OCFL object, as the domain research had suggested. OCFL treats existing versions as immutable, which conflicts with deleting withdrawn content from earlier versions. Separate bags plus the editions registry give the same verifiability without a purge procedure.
 
 ## Versioning of the format

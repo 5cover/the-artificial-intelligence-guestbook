@@ -108,7 +108,7 @@ The [decision queue and concluded studies](proposals/README.md) are indexed sepa
 
 ## Legal drafts
 
-The review path is settled by [ADR 0007](decisions/0007-privacy-review-path.md): owner self-review, a DPIA using the CNIL PIA tool, and targeted consultation if needed. Drafting (#19) and passing that review (#34) remain required before public collection.
+The review path is settled by [ADR 0007](decisions/0007-privacy-review-path.md): owner self-review, a DPIA using the CNIL PIA tool, and targeted consultation if needed. Drafting (#19) and passing that review (#34) remain required before public collection. The [pre-launch review procedure](procedures/pre-launch-privacy-and-security-review.md) lists the questions to answer and the evidence to collect.
 
 - [Privacy notice](legal/privacy-notice.md) and [processing register](legal/processing-register.md): draft identification-data retention sections (#19).
 - [Publishing rules](legal/publishing-rules.md): the closed list of moderation grounds with stable codes, review and reporting (#19).

@@ -10,7 +10,7 @@ The plan makes a GDPR review a release requirement (plan sections 10, 21, 36). M
 
 ## Decision
 
-For now: legal documents are drafted in `docs/legal/`, the DPIA is run through the CNIL's PIA tool, and the owner performs a structured self-review against the checklist in [the legal research](../research/legal-landscape.md). The approach is informed by how comparable independent projects handle it ([research](../research/custodial-indie-projects.md)).
+For now: legal documents are drafted in `docs/legal/`, the DPIA is run through the CNIL's PIA tool, and the owner performs a structured self-review against the checklist in [the pre-launch review procedure](../procedures/pre-launch-privacy-and-security-review.md). The approach is informed by how comparable independent projects handle it ([research](../research/custodial-indie-projects.md)).
 
 ## Consequences
 

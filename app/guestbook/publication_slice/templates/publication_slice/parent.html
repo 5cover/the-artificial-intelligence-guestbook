@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Confirm parental authorization</title></head>
+<body>
+  <h1>Confirm parental authorization</h1>
+  <p>Allow this testimony and future approved edits to appear on the website and in downloadable time capsules.</p>
+  <article lang="{{ language }}">{{ body_html|safe }}</article>
+  <form method="post">
+    {% csrf_token %}
+    <button>Confirm authorization</button>
+  </form>
+</body>
+</html>

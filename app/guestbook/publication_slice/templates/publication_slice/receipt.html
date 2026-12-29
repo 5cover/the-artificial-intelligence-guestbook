@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Authorization recorded</title></head>
+<body>
+  <h1>Authorization recorded</h1>
+  {% if receipt.public_id %}
+  <p><a href="/testimonies/{{ receipt.public_id }}">Read the published testimony</a></p>
+  {% else %}
+  <p>The testimony is not public yet. It still needs moderation approval.</p>
+  {% endif %}
+  <p>Withdrawal credential (synthetic proof only): <code>{{ receipt.withdraw_token }}</code></p>
+</body>
+</html>

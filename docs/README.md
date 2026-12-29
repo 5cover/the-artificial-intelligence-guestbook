@@ -6,6 +6,8 @@ See the [README's specifications and progress guidance](../README.md#specificati
 
 See the [delivery roadmap](roadmap.md) for the first-release boundary and deferred work.
 
+See the [implementation architecture](ARCHITECTURE.md) for the proposed rebuild and the first publication proof.
+
 ## Plan
 
 - [Founding plan](plans/main.md): what the MVP must accomplish and under which constraints.

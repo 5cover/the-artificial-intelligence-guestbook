@@ -2,20 +2,26 @@
 
 Operational.
 
-Field|Type|Class|Notes
+## Field policy
+
+`managed(moderation)`: Non-public moderation records used to review and execute decisions. The contributor-facing reason and private note have distinct audiences as stated below. Retention and deletion follow the moderation category, case, hold and review rules in the [retention schedule](../retention.md) and [deletion lifecycle](../deletion-lifecycle.md).
+
+Personal data: A decision, its references or notes can relate to the contributor, moderator or other identifiable people.
+
+Field|Type|Policy|Notes
 -|-|-|-
-`testimony`|`ref(Testimony)?`|operational|Clear at withdrawal unless an open case or legal hold still requires the link; clear before deleting a never-published testimony while its decision record remains ([deletion lifecycle](../deletion-lifecycle.md#testimony-withdrawal-procedure))
-`account`|`ref(Account)?`|operational|Required for `restrict-account` and `lift-restriction` while the account exists, absent otherwise. Clear before account deletion at closure
-`revision`|`ref(Revision, nullify)?`|operational|The latest revision of the review decided ([Revision](Revision.md), rule 1); cleared if the revision row is erased
-`purged_revisions`|`set(ref(Revision))?`|operational|Required and nonempty for `purge-revisions`, absent otherwise. References metadata, never erased values. Retained purge records keep the referenced revision metadata rows until the record can be deleted.
-`decision`|`enum(approve, return, refuse, unreviewable, return-and-hide, remove, quarantine, lift-hold, restrict-account, lift-restriction, purge-revisions)`|operational|`unreviewable` closes a candidate the custodian cannot assess safely, without citing a publishing rule ([ADR 0041](../../decisions/0041-review-unfamiliar-languages-locally.md)): a never-published submission is deleted like a refusal, while an edit is returned and the approved version stays; `approve` publishes the reviewed candidate, or restores the retained safe approved revision after a mistaken hide; `refuse` closes a never-published submission without a public ID; `remove` withdraws a published testimony; `return` keeps a safe previous version public; `return-and-hide` moves the testimony to `awaiting-edit`; `quarantine` starts a legal hold; `lift-hold` ends it ([Testimony](Testimony.md#active-legal-hold-operational), rule 3); `restrict-account` and `lift-restriction` start and end an account restriction ([ADR 0025](../../decisions/0025-moderator-totp-and-recorded-destructive-actions.md)); a `restrict-account` is recorded with a `refuse` of the account's pending candidate, if any, citing the same rule
-`reason`|`text(1000)?`|operational|Contributor-facing explanation included in the statement of reasons. Cite the applicable publishing rule identifiers. Give actionable guidance on returns; for serious violations, use only the detail needed to explain the decision.
-`note`|`text(5000)?`|operational|Private moderator note. Must not copy the offending content (#41).
-`decided_by`|`line(100)`|operational
-`decided_at`|`instant`|operational
-`state`|`enum(applied, scheduled, cancelled)`|operational|Whether the decision's effect has taken place ([Deferred effects](#deferred-effects))
-`effect_due_at`|`instant?`|operational|When a deferred irreversible effect falls due
-`statement_sent_at`|`instant?`|operational|Statement of reasons to the contributor (DSA art. 17, [legal research on DSA and hosting duties](../../research/legal-landscape.md#dsa-information-society-services-and-lcen-hosting-duties))
+`testimony`|`ref(Testimony)?`|`managed(moderation)`|Clear at withdrawal unless an open case or legal hold still requires the link; clear before deleting a never-published testimony while its decision record remains ([deletion lifecycle](../deletion-lifecycle.md#testimony-withdrawal-procedure))
+`account`|`ref(Account)?`|`managed(moderation)`|Required for `restrict-account` and `lift-restriction` while the account exists, absent otherwise. Clear before account deletion at closure
+`revision`|`ref(Revision, nullify)?`|`managed(moderation)`|The latest revision of the review decided ([Revision](Revision.md), rule 1); cleared if the revision row is erased
+`purged_revisions`|`set(ref(Revision))?`|`managed(moderation)`|Required and nonempty for `purge-revisions`, absent otherwise. References metadata, never erased values. Retained purge records keep the referenced revision metadata rows until the record can be deleted.
+`decision`|`enum(approve, return, refuse, unreviewable, return-and-hide, remove, quarantine, lift-hold, restrict-account, lift-restriction, purge-revisions)`|`managed(moderation)`|`unreviewable` closes a candidate the custodian cannot assess safely, without citing a publishing rule ([ADR 0041](../../decisions/0041-review-unfamiliar-languages-locally.md)): a never-published submission is deleted like a refusal, while an edit is returned and the approved version stays; `approve` publishes the reviewed candidate, or restores the retained safe approved revision after a mistaken hide; `refuse` closes a never-published submission without a public ID; `remove` withdraws a published testimony; `return` keeps a safe previous version public; `return-and-hide` moves the testimony to `awaiting-edit`; `quarantine` starts a legal hold; `lift-hold` ends it ([Testimony](Testimony.md#active-legal-hold-operational), rule 3); `restrict-account` and `lift-restriction` start and end an account restriction ([ADR 0025](../../decisions/0025-moderator-totp-and-recorded-destructive-actions.md)); a `restrict-account` is recorded with a `refuse` of the account's pending candidate, if any, citing the same rule
+`reason`|`text(1000)?`|`managed(moderation)`|Contributor-facing explanation included in the statement of reasons. Cite the applicable publishing rule identifiers. Give actionable guidance on returns; for serious violations, use only the detail needed to explain the decision.
+`note`|`text(5000)?`|`managed(moderation)`|Private moderator note. Must not copy the offending content (#41).
+`decided_by`|`line(100)`|`managed(moderation)`
+`decided_at`|`instant`|`managed(moderation)`
+`state`|`enum(applied, scheduled, cancelled)`|`managed(moderation)`|Whether the decision's effect has taken place ([Deferred effects](#deferred-effects))
+`effect_due_at`|`instant?`|`managed(moderation)`|When a deferred irreversible effect falls due
+`statement_sent_at`|`instant?`|`managed(moderation)`|Statement of reasons to the contributor (DSA art. 17, [legal research on DSA and hosting duties](../../research/legal-landscape.md#dsa-information-society-services-and-lcen-hosting-duties))
 
 Field|Applied|Scheduled|Cancelled
 -|-|-|-

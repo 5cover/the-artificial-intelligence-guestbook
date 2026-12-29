@@ -2,22 +2,26 @@
 
 The primary object. **One testimony per account.** A contributor who has more to say edits their testimony ([Revision](Revision.md)) rather than adding another, so the guestbook does not turn into a blogging platform, and the number of testimonies tracks the number of people who took part. Signing in with another address remains possible, so the count is an indicator, not a proof.
 
-Field|Type|Class|Notes
+Personal data: The account link, content and metadata can relate to a contributor or others; a public or pseudonymous value is not automatically anonymous.
+
+Field|Type|Policy|Notes
 -|-|-|-
-`internal_id`|`unique id`|private|Assigned at first submission; stable for the object's whole life ([identifiers](../identifiers.md#testimony-identifiers))
-`public_id`|`unique public_id?`|public|Assigned at first publication; never reused ([identifiers](../identifiers.md#public-id-syntax))
-`account`|`unique ref(Account)?`|private|Never public, never exported. Clear on withdrawal before account closure.
-`state`|`enum(submitted, published, awaiting-edit, withdrawn)`|operational|See [State transitions](#state-transitions)
-`active_legal_hold`|`ref(ModerationRecord)?`|operational|Points to the moderation record that opened the current hold ([Active legal hold (operational)](#active-legal-hold-operational))
-`contributor_hiding`|`enum(manual, until-approved)?`|operational|Absent when the contributor permits visibility. See [Contributor hiding](#contributor-hiding).
-`public_revision`|`derived ref(Revision)?`|public|In `published`, `archived_revision`; absent otherwise. Shown only when public access is permitted ([state transitions](#state-transitions)).
-`archived_revision`|`ref(Revision)?`|public|The retained approved baseline; editions select it only while the testimony is eligible ([Revision](Revision.md), rule 8). Clear before deleting the revision.
-`body`|`derived markdown(50000)?`|public|The body of `public_revision`; absent when the reference is absent.
-`received_at`|`instant?`|private|First submission. Decides the [edition period](../data-model.md#edition-periods).
-`published_at`|`instant?`|public as a date|First publication. Published and exported as its UTC date only, to limit correlation with events ([threat model](../threat-model.md#content)).
-`withdrawn_at`|`instant?`|private|Kept privately to schedule privacy revisions. Never public.
-`edition_period`|`derived year?`|public|The UTC year of `received_at` when present; absent otherwise ([edition periods](../data-model.md#edition-periods)).
-`licence`|`enum(CC-BY-4.0)?`|public|Stored per testimony so a future change does not rewrite history (ADR 0009)
+`internal_id`|`unique id`|`managed`|Assigned at first submission; stable for the object's whole life ([identifiers](../identifiers.md#testimony-identifiers))
+`public_id`|`unique public_id?`|`publishable`|Assigned at first publication; never reused ([identifiers](../identifiers.md#public-id-syntax))
+`account`|`unique ref(Account)?`|`managed`|Never public, never exported. Clear on withdrawal before account closure.
+`state`|`enum(submitted, published, awaiting-edit, withdrawn)`|`managed`|See [State transitions](#state-transitions)
+`active_legal_hold`|`ref(ModerationRecord)?`|`managed`|Points to the moderation record that opened the current hold ([Active legal hold (operational)](#active-legal-hold-operational))
+`contributor_hiding`|`enum(manual, until-approved)?`|`managed`|Absent when the contributor permits visibility. See [Contributor hiding](#contributor-hiding).
+`public_revision`|`derived ref(Revision)?`|`publishable`|In `published`, `archived_revision`; absent otherwise. Shown only when public access is permitted ([state transitions](#state-transitions)).
+`archived_revision`|`ref(Revision)?`|`publishable`|The retained approved baseline; editions select it only while the testimony is eligible ([Revision](Revision.md), rule 8). Clear before deleting the revision.
+`body`|`derived markdown(50000)?`|`publishable`|The body of `public_revision`; absent when the reference is absent.
+`received_at`|`instant?`|`managed`|First submission. Decides the [edition period](../data-model.md#edition-periods).
+`published_at`|`instant?`|`publishable(date)`|First publication. Published and exported as its UTC date only, to limit correlation with events ([threat model](../threat-model.md#content)).
+`withdrawn_at`|`instant?`|`managed`|Kept privately to schedule privacy revisions. Never public.
+`edition_period`|`derived year?`|`publishable`|The UTC year of `received_at` when present; absent otherwise ([edition periods](../data-model.md#edition-periods)).
+`licence`|`enum(CC-BY-4.0)?`|`publishable`|Stored per testimony so a future change does not rewrite history (ADR 0009)
+
+Field policy: `publishable` permits a public representation only where the [public access rule and tombstone rules](#state-transitions) allow it. The revision references identify sources for an approved content projection; their internal reference values are never exported. `publishable(date)` permits only the UTC date of the instant. `managed` fields are nonpublic data used for identity linkage, restrictions and lifecycle work; the state-presence table, [deletion lifecycle](../deletion-lifecycle.md) and [retention schedule](../retention.md) govern their clearing and retention.
 
 Controlled values are the named enumerations in the [data model](../data-model.md#named-enumerations).
 

@@ -62,7 +62,7 @@ Schemas|`https://theaiguestbook.org/data/schema/<format-version>/<name>.schema.j
 Rules:
 
 1. The data layer stops at the resource. There are no URLs into individual fields and no query language. A program reads the record and takes what it needs.
-2. Data URLs serve only `public` fields, through the same allow-list and exporter as the editions ([data model](data-model.md#field-classification)). They apply the live public access rule on every response; any deployed derivative is invalidated when content or eligibility changes ([deletion lifecycle](deletion-lifecycle.md), place 4).
+2. Data URLs serve only permitted `publishable` fields and projections, through the same allow-list and exporter as the editions ([data model](data-model.md#field-policies)). They apply the live public access rule on every response; any deployed derivative is invalidated when content or eligibility changes ([deletion lifecycle](deletion-lifecycle.md), place 4).
 3. A withdrawn testimony's data URL answers `410 Gone` with `{"public_id": "<public-id>", "status": "withdrawn"}`. Other testimonies that are ineligible for public access answer the same `404` as the interface ([HTTP semantics by testimony state](#http-semantics-by-testimony-state)).
 4. Data URLs carry no version in the path. The format version is inside each document (`format_version`); a new format version publishes new schemas at a new schema URL.
 5. Data URLs send `Access-Control-Allow-Origin: *`, so that browser-based tools can read them.

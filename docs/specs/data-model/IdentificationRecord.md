@@ -4,12 +4,18 @@ Private, restricted.
 
 The restricted store of identification data retained under LCEN art. 6(V)(A) and Decree 2021-1362 ([ADR 0021](../../decisions/0021-hosting-identification-data-retention.md)). Its first-release contents follow [ADR 0037](../../decisions/0037-first-release-identification-records.md): only data the service already collects.
 
-Field|Type|Class|Notes
+## Policies
+
+`restricted(identification)` covers identification data kept for the legal purpose and restricted access stated below. It is not public or exported. An account record expires [`five-years`](../data-model.md#named-durations) after closure; a content operation record expires [`one-year`](../data-model.md#named-durations) after the operation ([retention](../retention.md#schedule), rows 5 and 33).
+
+Personal data: The email identifies a contact, and the associated instants and record kind relate to that contact.
+
+Field|Type|Policy|Notes
 -|-|-|-
-`kind`|`enum(account, create, edit, delete)`|private|`account`: the account email retained at closure. `create`, `edit`, `delete`: a content operation by the contributor.
-`email`|`email`|private|The account email at the time of the event
-`account_created_at`|`instant?`|private|For `account` only
-`at`|`instant`|private|The closure instant for `account`; the operation instant otherwise
+`kind`|`enum(account, create, edit, delete)`|`restricted(identification)`|`account`: the account email retained at closure. `create`, `edit`, `delete`: a content operation by the contributor.
+`email`|`email`|`restricted(identification)`|The account email at the time of the event
+`account_created_at`|`instant?`|`restricted(identification)`|For `account` only
+`at`|`instant`|`restricted(identification)`|The closure instant for `account`; the operation instant otherwise
 
 Constraints:
 

@@ -14,7 +14,7 @@ Open decisions are distinct from concluded studies. [AGENTS.md](../../AGENTS.md)
 
 ## Decision queue
 
-No product or architecture decision is currently queued here. The field-by-field classification study requested in the [reading notes](../../findings/REVIEW_NOTES.md) remains to be completed before deciding whether to replace the existing classes. Recovery protocol implementation and its failure drills remain implementation work, not an accepted claim that the protocol has been proven.
+No product or architecture decision is currently queued here. Recovery protocol implementation and its failure drills remain implementation work, not an accepted claim that the protocol has been proven.
 
 Legal-text drafting (#19) and the pre-launch review (#34) are unfinished deliverables, not an unresolved choice of reviewer. See the [legal draft inventory](../README.md#legal-drafts) and [ADR 0007](../decisions/0007-privacy-review-path.md).
 

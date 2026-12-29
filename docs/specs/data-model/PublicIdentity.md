@@ -2,17 +2,21 @@
 
 `PublicIdentity` is a structured value on a testimony revision, not a public account profile. `identity_mode` is required while the value is present; other fields are optional subject to the constraints below. Identity changes follow the same review and publication flow as text changes. The site uses the identity on the public revision, and editions use the identity on the archived revision.
 
-Field|Type|Class|Notes
+Personal data: A name, pseudonym or combination of identity fields may identify or relate to a person; publication does not make it non-personal.
+
+Field|Type|Policy|Notes
 -|-|-|-
-`identity_mode`|`enum(IdentityMode)`|public
-`display_name`|`line(100)?`|public|For `named` and `pseudonymous` only
-`country`|`country?`|public
-`region`|`line(100)?`|public|Shown on the testimony page as given; not a filter ([browsing and filters](../browsing-and-filters.md#filters-offered))
-`profession`|`line(100)?`|public
-`activity_domain`|`enum(ActivityDomain)?`|public|Optional single choice for browsing, independent of the free-text `profession`
-`organization`|`line(200)?`|public
-`organization_type`|`enum(OrganizationType)?`|public
-`link`|`url?`|public|Rendered `rel="ugc nofollow noopener"` (ADR 0003)
+`identity_mode`|`enum(IdentityMode)`|`publishable`
+`display_name`|`line(100)?`|`publishable`|For `named` and `pseudonymous` only
+`country`|`country?`|`publishable`
+`region`|`line(100)?`|`publishable`|Shown on the testimony page as given; not a filter ([browsing and filters](../browsing-and-filters.md#filters-offered))
+`profession`|`line(100)?`|`publishable`
+`activity_domain`|`enum(ActivityDomain)?`|`publishable`|Optional single choice for browsing, independent of the free-text `profession`
+`organization`|`line(200)?`|`publishable`
+`organization_type`|`enum(OrganizationType)?`|`publishable`
+`link`|`url?`|`publishable`|Rendered `rel="ugc nofollow noopener"` (ADR 0003)
+
+Field policy: `publishable` fields are eligible for public representation only through the selected revision and its applicable access and age rules. Identity is retained and cleared with the revision body under [Revision body retention and access](Revision.md#body-retention-and-access); hosted editions follow their separate privacy-revision lifecycle.
 
 Constraints:
 

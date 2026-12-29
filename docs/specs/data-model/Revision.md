@@ -2,27 +2,31 @@
 
 A testimony can be edited freely, anywhere in the text: a typo, a sentence in the middle, or a new chapter. Edits are not limited to addenda. Every edit is just an edit: there is no separate "request changes" step. The revision, which holds the content, is the unit of review. The public history stays visible as a timeline of dated revisions, but superseded text is not kept once it has been reviewed, so that a contributor can genuinely remove something, such as personal data added by mistake.
 
-Field|Type|Class|Notes
+Personal data: Bodies, metadata and references can relate to the contributor or others; publication or pseudonymity does not settle identifiability.
+
+Field|Type|Policy|Notes
 -|-|-|-
-`testimony`|`ref(Testimony)`|operational|Delete revision rows first if a never-published testimony is deleted.
-`sequence`|`pos`|operational|Order of saving, per testimony
-`revision_number`|`pos?`|public|Assigned when the revision first becomes public, in order; never reused, because citations name it ([identifiers](../identifiers.md#citation))
-`state`|`enum(pending, approved, returned)`|operational|Review state, independent of the testimony state
-`body`|`markdown(50000)?`|public while shown, private otherwise|Null unless retained under [body retention](#body-retention-and-access)
-`language`|`lang?`|public while shown, private otherwise|Declared main language of this body ([Text format](Testimony.md#text-format)); the selected approved revision supplies the testimony's original language
-`identity`|`PublicIdentity?`|public while shown, private otherwise|[Public identity](PublicIdentity.md); kept with the body
-`authorship`|`AuthorshipDisclosure?`|public while shown, private otherwise|Null when no [AI-use disclosure](AuthorshipDisclosure.md) was given.
-`summary`|`line(200)?`|public|Optional "what changed" line written by the contributor
-`submitted_at`|`instant`|private
-`live_at`|`instant?`|public as a date|When the revision became public, if it did
-`reviewed_at`|`instant?`|operational
-`review_record`|`ref(ModerationRecord)?`|operational|For an active returned candidate: the record with rule, reason and guidance. Clear before deleting an inactive record at its retention limit.
-`relationship_to_ai`|`set(enum(RelationshipToAI))?`|public|Must not invite sensitive disclosure ([legal research on special-category data](../../research/legal-landscape.md#special-category-data-art-9))
-`ai_use_frequency`|`enum(AIUseFrequency)?`|public|Optional self-description, not measured usage. Ask "What best describes your use of AI?" Use the enum labels without numeric thresholds. Leaving it blank is distinct from answering `unsure`.
-`attitude`|`enum(Attitude)?`, self-described|public|Structured field.
-`tools_used`|`list(line(100))?`|public|Structured field.
-`prediction`|`text(2000)?`, free text "to leave on record"|public|Structured field.
-`prediction_horizon`|`year?`|public|Structured field.
+`testimony`|`ref(Testimony)`|`managed`|Delete revision rows first if a never-published testimony is deleted.
+`sequence`|`pos`|`managed`|Order of saving, per testimony
+`revision_number`|`pos?`|`publishable`|Assigned when the revision first becomes public, in order; never reused, because citations name it ([identifiers](../identifiers.md#citation))
+`state`|`enum(pending, approved, returned)`|`managed`|Review state, independent of the testimony state
+`body`|`markdown(50000)?`|`publishable`|Null unless retained under [body retention](#body-retention-and-access)
+`language`|`lang?`|`publishable`|Declared main language of this body ([Text format](Testimony.md#text-format)); the selected approved revision supplies the testimony's original language
+`identity`|`PublicIdentity?`|`publishable`|[Public identity](PublicIdentity.md); kept with the body
+`authorship`|`AuthorshipDisclosure?`|`publishable`|Null when no [AI-use disclosure](AuthorshipDisclosure.md) was given.
+`summary`|`line(200)?`|`publishable`|Optional "what changed" line written by the contributor
+`submitted_at`|`instant`|`managed`
+`live_at`|`instant?`|`publishable(date)`|When the revision became public, if it did
+`reviewed_at`|`instant?`|`managed`
+`review_record`|`ref(ModerationRecord)?`|`managed`|For an active returned candidate: the record with rule, reason and guidance. Clear before deleting an inactive record at its retention limit.
+`relationship_to_ai`|`set(enum(RelationshipToAI))?`|`publishable`|Must not invite sensitive disclosure ([legal research on special-category data](../../research/legal-landscape.md#special-category-data-art-9))
+`ai_use_frequency`|`enum(AIUseFrequency)?`|`publishable`|Optional self-description, not measured usage. Ask "What best describes your use of AI?" Use the enum labels without numeric thresholds. Leaving it blank is distinct from answering `unsure`.
+`attitude`|`enum(Attitude)?`, self-described|`publishable`|Structured field.
+`tools_used`|`list(line(100))?`|`publishable`|Structured field.
+`prediction`|`text(2000)?`, free text "to leave on record"|`publishable`|Structured field.
+`prediction_horizon`|`year?`|`publishable`|Structured field.
+
+Field policy: `publishable` describes potential public representation, subject to the selected revision, the public access rule and the [body-retention and access rules](#body-retention-and-access). Public timeline metadata follows those same rules; superseded bodies and private edit counts do not enter it. `publishable(date)` permits only the UTC date of the instant. `managed` fields are nonpublic operational or private data used for revision ordering, review and lifecycle work; their retention and access follow the rules below and the [retention schedule](../retention.md).
 
 Field|Pending|Approved|Returned
 -|-|-|-

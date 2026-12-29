@@ -29,7 +29,7 @@ Treat `app/` as an interpretation to evaluate, not a source of requirements. The
 
 - The Django project is in `app/` (settings in `app/guestbook/`, one Django app per domain area). Tests sit beside each app in `app/<app>/tests/` and require PostgreSQL 17 or later. Production targets PostgreSQL 18.
 - Commands: `uv run --locked pytest`, `uv run --locked mypy`, `uv run --locked ruff check app`, `uv run --locked ruff format --check app`, `uv run --locked mdlint check .` and `uv run --locked jsonvet fmt --check archive/schema`. Run both Ruff checks and pytest before each Python commit. The prototype's existing type-check baseline is not yet clean.
-- Every Django model field carries a classification and a conceptual type in its `db_comment`, for example `public | markdown(50000)?`. A test fails for any field without one ([data-model field classification](docs/specs/data-model.md#field-classification), rule 2).
+- The conceptual model assigns each field a type and an explained [field policy](docs/specs/data-model.md#field-policies). The stale prototype still uses the former classification and type in each Django field's `db_comment`, for example `public | markdown(50000)?`; its existing test checks that legacy format, not policy semantics or enforcement.
 - The [local development guide](docs/operations/local-development.md) owns the shared setup, configuration and run commands. Keep Windows-specific installation in the [Windows setup guide](docs/operations/local-development-windows.md). The [README](README.md#running-it-locally) links to both.
 
 ## Knowledge lives in the repository

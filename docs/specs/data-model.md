@@ -4,28 +4,44 @@ Issue: #14
 
 Basis: [founding plan](../plans/main.md); the [constitution](../constitution/README.md); [ADR 0003](../decisions/0003-email-magic-link-auth.md), [ADR 0006](../decisions/0006-archive-first-replaceable-application.md), [ADR 0009](../decisions/0009-testimony-licensing.md), [ADR 0010](../decisions/0010-stack-django-postgresql.md), [ADR 0013](../decisions/0013-legal-bases-and-minors.md); [identifiers](identifiers.md); [threat model](threat-model.md); [legal research](../research/legal-landscape.md).
 
-This model is conceptual. It names objects, fields, types, classifications, constraints and transitions, not database tables. The Django implementation (#21) and the archive format (#13) must both conform to it. Field names are given in `snake_case` because they become identifiers in code and in exports.
+This model is conceptual. It names objects, fields, types, policies, constraints and transitions, not database tables. The Django implementation (#21) and the archive format (#13) must both conform to it. Field names are given in `snake_case` because they become identifiers in code and in exports.
 
 ## Conventions
 
-### Field classification
+### Field policies
 
-Every field has exactly one class. The class identifies the maximum permitted exposure, not permission to publish every stored value or every representation. Object and revision eligibility, authorization and any stated transformations still apply. In particular, a `public` field of an unreviewed candidate is handled privately until that exact candidate is eligible; classification does not make it public by default.
+Each field has a conceptual type and a policy. The type defines its values; the policy states what may be done with them and which lifecycle rules apply. A policy combines a kind below with the applicable shared or entity-local explanation. A name in parentheses selects an explanation defined alongside that entity's fields; a bare kind uses the entity's explanation. `publishable(date)` is the shared UTC-date projection. An entity may define a local name for a reusable policy, including one that narrows or adds a condition to the shared kind. The field's notes and the entity's constraints and state rules apply as well.
 
-Class|Meaning|Rendered publicly|Exported to editions|Example
--|-|-|-|-
-`public`|Chosen by the contributor or the project for publication|Yes, when the object is published|Yes|testimony text, display name
-`private`|About the contributor, needed to run the service, never published|No|Never|account email, text awaiting review
-`operational`|Needed to run, moderate or secure the service|No|Never|moderation notes, rate-limit counters
-`evidence`|Kept to show that a legal duty or consent was met|No|Never|consent timestamps and text versions
+Kind|Shared meaning|What its explanation must identify
+-|-|-
+`publishable`|A value or permitted projection may be public when its source is eligible; it is not public merely because it exists.|Purpose, eligibility and permitted representation; private access before or outside public eligibility; retention and deletion rules.
+`managed`|Not publishable by default; used by authorized service or operational workflows.|Purpose and authorized access or permitted response, and retention and deletion rules.
+`ephemeral`|Non-public data with a bounded useful lifetime.|Purpose and authorized access; validity and earlier invalidation; cleanup deadline and mechanism.
+`evidence`|Non-public data retained to demonstrate a decision, authorization or duty.|Purpose and authorized access; what is reduced or retained, the event starting the clock, and deletion rule.
+`restricted`|Non-public data with a narrower access purpose than ordinary service or moderation work.|Permitted purpose and access boundary; retention trigger, period and deletion rule.
+
+Explanations can refer to an existing named rule or retention schedule row rather than repeat it. Identify personal-data context, including known direct identifiers or linkability and cases where it depends on the value; a shared entity explanation can cover multiple fields. State when an obligation is not yet specified; do not treat silence as unrestricted access, permission to publish, indefinite retention or a legal conclusion. Personal data can appear under any kind, including `publishable`, and depends on content and linkability; the policy must account for the applicable privacy obligations, not infer them from the kind. A structured value used in more than one context follows the applicable containing policy and its own restrictions.
 
 Rules:
 
-1. Exports and public views are built from an explicit allow-list of `public` fields. Nothing reaches them by default.
-2. A field without a class or a type is a defect. An automated test fails if any model field is unclassified, or if a value from a non-`public` field or an ineligible instance appears in an export or public template ([threat model](threat-model.md#data-leaving-the-system)). Checks identify the source object and field, not just a bare field name that another object may legitimately use.
-3. Changing a field's class or type is a data-model change and is recorded in this document.
+1. Public views and editions use an explicit allow-list of permitted `publishable` fields and projections. Eligibility, authorization, permitted transformations and retention apply to each source instance. A pending candidate is not public merely because its fields are publishable; a publishable reference permits the specified target projection, not the internal reference value.
+2. A field without a type or an explained policy is a defect. Automated checks must detect missing policies and reject unknown policy names; output and access tests must detect values or representations that are not allowed by the effective policy ([threat model](threat-model.md#data-leaving-the-system)). Checks identify the source object and field, not a bare field name that another object may legitimately use.
+3. Changing a field's type or policy is a data-model change. Policy declarations do not themselves enforce access, eligibility or deletion: the responsible domain operation, persistence adapter and output boundaries must enforce the named rules, with tests for actual effects. A prototype label or column comment is not proof of enforcement.
 
-In a class column, `public while shown, private otherwise` denotes the single class `public` with a state-dependent access restriction: unpublished or otherwise ineligible values are private. `public as a date` denotes `public` with only the UTC date projection permitted publicly, never the source instant. These qualifiers do not authorize any other representation or bypass an object's eligibility rules. They describe the existing access contract, not a replacement for the four classes or a conclusion of the pending field-classification study.
+### Named durations
+
+Policies and retention rules may reuse these durations. A duration is a value, not by itself a retention policy: the rule using it must say when its clock starts, what invalidates or ends the data, the cleanup mechanism and any applicable hold. Identical duration values do not make purposes or access rights interchangeable. The former 12-month and one-year rules use the same named duration; their separate triggers and exceptions remain in force.
+
+Name|Duration|Existing use
+-|-|-
+`quarter-hour`|15 minutes|Sign-in link validity
+`day`|24 hours|Maximum sign-in token cleanup window and maximum rate-limit counting window
+`thirty-days`|30 days|Parental confirmation link and backup rotation windows
+`six-months`|6 months|Returned never-published submission inactivity period
+`one-year`|1 year (12 months)|Ordinary moderation, notice and inactive-account rules where specified; covered content-operation identification record
+`five-years`|5 years|Covered account identification and specified evidence retention
+
+The named values consolidate existing durations without changing their current triggers or periods. A policy can select another explicit duration when justified; it must explain the difference. Physical cleanup after a validity deadline does not extend the validity of a credential. The [retention schedule](retention.md#schedule) records the data categories, clock triggers and mechanisms; do not infer those from the duration name.
 
 ### Conceptual types
 
@@ -63,7 +79,7 @@ A type followed by `?` is optional: the value may be absent. In PostgreSQL an ab
 
 Prefix a type with `unique` followed by a space when no two records of the same object type may have the same value for that field. On an optional type, such as `unique ref(Account)?`, uniqueness applies only to present values; any number of records may omit the field. Do not repeat single-field uniqueness in notes or constraints. Keep uniqueness of a combination of fields in the constraints, since it does not make any member individually unique.
 
-Prefix a type with `derived` when the field is computed from its stated source facts and cannot be written independently. Its type, classification, presence and export rules still apply. The model specifies the result, not a particular query, database-generated column or other implementation mechanism. A derived reference does not prescribe a separately stored foreign key. Its source facts and their constraints must provide the stated relationship. Independently maintained copies must not become competing authorities.
+Prefix a type with `derived` when the field is computed from its stated source facts and cannot be written independently. Its type, policy, presence and export rules still apply. The model specifies the result, not a particular query, database-generated column or other implementation mechanism. A derived reference does not prescribe a separately stored foreign key. Its source facts and their constraints must provide the stated relationship. Independently maintained copies must not become competing authorities.
 
 Test each derived field against its source facts, including changes and absence, and test the actual public and edition outputs where it is exported. A derived field does not bypass eligibility, authorization or permitted transformations.
 
@@ -78,7 +94,7 @@ No field in the model needs a real number. If one ever does, it uses `numeric`, 
 1. Events are stored as instants, never as dates, even where only a date is ever shown. Precision is reduced when data is published or exported, not when it is stored. Instants keep events on the same day in their true order, and give exact times where a dispute or a legal request needs them. The `date` type is kept for calendar concepts that are dates by nature, such as an edition cutoff.
 2. Instants are taken from the server's clock, kept synchronized by NTP, and stored in UTC. The database session time zone is UTC.
 3. No user time zone is collected or stored. It is not needed to run the service, and it would be one more piece of personal data.
-4. A public or exported date derived from an instant, such as the publication date, is the UTC calendar date of that instant. Fields marked "public as a date" are exported under the same name with `_at` replaced by `_on`, for example `published_at` as `published_on`.
+4. A public or exported date derived from an instant, such as the publication date, is the UTC calendar date of that instant. Fields whose policy permits only the date are exported under the same name with `_at` replaced by `_on`, for example `published_at` as `published_on`.
 5. Public data carries dates, never times of day ([threat model](threat-model.md#content)). Because a date without a time cannot be converted to another time zone, public pages show the UTC date as is, with "UTC" stated in a tooltip or a note. A testimony published shortly after midnight in Paris therefore carries the previous day's date. The methodology page says so.
 6. Private views of the contributor's own account and testimonies show exact instants converted to the browser's time zone, with the UTC value in a tooltip. The conversion happens in the browser and is never sent back.
 7. Editions state in their README that every date is a Gregorian calendar date in UTC ([archive format](archive-format.md#readme-coverage-statement)).

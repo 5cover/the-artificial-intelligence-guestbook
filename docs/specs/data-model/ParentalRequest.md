@@ -2,7 +2,7 @@
 
 Private, short-lived.
 
-A pending request for a parent's or guardian's confirmation of a first submission declared under 16 ([ADR 0042](../../decisions/0042-parallel-parental-confirmation.md)). It is the only place the parent's email is kept (retention row 13).
+A pending request for a parent's or guardian's confirmation of an exact under-16 candidate without standing authorization ([ADR 0042](../../decisions/0042-parallel-parental-confirmation.md)). It is the only application record that keeps the parent's email (retention row 13).
 
 ## Policies
 
@@ -25,8 +25,8 @@ Constraints:
 
 Rules:
 
-1. Create the request with the first submission declared under 16, in parallel with moderation. Only a testimony never published needs one.
+1. Create the request when accepting a first submission or edit that needs direct confirmation under [ConsentRecord](ConsentRecord.md), in parallel with moderation.
 2. A resend from the contributor's account page replaces `token_hash`, `sent_at` and `expires_at`, within 3 requests per parent address per day.
-3. A newer candidate invalidates the earlier candidate's link; a confirmation of the earlier candidate does not authorize the new one. If its request still exists, replace it with a request for the new candidate at the stored address. Otherwise ask the contributor to enter the parent's address again and create a request for the new candidate. Do not retain the earlier address solely to compare it; the new address need not match it. In either case apply the sign-in-address constraint and rate limit.
-4. Confirmation records `parental_consent_at`, `parental_method` and the parent's withdrawal token hash on the candidate's [ConsentRecord](ConsentRecord.md), then deletes the request. If the candidate is already approved, the same operation publishes it.
-5. At `expires_at`, if the candidate is pending or approved, the daily job deletes the submission and the request and tells the contributor. If the candidate was returned, only the request is deleted; a later edit sends a new one.
+3. A newer candidate invalidates the earlier link. If the new candidate needs a request, replace the earlier request using its address while it still exists. Otherwise ask for an address again; do not retain the old one to compare them. Apply the sign-in-address constraint and rate limit when issuing either request.
+4. Confirmation records `parental_consent_at`, `parental_method` and the parent's withdrawal token hash on the exact candidate's [ConsentRecord](ConsentRecord.md), then deletes the request. If the candidate is already approved, the same operation installs it under the publication rules. A stale, expired or returned candidate cannot be confirmed.
+5. At `expires_at`, the link stops authorizing confirmation. The daily job rechecks that the request is still current and due before deleting it. If the candidate is pending or approved, tell the contributor. Delete a never-published submission under the existing expiry rules; for a previously published testimony, leave the edit private and available to submit again, without clearing any hide or changing the approved baseline. If the candidate was returned, delete only the request.

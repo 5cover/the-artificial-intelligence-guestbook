@@ -14,7 +14,6 @@ Open decisions are distinct from concluded studies. [AGENTS.md](../../AGENTS.md)
 
 ## Decision queue
 
-- [Under-16 declaration on an edit](../ARCHITECTURE.md#decisions-before-implementation): settle when the ordinary parental request can be used after first publication and whether a conflicting age declaration hides the live revision while it is checked. This blocks implementation of that edit path, not first publication.
 - [Identification-data access and recovery](../research/legal-landscape.md#follow-up-2026-12-29-access-storage-and-recovery): the privacy review must reconcile the conflicting access rules before this part of the export is implemented and assess the loss window before launch.
 
 Recovery protocol implementation and its failure drills remain implementation work, not an accepted claim that the protocol has been proven.

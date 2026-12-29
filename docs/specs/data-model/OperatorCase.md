@@ -29,7 +29,7 @@ A named structured value recording an operation that has no record of its own: a
 Field|Type|Policy|Notes
 -|-|-|-
 `at`|`instant`|`managed(case)`|UTC
-`actor`|`line(100)?`|`managed(case)`|Stable operator identifier, not an email address; absent for a named automated job. It is not a contributor-account reference that would be broken by account closure.
+`actor`|`line(100)?`|`managed(case)`|Stable operator or system identifier, not an email address; absent for a named automated job. It is not a contributor-account reference that would be broken by account closure.
 `job_name`|`line(100)?`|`managed(case)`|Required when `actor` is absent
 `action`|`line(100)`|`managed(case)`|Named domain or job operation
 `target_revision`|`ref(Revision, nullify)?`|`managed(case)`|Exact candidate while its revision row exists; cleared if that row is erased

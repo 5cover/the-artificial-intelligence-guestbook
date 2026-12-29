@@ -19,12 +19,14 @@ Each tab is a split view: a single-column list of cards on the left, and the sel
 Tab|Contents
 -|-
 To do|Everything that needs the custodian, including failed operations
-Awaiting contributor|Returned candidates and testimonies awaiting an edit
-Awaiting parent|Approved first submissions waiting for parental confirmation, with the request's status and expiry ([ParentalRequest](data-model/ParentalRequest.md))
+Awaiting contributor|Returned candidates, testimonies awaiting an edit and previously published testimonies whose current edit needs resubmission after a parental request expired
+Awaiting parent|Approved candidates with a current parental request, with its status and expiry ([ParentalRequest](data-model/ParentalRequest.md))
 Scheduled|[Deferred decisions](data-model/ModerationRecord.md#deferred-effects) and upcoming automated expiries, with their due dates
 History|Closed cases, for their retention period
 
 The Scheduled tab reads the same queries as the daily job ([retention schedule](retention.md#scheduled-jobs)), so what it shows is what will run.
+
+An unresolved age-declaration review that still requires the custodian stays in To do even if the replacement edit is waiting for its parent or needs resubmission. Expiry is not a decision about the earlier consent.
 
 Each card shows its kind, how long it has been waiting, its deadline where one applies, and a warning when it is late. Ordinary review has no deadline ([ADR 0031](../decisions/0031-no-public-moderation-turnaround-target.md)), so it shows waiting time only.
 
@@ -54,6 +56,7 @@ Each card shows its kind, how long it has been waiting, its deadline where one a
 3. Restricting an account refuses its pending candidate, if any, with the same rule, and the statement of reasons says the restriction lasts until lifted and how to ask for a review. There is no separate bulk tool: with one testimony per account, restricting the abusive accounts is the bulk action.
 4. A secret purge is a separate named operation. It identifies affected revisions and derived copies without copying the secret into its history. It can block access immediately and queue an edition correction. Successful purge does not itself approve or reject a testimony.
 5. Show the resulting testimony state, public eligibility, notification state and pending follow-up. A failed operation stays on the case for retry.
+6. When a submitted edit triggers [age-declaration review](data-model/Testimony.md#conflicting-age-declaration), record the automatic hide on the review case as a system action, not a moderator decision. Show that the previous baseline is private and why. It may be explicitly restored only after the custodian resolves the conflict and finds the earlier consent and version still valid. If review shows that the problem affects a hosted edition too, use the separate privacy workflow instead of treating review of the edit as a correction to that edition.
 
 ## Privacy requests and edition corrections
 

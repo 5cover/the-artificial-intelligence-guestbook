@@ -83,10 +83,10 @@ stateDiagram-v2
     state "Awaiting edit" as awaiting_edit
     [*] --> submitted: submit
     submitted --> submitted: edit or return
-    submitted --> published: first approval
+    submitted --> published: first approval and required consent
     submitted --> [*]: cancel, refuse, expire after return or remove under protocol
     published --> published: edit, approval or return to safe version
-    published --> awaiting_edit: hide for ordinary moderation
+    published --> awaiting_edit: moderation hide or conflicting age declaration
     published --> withdrawn: withdrawal or removal
     awaiting_edit --> awaiting_edit: edit or return correction
     awaiting_edit --> published: approve correction or clear mistaken hiding
@@ -99,10 +99,11 @@ From|To|Who|Effect
 none|`submitted`|contributor|Assign `internal_id`; write consent and receipt time. The edition period is derived from receipt time. The first pending revision holds the body and its declared language.
 `submitted`|`submitted`|contributor or moderator|An edit adds a pending revision; a return leaves the testimony unpublished.
 `submitted`|`published`|moderator, or the parent's confirmation|Approve the consented revision, assign `public_id` and `published_at`, and update public discovery. On the parental path, approval and the parent's confirmation of the same revision are both required, and whichever comes second publishes ([ParentalRequest](ParentalRequest.md)).
-`published`|`published`|contributor or moderator|An edit remains private until approved; a return leaves the previously approved version in place if safe ([Revision](Revision.md)).
+`published`|`published`|contributor, moderator or parent's confirmation|An edit remains private until it has approval and the required consent. A return leaves a previously approved version in place if safe and otherwise eligible ([Revision](Revision.md)).
 `published`|`awaiting-edit`|moderator|Hide the testimony for an ordinary correction or pending impersonation review. The derived public revision becomes absent. Retain the public ID and original publication time, and retain the archived revision unless a secret purge makes it unusable.
+`published`|`awaiting-edit`|contributor submission|Accepting an under-16 edit when the approved baseline is self-consented puts the testimony in [age-declaration review](#conflicting-age-declaration) in the same transaction. Retain the public ID, original publication time and baseline for the custodian to assess.
 `awaiting-edit`|`awaiting-edit`|contributor or moderator|The contributor submits a correction, or the moderator returns it for another edit. Nothing becomes public.
-`awaiting-edit`|`published`|moderator|Approve a correction, or explicitly restore a retained safe approved version, by an `approve` decision targeting it, if it was hidden in error and no correction remains necessary. Keep the public ID and original publication time.
+`awaiting-edit`|`published`|moderator, or the parent's confirmation after moderator approval|Install a correction after approval and any required parent confirmation, or have the moderator explicitly restore a retained safe approved version by a targeted `approve` decision if no correction remains necessary. Keep the public ID and original publication time.
 `published` or `awaiting-edit`|`withdrawn`|contributor or moderator|On verified withdrawal, or when a scheduled removal falls due, run the deletion lifecycle and leave a tombstone. A removal first hides a published testimony in `awaiting-edit`; it withdraws at once only when the illegal-content protocol authorizes disposal ([deferred effects](ModerationRecord.md#deferred-effects)).
 `submitted`|deleted|system|Only if the latest revision was returned and the contributor did not edit it within the [retention period and reminder rule](../retention.md#schedule).
 `submitted`|deleted|system|On the parental path, the current candidate is pending or approved and its parental request expired unconfirmed ([ParentalRequest](ParentalRequest.md)). The contributor is told and can submit again.
@@ -118,6 +119,10 @@ Invariants:
 4. A withdrawal request on a testimony under legal hold is recorded and answered within the deadline, but executed only once the hold ends. Without a hold, withdrawal proceeds normally, including in `awaiting-edit`. Process a pending verified withdrawal before allowing public access again. Erasure can be limited where the data is needed for legal claims or a legal obligation (GDPR art. 17(3); to be confirmed in #41's open items).
 5. While a refusal or removal is scheduled, the contributor cannot submit an edit ([deferred effects](ModerationRecord.md#deferred-effects)).
 6. Consent records for submitted public revisions remain evidence while the testimony is published. A submitted correction uses its own age declaration and consent record; approving it applies the publication restrictions of that record without changing the consent evidence or captured identity of earlier revisions.
+
+## Conflicting age declaration
+
+When a previously published testimony has a self-consented baseline and the contributor submits an under-16 edit, keep the baseline private in `awaiting-edit` while the custodian checks the conflict ([ADR 0042](../../decisions/0042-parallel-parental-confirmation.md)). This applies even when standing authorization covers the edit or a contributor hide already blocks access. Changing contributor hiding, returning or cancelling the edit, letting its parent link expire, or submitting another edit does not restore the baseline. Only a safe, properly authorized replacement can be installed, or the custodian can explicitly restore the retained baseline after resolving the conflict and establishing that the earlier consent remains valid. Existing holds, withdrawals and contributor hiding still apply. The temporary hide excludes the testimony from new edition selection without changing released editions.
 
 ## Active legal hold (operational)
 
@@ -139,4 +144,4 @@ Nothing else is shown or exported: no text, identity, language, country, edition
 1. A signed-in owner can change hiding for a previously published testimony, including in `awaiting-edit`. Hiding immediately blocks public access and invalidates affected public output. It does not erase content or revise published editions. Hidden testimonies are excluded from new editions while hidden.
 2. The owner can hide manually at any time or choose "Hide until changes are approved" when submitting an edit or while an edit is pending. The submit-and-hide operation stores the pending edit and sets hiding together. A return or cancellation does not clear hiding. The owner can switch an existing hide to manual or clear it without waiting for review; clearing it never exposes unapproved text or overrides moderation or legal hold.
 3. Approval of the current pending edit installs the approved revision and clears `until-approved` in the same transaction. It never clears `manual` or a legal hold. If a legal hold blocks approval, defer approval until permitted. An approval of a stale revision must not publish it or clear hiding.
-4. Keep "Hide from the website" independent from editing. In the edit flow explain that the approved version stays visible by default, and offer hiding until approval. When clearing hiding, explain whether the last approved version will appear or another block remains. Link to the [secret purge procedure](../../procedures/moderate-testimonies.md#a-testimony-contains-a-secret): hiding and editing alone do not purge copies.
+4. Keep "Hide from the website" independent from editing. Explain that the approved version stays visible by default, and offer hiding until approval. If the submission instead triggers [age-declaration review](#conflicting-age-declaration), explain that the previous version will be hidden while it is checked. When clearing contributor hiding, explain whether the last approved version will appear or another block remains. Link to the [secret purge procedure](../../procedures/moderate-testimonies.md#a-testimony-contains-a-secret): hiding and editing alone do not purge copies.

@@ -138,7 +138,7 @@ Cost. Not verified.
 
 Personal data. The search summary of the quality page says that depositors must follow a quality-deposit training. I found no statement on personal data in the summaries, and the Huma-Num and Nakala pages could not be opened. [search] <https://documentation.huma-num.fr/nakala-qualite/>
 
-Withdrawals. Publication is treated as final. The depositor cannot delete or unpublish a public dataset. Deletion is done on request to `nakala@huma-num.fr`, and the FAQ summary says published data is deleted only in cases of force majeure, after verification. The landing page of the deleted record stays reachable, with a deletion date and a replacement pointer. The erasure takes effect after a latency for media refresh and backup rotation. [search] <https://documentation.huma-num.fr/nakala-faq/>
+Withdrawals. Publication is treated as final. The depositor cannot delete or unpublish a public dataset. Deletion is done on request to `nakala@huma-num.fr`, and the FAQ summary says published data is deleted only in cases of force majeure, after verification. The landing page of the deleted record stays reachable, with a deletion date and a reference to a replacement. The erasure takes effect after a latency for media refresh and backup rotation. [search] <https://documentation.huma-num.fr/nakala-faq/>
 
 Needs to provide. Metadata to Huma-Num's quality standard, and an academic link. [search]
 

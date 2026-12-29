@@ -430,7 +430,7 @@ local_snapshot: null
 notes: "The operator is not named on the page read, so confirm it on the arXiv site before publication. Papers under the non-exclusive licence or a non-commercial licence are not open for copying [inference]."
 ```
 
-Research papers are the primary sources for many AI claims that testimonies repeat, and the shelf needs a stable pointer to them rather than copies.
+Research papers are the primary sources for many AI claims that testimonies repeat, and the shelf needs a stable reference to them rather than copies.
 
 #### bnf-web-archive
 

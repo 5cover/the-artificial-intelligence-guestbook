@@ -54,7 +54,7 @@ Who runs it. An association; the technical team was described as "un administrat
 
 What happened. The association had 38 services and announced it would close 30 of them and keep 8. Its own words: "nous avons atteint notre capacité maximale" [fetched]. Each closing service got between 9 and 18 months' notice, and most closures were planned between mid-2020 and 2021 [fetched]. Framadrive kept existing accounts but stopped accepting new sign-ups [fetched]. The announcement date is 24 September 2019 [fetched].
 
-What worked. The staged notice, the explicit capacity argument, and the pointers to other providers in the CHATONS network [fetched]. The Framasoft documentation pages for closed services point to export tools and alternatives [search].
+What worked. The staged notice, the explicit capacity argument, and the references to other providers in the CHATONS network [fetched]. The Framasoft documentation pages for closed services point to export tools and alternatives [search].
 
 What failed or remains unclear. Closures of Framasite and Framaslides in 2021 and 2022 were reported in search summaries [search, unverified]. A 2025 "in numbers" article exists [search, not opened]. I did not confirm the final state of each service.
 

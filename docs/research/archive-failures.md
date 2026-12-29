@@ -130,7 +130,7 @@ Each lesson lists the cases (section 3) that support it. The ranking reflects ho
 - Zittrain, Albert and Lessig (2014) found that more than 70 percent of URLs in the journals they studied, and 50 percent of URLs in United States Supreme Court opinions, do not produce the information originally cited. [fetched] <https://harvardlawreview.org/wp-content/uploads/2014/03/forvol127_zittrain.pdf>
 - Klein and colleagues (2014) found that one in five STM articles suffers from reference rot, and that among articles with web references the fraction rises to seven in ten. [fetched] <https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0115253>
 - Klein and Balakireva (2020) tested DOI resolution under different request methods and networks. They found that scholarly content providers "respond differently" and concluded that persistence "is not warranted". [fetched] <https://arxiv.org/abs/2004.03011>
-- Lesson: a DOI or domain name is a pointer, not a guarantee. Each package must carry its own identity: public ID, edition ID and the record's path, so that a citation resolves from the package alone. This matches identifiers section 6. [inference]
+- Lesson: a DOI or domain name identifies or locates a resource, but does not guarantee its availability. Each package must carry its own identity: public ID, edition ID and the record's path, so that a citation resolves from the package alone. This matches identifiers section 6. [inference]
 - Lesson: do not treat a DOI as the permanent identifier of an edition until its resolution has been tested for the chosen registrar. [inference from the Klein and Balakireva result]
 
 ### British Library cyberattack (2023)

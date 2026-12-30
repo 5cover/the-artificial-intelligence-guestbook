@@ -80,7 +80,7 @@ Markdown follows the subset below. `mdlint` checks it locally and in CI ([.githu
 - fenced code blocks with backticks and a language (`text` when nothing else applies);
 - `*emphasis*` and `**strong**` with asterisks;
 - inline links `[text](target)` or autolinks `<https://...>` only; no reference-style links, no bare URLs;
-- tables with leading and trailing pipes and one space of padding;
+- tables without leading and trailing pipes, in the form the mdlint configuration enforces;
 - no inline HTML, no trailing whitespace, no two-space line breaks, no line length limit.
 - For open questions, use numbered task lists, so they can be referenced unambiguously later. Remove the Open Questions section once every question is resolved.
 

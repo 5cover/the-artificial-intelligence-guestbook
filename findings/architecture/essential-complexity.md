@@ -16,7 +16,7 @@ The specifications already describe the domain precisely. The counts below come 
 Family|Examples|Where it can be guaranteed
 -|-|-
 Row-local data integrity|Presence matrices, enumerations, lengths, the consent path check on one row|Database constraints in the persistence adapter
-Cross-row data integrity|Revision sequence, revision ownership, one testimony per account|Foreign keys and unique indexes. A unique index gives at most one, not exactly one (see [specification defects](open-decisions-and-limits.md))
+Cross-row data integrity|Revision sequence, revision ownership, one testimony per account|Foreign keys and unique indexes. A unique index gives at most one; the other half of an "exactly one" rule needs a separate mechanism (see [specification defects](open-decisions-and-limits.md))
 Cross-object and transitional rules|Parental path only for under-16 declarations, identity limits for under-16 testimony, publication gates, permitted transitions|Domain core, enforced by named operations. The data model rejects triggers for these ([constraint 3](../../docs/specs/data-model.md#constraints))
 Concurrency|Two gates racing, a deferred effect against an appeal, a stale candidate|Row locks in a documented order, or compare-and-set. Constraints cannot express these
 Public visibility|Eligibility on every public response, edition selection|Domain predicate, filtered view, restricted role, and conformance tests

@@ -26,7 +26,7 @@ It does not collect, and does not log:
 - analytics or tracking identifiers;
 - raw IP addresses in any persistent store.
 
-The reverse proxy and the application are configured to log no raw IP address. Anti-abuse uses keyed hashes with a salt rotated at least daily ([data model](data-model.md#general-rules); ADR 0021).
+The reverse proxy and the application are configured to log no IP address in any form. Anti-abuse uses keyed hashes with a salt rotated at least daily, held in rate-limit state and never written to logs ([data model](data-model.md#general-rules); ADR 0021).
 
 ## Schedule
 
@@ -50,8 +50,8 @@ The reverse proxy and the application are configured to log no raw IP address. A
 17|Withdrawal requests in progress|Until completion|Request|Deletion lifecycle
 18|Withdrawal evidence (public ID, completion date)|`compliance-evidence-retention`, then deleted. The public tombstone stays: it holds no personal data.|Completion|Scheduled job|Showing compliance
 19|Rate-limit counters|The counting window, at most `rate-limit-max-window`|Window start|Expiry|Security
-20|Application logs (no text, emails or raw IP addresses)|14 days|Writing|Log rotation|Security, operations
-21|Reverse-proxy access logs (no raw IP addresses)|14 days|Writing|Log rotation|Security, operations
+20|Application logs (no text, emails, tokens or IP addresses)|14 days|Writing|Log rotation|Security, operations
+21|Reverse-proxy access logs (no IP addresses, no query strings)|14 days|Writing|Log rotation|Security, operations
 22|Error reports|`error-report-retention`|Writing|Rotation|Operations
 23|Email provider logs|As the provider's DPA sets; checked at the pre-launch review and on any provider change|Sending|Provider, per the DPA|Processor (#10)
 24|Project mailbox: correspondence about a request|Until the request is complete||Manual, part of the deletion procedure

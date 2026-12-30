@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="{{ locale }}">
+<head><meta charset="utf-8"><title>The Artificial Intelligence Guestbook</title></head>
+<body>
+<nav aria-label="{% if locale == 'fr' %}Langue{% else %}Language{% endif %}"><a href="/en/" hreflang="en">English</a> | <a href="/fr/" hreflang="fr">Français</a></nav>
+<main>
+<h1>The Artificial Intelligence Guestbook</h1>
+{% if locale == 'fr' %}
+<p>Une capsule temporelle humaine de l'ère de l'intelligence artificielle.</p>
+<p>Partagez votre expérience de la vie à l'ère de l'intelligence artificielle, ou découvrez les témoignages laissés par d'autres personnes.</p>
+<p><a href="/fr/sign-in/">Signer le livre d'or</a> | <a href="/fr/testimonies">Lire le livre d'or</a></p>
+{% else %}
+<p>A human time capsule of the AI era.</p>
+<p>Share your experience of living through the AI era, or discover testimonies left by other people.</p>
+<p><a href="/en/sign-in/">Sign the guestbook</a> | <a href="/en/testimonies">Read the guestbook</a></p>
+{% endif %}
+</main>
+<footer><a href="https://github.com/5cover/the-artificial-intelligence-guestbook">{% if locale == 'fr' %}Code source{% else %}Source code{% endif %}</a></footer>
+</body></html>

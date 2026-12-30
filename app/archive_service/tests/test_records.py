@@ -1,0 +1,96 @@
+from pathlib import Path
+
+import pytest
+from jsonschema.exceptions import ValidationError  # type: ignore[import-untyped]
+
+from archive_service.records import FrozenRecords, validate_snapshot
+
+SCHEMAS = Path(__file__).resolve().parents[3] / "archive" / "schema"
+
+
+def example_record(public_id: str) -> dict[str, object]:
+    return {
+        "format_version": 0,
+        "edition_id": "2027.0",
+        "public_id": public_id,
+        "url": f"https://theaiguestbook.org/testimonies/{public_id}",
+        "language": "en",
+        "published_on": "2027-01-01",
+        "edition_period": 2027,
+        "licence": "CC-BY-4.0",
+        "citation": "Example citation",
+        "body_format": "commonmark-0.31.2",
+        "body": "Example body",
+        "revisions": [{"revision_number": 1, "live_on": "2027-01-01"}],
+        "identity": {"mode": "anonymous"},
+    }
+
+
+def snapshot(*records: dict[str, object]) -> FrozenRecords:
+    return FrozenRecords(
+        edition_id="2027.0",
+        testimonies=records,
+        withdrawals={
+            "format_version": 0,
+            "generated_on": "2028-01-01",
+            "withdrawals": [],
+        },
+    )
+
+
+def test_index_is_numeric_and_excludes_body_and_timeline() -> None:
+    index = validate_snapshot(
+        snapshot(example_record("10"), example_record("2")), SCHEMAS
+    )
+    assert [entry["public_id"] for entry in index["testimonies"]] == ["2", "10"]
+    assert "body" not in index["testimonies"][0]
+    assert "revisions" not in index["testimonies"][0]
+
+
+def test_private_fields_and_duplicate_ids_are_rejected() -> None:
+    invalid = example_record("1")
+    invalid["contributor_email"] = "private@example.org"
+    with pytest.raises(ValidationError):
+        validate_snapshot(snapshot(invalid), SCHEMAS)
+    with pytest.raises(ValueError, match="Duplicate"):
+        validate_snapshot(snapshot(example_record("1"), example_record("1")), SCHEMAS)
+
+
+def test_mismatched_edition_is_rejected() -> None:
+    invalid = example_record("1")
+    invalid["edition_id"] = "2028.0"
+    with pytest.raises(ValueError, match="belong"):
+        validate_snapshot(snapshot(invalid), SCHEMAS)
+
+
+def test_bag_build_preserves_canonical_data_and_refuses_overwrite(
+    tmp_path: Path,
+) -> None:
+    from datetime import date
+
+    from archive_service.bag import EditionMaterial, build_bag
+
+    material = EditionMaterial(
+        snapshot=snapshot(example_record("2")),
+        rendered_files={
+            "README.txt": "English",
+            "README.fr.txt": "French",
+            "LICENSE.txt": "Licence",
+            "CHANGELOG.txt": "First edition",
+            "schema/README.txt": "Schema",
+            "html/index.html": "Index",
+            "provenance.json": "{}",
+            "testimonies/2.txt": "Example body",
+            "html/testimonies/2.html": "Example body",
+        },
+        built_on=date(2028, 1, 1),
+        cutoff=date(2027, 12, 31),
+        supersedes=None,
+    )
+    destination = tmp_path / "edition"
+    build_bag(material, destination, SCHEMAS)
+    assert (destination / "data/testimonies/2.json").is_file()
+    assert (destination / "manifest-sha512.txt").is_file()
+    with pytest.raises(FileExistsError):
+        build_bag(material, destination, SCHEMAS)
+    assert (destination / "data/testimonies/2.json").is_file()

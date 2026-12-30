@@ -1,0 +1,5 @@
+Vous avez demandé {% if action == "close" %}la fermeture de votre compte{% else %}le retrait de votre témoignage{% endif %}. Pour examiner et confirmer cette demande précise dans les 15 minutes, ouvrez :
+
+{{ link }}
+
+Si vous n'êtes pas à l'origine de cette demande, ignorez ce message. Aucun retrait ni fermeture ne sera effectué sans confirmation.

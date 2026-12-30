@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="{{ locale }}"><head><meta charset="utf-8"><title>{% if locale == "fr" %}Connexion{% else %}Sign in{% endif %}</title></head>
+<body><main>
+<h1>{% if locale == "fr" %}Connexion{% else %}Sign in{% endif %}</h1>
+{% if sent %}<p>{% if locale == "fr" %}Si le message peut être envoyé, vous recevrez un lien de connexion valable 15 minutes.{% else %}If the message can be delivered, you will receive a sign-in link valid for 15 minutes.{% endif %}</p>
+{% else %}
+{% if status == 429 %}<p>{% if locale == "fr" %}Trop de demandes. Réessayez plus tard.{% else %}Too many requests. Please try again later.{% endif %}</p>{% elif status == 503 %}<p>{% if locale == "fr" %}Le service est temporairement indisponible. Réessayez plus tard.{% else %}The service is temporarily unavailable. Please try again later.{% endif %}</p>{% endif %}
+<form method="post">{% csrf_token %}<label for="id_email">{% if locale == "fr" %}Adresse e-mail{% else %}Email address{% endif %}</label> {{ form.email }} {{ form.email.errors }} <button type="submit">{% if locale == "fr" %}Recevoir un lien{% else %}Send a link{% endif %}</button></form>
+{% endif %}
+</main></body></html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Review queue</title></head>
+<body>
+<main>
+<h1>Review queue</h1>
+<p><a href="{% url 'backoffice:tray' %}">View staged actions</a></p>
+<p>Approval, quarantine and return with hiding are unavailable until their recovery writers and restore verification are ready.</p>
+<h2>Pending candidates</h2>
+<ul>
+{% for revision in candidates %}
+<li><a href="{% url 'backoffice:candidate' revision.pk %}">Testimony {{ revision.testimony_id }}, revision {{ revision.sequence }}</a>, received {{ revision.submitted_at }}</li>
+{% empty %}<li>No submissions awaiting review.</li>{% endfor %}
+</ul>
+<h2>Scheduled decisions</h2>
+<ul>
+{% for decision in decisions %}
+<li><a href="{% url 'backoffice:scheduled' decision.pk %}">{{ decision.decision }}, testimony {{ decision.testimony_id }}</a>, due {{ decision.effect_due_at }}; statement {{ decision.statement_status }}</li>
+{% empty %}<li>No scheduled decisions.</li>{% endfor %}
+</ul>
+<form method="post" action="{% url 'backoffice:logout' %}">{% csrf_token %}<button type="submit">Sign out</button></form>
+</main>
+</body>
+</html>

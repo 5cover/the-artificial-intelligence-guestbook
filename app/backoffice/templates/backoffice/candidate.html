@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Candidate review</title></head>
+<body>
+<main>
+<p><a href="{% url 'backoffice:queue' %}">Review queue</a></p>
+<h1>Testimony {{ revision.testimony_id }}, candidate {{ revision.sequence }}</h1>
+<h2>Candidate text</h2>
+<pre>{{ revision.body }}</pre>
+<h2>Candidate identity, disclosure and metadata</h2>
+<dl>{% for name, value in fields %}<dt>{{ name }}</dt><dd>{{ value|default_if_none:"Not provided" }}</dd>{% endfor %}</dl>
+{% if baseline %}
+<h2>Approved baseline</h2><pre>{{ baseline.body }}</pre>
+<h2>Text difference</h2><pre>{{ diff|default:"No text changes" }}</pre>
+{% endif %}
+<h2>Stage a decision</h2>
+<p>Returning keeps a previously approved baseline visible if it is otherwise eligible. Approval and return with hiding are unavailable until their recovery writers are ready. A final refusal is deferred; the contributor's statement is pending.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Stage this exact candidate</button></form>
+</main>
+</body>
+</html>

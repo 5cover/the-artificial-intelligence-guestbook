@@ -1,0 +1,5 @@
+You requested {% if action == "close" %}closure of your Guestbook account{% else %}withdrawal of your testimony{% endif %}. To review and confirm that exact request within 15 minutes, open:
+
+{{ link }}
+
+If you did not make this request, ignore this message. Nothing will be withdrawn or closed without confirmation.

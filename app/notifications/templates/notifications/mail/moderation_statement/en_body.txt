@@ -1,0 +1,11 @@
+{% autoescape off %}Hello,
+
+{% if decision.decision == 'return' %}Your candidate was returned for correction.{% elif decision.decision == 'return-and-hide' %}Your candidate was returned for correction and the previous version was hidden.{% elif decision.decision == 'refuse' %}Your submission was refused. Its deletion is scheduled for {{ decision.effect_due_at }}; it has not yet been erased.{% elif decision.decision == 'approve' %}Your candidate was approved. Publication may still depend on parental confirmation.{% else %}A moderation decision was recorded: {{ decision.decision }}.{% endif %}
+
+{% if decision.reason %}Reason and guidance: {{ decision.reason }}
+
+{% endif %}{% if public_at_decision %}At the time of this decision, the approved testimony was visible on the website.{% else %}At the time of this decision, the testimony was not visible on the website.{% endif %}
+
+You may ask for a review within 30 days by replying to this message. A registered review request suspends a scheduled refusal while it is considered.
+
+The Artificial Intelligence Guestbook{% endautoescape %}

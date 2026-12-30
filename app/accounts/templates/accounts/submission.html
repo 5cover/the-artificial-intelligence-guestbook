@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="{{ locale }}"><head><meta charset="utf-8"><title>{% if locale == "fr" %}Laisser un témoignage{% else %}Leave a testimony{% endif %}</title></head><body><main>
+<h1>{% if locale == "fr" %}Laisser un témoignage{% else %}Leave a testimony{% endif %}</h1>
+<p>{% if locale == "fr" %}Votre brouillon est enregistré uniquement sur cet appareil. Sur un appareil partagé, pensez à l'effacer. Pour un texte long, vous pouvez écrire dans votre propre éditeur et le coller ici.{% else %}Your draft is saved only on this device. On a shared device, remember to discard it. For a long testimony, you can write in your own editor and paste it here.{% endif %}</p>
+<form method="post" id="submission">{% csrf_token %}{{ form.as_p }}
+<p>{% if locale == "fr" %}En envoyant votre témoignage, vous acceptez que, s'il est retenu, il soit publié sur ce site public et dans des éditions téléchargeables, y compris les informations personnelles que vous choisissez de partager. Il reste privé pendant l'examen. Un retrait ne permet pas de récupérer les copies déjà obtenues par d'autres personnes.{% else %}By submitting, you agree that, if accepted, your testimony, including personal information you choose to share, may be published on this public website and in downloadable editions. It stays private during review. Withdrawal cannot recall copies already obtained by others.{% endif %}</p>
+<p><a href="#terms">{% if locale == "fr" %}Conditions et licence{% else %}Terms and licence{% endif %}</a> | <a href="#privacy">{% if locale == "fr" %}Confidentialité{% else %}Privacy{% endif %}</a></p>
+<button type="submit">{% if locale == "fr" %}Envoyer mon témoignage{% else %}Submit testimony{% endif %}</button> <button type="button" id="discard">{% if locale == "fr" %}Effacer le brouillon{% else %}Discard draft{% endif %}</button></form>{% include "accounts/submission_terms.html" %}{% include "accounts/submission_privacy.html" %}</main>
+<script>
+(() => {
+  const key = 'guestbook-testimony-draft';
+  const form = document.getElementById('submission');
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) || 'null');
+    if (saved && Date.now() - saved.at < 7 * 24 * 60 * 60 * 1000) {
+      for (const [name, values] of Object.entries(saved.fields)) {
+        for (const field of form.elements) {
+          if (field.name !== name || field.type === 'hidden') continue;
+          if (field.type === 'checkbox' || field.type === 'radio') field.checked = values.includes(field.value);
+          else if (field.tagName === 'SELECT' && field.multiple) for (const option of field.options) option.selected = values.includes(option.value);
+          else field.value = values[0];
+        }
+      }
+    } else localStorage.removeItem(key);
+    form.addEventListener('input', () => {
+      const fields = {};
+      for (const field of form.elements) {
+        if (!field.name || field.type === 'hidden' || field.type === 'submit' || field.type === 'button') continue;
+        if ((field.type === 'checkbox' || field.type === 'radio') && !field.checked) continue;
+        if (field.tagName === 'SELECT' && field.multiple) fields[field.name] = Array.from(field.selectedOptions, option => option.value);
+        else (fields[field.name] ||= []).push(field.value);
+      }
+      localStorage.setItem(key, JSON.stringify({at: Date.now(), fields}));
+    });
+    document.getElementById('discard').addEventListener('click', () => {localStorage.removeItem(key); form.reset();});
+  } catch (_) { /* Browser storage is optional; the form remains usable. */ }
+})();
+</script></body></html>

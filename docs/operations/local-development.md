@@ -27,7 +27,7 @@ psql -h 127.0.0.1 -U guestbook_admin -d guestbook -c "show server_version;"
 
 ## Configure the checkout
 
-Copy [.env.example](../../.env.example) to `.env`, or edit the existing `.env` if you already have one. Set `GUESTBOOK_DB_PASSWORD` to the local application role's password. Remove the `GUESTBOOK_MODERATOR_EMAILS` placeholder or replace it with a comma-separated list of local test addresses. `.env` is ignored by Git.
+Copy [.env.example](../../.env.example) to `.env`, or edit the existing `.env` if you already have one. Set `GUESTBOOK_DB_PASSWORD` to the local application role's password. `.env` is ignored by Git.
 
 Variable|Local configuration
 -|-
@@ -38,12 +38,10 @@ Variable|Local configuration
 `GUESTBOOK_DB_PORT`|Defaults to `5432`.
 `GUESTBOOK_DEBUG`|Use `1` for local development.
 `GUESTBOOK_SECRET_KEY`|Required when debug mode is off.
-`GUESTBOOK_MODERATOR_EMAILS`|Optional comma-separated list of addresses allowed to open `/moderation/`.
 `GUESTBOOK_PUBLIC_BASE_URL`|Use `http://127.0.0.1:8000` for local links. Tests always use the canonical URL.
 `GUESTBOOK_ALLOWED_HOSTS`|Defaults to `localhost,127.0.0.1`.
 `GUESTBOOK_FROM_EMAIL`|Defaults to `contact@theaiguestbook.org`.
-`GUESTBOOK_EMAIL_BACKEND`|Keep `django.core.mail.backends.console.EmailBackend` so local mail is printed to the terminal. This is also the default.
-`GUESTBOOK_ERASE_ON_RESTORE_FILE`|Optional path to the off-backup list of testimony IDs to erase again after a restore. Leave unset for normal local development.
+`GUESTBOOK_EMAIL_BACKEND`|Keep `django.core.mail.backends.console.EmailBackend` so local mail is printed to the terminal. This is the default only in debug mode. Production requires Django's SMTP backend and explicit `GUESTBOOK_FROM_EMAIL`, `GUESTBOOK_PUBLIC_BASE_URL`, `GUESTBOOK_EMAIL_HOST`, `GUESTBOOK_EMAIL_HOST_USER` and `GUESTBOOK_EMAIL_HOST_PASSWORD`; `GUESTBOOK_EMAIL_PORT` defaults to 587 and SMTP uses TLS.
 
 ## Install, migrate and test
 
@@ -61,7 +59,7 @@ uv run --locked --env-file .env pytest
 uv run --locked --env-file .env python app/manage.py runserver 127.0.0.1:8000
 ```
 
-Open <http://127.0.0.1:8000/> and check that <http://127.0.0.1:8000/testimonies/> loads. An empty listing is normal on a fresh database. To check sign-in, use an invented address and open the link printed in the terminal.
+Open <http://127.0.0.1:8000/> and check that <http://127.0.0.1:8000/en/testimonies> loads. An empty listing is normal on a fresh database. To check sign-in, use an invented address and open the link printed in the terminal. The incomplete publication and privacy workflows remain gated; this local check does not verify production mail or recovery.
 
 ## Run repository lint checks
 

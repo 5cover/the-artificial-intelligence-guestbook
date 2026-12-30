@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="{{ locale }}">
+<head>
+  <meta charset="utf-8">
+  <title>{% if locale == 'fr' %}Témoignage{% else %}Testimony{% endif %} {{ record.public_id }} - The Artificial Intelligence Guestbook</title>
+  <link rel="alternate" type="application/json" href="/data/testimonies/{{ record.public_id }}.json">
+  <link rel="alternate" hreflang="en" href="/en/testimonies/{{ record.public_id }}">
+  <link rel="alternate" hreflang="fr" href="/fr/testimonies/{{ record.public_id }}">
+</head>
+<body>
+  <nav><a href="/{{ locale }}/">{% if locale == 'fr' %}Accueil{% else %}Home{% endif %}</a> | <a href="/{{ locale }}/testimonies">{% if locale == 'fr' %}Lire le livre d'or{% else %}Read the guestbook{% endif %}</a> | <a href="/en/testimonies/{{ record.public_id }}" hreflang="en">English</a> | <a href="/fr/testimonies/{{ record.public_id }}" hreflang="fr">Français</a></nav>
+  <main>
+    <h1>{% if locale == 'fr' %}Témoignage{% else %}Testimony{% endif %} {{ record.public_id }}</h1>
+    <p>{% if locale == 'fr' %}Publié le{% else %}Published{% endif %} {{ record.published_on }}</p>
+    <p>{% if record.identity.mode == 'anonymous' %}{% if locale == 'fr' %}Anonyme{% else %}Anonymous{% endif %}{% else %}{{ record.identity.display_name }}{% endif %}</p>
+    <article lang="{{ record.language }}">{{ body_html }}</article>
+    <p>{{ record.citation }}</p>
+  </main>
+  <footer><a href="https://github.com/5cover/the-artificial-intelligence-guestbook">{% if locale == 'fr' %}Code source{% else %}Source code{% endif %}</a></footer>
+</body>
+</html>

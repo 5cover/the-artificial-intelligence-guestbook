@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Staged actions</title></head>
+<body>
+<main>
+<p><a href="{% url 'backoffice:queue' %}">Review queue</a></p>
+<h1>Staged actions</h1>
+{% if result %}<p role="status">{{ result }}</p>{% endif %}
+<p>Nothing is applied until you choose Apply. Each action commits separately and checks its target again.</p>
+{% for index, action in actions %}
+<section>
+<h2>{{ action.action }}: testimony {{ action.testimony_id }}{% if action.revision_id %}, revision {{ action.revision_id }}{% endif %}</h2>
+<p>Reason or reference: {{ action.reason }}</p>
+{% if action.note %}<p>Private note: {{ action.note }}</p>{% endif %}
+{% if action.received_at %}<p>Received: {{ action.received_at }}</p>{% endif %}
+<form method="post">{% csrf_token %}<input type="hidden" name="index" value="{{ index }}"><button name="operation" value="apply">Apply this action</button><button name="operation" value="discard">Discard</button></form>
+</section>
+{% empty %}<p>No staged actions.</p>{% endfor %}
+</main>
+</body>
+</html>

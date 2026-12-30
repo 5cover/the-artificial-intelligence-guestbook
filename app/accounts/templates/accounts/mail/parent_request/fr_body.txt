@@ -1,0 +1,5 @@
+Une personne de moins de 16 ans demande l'autorisation d'un parent ou responsable légal pour publier un témoignage dans le Livre d'or. Vous pouvez lire le témoignage proposé et décider de l'autoriser ici :
+
+{{ link }}
+
+Ce lien expire dans 30 jours. Si vous n'attendiez pas cette demande, vous pouvez ignorer ce message.

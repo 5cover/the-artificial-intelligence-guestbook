@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Scheduled decision</title></head>
+<body>
+<main>
+<p><a href="{% url 'backoffice:queue' %}">Review queue</a></p>
+<h1>Scheduled {{ decision.decision }}</h1>
+<p>Testimony {{ decision.testimony_id }}; due {{ decision.effect_due_at }}. Statement: {{ decision.statement_status }}.</p>
+<p>Registering a received review request suspends the effect. Cancelling returns the testimony to review. Applying an irreversible effect now is not available until its recovery writer is ready.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<p>For a review request enter the actual time received, with time zone (for example 2026-12-30 14:30+01:00).</p><button type="submit">Stage action</button></form>
+</main>
+</body>
+</html>

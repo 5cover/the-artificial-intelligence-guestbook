@@ -1,0 +1,5 @@
+To sign in, open this link within 15 minutes:
+
+{{ link }}
+
+If you did not request this link, ignore this message.

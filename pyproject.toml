@@ -6,12 +6,15 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
   "bagit>=1.9.0",
+  "boto3>=1.45.10",
   "django~=5.2",
   "dnspython>=2.9.2",
   "jsonschema>=4.26.0",
   "markdown-it-py>=4.3.0",
   "nh3>=0.3.8",
   "psycopg[binary]>=3.3.9",
+  "pyotp>=2.12.5",
+  "pyrage>=1.4.0",
 ]
 
 [dependency-groups]

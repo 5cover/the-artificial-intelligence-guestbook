@@ -1,0 +1,5 @@
+A contributor under 16 has asked for parental or guardian authorization to publish a testimony in the Guestbook. You can read the exact proposed testimony and decide whether to authorize it here:
+
+{{ link }}
+
+The link expires in 30 days. If you did not expect this request, you may ignore this message.

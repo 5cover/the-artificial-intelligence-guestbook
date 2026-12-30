@@ -1,0 +1,5 @@
+Pour vous connecter, ouvrez ce lien dans les 15 minutes :
+
+{{ link }}
+
+Si vous n'avez pas demandé ce lien, ignorez ce message.

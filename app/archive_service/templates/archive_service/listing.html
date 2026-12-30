@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{ locale }}">
+<head><meta charset="utf-8"><title>{% if locale == 'fr' %}Lire le livre d'or{% else %}Read the guestbook{% endif %}</title></head>
+<body>
+<nav><a href="/{{ locale }}/">{% if locale == 'fr' %}Accueil{% else %}Home{% endif %}</a> | <a href="/en/testimonies" hreflang="en">English</a> | <a href="/fr/testimonies" hreflang="fr">Français</a></nav>
+<main>
+<h1>{% if locale == 'fr' %}Lire le livre d'or{% else %}Read the guestbook{% endif %}</h1>
+<form method="get">
+<label for="q">{% if locale == 'fr' %}Rechercher{% else %}Search{% endif %}</label> <input id="q" name="q" value="{{ query }}" maxlength="200">
+<label for="language">{% if locale == 'fr' %}Langue originale{% else %}Original language{% endif %}</label>
+<select id="language" name="language"><option value="">{% if locale == 'fr' %}Toutes{% else %}All{% endif %}</option>{% for value in results.languages %}<option value="{{ value }}"{% if value == language %} selected{% endif %}>{{ value }}</option>{% endfor %}</select>
+<label for="period">{% if locale == 'fr' %}Période de la capsule{% else %}Time capsule period{% endif %}</label>
+<select id="period" name="period"><option value="">{% if locale == 'fr' %}Toutes{% else %}All{% endif %}</option>{% for value in results.periods %}<option value="{{ value }}"{% if value|stringformat:'s' == period %} selected{% endif %}>{{ value }}</option>{% endfor %}</select>
+<label for="relationship">{% if locale == 'fr' %}Rapport à l'IA{% else %}Relationship to AI{% endif %}</label>
+<select id="relationship" name="relationship"><option value="">{% if locale == 'fr' %}Tous{% else %}All{% endif %}</option>{% for value in results.relationships %}<option value="{{ value }}"{% if value == relationship %} selected{% endif %}>{{ value }}</option>{% endfor %}</select>
+<button type="submit">{% if locale == 'fr' %}Appliquer{% else %}Apply{% endif %}</button>
+</form>
+<p>{{ results.total }} {% if locale == 'fr' %}témoignage(s){% else %}testimony or testimonies{% endif %}</p>
+{% for record in results.records %}
+<article><a href="/{{ locale }}/testimonies/{{ record.public_id }}">
+<p>{% if record.attribution %}{{ record.attribution }}{% elif locale == 'fr' %}Anonyme{% else %}Anonymous{% endif %} - {{ record.published_on|date:'Y-m-d' }} - {{ record.language }}</p>
+<p lang="{{ record.language }}">{{ record.preview }}</p></a></article>
+{% empty %}<p>{% if locale == 'fr' %}Aucun témoignage trouvé.{% else %}No testimonies found.{% endif %}</p>{% endfor %}
+<nav aria-label="{% if locale == 'fr' %}Pages{% else %}Pages{% endif %}">{% if previous_url %}<a href="{{ previous_url }}">{% if locale == 'fr' %}Précédent{% else %}Previous{% endif %}</a>{% endif %} <span>{{ results.page }}</span> {% if next_url %}<a href="{{ next_url }}">{% if locale == 'fr' %}Suivant{% else %}Next{% endif %}</a>{% endif %}</nav>
+</main>
+<footer><a href="https://github.com/5cover/the-artificial-intelligence-guestbook">{% if locale == 'fr' %}Code source{% else %}Source code{% endif %}</a></footer>
+</body></html>

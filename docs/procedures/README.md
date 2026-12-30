@@ -7,6 +7,7 @@ Each procedure states its inputs, ordered steps, outputs and success criteria. M
 Procedure|Purpose
 -|-
 [Register and configure the domain](register-and-configure-domain.md)|Buy, secure and configure DNS for `theaiguestbook.org`, with later phases for mail, the VPS and launch
+[Configure database roles](configure-database-roles.md)|Establish and verify separate public, writer and moderator database privileges
 [Use the project mailbox and read DMARC reports](project-mailbox-and-dmarc.md)|Read `contact@` over IMAP or webmail without vendor lock-in, rules for the custodian's computer, the round-trip test, and reading and acting on DMARC reports
 [Check the live service](check-live-service.md)|Daily, weekly and monthly service checks
 [Respond to service events](respond-to-service-events.md)|Handle submissions, requests, notices, abuse reports, advisories and alerts

@@ -100,7 +100,7 @@ The [decision queue and concluded studies](proposals/README.md) are indexed sepa
 - [Environments and test data](specs/environments-and-test-data.md) (#47)
 - [Private back office](specs/back-office.md): queues, named actions, privacy work and action history.
 - [Live website design](specs/website-design.md): reading presentation, themes, controls, typography and live-site font delivery.
-- [Invariant registry](specs/invariants.md): stable IDs for cross-component invariants, and the planned consistency check.
+- [Invariant registry](specs/invariants.md): stable IDs for cross-component invariants, checked by `scripts/check_invariants.py`.
 - [Concurrency](specs/concurrency.md): locks, isolation levels and the resolution of conflicting concurrent operations.
 
 ## Operations

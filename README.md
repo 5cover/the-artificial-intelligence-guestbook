@@ -20,7 +20,7 @@ If you need to install the tools on Windows without administrator rights, start 
 
 ## Invariants
 
-Cross-component invariants have stable IDs in [the invariant registry](docs/specs/invariants.md). Code and tests cite them, so a rule can be found from its test. The registry's consistency check is specified there and not yet implemented.
+Cross-component invariants have stable IDs in [the invariant registry](docs/specs/invariants.md). Code and tests cite them, so a rule can be found from its test. `uv run --locked python scripts/check_invariants.py` checks the registry, the citations and the data model pages.
 
 ## Operations commands
 
@@ -34,7 +34,7 @@ uv run python app/manage.py export_edition 2027.0 <directory>
 
 - `purge_expired` deletes sign-in links and rate-limit counters older than 24 hours (retention schedule, rows 1 and 19).
 - `erase_on_restore` replays the erase-on-restore journal state into a restored database before access reopens: erased targets, restrictions in force and the public-ID high-water mark ([deletion lifecycle, backups](docs/specs/deletion-lifecycle.md#backups)). The journal design is not implemented yet.
-- `export_edition` writes an unsigned edition bag inside `<directory>`. It refuses to run before the cutoff of its period, and while a testimony of the period has a pending revision. Signing and compression happen on the custodian's machine (archive format, section 9).
+- `export_edition` writes an unsigned edition bag inside `<directory>`. It refuses to run before the cutoff of its period. Signing and compression happen on the custodian's machine (archive format, section 9).
 
 ## Licences
 

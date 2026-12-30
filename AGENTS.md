@@ -28,7 +28,7 @@ Treat `app/` as an interpretation to evaluate, not a source of requirements. The
 ## Development
 
 - The Django project is in `app/` (settings in `app/guestbook/`, one Django app per domain area). Tests sit beside each app in `app/<app>/tests/` and require PostgreSQL 17 or later. Production targets PostgreSQL 18.
-- Commands: `uv run --locked pytest`, `uv run --locked mypy`, `uv run --locked ruff check app`, `uv run --locked ruff format --check app`, `uv run --locked mdlint check .` and `uv run --locked jsonvet fmt --check archive/schema`. Run both Ruff checks and pytest before each Python commit. The prototype's existing type-check baseline is not yet clean.
+- Commands: `uv run --locked pytest`, `uv run --locked mypy`, `uv run --locked ruff check app`, `uv run --locked ruff format --check app`, `uv run --locked mdlint check .`, `uv run --locked jsonvet fmt --check archive/schema` and `uv run --locked python scripts/check_invariants.py`. Run both Ruff checks and pytest before each Python commit. The prototype's existing type-check baseline is not yet clean.
 - The conceptual model assigns each field a type and an explained [field policy](docs/specs/data-model.md#field-policies). The stale prototype still uses the former classification and type in each Django field's `db_comment`, for example `public | markdown(50000)?`; its existing test checks that legacy format, not policy semantics or enforcement.
 - The [local development guide](docs/operations/local-development.md) owns the shared setup, configuration and run commands. Keep Windows-specific installation in the [Windows setup guide](docs/operations/local-development-windows.md). The [README](README.md#running-it-locally) links to both.
 
@@ -96,7 +96,7 @@ Run `uv run --locked mdlint check .` before committing documentation. It checks 
 
 ## Invariants
 
-Cross-component invariants have stable IDs in the [invariant registry](docs/specs/invariants.md). Cite an ID in code comments, docstrings and tests as `invariant I12`, and in test names as `invariant_i12`. Add new invariants at the end of the registry with the next number. Never renumber, reuse or delete an ID; retire it in place with its reason. Constraints on data model pages are cited by object and number, for example `Testimony constraint 2`. The registry's consistency check is specified and not yet written; until it exists, check citations by hand.
+Cross-component invariants have stable IDs in the [invariant registry](docs/specs/invariants.md). Cite an ID in code comments, docstrings and tests as `invariant I12`, and in test names as `invariant_i12`. Add new invariants at the end of the registry with the next number. Never renumber, reuse or delete an ID; retire it in place with its reason. Constraints on data model pages are cited by object and number, for example `Testimony constraint 2`. `uv run --locked python scripts/check_invariants.py` checks the registry, the citations and the data model pages; its docstring states the rules.
 
 Locking and transaction choices follow the [concurrency spec](docs/specs/concurrency.md). Do not add application-level locks.
 

@@ -44,15 +44,3 @@ I23|Derived identifiers and token hashes are keyed; no unkeyed hash of a small i
 I24|Reports never hide or hold automatically, and counts never decide|reporting, lifecycle|intake without state writes|State tests after an urgent report|Tested
 I25|Decisions bind to the exact candidate; a newer edit supersedes an earlier one|lifecycle|stale check under lock|Race tests with an open decision on an older candidate|Tested
 I26|Case history separates attempts from completions and copies no content|back-office|event schema; primitives|Schema test; no-content tests on case events|Mechanical and tested
-
-## Checks
-
-The consistency check is specified here and not yet written. Its planned form is `scripts/check_invariants.py`, run as `uv run --locked python scripts/check_invariants.py`. It reads Markdown tables with `markdown-it-py`, which the project already depends on. It exits with a nonzero status and reports each finding with its file, ID and rule when:
-
-1. An ID in this table is duplicated or malformed.
-2. An invariant ID cited in `app/`, in tests or in `docs/` is absent from this table, or is cited outside this table after it is retired.
-3. A registered invariant that is not retired is cited by no test.
-4. A `ref(...)` field on a data model page has no row in the [references table](data-model.md#references-and-deletion), or a row names a field that no page defines.
-5. A constraint line on a data model page names a state value of its own object, from that object's `state` field.
-
-Findings 4 and 5 check the rules in [Constraints](data-model.md#constraints) and [references](data-model.md#references-and-deletion). A failing check blocks the commit in the same way as the other checks in [AGENTS.md](../../AGENTS.md).

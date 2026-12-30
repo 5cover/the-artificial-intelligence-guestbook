@@ -1,6 +1,7 @@
 """Render CommonMark without executable markup or remote images."""
 
 from functools import cache
+from html import escape
 from html.parser import HTMLParser
 from typing import Any
 
@@ -52,7 +53,7 @@ def _renderer(heading_base: int) -> MarkdownIt:
         text = markdown.renderer.renderInlineAsText(  # type: ignore[attr-defined]
             tokens[index].children, options, env
         )
-        return nh3.clean(text, tags=set())
+        return escape(text)
 
     markdown.renderer.rules["heading_open"] = heading_open  # type: ignore[attr-defined]
     markdown.renderer.rules["heading_close"] = heading_close  # type: ignore[attr-defined]

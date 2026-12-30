@@ -78,9 +78,6 @@ def test_visible_text_and_plain_commonmark():
     )
 
 
-@pytest.mark.xfail(
-    strict=True, reason="RND-1: decoded image alternative text is sanitized as HTML"
-)
 @pytest.mark.parametrize(
     ("source", "expected"),
     [

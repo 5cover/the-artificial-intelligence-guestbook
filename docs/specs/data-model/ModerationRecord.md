@@ -10,7 +10,7 @@ Personal data: A decision, its references or notes can relate to the contributor
 
 Field|Type|Policy|Notes
 -|-|-|-
-`testimony`|`ref(Testimony)?`|`managed(moderation)`|Clear at withdrawal unless an open case or legal hold still requires the link; clear before deleting a never-published testimony while its decision record remains ([deletion lifecycle](../deletion-lifecycle.md#testimony-withdrawal-procedure))
+`testimony`|`ref(Testimony)?`|`managed(moderation)`|Clear at withdrawal unless an open case or legal hold still requires the link; cleared as the [erase order](../deletion-lifecycle.md#erase-order) requires, while the decision record remains
 `account`|`ref(Account)?`|`managed(moderation)`|Required for `restrict-account` and `lift-restriction` while the account exists, absent otherwise. Clear before account deletion at closure
 `revision`|`ref(Revision, nullify)?`|`managed(moderation)`|The latest revision of the review decided ([Revision](Revision.md), rule 1); cleared if the revision row is erased
 `purged_revisions`|`set(ref(Revision))?`|`managed(moderation)`|Required and nonempty for `purge-revisions`, absent otherwise. References metadata, never erased values. Retained purge records keep the referenced revision metadata rows until the record can be deleted.
@@ -29,12 +29,11 @@ Field|Applied|Scheduled|Cancelled
 
 Constraints:
 
-1. `state` is `scheduled` or `cancelled`, and `effect_due_at` is present, only for `refuse`, `remove`, and `unreviewable` on a never-published submission.
-2. `effect_due_at`, when present, is later than `decided_at`.
+1. `effect_due_at`, when present, is later than `decided_at`.
 
 ## Deferred effects
 
-A decision whose effect cannot be undone by another decision takes its protective effect when recorded and its irreversible effect later ([ADR 0038](../../decisions/0038-defer-irreversible-moderation-effects.md)). In the first release these are `refuse`, `remove`, and `unreviewable` on a never-published submission. A secret purge and a disposal authorized under the illegal-content protocol are applied at once and recorded as `applied` without `effect_due_at`; every other decision is `applied` when recorded.
+A decision whose effect cannot be undone by another decision takes its protective effect when recorded and its irreversible effect later ([ADR 0038](../../decisions/0038-defer-irreversible-moderation-effects.md)). In the first release these are `refuse` and `unreviewable` on a never-published submission, and `remove` of a published testimony. A `remove` of a never-published submission (only under the illegal-content protocol), an `unreviewable` on an edit, a secret purge and a disposal authorized under the illegal-content protocol are applied at once and recorded as `applied` without `effect_due_at`; every other decision is `applied` when recorded.
 
 1. `effect_due_at` is 37 days after `decided_at`: the 30-day review window plus 7 days of grace for a review request sent on the last day.
 2. While a `refuse` or `unreviewable` is `scheduled`, the submission is out of the review queue and private, and the contributor can cancel it but not edit it. While a `remove` is `scheduled`, the testimony is hidden in `awaiting-edit`, and the contributor can withdraw it but not edit it.
@@ -45,4 +44,4 @@ For the action list and operator steps, see [moderate testimonies](../../procedu
 
 When a testimony reference is present, the revision and every purged revision belong to it. A purge record that retains revision references also retains the testimony reference until the case closes; deleting those revision metadata rows requires deleting the purge record first. The singular `revision` nullifies if its row is erased. The operational history never preserves erased body text.
 
-Notify each affected user by email for every moderation decision, including approval, return, purge and account actions, where lawful and a usable contact channel exists. Send after the decision commits, with retry on delivery failure; record when sent or why it was withheld or unavailable. Include the outcome and whether the testimony is now visible when relevant, without disclosing secrets.
+Notify each affected user by email for every moderation decision, including approval, return, purge and account actions, where lawful and a usable contact channel exists. Send after the decision commits, with retry on delivery failure; record when sent or why it was withheld or unavailable. Delivery is at least once ([ADR 0045](../../decisions/0045-at-least-once-transactional-mail.md)), so a retry after an uncertain provider response can send a duplicate. Include the outcome and whether the testimony is now visible when relevant, without disclosing secrets.

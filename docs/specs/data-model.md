@@ -113,7 +113,7 @@ No field in the model needs a real number. If one ever does, it uses `numeric`, 
 The aim is that invalid states cannot be stored, not merely that the application avoids them.
 
 1. **Within one object:** state-dependent field presence is defined by its presence matrix ([State and field presence](#state-and-field-presence)). Other invariants are listed as "Constraints". Implementing these rules as database constraints belongs to the persistence adapter; the specification does not prescribe their SQL expressions or how many checks implement them.
-2. **Across rows:** uniqueness, "exactly one current revision" and similar rules are unique or partial unique indexes. References are foreign keys.
+2. **Across rows:** a unique or partial unique index allows at most one row per value; it cannot require that a row exists. A rule of the form "exactly one" therefore names a second mechanism for the other half (a row check on the same row, a domain check, or a deferred constraint). Nullable unique references express at most one referencing row. References are foreign keys.
 3. **Across objects, and transitions:** rules that span several objects (for example "an under-16 submission publishes no link", which joins the consent record) and the permitted testimony transitions ([Testimony state transitions](data-model/Testimony.md#state-transitions)) are enforced in the domain layer, not by triggers. Triggers would duplicate the domain logic in a second language for little extra safety.
 4. Every constraint, at every level, has a test that tries to create the invalid state and expects a failure.
 

@@ -6,7 +6,7 @@ Personal data: Bodies, metadata and references can relate to the contributor or 
 
 Field|Type|Policy|Notes
 -|-|-|-
-`testimony`|`ref(Testimony)`|`managed`|Delete revision rows first if a never-published testimony is deleted.
+`testimony`|`ref(Testimony)`|`managed`|Removed in the order given by the [erase order](../deletion-lifecycle.md#erase-order).
 `sequence`|`pos`|`managed`|Order of saving, per testimony
 `revision_number`|`pos?`|`publishable`|Assigned when the revision first becomes public, in order; never reused, because citations name it ([identifiers](../identifiers.md#citation))
 `state`|`enum(pending, approved, returned)`|`managed`|Review state, independent of the testimony state

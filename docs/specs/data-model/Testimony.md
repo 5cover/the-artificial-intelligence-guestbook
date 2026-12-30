@@ -13,7 +13,7 @@ Field|Type|Policy|Notes
 `active_legal_hold`|`ref(ModerationRecord)?`|`managed`|Points to the moderation record that opened the current hold ([Active legal hold (operational)](#active-legal-hold-operational))
 `contributor_hiding`|`enum(manual, until-approved)?`|`managed`|Absent when the contributor permits visibility. See [Contributor hiding](#contributor-hiding).
 `public_revision`|`derived ref(Revision)?`|`publishable`|In `published`, `archived_revision`; absent otherwise. Shown only when public access is permitted ([state transitions](#state-transitions)).
-`archived_revision`|`ref(Revision)?`|`publishable`|The retained approved baseline; editions select it only while the testimony is eligible ([Revision](Revision.md), rule 8). Clear before deleting the revision.
+`archived_revision`|`ref(Revision)?`|`publishable`|The retained approved baseline; editions select it only while the testimony is eligible ([Revision](Revision.md), rule 8). Cleared as the [erase order](../deletion-lifecycle.md#erase-order) requires.
 `body`|`derived markdown(50000)?`|`publishable`|The body of `public_revision`; absent when the reference is absent.
 `received_at`|`instant?`|`managed`|First submission. Decides the [edition period](../data-model.md#edition-periods).
 `published_at`|`instant?`|`publishable(date)`|First publication. Published and exported as its UTC date only, to limit correlation with events ([threat model](../threat-model.md#content)).

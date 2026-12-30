@@ -67,7 +67,7 @@ Rules:
 4. Data URLs carry no version in the path. The format version is inside each document (`format_version`); a new format version publishes new schemas at a new schema URL.
 5. Data URLs send `Access-Control-Allow-Origin: *`, so that browser-based tools can read them.
 6. Interface pages point to their JSON data form with `<link rel="alternate">`.
-7. A disabled or superseded edition download is unavailable, including through a direct package URL. Its registry entry and digests remain public with the state, but no stale cached package response may bypass the block.
+7. A disabled or superseded edition download is unavailable, including through a direct package URL. Its registry entry and digests remain public with the state. Each package request is checked against the edition's current state before any byte is sent, and no shared cache may hold a package ([ADR 0044](../decisions/0044-no-shared-cache-and-per-request-downloads.md)).
 8. The neutral testimony URL returns the same 404 or 410 as its localized forms for an ineligible or withdrawn testimony. It redirects to a localized page only while the testimony is eligible, so the permanent citation URL does not conceal a withdrawal behind a 302 response.
 
 ### Discovery for programs and agents

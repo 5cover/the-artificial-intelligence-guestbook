@@ -57,7 +57,7 @@ Places 13 to 15 are outside the project's control. Place 17 never reaches the pr
 On a verified withdrawal, first disable affected hosted edition downloads and persist a replayable instruction ([Backups](#backups)). Then the domain operation runs these steps. A verified withdrawal request cannot be cancelled; a legal hold remains independent and may defer erasure under its applicable rules. Keep protective restrictions in place while the request or a failure is unresolved. The back office shows the current step, result and any failed follow-up in the same case ([back office](back-office.md)). An interruption cannot leave the previously hosted package downloadable.
 
 1. Set the testimony to `withdrawn` and create the tombstone. From this moment the URL answers 410 with the tombstone, and no listing, search or feed includes the testimony.
-2. Delete the text versions, public identity, authorship disclosure and structured fields. Reduce the consent record to the minimum evidence required by the [retention schedule](retention.md), row 12. Clear the testimony row's fields according to the Withdrawn column in [Testimony](data-model/Testimony.md). Clear the testimony reference on its moderation records unless an open case or legal hold still requires it ([ModerationRecord](data-model/ModerationRecord.md)). Keep those records and the notices about the testimony only for their periods in the [retention schedule](retention.md), rows 14 to 16, then delete them.
+2. Delete the text versions, public identity, authorship disclosure and structured fields, in the [erase order](#erase-order). Reduce the consent record to the minimum evidence required by the [retention schedule](retention.md), row 12. Clear the testimony row's fields according to the Withdrawn column in [Testimony](data-model/Testimony.md). Keep the moderation records ([ModerationRecord](data-model/ModerationRecord.md)) and the notices about the testimony only for their periods in the [retention schedule](retention.md), rows 14 to 16, then delete them.
 3. Invalidate any affected public derivative, and verify that the page, data URL, listings and search no longer expose the content. A failed invalidation keeps the case open and blocks affected output.
 4. Add the public ID to the withdrawal list, with the editions that contain it.
 5. Confirm that every hosted edition containing the testimony remains unavailable, then schedule its privacy revision ([Privacy revisions of editions](#privacy-revisions-of-editions)).
@@ -69,7 +69,18 @@ On a verified withdrawal, first disable affected hosted edition downloads and pe
 
 For a narrower correction, first block any affected public output, then publish an approved safe revision or omit the affected testimony and replace affected hosted editions. Record the request, verification, decision and follow-up in the back office. A new live revision does not silently rewrite an edition. Persist the replay instruction before erasure.
 
-Account closure withdraws the testimony and then closes the account. Write the account's [IdentificationRecord](data-model/IdentificationRecord.md) before deleting the account row; content operation records were already written with each operation. The account email expires five years after closure; the other covered categories follow their own clocks ([ADR 0021](../decisions/0021-hosting-identification-data-retention.md)). The closure and erasure confirmations explain what was deleted, what was retained, and why. The restricted data must not be used for sign-in or moderation.
+Account closure runs the testimony withdrawal procedure, then writes the account's [IdentificationRecord](data-model/IdentificationRecord.md), and deletes the account row as the final phase. Content operation records were already written with each operation. The account email expires five years after closure; the other covered categories follow their own clocks ([ADR 0021](../decisions/0021-hosting-identification-data-retention.md)). The closure and erasure confirmations explain what was deleted, what was retained, and why. The restricted data must not be used for sign-in or moderation.
+
+## Erase order
+
+This order applies to every removal of a testimony's rows: a withdrawal, or the erasure of a never-published submission. It runs only when no legal hold is active ([Testimony](data-model/Testimony.md), invariant 4). The references between the rows are restrictive unless they are declared `nullify`, so a row can be deleted only after the rows that point to it. Each step is one of the steps 2 and 4 of the withdrawal procedure; the other data-model pages refer here rather than stating their own order.
+
+1. Clear `Testimony.archived_revision`.
+2. Delete the `ParentalRequest` rows for the testimony's revisions.
+3. Delete the testimony's `ConsentRecord` rows, or for a published testimony reduce them to the evidence that the retention schedule keeps.
+4. Clear `Revision.review_record`, and clear the `ModerationRecord.testimony` and `WithdrawalRequest.testimony` links, unless an open case or legal hold still requires them.
+5. Delete the `Revision` rows. Their nullable references in `ConsentRecord`, `ModerationRecord` and `OperatorCase` are cleared by the database.
+6. Delete the `Testimony` row, unless a published testimony keeps its reduced row as the tombstone.
 
 ## Privacy revisions of editions
 
@@ -107,3 +118,7 @@ Account closure withdraws the testimony and then closes the account. Write the a
    - the erase-on-restore journal contains a durable replay instruction without erased values.
    The test also checks that retention-required withdrawal evidence remains, while backup expiry, provider deletion, mailbox sync and off-server journal pruning are covered by the restore drill and operational checks rather than by a claim that every row disappears immediately.
 2. A restore drill is run before launch and then yearly, on the real infrastructure, onto a temporary machine; production itself is not modified. Before launch it uses a test account and an unpublished test testimony; after launch, the journal's real entries ([environments and test data](environments-and-test-data.md#rehearsals-and-drills)). It simulates total server loss and includes restoring a snapshot taken before the erasures, recovering the current journal independently, replaying each supported operation and verifying that failure to load the journal prevents reopening (deletion philosophy, principle 9). The result is recorded in `docs/operations/`.
+
+## Open questions
+
+1. [ ] A purge record keeps the revision rows it references (`ModerationRecord.purged_revisions`) until the record is deleted, so the erase order's step 5 cannot complete for a purged testimony before then. Decide whether the withdrawal may clear those references earlier, or whether the rows may stay as metadata until the purge record's retention ends.

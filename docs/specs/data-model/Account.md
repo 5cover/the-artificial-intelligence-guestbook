@@ -34,6 +34,6 @@ Constraints:
 
 1. `last_sign_in_at` is not earlier than `created_at`.
 
-Closing an account withdraws its testimony, writes the account's [IdentificationRecord](IdentificationRecord.md) and deletes the account row in the same operation ([ADR 0037](../../decisions/0037-first-release-identification-records.md)). No closed account is retained.
+Closing an account withdraws its testimony, then writes the account's [IdentificationRecord](IdentificationRecord.md) and deletes the account row as the final phase of the [withdrawal procedure](../deletion-lifecycle.md#testimony-withdrawal-procedure) ([ADR 0037](../../decisions/0037-first-release-identification-records.md)). No closed account is retained.
 
 No names, photos, phone numbers, postal addresses or identity-provider data are collected.

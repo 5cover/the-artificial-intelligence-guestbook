@@ -62,7 +62,7 @@ The domain|Every permanent URL depends on it|Registrar, DNS
 ### Availability and abuse at scale
 
 - **Flooding the moderation queue.** One testimony per account with one pending candidate, a configurable daily limit on first submissions, a manual switch that pauses first submissions, and account restriction, which also refuses the account's pending candidate (ADR 0003).
-- **Denial of service.** Public pages are cacheable and served by the reverse proxy; dynamic endpoints are rate-limited per hashed IP. A CDN would add a processor and usually a non-EU one, so none by default. If attacks justify one, prefer an EU provider and record it as an ADR.
+- **Denial of service.** No shared cache serves testimony pages, data responses or edition packages, so each request is answered from current state ([ADR 0044](../decisions/0044-no-shared-cache-and-per-request-downloads.md)). Dynamic endpoints are rate-limited per hashed IP. A CDN would add a processor and usually a non-EU one, so none by default. If traffic or attacks justify one, prefer an EU provider and record it as an ADR, with a verified purge that fails closed.
 
 ### Server and supply chain
 

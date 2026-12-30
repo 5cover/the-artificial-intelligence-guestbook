@@ -61,6 +61,9 @@ The authoritative principles are indexed in the [constitution](constitution/READ
 - [0041. Review unfamiliar languages with local machine translation](decisions/0041-review-unfamiliar-languages-locally.md)
 - [0042. Confirm parental authorization in parallel with moderation](decisions/0042-parallel-parental-confirmation.md)
 - [0043. Keep transactional messages reviewable in French and English](decisions/0043-reviewable-bilingual-messages.md)
+- [0044. No shared cache, and per-request edition downloads](decisions/0044-no-shared-cache-and-per-request-downloads.md)
+- [0045. At-least-once delivery of transactional mail](decisions/0045-at-least-once-transactional-mail.md)
+- [0046. The lifecycle is a pure core behind the persistence adapter](decisions/0046-pure-lifecycle-core.md)
 
 ## Proposals
 
@@ -82,6 +85,7 @@ The [decision queue and concluded studies](proposals/README.md) are indexed sepa
 - [Moderation failures](research/moderation-failures.md): how moderation breaks on small platforms, and the French and EU duties for illegal content.
 - [Institutional custodians](research/institutional-custodians.md): who could receive deposits of the editions or succeed as custodian, and how GDPR withdrawal interacts with each (#42).
 - [Interpretability dependencies](research/interpretability-dependencies.md): living diagnostic of the standards and conventions a future reader needs to interpret an edition, with cheap mitigations.
+- [Test tools for protocols](research/2026-12-30-test-tools-for-protocols.md): property-based, stateful and import-boundary testing tools, with what is idiomatic here.
 
 ## Specifications
 
@@ -96,6 +100,8 @@ The [decision queue and concluded studies](proposals/README.md) are indexed sepa
 - [Environments and test data](specs/environments-and-test-data.md) (#47)
 - [Private back office](specs/back-office.md): queues, named actions, privacy work and action history.
 - [Live website design](specs/website-design.md): reading presentation, themes, controls, typography and live-site font delivery.
+- [Invariant registry](specs/invariants.md): stable IDs for cross-component invariants, and the planned consistency check.
+- [Concurrency](specs/concurrency.md): locks, isolation levels and the resolution of conflicting concurrent operations.
 
 ## Operations
 

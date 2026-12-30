@@ -18,6 +18,10 @@ Start with the [local development guide](docs/operations/local-development.md) t
 
 If you need to install the tools on Windows without administrator rights, start with the [Windows setup guide](docs/operations/local-development-windows.md), then return to the general guide.
 
+## Invariants
+
+Cross-component invariants have stable IDs in [the invariant registry](docs/specs/invariants.md). Code and tests cite them, so a rule can be found from its test. The registry's consistency check is specified there and not yet implemented.
+
 ## Operations commands
 
 These run by hand for now. Scheduling them belongs to the deployment work.

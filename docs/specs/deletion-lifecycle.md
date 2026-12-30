@@ -52,6 +52,14 @@ Deadline: without undue delay and within one month of receipt (GDPR art. 12(3), 
 
 Places 13 to 15 are outside the project's control. Place 17 never reaches the project and holds nothing about a submitted testimony. Contributors are told so before they submit (deletion philosophy, principle 6), using the wording drafted in the [legal research on withdrawal and archival editions](../research/legal-landscape.md#right-to-erasure-withdrawal-and-archival-editions).
 
+## Effects the project cannot undo
+
+Some effects leave the project and cannot be reversed by it: a sent email, an edition package already downloaded, a copy held by a search engine, or a deletion request that a provider has accepted. Each such effect is recorded with its time and its result, and is linked to the case that caused it.
+
+The custodian is warned at once when an external effect was not intended, when it was repeated beyond its recorded attempts, or when its result is unknown. The warning names the effect and states what cannot be undone, so the custodian can decide on a remedy, such as a clarifying email to the recipient. A recorded success is not evidence that an unintended effect was correct. The warning is how the custodian learns of an effect the system did not expect.
+
+Repeated attempts of an external effect are bounded by a recorded limit, and reaching that limit is itself a warning.
+
 ## Testimony withdrawal procedure
 
 On a verified withdrawal, first disable affected hosted edition downloads and persist a replayable instruction ([Backups](#backups)). Then the domain operation runs these steps. A verified withdrawal request cannot be cancelled; a legal hold remains independent and may defer erasure under its applicable rules. Keep protective restrictions in place while the request or a failure is unresolved. The back office shows the current step, result and any failed follow-up in the same case ([back office](back-office.md)). An interruption cannot leave the previously hosted package downloadable.
@@ -73,7 +81,7 @@ Account closure runs the testimony withdrawal procedure, then writes the account
 
 ## Erase order
 
-This order applies to every removal of a testimony's rows: a withdrawal, or the erasure of a never-published submission. It runs only when no legal hold is active ([Testimony](data-model/Testimony.md), invariant 4). The references between the rows are restrictive unless they are declared `nullify`, so a row can be deleted only after the rows that point to it. Each step is one of the steps 2 and 4 of the withdrawal procedure; the other data-model pages refer here rather than stating their own order.
+This order applies to every removal of a testimony's rows: a withdrawal, or the erasure of a never-published submission. It runs only when no legal hold is active ([Testimony](data-model/Testimony.md), invariant 1). The references between the rows are restrictive unless they are declared `nullify`, so a row can be deleted only after the rows that point to it. Each step is one of the steps 2 and 4 of the withdrawal procedure; the other data-model pages refer here rather than stating their own order.
 
 1. Clear `Testimony.archived_revision`.
 2. Delete the `ParentalRequest` rows for the testimony's revisions.

@@ -112,7 +112,7 @@ No field in the model needs a real number. If one ever does, it uses `numeric`, 
 
 The aim is that invalid states cannot be stored, not merely that the application avoids them.
 
-1. **Within one object:** state-dependent field presence is defined by its presence matrix ([State and field presence](#state-and-field-presence)). Other invariants are listed as "Constraints". Implementing these rules as database constraints belongs to the persistence adapter; the specification does not prescribe their SQL expressions or how many checks implement them.
+1. **Within one object:** state-dependent field presence is defined by its presence matrix ([State and field presence](#state-and-field-presence)). A constraint line states a rule that holds in every state of its object, and it does not name a state value of the object it constrains. Rules that depend on the object's state belong to its presence matrix, its transition rules or its access rules. A constraint may name the state of an object it references, because that is a rule across objects. Implementing these rules as database constraints belongs to the persistence adapter; the specification does not prescribe their SQL expressions or how many checks implement them. The [invariant check](invariants.md#checks) reports constraint lines that name their own object's states.
 2. **Across rows:** a unique or partial unique index allows at most one row per value; it cannot require that a row exists. A rule of the form "exactly one" therefore names a second mechanism for the other half (a row check on the same row, a domain check, or a deferred constraint). Nullable unique references express at most one referencing row. References are foreign keys.
 3. **Across objects, and transitions:** rules that span several objects (for example "an under-16 submission publishes no link", which joins the consent record) and the permitted testimony transitions ([Testimony state transitions](data-model/Testimony.md#state-transitions)) are enforced in the domain layer, not by triggers. Triggers would duplicate the domain logic in a second language for little extra safety.
 4. Every constraint, at every level, has a test that tries to create the invalid state and expects a failure.
@@ -181,6 +181,7 @@ Model|Contents
 [ParentalRequest](data-model/ParentalRequest.md)|Pending parental confirmation
 [ModerationRecord](data-model/ModerationRecord.md)|Moderation record
 [Notice](data-model/Notice.md)|Notice
+[OutboxMessage](data-model/OutboxMessage.md)|Mail waiting to be sent, and the outcome of its send
 [WithdrawalRequest](data-model/WithdrawalRequest.md)|Withdrawal request
 [OperatorCase](data-model/OperatorCase.md)|Private back-office work, with its events
 [ContextDocument](data-model/ContextDocument.md)|Context document
@@ -201,6 +202,29 @@ Model|Contents
 - Account to testimony is private, and one-to-one ([Testimony](data-model/Testimony.md)). No public page, export, URL or identifier reveals the account.
 - Public IDs are assigned in one sequence at first publication. They reveal allocation order but do not encode account identity or account-specific numbering.
 - Moderators see the account link only where needed: restriction and withdrawal verification.
+
+### References and deletion
+
+Each reference between objects is listed here once, with what happens to the referencing row when its target is deleted. A restrictive reference blocks deleting its target until the referencing row is cleared or deleted. A nullable reference, marked `nullify`, is cleared by the database when its target is deleted. Object pages state what a reference means and when it is present, not how its target's deletion proceeds. The [erase order](deletion-lifecycle.md#erase-order) is the sequence of these actions for a testimony.
+
+Owner|Field|Target|On target deletion|Step or condition
+-|-|-|-|-
+Testimony|`account`|Account|Restrictive|Cleared on withdrawal, and before the account row is deleted in account closure
+Testimony|`archived_revision`|Revision|Restrictive|Cleared at erase step 1
+Testimony|`active_legal_hold`|ModerationRecord|Restrictive|Erasure waits until no hold is active; a `lift-hold` decision clears it
+Revision|`testimony`|Testimony|Restrictive|Revision rows are deleted at erase step 5
+Revision|`review_record`|ModerationRecord|Restrictive|Cleared before an inactive record is deleted at its retention limit, and at erase step 4
+ParentalRequest|`revision`|Revision|Restrictive|Deleted at erase step 2
+ConsentRecord|`testimony`|Testimony|Restrictive|Deleted or reduced at erase step 3
+ConsentRecord|`revision`|Revision|Nullify|Cleared when the revision row is deleted at erase step 5
+ModerationRecord|`testimony`|Testimony|Restrictive|Cleared at erase step 4, unless an open case or legal hold requires it
+ModerationRecord|`account`|Account|Restrictive|Cleared before the account row is deleted
+ModerationRecord|`revision`|Revision|Nullify|Cleared when the revision row is deleted at erase step 5
+ModerationRecord|`purged_revisions`|Revision, as a set|Restrictive|Blocks erase step 5 until the purge record is deleted ([open question](deletion-lifecycle.md#open-questions))
+OperatorCase|`target_testimony`|Testimony|Nullify|Cleared when the testimony row is deleted
+OperatorCase|`target_revision`|Revision|Nullify|Cleared when the revision row is deleted at erase step 5
+WithdrawalRequest|`testimony`|Testimony|Restrictive|Cleared at erase step 4, when the request completes
+OutboxMessage|`account`|Account|Nullify|Cleared when the account row is deleted; a pending message then uses its `recipient_email` or is withheld
 
 ### Edition periods
 

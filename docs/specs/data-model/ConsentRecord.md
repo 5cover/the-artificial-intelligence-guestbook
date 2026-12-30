@@ -14,8 +14,8 @@ Personal data: Consent and age evidence can relate to the contributor or parent 
 
 Field|Type|Policy|Notes
 -|-|-|-
-`testimony`|`ref(Testimony)`|`evidence(consent)`|A published testimony retains its tombstone row; removal follows the [erase order](../deletion-lifecycle.md#erase-order).
-`revision`|`unique ref(Revision, nullify)?`|`evidence(consent)`|The exact submitted candidate while its revision row exists; cleared when that row is erased after withdrawal
+`testimony`|`ref(Testimony)`|`evidence(consent)`|A published testimony retains its tombstone row.
+`revision`|`unique ref(Revision, nullify)?`|`evidence(consent)`|The exact submitted candidate while its revision row exists
 `publication_consent_at`|`instant`|`evidence(consent)`|The final submission action next to the publication message, which records consent to publication and sensitive self-disclosure together ([ADR 0013](../../decisions/0013-legal-bases-and-minors.md), D6).
 `licence_grant_version`|`line(20)`|`evidence(consent)`|Version of the CC BY 4.0 plus project-grant text accepted (ADR 0009)
 `terms_version`, `privacy_notice_version`|`line(20)`|`evidence(consent)`|Versions shown at submission

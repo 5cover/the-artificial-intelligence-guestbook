@@ -94,6 +94,12 @@ Run `uv run --locked mdlint check .` before committing documentation. It checks 
 
 - Always write lowercase SQL.
 
+## Invariants
+
+Cross-component invariants have stable IDs in the [invariant registry](docs/specs/invariants.md). Cite an ID in code comments, docstrings and tests as `invariant I12`, and in test names as `invariant_i12`. Add new invariants at the end of the registry with the next number. Never renumber, reuse or delete an ID; retire it in place with its reason. Constraints on data model pages are cited by object and number, for example `Testimony constraint 2`. The registry's consistency check is specified and not yet written; until it exists, check citations by hand.
+
+Locking and transaction choices follow the [concurrency spec](docs/specs/concurrency.md). Do not add application-level locks.
+
 ## Causal simplicity and proportionality
 
 Optimize for the ease with which the system can be understood, predicted, modified, and diagnosed.

@@ -14,7 +14,7 @@ Field|Type|Policy|Notes
 -|-|-|-
 `scope`|`enum(testimony, account, other)`|`managed(withdrawal)`|Full testimony withdrawal, account closure, or a narrower or third-party privacy request handled through the back office
 `request_summary`|`text(1000)?`|`managed(withdrawal)`|Minimal scope for `other`, without copying the email or erased values
-`testimony`|`ref(Testimony)?`|`managed(withdrawal)`|Cleared when the request completes, and as the [erase order](../deletion-lifecycle.md#erase-order) requires
+`testimony`|`ref(Testimony)?`|`managed(withdrawal)`|Cleared when the request completes
 `requested_at`|`instant`|`managed(withdrawal)`
 `verified_at`|`instant?`|`managed(withdrawal)`|Verification under the [deletion lifecycle](../deletion-lifecycle.md#requests)
 `steps`|`list(enum(...))`|`managed(withdrawal)`|Propagation checklist ([deletion lifecycle](../deletion-lifecycle.md#testimony-withdrawal-procedure))

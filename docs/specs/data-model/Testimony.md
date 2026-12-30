@@ -8,12 +8,12 @@ Field|Type|Policy|Notes
 -|-|-|-
 `internal_id`|`unique id`|`managed`|Assigned at first submission; stable for the object's whole life ([identifiers](../identifiers.md#testimony-identifiers))
 `public_id`|`unique public_id?`|`publishable`|Assigned at first publication; never reused ([identifiers](../identifiers.md#public-id-syntax))
-`account`|`unique ref(Account)?`|`managed`|Never public, never exported. Clear on withdrawal before account closure.
+`account`|`unique ref(Account)?`|`managed`|Never public, never exported.
 `state`|`enum(submitted, published, awaiting-edit, withdrawn)`|`managed`|See [State transitions](#state-transitions)
 `active_legal_hold`|`ref(ModerationRecord)?`|`managed`|Points to the moderation record that opened the current hold ([Active legal hold (operational)](#active-legal-hold-operational))
 `contributor_hiding`|`enum(manual, until-approved)?`|`managed`|Absent when the contributor permits visibility. See [Contributor hiding](#contributor-hiding).
 `public_revision`|`derived ref(Revision)?`|`publishable`|In `published`, `archived_revision`; absent otherwise. Shown only when public access is permitted ([state transitions](#state-transitions)).
-`archived_revision`|`ref(Revision)?`|`publishable`|The retained approved baseline; editions select it only while the testimony is eligible ([Revision](Revision.md), rule 8). Cleared as the [erase order](../deletion-lifecycle.md#erase-order) requires.
+`archived_revision`|`ref(Revision)?`|`publishable`|The retained approved baseline; editions select it only while the testimony is eligible ([Revision](Revision.md), rule 8).
 `body`|`derived markdown(50000)?`|`publishable`|The body of `public_revision`; absent when the reference is absent.
 `received_at`|`instant?`|`managed`|First submission. Decides the [edition period](../data-model.md#edition-periods).
 `published_at`|`instant?`|`publishable(date)`|First publication. Published and exported as its UTC date only, to limit correlation with events ([threat model](../threat-model.md#content)).
@@ -111,14 +111,17 @@ none|`submitted`|contributor|Assign `internal_id`; write consent and receipt tim
 `submitted`|deleted|system|A scheduled final refusal or `unreviewable` closure falls due ([deferred effects](ModerationRecord.md#deferred-effects)). Until then the submission stays private and out of the review queue, and the contributor can cancel it. No public ID or tombstone is created.
 `submitted`|deleted|moderator|Remove a never-published testimony only when authorized under the illegal-content protocol. No public ID is assigned.
 
+Access and transition rules:
+
+- **Public access rule:** testimony content is eligible only when its `state` is `published` and both `contributor_hiding` and `active_legal_hold` are absent. Only the approved public revision can be served. Apply this same rule to public pages, data endpoints, indexes, search and selection for new editions. Ineligible testimonies answer the same 404 at their URLs, except `withdrawn`, which answers 410 with the permanent tombstone ([identifiers](../identifiers.md#http-semantics-by-testimony-state)).
+- **Transition rule:** no path leads from `withdrawn` back to `published`. A contributor who changes their mind submits a new testimony, which gets a new `public_id`; the withdrawn one no longer counts against the one-testimony rule because its account link is cleared.
+
 Invariants:
 
-1. A testimony has a `public_id` if and only if it has been published at least once.
-2. **Public access rule:** testimony content is eligible only when its `state` is `published` and both `contributor_hiding` and `active_legal_hold` are absent. Only the approved public revision can be served. Apply this same rule to public pages, data endpoints, indexes, search and selection for new editions. Ineligible testimonies answer the same 404 at their URLs, except `withdrawn`, which answers 410 with the permanent tombstone ([identifiers](../identifiers.md#http-semantics-by-testimony-state)).
-3. No path leads from `withdrawn` back to `published`. A contributor who changes their mind submits a new testimony, which gets a new `public_id`; the withdrawn one no longer counts against the one-testimony rule because its account link is cleared.
-4. A withdrawal request on a testimony under legal hold is recorded and answered within the deadline, but executed only once the hold ends. Without a hold, withdrawal proceeds normally, including in `awaiting-edit`. Process a pending verified withdrawal before allowing public access again. Erasure can be limited where the data is needed for legal claims or a legal obligation (GDPR art. 17(3); to be confirmed in #41's open items).
-5. While a refusal or removal is scheduled, the contributor cannot submit an edit ([deferred effects](ModerationRecord.md#deferred-effects)).
-6. Consent records for submitted public revisions remain evidence while the testimony is published. A submitted correction uses its own age declaration and consent record; approving it applies the publication restrictions of that record without changing the consent evidence or captured identity of earlier revisions.
+1. A withdrawal request on a testimony under legal hold is recorded and answered within the deadline, but executed only once the hold ends. Without a hold, withdrawal proceeds normally, including in `awaiting-edit`. Process a pending verified withdrawal before allowing public access again. Erasure can be limited where the data is needed for legal claims or a legal obligation (GDPR art. 17(3); to be confirmed in #41's open items).
+2. While a refusal or removal is scheduled, the contributor cannot submit an edit ([deferred effects](ModerationRecord.md#deferred-effects)).
+3. Consent records for submitted public revisions remain evidence while the testimony is published. A submitted correction uses its own age declaration and consent record; approving it applies the publication restrictions of that record without changing the consent evidence or captured identity of earlier revisions.
+4. **Domain layer:** the revision named by `archived_revision`, when present, has a body and is `approved`.
 
 ## Conflicting age declaration
 

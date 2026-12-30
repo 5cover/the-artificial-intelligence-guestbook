@@ -15,7 +15,7 @@ Field|Type|Policy|Notes
 `id`|`id`|`managed(case)`
 `kind`|`enum(moderation, report, appeal, privacy, edition, service)`|`managed(case)`|`appeal`: a registered review request, which suspends any scheduled effect of the decision on the same target ([ModerationRecord](ModerationRecord.md#deferred-effects))
 `target_public_id`|`public_id?`|`managed(case)`|Safe locator where one exists
-`target_testimony`|`ref(Testimony, nullify)?`|`managed(case)`|For never-published work; cleared if that testimony is deleted, and removed when the case ends
+`target_testimony`|`ref(Testimony, nullify)?`|`managed(case)`|For never-published work; removed when the case ends
 `opened_at`|`instant`|`managed(case)`|Actual receipt time for a request or report
 `deadline_at`|`instant?`|`managed(case)`|Where a response deadline applies
 `state`|`enum(open, waiting, closed)`|`managed(case)`|A failed action or pending follow-up cannot be closed
@@ -32,7 +32,7 @@ Field|Type|Policy|Notes
 `actor`|`line(100)?`|`managed(case)`|Stable operator or system identifier, not an email address; absent for a named automated job. It is not a contributor-account reference that would be broken by account closure.
 `job_name`|`line(100)?`|`managed(case)`|Required when `actor` is absent
 `action`|`line(100)`|`managed(case)`|Named domain or job operation
-`target_revision`|`ref(Revision, nullify)?`|`managed(case)`|Exact candidate while its revision row exists; cleared if that row is erased
+`target_revision`|`ref(Revision, nullify)?`|`managed(case)`|Exact candidate while its revision row exists
 `rule_or_request`|`line(200)?`|`managed(case)`|Rule code or request reference, not the erased value
 `outcome`|`enum(succeeded, failed, pending)`|`managed(case)`|An attempted action is never assumed successful
 `follow_up`|`line(500)?`|`managed(case)`|Minimal next step, not testimony text or email body

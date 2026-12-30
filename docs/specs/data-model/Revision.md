@@ -18,7 +18,7 @@ Field|Type|Policy|Notes
 `submitted_at`|`instant`|`managed`
 `live_at`|`instant?`|`publishable(date)`|When the revision became public, if it did
 `reviewed_at`|`instant?`|`managed`
-`review_record`|`ref(ModerationRecord)?`|`managed`|For an active returned candidate: the record with rule, reason and guidance. Clear before deleting an inactive record at its retention limit.
+`review_record`|`ref(ModerationRecord)?`|`managed`|For an active returned candidate: the record with rule, reason and guidance.
 `relationship_to_ai`|`set(enum(RelationshipToAI))?`|`publishable`|Must not invite sensitive disclosure ([legal research on special-category data](../../research/legal-landscape.md#special-category-data-art-9))
 `ai_use_frequency`|`enum(AIUseFrequency)?`|`publishable`|Optional self-description, not measured usage. Ask "What best describes your use of AI?" Use the enum labels without numeric thresholds. Leaving it blank is distinct from answering `unsure`.
 `attitude`|`enum(Attitude)?`, self-described|`publishable`|Structured field.
@@ -37,11 +37,10 @@ Constraints:
 
 1. `(testimony, sequence)` and `(testimony, revision_number)` are unique.
 2. `(revision_number IS NULL) = (live_at IS NULL)`.
-3. Domain layer: the testimony's `public_revision` and `archived_revision` have a body, and `archived_revision` is `approved`.
-4. A revision keeps its identity when it keeps its body. When the body is deleted under rule 7, clear the identity as well.
-5. `prediction_horizon IS NOT NULL` implies `prediction IS NOT NULL`.
-6. A retained revision body has a declared language. Clearing the body clears its language.
-7. An active returned candidate retains its review record until the candidate is superseded, withdrawn or deleted; the record may then expire under the retention schedule.
+3. A revision keeps its identity when it keeps its body. When the body is deleted under rule 7, clear the identity as well.
+4. `prediction_horizon IS NOT NULL` implies `prediction IS NOT NULL`.
+5. A retained revision body has a declared language. Clearing the body clears its language.
+6. An active returned candidate retains its review record until the candidate is superseded, withdrawn or deleted; the record may then expire under the retention schedule.
 
 Rules:
 

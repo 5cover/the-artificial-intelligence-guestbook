@@ -12,7 +12,7 @@ public-read|Public allow-list, the filtered view, the restricted database role, 
 archive|Archive schemas (copies under `archive/schema`), record builders, bag writer|Turn frozen records into a verifiable bag, with index, withdrawal list, README and licence text|rendering
 rendering|Nothing|CommonMark source to sanitized HTML, plain text and search text|Nothing
 identity|Account, SignInToken, rate-limit counters, moderator credentials, keyed hashing, restricted identification store|Sign-in, sessions, request verification, account state, restriction primitive|notifications, shared
-notifications|Message catalogue, outbox rows, delivery status|Named bilingual messages, outbox writes, a send job|shared
+notifications|Message catalogue, outbox rows ([OutboxMessage](../../docs/specs/data-model/OutboxMessage.md)), delivery status|Named bilingual messages, outbox writes, a send job|shared
 recovery-journal|The independent journal store|Durable instructions, completion marks, high-water marks, verified load|shared
 reporting|Notice|Report intake, email confirmation, priority from reason, urgent alerts|lifecycle, identity, notifications, back-office case primitive
 back-office|OperatorCase, CaseEvent, staged tray, queue order|Named actions dispatched to owners, result display|All operation entry points
@@ -25,38 +25,40 @@ The table follows the [Django app convention](../../AGENTS.md#development): one 
 
 ```mermaid
 flowchart TD
-  backoffice[back-office] --> lifecycle
-  backoffice --> withdrawal
-  backoffice --> editions
-  backoffice --> reporting
-  backoffice --> identity
-  reporting --> lifecycle
-  reporting --> identity
-  reporting --> notifications
-  withdrawal --> lifecycle
-  withdrawal --> editions
-  withdrawal --> journal[recovery-journal]
-  withdrawal --> notifications
-  withdrawal --> identity
-  editions --> publicread[public-read]
-  editions --> archive
-  editions --> journal
-  publicread --> lifecycle
-  publicread --> archive
-  publicread --> rendering
-  archive --> rendering
-  context --> rendering
-  context --> archive
-  lifecycle --> identity
-  lifecycle --> notifications
-  identity --> notifications
-  lifecycle --> shared
-  identity --> shared
-  notifications --> shared
-  journal --> shared
+  lifecycle(("lifecycle core"))
+  backoffice[back-office] -->|"CaseAction / DecisionResult"| lifecycle
+  backoffice -->|"WithdrawalRequest / WithdrawalResult"| withdrawal
+  backoffice -->|"ReleaseCommand / ReleaseResult"| editions
+  backoffice -->|"NoticeInput / CaseRef"| reporting
+  backoffice -->|"RestrictionCommand / Outcome"| identity
+  reporting -->|"TestimonyRef / Priority"| lifecycle
+  reporting -->|"VerifiedEmail"| identity
+  reporting -->|"MessageRequest"| notifications
+  withdrawal -->|"ErasePlan / EraseResult"| lifecycle
+  withdrawal -->|"DisableRequest / BlockResult"| editions
+  withdrawal -->|"ReplayInstruction / Durable"| journal[recovery-journal]
+  withdrawal -->|"MessageRequest"| notifications
+  withdrawal -->|"VerifiedRequest"| identity
+  editions -->|"SelectionQuery / EligibleSet"| publicread[public-read]
+  editions -->|"FrozenRecords / Package"| archive
+  editions -->|"ReplayInstruction"| journal
+  publicread -->|"EligibilityPredicate"| lifecycle
+  publicread -->|"RecordProjection"| archive
+  publicread -->|"MarkdownSource / Html"| rendering
+  archive -->|"MarkdownSource"| rendering
+  context -->|"MarkdownSource"| rendering
+  context -->|"RecordInput"| archive
+  lifecycle -->|"RestrictionPrimitive"| identity
+  lifecycle -->|"OutboxRow"| notifications
+  identity -->|"MessageRequest"| notifications
+  lifecycle -->|"UTCInstant / PublicId"| shared
+  identity -->|"PublicId / KeyedHash"| shared
+  notifications -->|"LocaleCode"| shared
+  journal -->|"InstructionRecord"| shared
+  style lifecycle stroke-width:4px
 ```
 
-The graph is acyclic. The lifecycle does not depend on public-read, withdrawal or editions. Public-read depends on the lifecycle only for the predicate, so the predicate has one definition. The composition root depends on everything and owns no fact.
+Each edge is a dependency, labelled with the request and result types that cross it; results return along the same edge. The graph is acyclic. The lifecycle does not depend on public-read, withdrawal or editions. Public-read depends on the lifecycle only for the predicate, so the predicate has one definition. The composition root depends on everything and owns no fact.
 
 ## Communication model
 
@@ -77,7 +79,7 @@ These rules are recommendations that follow from the analysis, not existing deci
 3. Composite operations belong to the decision owner. Account closure is a withdrawal phase, not an identity operation. A moderator's restriction of an account is a lifecycle operation that calls identity's restriction primitive and refuses the pending candidate in the same transaction.
 4. Lock order inside the lifecycle: testimony row, then revision, then consent, then parental request, then moderation record, then case. Every multi-row operation follows it.
 5. Identifier order: allocate the public ID, record the high-water mark in the journal, commit, then expose. The specifications allow gaps, so a failure after the mark is harmless ([identifiers](../../docs/specs/identifiers.md#public-id-syntax), [deletion lifecycle](../../docs/specs/deletion-lifecycle.md#backups)).
-6. One erase plan. Deletion order is currently stated in three places: revisions first ([Revision](../../docs/specs/data-model/Revision.md)), consent records first ([ConsentRecord](../../docs/specs/data-model/ConsentRecord.md)), and moderation links cleared before deleting ([ModerationRecord](../../docs/specs/data-model/ModerationRecord.md)). The lifecycle should compute one plan and the tests should check it.
+6. One erase plan. The deletion order is stated once, as the [erase order](../../docs/specs/deletion-lifecycle.md#erase-order), and each reference's deletion action once, in the [references table](../../docs/specs/data-model.md#references-and-deletion). The lifecycle computes its plan from them, and the tests check the plan.
 
 ## Shared mechanisms and their single owners
 

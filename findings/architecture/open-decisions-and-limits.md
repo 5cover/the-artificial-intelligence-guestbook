@@ -20,9 +20,9 @@ S6. Account closure. Resolved: account row deletion is the final phase of the wi
 
 C1. The parental address after early confirmation is already decided by [ADR 0042](../../docs/decisions/0042-parallel-parental-confirmation.md), rule 2. The open part is the assurance review under its rule 8, which does not block the design. The earlier system design assessment was removed from the repository; its history remains in Git.
 
-C2. Effects of a failed operation. [ADR 0039](../../docs/decisions/0039-staged-back-office-work.md) already records that a multi-system operation can leave protective or uncertain external effects. The wording of the withdrawal's protective steps is still to be checked against this. Not changed by this study.
+C2. Effects of a failed operation. [ADR 0039](../../docs/decisions/0039-staged-back-office-work.md) already records that a multi-system operation can leave protective or uncertain external effects. Resolved: the [deletion lifecycle](../../docs/specs/deletion-lifecycle.md#effects-the-project-cannot-undo) records each effect the project cannot undo with its result, and warns the custodian when the effect was not intended, was repeated beyond its limit, or has an unknown result. A recorded success does not stand in for an unexpected effect.
 
-C3. Ambiguous recovery. The [deletion lifecycle](../../docs/specs/deletion-lifecycle.md#backups) says an uncertain effect is investigated and not repeated automatically. The concrete form of that investigation is D3.
+C3. Ambiguous recovery. Under review with D3. The [deletion lifecycle](../../docs/specs/deletion-lifecycle.md#backups) asks for investigation of an uncertain effect and forbids its automatic repetition. For idempotent instructions, repetition is safe, so the investigation the specification needs is about authorization and scope. Whether the database changed is not the question for them.
 
 ## Decisions
 
@@ -30,7 +30,7 @@ D1. Caching of public responses. Resolved by [ADR 0044](../../docs/decisions/004
 
 D2. Per-request download gate. Resolved by ADR 0044: the application checks the edition's current state on each package request before any byte is sent, and the response is `no-store`. The [identifiers](../../docs/specs/identifiers.md#data-urls) page is updated.
 
-D3. Recovery of ambiguous instructions. Open. Proposal: each database instruction records an expected state before and after. On replay, if the after-state holds the instruction is complete; if the before-state holds it is applied; otherwise the case goes to investigation. This removes the ambiguity for database effects only, not for hosting or mail. It needs a crash test before adoption. It blocks the journal format.
+D3. Recovery of ambiguous instructions. Under review; the earlier proposal is withdrawn in favour of a simpler one. Established erasure, high-water and restriction instructions are idempotent, so repeating one after an uncertain commit is safe, and a before-state and after-state check adds nothing for them. Two questions remain: whether an uncommitted instruction was authorized and in scope, which needs a person, and whether a replayed restriction can undo a later lawful change, which needs each entry to carry a sequence number per target and replay in order. The owner has not yet decided. It blocks the journal format.
 
 D4. Stored baseline or derived selection. Resolved as "keep the stored baseline" (see T4). The question of whether a derived selection would select the same revision in every restoration history remains a possible future check.
 
@@ -44,11 +44,11 @@ D7. Formal modelling of the withdrawal and journal protocol. Not justified for t
 
 T1. One core versus several small components. Chosen: one core, because the two-gate rule must stay in one place.
 
-T2. A pure core with an adapter versus model logic inside the ORM. Chosen: pure core, checked against the adapter by model-based tests.
+T2. A pure core with an adapter versus model logic inside the ORM. Chosen: pure core, checked against the adapter by model-based tests, recorded in [ADR 0046](../../docs/decisions/0046-pure-lifecycle-core.md).
 
-T3. An outbox and a journal versus a single database. Chosen: both, kept minimal.
+T3. An outbox and a journal versus a single database. Chosen: both, kept minimal. The outbox is specified in [OutboxMessage](../../docs/specs/data-model/OutboxMessage.md).
 
-T4. Derived versus stored selection. Chosen: stored, until D4's ordering proof exists.
+T4. Derived versus stored selection. Chosen: stored, until D4's ordering proof exists. No change, per the owner's review.
 
 T5. A per-request download gate versus static file serving. Chosen: the gate (ADR 0044).
 

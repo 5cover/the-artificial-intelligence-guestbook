@@ -1,0 +1,3 @@
+We received your report about testimony {{ notice.testimony_public_id }}. It has been sent to the custodian for review. Reporting does not automatically hide or remove a testimony.
+
+The Artificial Intelligence Guestbook

@@ -38,9 +38,6 @@ def candidate() -> tuple[Testimony, int]:
             language="en",
             age_band="under-16",
             locale="en",
-            licence_version="1",
-            terms_version="1",
-            privacy_version="1",
             parent_email="parent@example.org",
             parent_token_hash=sha256(b"request-token").hexdigest(),
         ),
@@ -165,7 +162,7 @@ def test_conflicting_edit_stays_hidden_until_confirmed_and_approved() -> None:
 
     EditionGate.objects.get_or_create(pk=1)
     account = Account.objects.create(email="person@example.org")
-    first = Submission("first", "en", "16-or-over", "en", "1", "1", "1")
+    first = Submission("first", "en", "16-or-over", "en")
     testimony = submit_testimony(account.pk, first)
     initial = testimony.revisions.get()
     approve_candidate(testimony.pk, initial.pk, "moderator", reserve)
@@ -174,9 +171,6 @@ def test_conflicting_edit_stays_hidden_until_confirmed_and_approved() -> None:
         "en",
         "under-16",
         "en",
-        "1",
-        "1",
-        "1",
         parent_email="parent@example.org",
         parent_token_hash=sha256(b"edit-token").hexdigest(),
     )
@@ -204,7 +198,7 @@ def test_failed_hide_preparation_does_not_store_edit() -> None:
     EditionGate.objects.get_or_create(pk=1)
     account = Account.objects.create(email="person@example.org")
     testimony = submit_testimony(
-        account.pk, Submission("first", "en", "16-or-over", "en", "1", "1", "1")
+        account.pk, Submission("first", "en", "16-or-over", "en")
     )
     initial = testimony.revisions.get()
     approve_candidate(testimony.pk, initial.pk, "moderator", reserve)
@@ -220,9 +214,6 @@ def test_failed_hide_preparation_does_not_store_edit() -> None:
                 "en",
                 "under-16",
                 "en",
-                "1",
-                "1",
-                "1",
                 parent_email="parent@example.org",
                 parent_token_hash=sha256(b"parent-token").hexdigest(),
             ),
@@ -238,11 +229,11 @@ def test_edit_approval_uses_exact_candidate_and_revision_reservation() -> None:
 
     EditionGate.objects.get_or_create(pk=1)
     account = Account.objects.create(email="person@example.org")
-    first = Submission("first", "en", "16-or-over", "en", "1", "1", "1")
+    first = Submission("first", "en", "16-or-over", "en")
     testimony = submit_testimony(account.pk, first)
     baseline = testimony.revisions.get()
     approve_candidate(testimony.pk, baseline.pk, "moderator", reserve)
-    change = Submission("second", "en", "16-or-over", "en", "1", "1", "1")
+    change = Submission("second", "en", "16-or-over", "en")
     old = submit_edit(account.pk, change, lambda _t, _r: None)
     current = submit_edit(account.pk, change, lambda _t, _r: None)
     with pytest.raises(OperationRefused):
@@ -292,7 +283,7 @@ def test_standing_parental_authorization_covers_later_edit(
     assert testimony.account_id is not None
     edit = submit_edit(
         testimony.account_id,
-        Submission("updated", "en", "under-16", "en", "1", "1", "1"),
+        Submission("updated", "en", "under-16", "en"),
         lambda _t, _r: None,
     )
     assert not ParentalRequest.objects.filter(revision=edit).exists()
@@ -313,9 +304,6 @@ def test_under_16_identity_and_disclosure_invariants() -> None:
                 "en",
                 "under-16",
                 "en",
-                "1",
-                "1",
-                "1",
                 parent_email="parent@example.org",
                 parent_token_hash=sha256(b"parent-token").hexdigest(),
                 identity_mode="named",
@@ -330,9 +318,6 @@ def test_under_16_identity_and_disclosure_invariants() -> None:
                 "en",
                 "16-or-over",
                 "en",
-                "1",
-                "1",
-                "1",
                 authorship_provider="Provider",
             ),
         )
@@ -351,9 +336,6 @@ def test_identity_and_disclosure_replaced_and_cleared() -> None:
             "en",
             "16-or-over",
             "en",
-            "1",
-            "1",
-            "1",
             identity_mode="pseudonymous",
             display_name="First name",
             authorship_uses=["drafting"],
@@ -371,9 +353,6 @@ def test_identity_and_disclosure_replaced_and_cleared() -> None:
             "en",
             "16-or-over",
             "en",
-            "1",
-            "1",
-            "1",
             identity_mode="pseudonymous",
             display_name="Second name",
             authorship_uses=["editing-proofreading"],
@@ -420,7 +399,7 @@ def test_concurrent_edits_serialize_and_supersede_the_first() -> None:
     EditionGate.objects.get_or_create(pk=1)
     account = Account.objects.create(email="person@example.org")
     testimony = submit_testimony(
-        account.pk, Submission("first", "en", "16-or-over", "en", "1", "1", "1")
+        account.pk, Submission("first", "en", "16-or-over", "en")
     )
     approve_candidate(testimony.pk, testimony.revisions.get().pk, "moderator", reserve)
     barrier = Barrier(2)
@@ -431,7 +410,7 @@ def test_concurrent_edits_serialize_and_supersede_the_first() -> None:
             barrier.wait(timeout=10)
             revision = submit_edit(
                 account.pk,
-                Submission(body, "en", "16-or-over", "en", "1", "1", "1"),
+                Submission(body, "en", "16-or-over", "en"),
                 lambda _t, _r: None,
             )
             return revision.pk
@@ -452,9 +431,7 @@ def test_submission_rejects_control_characters_and_non_normalized_text() -> None
     account = Account.objects.create(email="person@example.org")
     for body in ("invalid\rbody", "cafe\u0301"):
         with pytest.raises(OperationRefused, match="testimony"):
-            submit_testimony(
-                account.pk, Submission(body, "en", "16-or-over", "en", "1", "1", "1")
-            )
+            submit_testimony(account.pk, Submission(body, "en", "16-or-over", "en"))
     assert not Testimony.objects.exists()
 
 
@@ -481,7 +458,7 @@ def test_invalid_public_fields_do_not_record_a_contribution(
     from typing import Any, cast
 
     account = Account.objects.create(email="person@example.org")
-    submission = Submission("first", "en", "16-or-over", "en", "1", "1", "1")
+    submission = Submission("first", "en", "16-or-over", "en")
     with pytest.raises(OperationRefused):
         submit_testimony(account.pk, replace(submission, **{field: cast(Any, value)}))
     account.refresh_from_db()
@@ -493,9 +470,7 @@ def test_prediction_may_use_full_specified_length() -> None:
     account = Account.objects.create(email="person@example.org")
     testimony = submit_testimony(
         account.pk,
-        Submission(
-            "first", "en", "16-or-over", "en", "1", "1", "1", prediction="x" * 2000
-        ),
+        Submission("first", "en", "16-or-over", "en", prediction="x" * 2000),
     )
     assert testimony.revisions.get().prediction == "x" * 2000
     account.refresh_from_db()
@@ -516,9 +491,6 @@ def test_parent_address_and_digest_are_validated() -> None:
                     "en",
                     "under-16",
                     "en",
-                    "1",
-                    "1",
-                    "1",
                     parent_email=address,
                     parent_token_hash=digest,
                 ),

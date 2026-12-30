@@ -46,9 +46,6 @@ def test_related_records_cannot_cross_testimony_or_revision() -> None:
             revision=revision,
             declared_age_band="16-or-over",
             publication_consent_at=now,
-            licence_grant_version="1",
-            terms_version="1",
-            privacy_notice_version="1",
         )
         check_constraints()
     with pytest.raises(IntegrityError), transaction.atomic():

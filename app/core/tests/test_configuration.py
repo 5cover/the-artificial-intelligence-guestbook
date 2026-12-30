@@ -15,6 +15,7 @@ def load_settings(overrides: dict[str, str]) -> subprocess.CompletedProcess[str]
         "PATH": os.environ["PATH"],
         "PYTHONPATH": str(APP_DIR),
         "GUESTBOOK_SECRET_KEY": "test-secret",
+        "GUESTBOOK_REPORT_URGENT_ALERT_EMAIL": "alerts@example.org",
         "GUESTBOOK_PUBLIC_DB_USER": "reader",
         "GUESTBOOK_PUBLIC_DB_PASSWORD": "test-password",
         **overrides,
@@ -32,6 +33,7 @@ def production_settings() -> dict[str, str]:
     return {
         "GUESTBOOK_EMAIL_BACKEND": "django.core.mail.backends.smtp.EmailBackend",
         "GUESTBOOK_FROM_EMAIL": "test@example.org",
+        "GUESTBOOK_REPORT_URGENT_ALERT_EMAIL": "alerts@example.org",
         "GUESTBOOK_PUBLIC_BASE_URL": "https://example.org",
         "GUESTBOOK_EMAIL_HOST": "smtp.example.org",
         "GUESTBOOK_EMAIL_HOST_USER": "user",
@@ -72,3 +74,12 @@ def test_production_reader_must_be_distinct() -> None:
     result = load_settings(settings)
     assert result.returncode != 0
     assert "distinct GUESTBOOK_PUBLIC_DB_USER" in result.stderr
+
+
+def test_production_requires_an_urgent_report_alert_address() -> None:
+    for value in ("", "not-an-address"):
+        result = load_settings(
+            {**production_settings(), "GUESTBOOK_REPORT_URGENT_ALERT_EMAIL": value}
+        )
+        assert result.returncode != 0
+        assert "GUESTBOOK_REPORT_URGENT_ALERT_EMAIL" in result.stderr

@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="{{ locale }}"><head><meta charset="utf-8"><title>{% if locale == 'fr' %}Confirmer le signalement{% else %}Confirm report{% endif %}</title></head>
+<body><main><h1>{% if locale == 'fr' %}Confirmer le signalement{% else %}Confirm report{% endif %}</h1>
+<p>{% if locale == 'fr' %}Confirmez pour transmettre votre signalement au responsable.{% else %}Confirm to send your report to the custodian for review.{% endif %}</p>
+<form method="post">{% csrf_token %}<button type="submit">{% if locale == 'fr' %}Confirmer{% else %}Confirm{% endif %}</button></form>
+</main></body></html>

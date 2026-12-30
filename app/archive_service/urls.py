@@ -1,11 +1,11 @@
 from django.urls import path
 
+from accounts.localization import localized
+
 from . import views
 
 urlpatterns = [
     path("", views.home, name="home"),
-    path("<str:locale>/", views.home, name="localized-home"),
-    path("<str:locale>/testimonies", views.listing, name="testimony-listing"),
     path("data/testimonies.json", views.testimony_index, name="testimony-index"),
     path("data/withdrawals.json", views.withdrawals_data, name="withdrawals-data"),
     path("testimonies/<str:public_id>", views.testimony, name="testimony"),
@@ -14,9 +14,14 @@ urlpatterns = [
         views.testimony_data,
         name="testimony-data",
     ),
+]
+
+localized_urlpatterns = [
+    path("", localized(views.home), name="localized-home"),
+    path("testimonies", localized(views.listing), name="testimony-listing"),
     path(
-        "<str:locale>/testimonies/<str:public_id>",
-        views.testimony,
+        "testimonies/<str:public_id>",
+        localized(views.testimony),
         name="localized-testimony",
     ),
 ]

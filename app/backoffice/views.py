@@ -58,15 +58,37 @@ def queue(request: HttpRequest) -> HttpResponse:
         .select_related("testimony")
         .order_by("submitted_at", "pk")
     )
-    from core.models import ModerationRecord
+    from django.db.models import Case, IntegerField, Min, Value, When
 
+    from core.models import ModerationRecord, OperatorCase
+
+    report_cases = (
+        OperatorCase.objects.filter(kind="report", state__in=["open", "waiting"])
+        .annotate(
+            priority_rank=Min(
+                Case(
+                    When(notices__priority="urgent", then=Value(0)),
+                    When(notices__priority="high", then=Value(1)),
+                    When(notices__priority="normal", then=Value(2)),
+                    When(notices__priority="low", then=Value(3)),
+                    default=Value(4),
+                    output_field=IntegerField(),
+                )
+            )
+        )
+        .order_by("priority_rank", "deadline_at", "opened_at", "pk")
+    )
     decisions = ModerationRecord.objects.filter(state="scheduled").order_by(
         "effect_due_at"
     )
     return render(
         request,
         "backoffice/queue.html",
-        {"candidates": candidates, "decisions": decisions},
+        {
+            "candidates": candidates,
+            "decisions": decisions,
+            "report_cases": report_cases,
+        },
     )
 
 
@@ -231,4 +253,36 @@ def tray(request: HttpRequest) -> HttpResponse:
         request,
         "backoffice/tray.html",
         {"actions": enumerate(intentions(request.session)), "result": result},
+    )
+
+
+@never_cache
+@require_http_methods(["GET", "POST"])
+def report_case(request: HttpRequest, case_id: int) -> HttpResponse:
+    """Show report metadata first; disclosure of reported grounds requires a POST."""
+    from django.shortcuts import get_object_or_404
+
+    from core.models import OperatorCase
+    from notifications.models import OutcomeMessage
+
+    if moderator_for_session(request.session) is None:
+        return redirect("backoffice:login")
+    case = get_object_or_404(OperatorCase, pk=case_id, kind="report")
+    notices = list(case.notices.order_by("received_at", "pk"))
+    notice_ids = [notice.pk for notice in notices]
+    effects = OutcomeMessage.objects.filter(notice_id__in=notice_ids).order_by(
+        "created_at"
+    )
+    show_details = (
+        request.method == "POST" and request.POST.get("action") == "show-grounds"
+    )
+    return render(
+        request,
+        "backoffice/report_case.html",
+        {
+            "case": case,
+            "notices": notices,
+            "effects": effects,
+            "show_details": show_details,
+        },
     )

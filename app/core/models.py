@@ -124,9 +124,6 @@ class ConsentRecord(models.Model):
     parent_withdrawal_token_hash = models.CharField(
         max_length=64, null=True, unique=True
     )
-    licence_grant_version = models.CharField(max_length=20)
-    terms_version = models.CharField(max_length=20)
-    privacy_notice_version = models.CharField(max_length=20)
     consent_locale = models.CharField(max_length=2, null=True)
 
     class Meta:

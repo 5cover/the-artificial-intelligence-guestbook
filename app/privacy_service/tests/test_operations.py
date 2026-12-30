@@ -321,9 +321,6 @@ def test_erasure_journal_failure_after_commit_can_resume_without_erasing_again()
         parental_consent_at=now,
         parental_method="email-link",
         parent_withdrawal_token_hash="a" * 64,
-        licence_grant_version="1",
-        terms_version="1",
-        privacy_notice_version="1",
         consent_locale="en",
     )
     decision = ModerationRecord.objects.create(

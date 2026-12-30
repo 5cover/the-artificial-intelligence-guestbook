@@ -10,7 +10,7 @@ from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
 from django.template.loader import render_to_string
 from django.urls import reverse
-from django.utils import timezone
+from django.utils import timezone, translation
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_POST
 
@@ -66,10 +66,10 @@ def sign_in(request: HttpRequest, locale: str) -> HttpResponse:
                 if existing and existing.locale in {"en", "fr"}
                 else locale
             )
-            link = settings.PUBLIC_BASE_URL.rstrip("/") + reverse(
-                "accounts:confirm_sign_in",
-                kwargs={"locale": mail_locale, "token": token},
-            )
+            with translation.override(mail_locale):
+                link = settings.PUBLIC_BASE_URL.rstrip("/") + reverse(
+                    "accounts:confirm_sign_in", kwargs={"token": token}
+                )
             subject = render_to_string(
                 f"accounts/mail/sign_in/{mail_locale}_subject.txt"
             ).strip()
@@ -115,7 +115,7 @@ def confirm_sign_in(request: HttpRequest, locale: str, token: str) -> HttpRespon
             raise Http404
         request.session.flush()
         request.session["account_id"] = account.pk
-        return _private(redirect("accounts:account", locale=locale))
+        return _private(redirect("accounts:account"))
     return _private(
         render(request, "accounts/confirm_sign_in.html", {"locale": locale})
     )
@@ -133,14 +133,11 @@ def account(request: HttpRequest, locale: str) -> HttpResponse:
     )
     if account is None:
         request.session.flush()
-        return _private(redirect("accounts:sign_in", locale=locale))
-    from accounts.submission_views import LEGAL_COPY_COMPLETE
+        return _private(redirect("accounts:sign_in"))
     from core.models import Testimony
 
     can_submit = (
-        LEGAL_COPY_COMPLETE
-        and getattr(settings, "GUESTBOOK_LEGAL_TEXTS_READY", False)
-        and not account.restricted
+        not account.restricted
         and not Testimony.objects.filter(account=account).exists()
     )
     return _private(
@@ -157,4 +154,21 @@ def account(request: HttpRequest, locale: str) -> HttpResponse:
 def sign_out(request: HttpRequest, locale: str) -> HttpResponse:
     _locale(locale)
     request.session.flush()
-    return _private(redirect("accounts:sign_in", locale=locale))
+    return _private(redirect("accounts:sign_in"))
+
+
+@never_cache
+@require_POST
+def choose_language(request: HttpRequest, locale: str) -> HttpResponse:
+    """Explicit choice updates a signed-in account; localized links do not."""
+    _locale(locale)
+    selected = request.POST.get("language")
+    if selected not in {"en", "fr"}:
+        raise Http404
+    account_id = request.session.get("account_id")
+    if isinstance(account_id, int):
+        Account.objects.filter(pk=account_id).update(locale=selected)
+    with translation.override(selected):
+        if request.POST.get("destination") == "account" and isinstance(account_id, int):
+            return _private(redirect("accounts:account"))
+        return _private(redirect(f"/{selected}/"))

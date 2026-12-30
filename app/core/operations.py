@@ -43,9 +43,6 @@ class Submission:
     language: str
     age_band: Literal["under-16", "16-or-over"]
     locale: Literal["en", "fr"]
-    licence_version: str
-    terms_version: str
-    privacy_version: str
     parent_email: str | None = None
     parent_token_hash: str | None = None
     identity_mode: Literal["anonymous", "pseudonymous", "named"] = "anonymous"
@@ -215,9 +212,6 @@ def _validate_identity(submission: Submission) -> None:
         "authorship_model_version": 100,
         "authorship_mode_or_setting": 200,
         "summary": 200,
-        "licence_version": 20,
-        "terms_version": 20,
-        "privacy_version": 20,
     }
     for field, limit in lines.items():
         value = getattr(submission, field)
@@ -394,9 +388,6 @@ def submit_testimony(account_id: int, submission: Submission) -> Testimony:
         revision=revision,
         declared_age_band=submission.age_band,
         publication_consent_at=now,
-        licence_grant_version=submission.licence_version,
-        terms_version=submission.terms_version,
-        privacy_notice_version=submission.privacy_version,
         consent_locale=submission.locale,
     )
     if submission.age_band == "under-16":
@@ -537,7 +528,12 @@ def approve_candidate(
     )
     revision.review_record = review
     revision.save(update_fields=["review_record"])
-    return _install_if_ready(testimony, revision, reserve, reserve_revision)
+    public_id = _install_if_ready(testimony, revision, reserve, reserve_revision)
+    from notifications.service import queue_moderation_statement
+
+    assert testimony.account is not None
+    queue_moderation_statement(review, testimony.account, now)
+    return public_id
 
 
 @transaction.atomic
@@ -748,9 +744,6 @@ def submit_edit(
         revision=revision,
         declared_age_band=submission.age_band,
         publication_consent_at=now,
-        licence_grant_version=submission.licence_version,
-        terms_version=submission.terms_version,
-        privacy_notice_version=submission.privacy_version,
         consent_locale=submission.locale,
     )
     if need_parent:

@@ -97,10 +97,9 @@ def test_rate_limit_does_not_issue_another_token() -> None:
     assert len(mail.outbox) == 3
 
 
-def test_submission_is_closed_even_if_review_flag_set_while_copy_incomplete() -> None:
-    with override_settings(GUESTBOOK_LEGAL_TEXTS_READY=True):
-        response = Client().get("/en/account/submit/")
-    assert response.status_code == 503
+def test_submission_requires_sign_in() -> None:
+    response = Client().get("/en/account/submit/")
+    assert response.status_code == 302
     assert Account.objects.count() == 0
 
 
@@ -110,26 +109,22 @@ def test_self_submission_creates_private_revision_and_consent() -> None:
     session = client.session
     session["account_id"] = account.pk
     session.save()
-    with (
-        override_settings(GUESTBOOK_LEGAL_TEXTS_READY=True),
-        patch("accounts.submission_views.LEGAL_COPY_COMPLETE", True),
-    ):
-        response = client.post(
-            "/en/account/submit/",
-            {
-                "body": "A personal account.",
-                "language": "en",
-                "age_band": "16-or-over",
-                "identity_mode": "anonymous",
-            },
-        )
+    response = client.post(
+        "/en/account/submit/",
+        {
+            "body": "A personal account.",
+            "language": "en",
+            "age_band": "16-or-over",
+            "identity_mode": "anonymous",
+        },
+    )
     assert response.status_code == 200
     testimony = account.testimony
     assert testimony.state == "submitted"
     assert testimony.public_id is None
     revision = testimony.revisions.get()
     assert revision.body == "A personal account."
-    assert revision.consent.privacy_notice_version == "draft-2026-12-30"
+    assert revision.consent.publication_consent_at is not None
 
 
 def test_parent_preview_does_not_consume_and_confirmation_is_unavailable() -> None:
@@ -146,25 +141,18 @@ def test_parent_preview_does_not_consume_and_confirmation_is_unavailable() -> No
             language="en",
             age_band="under-16",
             locale="en",
-            licence_version="draft",
-            terms_version="draft",
-            privacy_version="draft",
             parent_email="parent@example.com",
             parent_token_hash=sha256(token.encode()).hexdigest(),
         ),
     )
     client = Client()
-    with (
-        override_settings(GUESTBOOK_LEGAL_TEXTS_READY=True),
-        patch("accounts.parent_views.LEGAL_COPY_COMPLETE", True),
-    ):
-        response = client.get(f"/en/parent/confirm/{token}/")
-        assert response.status_code == 200
-        assert b"A private testimony." in response.content
-        assert response["Referrer-Policy"] == "no-referrer"
-        assert client.post(f"/en/parent/confirm/{token}/").status_code == 503
-        assert testimony.revisions.get().consent.parental_consent_at is None
-        assert client.get("/en/parent/confirm/incorrect/").status_code == 404
+    response = client.get(f"/en/parent/confirm/{token}/")
+    assert response.status_code == 200
+    assert b"A private testimony." in response.content
+    assert response["Referrer-Policy"] == "no-referrer"
+    assert client.post(f"/en/parent/confirm/{token}/").status_code == 503
+    assert testimony.revisions.get().consent.parental_consent_at is None
+    assert client.get("/en/parent/confirm/incorrect/").status_code == 404
 
 
 def test_edit_replaces_private_candidate_without_retaining_its_body() -> None:
@@ -178,34 +166,26 @@ def test_edit_replaces_private_candidate_without_retaining_its_body() -> None:
             language="en",
             age_band="16-or-over",
             locale="en",
-            licence_version="draft",
-            terms_version="draft",
-            privacy_version="draft",
         ),
     )
     client = Client()
     session = client.session
     session["account_id"] = account.pk
     session.save()
-    with (
-        override_settings(GUESTBOOK_LEGAL_TEXTS_READY=True),
-        patch("accounts.submission_views.LEGAL_COPY_COMPLETE", True),
-    ):
-        assert client.get("/en/account/edit/").status_code == 200
-        response = client.post(
-            "/en/account/edit/",
-            {
-                "body": "Updated private text.",
-                "language": "en",
-                "age_band": "16-or-over",
-                "identity_mode": "anonymous",
-            },
-        )
+    assert client.get("/en/account/edit/").status_code == 200
+    response = client.post(
+        "/en/account/edit/",
+        {
+            "body": "Updated private text.",
+            "language": "en",
+            "age_band": "16-or-over",
+            "identity_mode": "anonymous",
+        },
+    )
     assert response.status_code == 200
     old, new = testimony.revisions.order_by("sequence")
     assert old.body is None
     assert new.body == "Updated private text."
-    assert new.consent.privacy_notice_version == "draft-2026-12-30"
     assert testimony.public_id is None
 
 
@@ -223,9 +203,6 @@ def test_parent_resend_rotates_before_delivery_and_reports_failure() -> None:
             language="fr",
             age_band="under-16",
             locale="fr",
-            licence_version="draft",
-            terms_version="draft",
-            privacy_version="draft",
             parent_email="parent@example.com",
             parent_token_hash=sha256(b"old-token").hexdigest(),
         ),
@@ -235,8 +212,6 @@ def test_parent_resend_rotates_before_delivery_and_reports_failure() -> None:
     session["account_id"] = account.pk
     session.save()
     with (
-        override_settings(GUESTBOOK_LEGAL_TEXTS_READY=True),
-        patch("accounts.parent_views.LEGAL_COPY_COMPLETE", True),
         patch("accounts.parent_views.PARENT_FLOW_READY", True),
         patch("django.core.mail.send_mail", side_effect=OSError("unavailable")),
     ):
@@ -260,9 +235,6 @@ def test_parent_withdrawal_receipt_get_is_inert_and_post_is_closed() -> None:
             language="en",
             age_band="under-16",
             locale="en",
-            licence_version="draft",
-            terms_version="draft",
-            privacy_version="draft",
             parent_email="parent@example.com",
             parent_token_hash=sha256(b"request").hexdigest(),
         ),
@@ -324,3 +296,52 @@ def test_privacy_proof_preview_is_inert_and_confirmation_is_unavailable() -> Non
     )
     assert WithdrawalRequest.objects.get(pk=target.request_id).verified_at is None
     assert client.get("/en/privacy/confirm/wrong/").status_code == 404
+
+
+def test_url_locale_controls_validation_without_changing_account_preference() -> None:
+    account = Account.objects.create(email="owner@example.com", locale="en")
+    client = Client()
+    session = client.session
+    session["account_id"] = account.pk
+    session.save()
+    french = client.post(
+        "/fr/sign-in/", {"email": "not-an-email"}, HTTP_ACCEPT_LANGUAGE="en"
+    )
+    english = client.post(
+        "/en/sign-in/", {"email": "not-an-email"}, HTTP_ACCEPT_LANGUAGE="fr"
+    )
+    assert french.status_code == english.status_code == 200
+    assert "Saisissez une adresse" in french.content.decode()
+    assert "Enter a valid email address" in english.content.decode()
+    account.refresh_from_db()
+    assert account.locale == "en"
+
+
+def test_explicit_language_switch_updates_preference_only_on_csrf_post() -> None:
+    account = Account.objects.create(email="owner@example.com", locale="en")
+    client = Client(enforce_csrf_checks=True)
+    session = client.session
+    session["account_id"] = account.pk
+    session.save()
+    assert client.get("/fr/account/").status_code == 200
+    account.refresh_from_db()
+    assert account.locale == "en"
+    assert client.post("/fr/language/", {"language": "fr"}).status_code == 403
+    response = client.post(
+        "/fr/language/",
+        {
+            "language": "fr",
+            "destination": "account",
+            "csrfmiddlewaretoken": client.cookies["csrftoken"].value,
+        },
+    )
+    assert response.status_code == 302 and response["Location"] == "/fr/account/"
+    account.refresh_from_db()
+    assert account.locale == "fr"
+
+
+def test_signin_email_link_uses_saved_locale_not_request_locale() -> None:
+    Account.objects.create(email="owner@example.com", locale="fr")
+    response = Client().post("/en/sign-in/", {"email": "owner@example.com"})
+    assert response.status_code == 200
+    assert "/fr/sign-in/confirm/" in str(mail.outbox[0].body)

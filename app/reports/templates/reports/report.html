@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="{{ locale }}">
+<head><meta charset="utf-8"><title>{% if locale == 'fr' %}Signaler un témoignage{% else %}Report a testimony{% endif %}</title></head>
+<body><main>
+<h1>{% if locale == 'fr' %}Signaler le témoignage {{ public_id }}{% else %}Report testimony {{ public_id }}{% endif %}</h1>
+{% if locale == 'fr' %}
+<p>Pour modifier ou retirer votre propre témoignage, utilisez votre compte. Un signalement ne masque pas automatiquement le témoignage.</p>
+<p>Expliquez le motif et indiquez le passage exact si nécessaire. Un signalement sciemment faux constitue une infraction.</p>
+<p>Une adresse électronique est nécessaire pour confirmer le signalement, sauf pour un signalement anonyme de contenu pédosexuel.</p>
+{% else %}
+<p>To edit or withdraw your own testimony, use your account. A report does not automatically hide the testimony.</p>
+<p>Explain your grounds and identify the exact passage where relevant. A knowingly false report is an offence.</p>
+<p>An email address is required to confirm a report, except for anonymous reports of child sexual abuse material.</p>
+{% endif %}
+<form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">{% if locale == 'fr' %}Envoyer{% else %}Submit{% endif %}</button></form>
+</main></body>
+</html>

@@ -38,6 +38,7 @@ PROJECT_APPS = [
     "archive_service",
     "backoffice",
     "recovery_service",
+    "reports",
     "notifications",
 ]
 
@@ -52,6 +53,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
+    "guestbook.middleware.GuestbookLocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
@@ -107,6 +109,7 @@ if not DEBUG:
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 LANGUAGE_CODE = "en"
+LANGUAGES = [("en", "English"), ("fr", "French")]
 TIME_ZONE = "UTC"
 USE_I18N = True
 USE_TZ = True
@@ -120,10 +123,10 @@ SESSION_COOKIE_SAMESITE = "Lax"
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
 SECURE_REFERRER_POLICY = "no-referrer"
-GUESTBOOK_LEGAL_TEXTS_READY = env_flag("GUESTBOOK_LEGAL_TEXTS_READY")
 
 EMAIL_BACKEND = env("GUESTBOOK_EMAIL_BACKEND")
 DEFAULT_FROM_EMAIL = env("GUESTBOOK_FROM_EMAIL")
+REPORT_URGENT_ALERT_EMAIL = env("GUESTBOOK_REPORT_URGENT_ALERT_EMAIL")
 PUBLIC_BASE_URL = env("GUESTBOOK_PUBLIC_BASE_URL")
 
 if DEBUG:
@@ -131,6 +134,15 @@ if DEBUG:
     DEFAULT_FROM_EMAIL = DEFAULT_FROM_EMAIL or "contact@theaiguestbook.org"
     PUBLIC_BASE_URL = PUBLIC_BASE_URL or "http://127.0.0.1:8000"
 else:
+    from django.core.exceptions import ValidationError
+    from django.core.validators import validate_email
+
+    try:
+        validate_email(REPORT_URGENT_ALERT_EMAIL)
+    except ValidationError as exc:
+        raise ImproperlyConfigured(
+            "Set GUESTBOOK_REPORT_URGENT_ALERT_EMAIL to a valid address."
+        ) from exc
     if EMAIL_BACKEND != "django.core.mail.backends.smtp.EmailBackend":
         raise ImproperlyConfigured("Production requires the SMTP email backend.")
     if not DEFAULT_FROM_EMAIL:

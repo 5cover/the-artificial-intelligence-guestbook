@@ -6,12 +6,11 @@ from django.conf import settings
 from django.db.models import OuterRef, Subquery
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import render
-from django.utils import timezone
+from django.utils import timezone, translation
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
 from accounts.submission_form import SubmissionForm, localize_french
-from accounts.submission_views import LEGAL_COPY_COMPLETE
 from accounts.views import _locale, _private
 from core.models import ParentalRequest, Revision
 from privacy_service.models import WithdrawalRequest
@@ -62,17 +61,6 @@ def parental_confirmation(
     race with confirmation, so even a currently pending candidate needs that path.
     """
     _locale(locale)
-    if not LEGAL_COPY_COMPLETE or not getattr(
-        settings, "GUESTBOOK_LEGAL_TEXTS_READY", False
-    ):
-        return _private(
-            render(
-                request,
-                "accounts/submission_unavailable.html",
-                {"locale": locale},
-                status=503,
-            )
-        )
     parent_request = _current_request(token)
     if request.method == "POST":
         return _private(
@@ -141,11 +129,7 @@ def resend_parental_link(request: HttpRequest, locale: str) -> HttpResponse:
     from core.operations import resend_parental_request
 
     _locale(locale)
-    if (
-        not PARENT_FLOW_READY
-        or not LEGAL_COPY_COMPLETE
-        or not getattr(settings, "GUESTBOOK_LEGAL_TEXTS_READY", False)
-    ):
+    if not PARENT_FLOW_READY:
         return _private(
             render(
                 request,
@@ -161,7 +145,7 @@ def resend_parental_link(request: HttpRequest, locale: str) -> HttpResponse:
         else None
     )
     if account is None:
-        return _private(redirect("accounts:sign_in", locale=locale))
+        return _private(redirect("accounts:sign_in"))
     testimony = Testimony.objects.filter(account=account).first()
     revision = testimony.revisions.order_by("-sequence").first() if testimony else None
     if revision is None:
@@ -182,9 +166,10 @@ def resend_parental_link(request: HttpRequest, locale: str) -> HttpResponse:
     except OperationRefused as exc:
         raise Http404 from exc
     mail_locale = account.locale if account.locale in {"en", "fr"} else "en"
-    link = settings.PUBLIC_BASE_URL.rstrip("/") + reverse(
-        "accounts:parental_confirmation", kwargs={"locale": mail_locale, "token": token}
-    )
+    with translation.override(mail_locale):
+        link = settings.PUBLIC_BASE_URL.rstrip("/") + reverse(
+            "accounts:parental_confirmation", kwargs={"token": token}
+        )
     subject = render_to_string(
         f"accounts/mail/parent_request/{mail_locale}_subject.txt"
     ).strip()

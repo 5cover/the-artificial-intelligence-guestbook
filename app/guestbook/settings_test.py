@@ -5,6 +5,7 @@ os.environ.setdefault(
 )
 os.environ["GUESTBOOK_EMAIL_BACKEND"] = "django.core.mail.backends.smtp.EmailBackend"
 os.environ["GUESTBOOK_FROM_EMAIL"] = "test@example.org"
+os.environ["GUESTBOOK_REPORT_URGENT_ALERT_EMAIL"] = "alerts@example.org"
 os.environ["GUESTBOOK_PUBLIC_BASE_URL"] = "https://theaiguestbook.org"
 os.environ["GUESTBOOK_EMAIL_HOST"] = "smtp.example.org"
 os.environ["GUESTBOOK_EMAIL_HOST_USER"] = "test"

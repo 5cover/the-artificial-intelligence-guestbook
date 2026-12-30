@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Report case</title></head>
+<body><main>
+<p><a href="{% url 'backoffice:queue' %}">Review queue</a></p>
+<h1>Report case {{ case.pk }}</h1>
+<p>Testimony {{ case.target_public_id }}; received {{ case.opened_at }}; deadline {{ case.deadline_at }}; state {{ case.state }}.</p>
+<ul>{% for notice in notices %}<li>Notice {{ notice.pk }}, {{ notice.reason }}, priority {{ notice.priority }}, received {{ notice.received_at }}{% if show_details %}<p>Grounds: {{ notice.grounds }}</p><p>Reporter: {{ notice.notifier_contact|default_if_none:"Anonymous" }}</p>{% endif %}</li>{% endfor %}</ul>
+{% if not show_details %}<form method="post">{% csrf_token %}<button name="action" value="show-grounds">Show reported grounds and contact</button></form>{% endif %}
+<h2>Notification effects</h2>
+<ul>{% for effect in effects %}<li>{{ effect.template }}: {{ effect.state }}</li>{% empty %}<li>No notification effects.</li>{% endfor %}</ul>
+<p>No report automatically hides a testimony. Report decisions and closure are not yet available here.</p>
+</main></body></html>

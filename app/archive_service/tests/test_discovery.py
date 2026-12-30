@@ -27,9 +27,6 @@ def publish(
             language=language,
             age_band="16-or-over",
             locale="en",
-            licence_version="1",
-            terms_version="1",
-            privacy_version="1",
             identity_mode="pseudonymous" if name else "anonymous",
             display_name=name,
             relationship_to_ai=relationship,
@@ -122,3 +119,14 @@ def test_localized_home_and_invalid_search(client: Client) -> None:
     assert "livre d'or" in client.get("/fr/").content.decode()
     assert client.get("/en/testimonies", {"page": "-1"}).status_code == 400
     assert client.get("/en/testimonies", {"period": "not-a-year"}).status_code == 400
+
+
+def test_localized_home_and_neutral_redirect_keep_urls_stable() -> None:
+    from django.test import Client
+
+    client = Client()
+    neutral = client.get("/", HTTP_ACCEPT_LANGUAGE="fr")
+    assert neutral.status_code == 302 and neutral["Location"] == "/fr/"
+    assert client.get("/fr/").status_code == 200
+    assert client.get("/en/").status_code == 200
+    assert client.get("/zz/").status_code == 404

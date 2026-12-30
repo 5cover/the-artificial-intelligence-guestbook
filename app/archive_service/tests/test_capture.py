@@ -46,9 +46,6 @@ def published() -> Testimony:
         revision=revision,
         declared_age_band="16-or-over",
         publication_consent_at=when,
-        licence_grant_version="1",
-        terms_version="1",
-        privacy_notice_version="1",
         consent_locale="en",
     )
     testimony.archived_revision = revision
@@ -217,9 +214,6 @@ def test_projection_accepts_standing_authorization_from_earlier_public_revision(
         revision=second,
         declared_age_band="under-16",
         publication_consent_at=timezone.now(),
-        licence_grant_version="1",
-        terms_version="1",
-        privacy_notice_version="1",
         consent_locale="en",
     )
     testimony.archived_revision = second
@@ -230,7 +224,7 @@ def test_projection_accepts_standing_authorization_from_earlier_public_revision(
 def test_public_routes_enforce_visibility_and_content_free_tombstones(
     client: Any, settings: Any
 ) -> None:
-    settings.ROOT_URLCONF = "archive_service.urls"
+    settings.ROOT_URLCONF = "guestbook.urls"
     testimony = published()
     revision = testimony.archived_revision
     assert revision is not None
@@ -262,6 +256,9 @@ def test_public_routes_enforce_visibility_and_content_free_tombstones(
     withdrawn = client.get("/data/testimonies/1.json")
     assert withdrawn.status_code == 410
     assert withdrawn.json() == {"public_id": "1", "status": "withdrawn"}
+    neutral_tombstone = client.get("/testimonies/1", HTTP_ACCEPT_LANGUAGE="fr")
+    assert neutral_tombstone.status_code == 410
+    assert b"Heading" not in neutral_tombstone.content
     tombstone = client.get("/en/testimonies/1")
     assert tombstone.status_code == 410
     assert b"Heading" not in tombstone.content
@@ -293,7 +290,7 @@ def test_public_view_has_no_exact_timestamps_or_private_fields() -> None:
 def test_public_index_and_withdrawals_are_content_free(
     client: Any, settings: Any
 ) -> None:
-    settings.ROOT_URLCONF = "archive_service.urls"
+    settings.ROOT_URLCONF = "guestbook.urls"
     testimony = published()
     response = client.get("/data/testimonies.json")
     assert response.status_code == 200

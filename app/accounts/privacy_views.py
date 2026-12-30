@@ -9,7 +9,7 @@ from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
 from django.template.loader import render_to_string
 from django.urls import reverse
-from django.utils import timezone
+from django.utils import timezone, translation
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
@@ -47,7 +47,7 @@ def privacy_request(request: HttpRequest, locale: str, action: str) -> HttpRespo
         raise Http404
     account = _account(request)
     if account is None:
-        return _private(redirect("accounts:sign_in", locale=locale))
+        return _private(redirect("accounts:sign_in"))
     if request.method == "GET":
         return _private(
             render(
@@ -77,9 +77,10 @@ def privacy_request(request: HttpRequest, locale: str, action: str) -> HttpRespo
     except InvalidConfirmation as exc:
         raise Http404 from exc
     mail_locale = account.locale if account.locale in {"en", "fr"} else "en"
-    link = settings.PUBLIC_BASE_URL.rstrip("/") + reverse(
-        "accounts:privacy_confirmation", kwargs={"locale": mail_locale, "token": token}
-    )
+    with translation.override(mail_locale):
+        link = settings.PUBLIC_BASE_URL.rstrip("/") + reverse(
+            "accounts:privacy_confirmation", kwargs={"token": token}
+        )
     subject = render_to_string(
         f"accounts/mail/privacy_confirmation/{mail_locale}_subject.txt"
     ).strip()

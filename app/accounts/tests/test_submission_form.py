@@ -19,9 +19,6 @@ def test_form_converts_optional_and_multivalue_fields() -> None:
     assert form.is_valid(), form.errors
     submission = form.to_submission(
         locale="en",
-        licence_version="draft-1",
-        terms_version="draft-2",
-        privacy_version="draft-3",
         parent_token_hash=None,
     )
     assert submission.body == "This is my testimony.\nIt has two lines."
@@ -29,9 +26,6 @@ def test_form_converts_optional_and_multivalue_fields() -> None:
     assert submission.authorship_partial is True
     assert submission.tools_used == ["Tool A", "Tool B"]
     assert submission.display_name is None
-    assert submission.licence_version == "draft-1"
-    assert submission.terms_version == "draft-2"
-    assert submission.privacy_version == "draft-3"
 
 
 def test_invalid_choice_does_not_convert() -> None:

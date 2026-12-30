@@ -1,3 +1,4 @@
+from django.conf.urls.i18n import i18n_patterns
 from django.urls import include, path
 
-urlpatterns = [path("", include("accounts.urls", namespace="accounts"))]
+urlpatterns = i18n_patterns(path("", include("accounts.urls", namespace="accounts")))

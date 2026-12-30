@@ -17,8 +17,6 @@ Field|Type|Policy|Notes
 `testimony`|`ref(Testimony)`|`evidence(consent)`|A published testimony retains its tombstone row.
 `revision`|`unique ref(Revision, nullify)?`|`evidence(consent)`|The exact submitted candidate while its revision row exists
 `publication_consent_at`|`instant`|`evidence(consent)`|The final submission action next to the publication message, which records consent to publication and sensitive self-disclosure together ([ADR 0013](../../decisions/0013-legal-bases-and-minors.md), D6).
-`licence_grant_version`|`line(20)`|`evidence(consent)`|Version of the CC BY 4.0 plus project-grant text accepted (ADR 0009)
-`terms_version`, `privacy_notice_version`|`line(20)`|`evidence(consent)`|Versions shown at submission
 `consent_locale`|`enum(en, fr)`|`evidence(consent)`|Language of the texts shown
 `declared_age_band`|`enum(under-16, 16-or-over)`|`evidence(consent)`|Single threshold (ADR 0013, D4). Not the exact age.
 `consent_path`|`enum(self, parental)`|`evidence(consent)`

@@ -1,0 +1,3 @@
+Nous avons reçu votre signalement concernant le témoignage {{ notice.testimony_public_id }}. Il a été transmis au responsable pour examen. Un signalement ne masque ni ne supprime automatiquement un témoignage.
+
+The Artificial Intelligence Guestbook

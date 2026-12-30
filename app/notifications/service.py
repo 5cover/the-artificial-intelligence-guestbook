@@ -91,7 +91,33 @@ def _finish(message_id: int, state: str, now: datetime) -> None:
                 ).update(statement_status="unavailable")
 
 
-def deliver_one(now: datetime) -> str:
+def queue_notice_effects(notice: object, now: datetime) -> None:
+    """Queue acknowledgement and urgent alert with the accepted notice transaction."""
+    from reports.models import Notice
+
+    if not connection.in_atomic_block or not isinstance(notice, Notice):
+        raise RuntimeError("notice effects require the notice transaction")
+    if notice.notifier_contact is not None:
+        assert notice.reply_locale is not None
+        OutcomeMessage.objects.create(
+            notice=notice,
+            template="report_received",
+            locale=notice.reply_locale,
+            created_at=now,
+        )
+    if notice.priority == "urgent":
+        OutcomeMessage.objects.create(
+            notice=notice,
+            template="report_urgent_alert",
+            locale="en",
+            created_at=now,
+        )
+        transaction.on_commit(
+            lambda: deliver_one(timezone.now(), urgent_notice_id=notice.pk), robust=True
+        )
+
+
+def deliver_one(now: datetime, *, urgent_notice_id: int | None = None) -> str:
     """Durably claim one pending intent before provider handoff.
 
     A second worker cannot claim it concurrently. A process crash or provider
@@ -102,22 +128,45 @@ def deliver_one(now: datetime) -> str:
     if connection.in_atomic_block:
         raise RuntimeError("delivery requires independent commits")
     with transaction.atomic():
-        message = (
-            OutcomeMessage.objects.select_for_update(skip_locked=True)
-            .filter(state="pending")
-            .order_by("created_at", "pk")
-            .first()
+        pending = OutcomeMessage.objects.select_for_update(skip_locked=True).filter(
+            state="pending"
         )
+        if urgent_notice_id is not None:
+            pending = pending.filter(
+                template="report_urgent_alert", notice_id=urgent_notice_id
+            )
+        from django.db.models import Case, IntegerField, Value, When
+
+        message = pending.order_by(
+            Case(
+                When(template="report_urgent_alert", then=Value(0)),
+                default=Value(1),
+                output_field=IntegerField(),
+            ),
+            "created_at",
+            "pk",
+        ).first()
         if message is None:
             return "empty"
         message.state = "claimed"
         message.claimed_at = now
         message.save(update_fields=["state", "claimed_at"])
         message_id = message.pk
-    message = OutcomeMessage.objects.select_related("account", "moderation_record").get(
-        pk=message_id
-    )
-    if message.account is None:
+    message = OutcomeMessage.objects.select_related(
+        "account", "moderation_record", "notice"
+    ).get(pk=message_id)
+    recipient = message.account.email if message.account else None
+    if message.template == "report_received":
+        recipient = message.notice.notifier_contact if message.notice else None
+    elif message.template == "report_urgent_alert":
+        recipient = getattr(settings, "REPORT_URGENT_ALERT_EMAIL", "")
+    if (
+        message.template in {"report_received", "report_urgent_alert"}
+        and message.notice is None
+    ):
+        _finish(message_id, "failed", timezone.now())
+        return "failed"
+    if not recipient:
         _finish(message_id, "failed", timezone.now())
         return "failed"
     if message.template == "moderation_statement" and message.moderation_record is None:
@@ -126,6 +175,7 @@ def deliver_one(now: datetime) -> str:
     context = {
         "decision": message.moderation_record,
         "public_at_decision": message.public_at_decision,
+        "notice": message.notice,
     }
     try:
         subject = render_to_string(
@@ -139,9 +189,7 @@ def deliver_one(now: datetime) -> str:
         _finish(message_id, "failed", timezone.now())
         return "failed"
     try:
-        delivered = send_mail(
-            subject, body, settings.DEFAULT_FROM_EMAIL, [message.account.email]
-        )
+        delivered = send_mail(subject, body, settings.DEFAULT_FROM_EMAIL, [recipient])
     except Exception:
         _finish(message_id, "ambiguous", timezone.now())
         return "ambiguous"

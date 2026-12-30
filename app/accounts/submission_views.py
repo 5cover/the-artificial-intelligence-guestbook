@@ -2,7 +2,6 @@
 
 from typing import Literal, cast
 
-from django.conf import settings
 from django.db import transaction
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
@@ -15,31 +14,17 @@ from core.domain import OperationRefused
 from core.models import Account, Testimony
 from core.operations import Submission, submit_testimony
 
-LEGAL_COPY_COMPLETE = False
-
 
 @never_cache
 @require_http_methods(["GET", "POST"])
 def submit(request: HttpRequest, locale: str) -> HttpResponse:
     """Accept only an authenticated first submission with displayed consent text.
 
-    Disabled until the operator explicitly confirms the actual legal text is
-    reviewed. The domain operation serializes the one-testimony invariant.
+    The domain operation serializes the one-testimony invariant.
     Parental submissions remain unavailable until their mail and confirmation
     boundary is connected; never record a parental request that cannot be used.
     """
     _locale(locale)
-    if not LEGAL_COPY_COMPLETE or not getattr(
-        settings, "GUESTBOOK_LEGAL_TEXTS_READY", False
-    ):
-        return _private(
-            render(
-                request,
-                "accounts/submission_unavailable.html",
-                {"locale": locale},
-                status=503,
-            )
-        )
     account_id = request.session.get("account_id")
     account = (
         Account.objects.filter(pk=account_id).first()
@@ -47,7 +32,7 @@ def submit(request: HttpRequest, locale: str) -> HttpResponse:
         else None
     )
     if account is None:
-        return _private(redirect("accounts:sign_in", locale=locale))
+        return _private(redirect("accounts:sign_in"))
     if account.restricted or Testimony.objects.filter(account=account).exists():
         raise Http404
     form = SubmissionForm(request.POST if request.method == "POST" else None)
@@ -66,9 +51,6 @@ def submit(request: HttpRequest, locale: str) -> HttpResponse:
             )
         submission = form.to_submission(
             locale=cast(Literal["en", "fr"], locale),
-            licence_version="draft-2026-12-30",
-            terms_version="draft-2026-12-30",
-            privacy_version="draft-2026-12-30",
             parent_token_hash=None,
         )
         try:
@@ -132,17 +114,6 @@ def edit(request: HttpRequest, locale: str) -> HttpResponse:
     recheck ownership, candidate state and restrictions inside their transaction.
     """
     _locale(locale)
-    if not LEGAL_COPY_COMPLETE or not getattr(
-        settings, "GUESTBOOK_LEGAL_TEXTS_READY", False
-    ):
-        return _private(
-            render(
-                request,
-                "accounts/submission_unavailable.html",
-                {"locale": locale},
-                status=503,
-            )
-        )
     account_id = request.session.get("account_id")
     account = (
         Account.objects.filter(pk=account_id).first()
@@ -150,7 +121,7 @@ def edit(request: HttpRequest, locale: str) -> HttpResponse:
         else None
     )
     if account is None:
-        return _private(redirect("accounts:sign_in", locale=locale))
+        return _private(redirect("accounts:sign_in"))
     testimony = Testimony.objects.filter(
         account=account,
         state="submitted",
@@ -188,9 +159,6 @@ def edit(request: HttpRequest, locale: str) -> HttpResponse:
             )
         submission = form.to_submission(
             locale=cast(Literal["en", "fr"], locale),
-            licence_version="draft-2026-12-30",
-            terms_version="draft-2026-12-30",
-            privacy_version="draft-2026-12-30",
             parent_token_hash=None,
         )
         try:

@@ -25,9 +25,6 @@ def decide() -> ModerationRecord:
             language="en",
             age_band="under-16",
             locale="en",
-            licence_version="1",
-            terms_version="1",
-            privacy_version="1",
             parent_email="parent@example.org",
             parent_token_hash=sha256(b"request").hexdigest(),
         ),
@@ -69,3 +66,34 @@ def test_ambiguous_handoff_never_marks_statement_sent_or_retries() -> None:
     assert record.statement_sent_at is None
     assert OutcomeMessage.objects.get(moderation_record=record).state == "ambiguous"
     assert deliver_one(timezone.now()) == "empty"
+
+
+def test_approval_queues_statement_only_after_successful_publication() -> None:
+    from core.operations import approve_candidate
+
+    EditionGate.objects.get_or_create(pk=1)
+    account = Account.objects.create(email="writer@example.org", locale="en")
+    testimony = submit_testimony(
+        account.pk,
+        Submission("A testimony", "en", "16-or-over", "en"),
+    )
+    revision = testimony.revisions.get()
+
+    def fail(_testimony: int, _revision: int) -> str:
+        raise OSError("journal unavailable")
+
+    with pytest.raises(OSError, match="journal unavailable"):
+        approve_candidate(testimony.pk, revision.pk, "moderator", fail)
+    assert not OutcomeMessage.objects.exists()
+    assert not ModerationRecord.objects.exists()
+    approve_candidate(
+        testimony.pk,
+        revision.pk,
+        "moderator",
+        lambda _t, _r: "1",
+        lambda _t, _r, n: n + 1,
+    )
+    record = ModerationRecord.objects.get(revision=revision)
+    assert (
+        OutcomeMessage.objects.get(moderation_record=record).public_at_decision is True
+    )

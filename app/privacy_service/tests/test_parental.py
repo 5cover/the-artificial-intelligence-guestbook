@@ -48,9 +48,6 @@ def make_case(
         parental_consent_at=now,
         parental_method="email-link",
         parent_withdrawal_token_hash=sha256(b"receipt").hexdigest(),
-        licence_grant_version="1",
-        terms_version="1",
-        privacy_notice_version="1",
         consent_locale="en",
     )
     baseline = parental_revision
@@ -68,9 +65,6 @@ def make_case(
             revision=baseline,
             declared_age_band="16-or-over",
             publication_consent_at=now,
-            licence_grant_version="1",
-            terms_version="1",
-            privacy_notice_version="1",
             consent_locale="en",
         )
     testimony.archived_revision = baseline

@@ -41,6 +41,7 @@ Variable|Local configuration
 `GUESTBOOK_PUBLIC_BASE_URL`|Use `http://127.0.0.1:8000` for local links. Tests always use the canonical URL.
 `GUESTBOOK_ALLOWED_HOSTS`|Defaults to `localhost,127.0.0.1`.
 `GUESTBOOK_FROM_EMAIL`|Defaults to `contact@theaiguestbook.org`.
+`GUESTBOOK_REPORT_URGENT_ALERT_EMAIL`|Required when debug mode is off; the operator address for urgent report alerts. Local development may leave it unset, in which case delivery of an urgent alert fails visibly.
 `GUESTBOOK_EMAIL_BACKEND`|Keep `django.core.mail.backends.console.EmailBackend` so local mail is printed to the terminal. This is the default only in debug mode. Production requires Django's SMTP backend and explicit `GUESTBOOK_FROM_EMAIL`, `GUESTBOOK_PUBLIC_BASE_URL`, `GUESTBOOK_EMAIL_HOST`, `GUESTBOOK_EMAIL_HOST_USER` and `GUESTBOOK_EMAIL_HOST_PASSWORD`; `GUESTBOOK_EMAIL_PORT` defaults to 587 and SMTP uses TLS.
 
 ## Install, migrate and test

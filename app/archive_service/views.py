@@ -74,7 +74,11 @@ def home(request: HttpRequest, locale: str | None = None) -> HttpResponse:
         return response
     if locale not in {"en", "fr"}:
         return _response("Not found", status=404)
-    return _response(render_to_string("archive_service/home.html", {"locale": locale}))
+    return _response(
+        render_to_string(
+            "archive_service/home.html", {"locale": locale}, request=request
+        )
+    )
 
 
 @require_GET

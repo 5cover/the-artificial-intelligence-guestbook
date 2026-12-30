@@ -2,7 +2,7 @@
 <html lang="{{ locale }}">
 <head><meta charset="utf-8"><title>The Artificial Intelligence Guestbook</title></head>
 <body>
-<nav aria-label="{% if locale == 'fr' %}Langue{% else %}Language{% endif %}"><a href="/en/" hreflang="en">English</a> | <a href="/fr/" hreflang="fr">Français</a></nav>
+<nav aria-label="{% if locale == 'fr' %}Langue{% else %}Language{% endif %}"><form method="post" action="{% url 'accounts:choose_language' %}">{% csrf_token %}<button name="language" value="en">English</button> <button name="language" value="fr">Français</button></form></nav>
 <main>
 <h1>The Artificial Intelligence Guestbook</h1>
 {% if locale == 'fr' %}

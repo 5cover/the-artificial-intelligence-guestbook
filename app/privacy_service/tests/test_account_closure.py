@@ -65,9 +65,6 @@ def test_closure_deletes_never_published_submission_without_tombstone() -> None:
         revision=revision,
         declared_age_band="16-or-over",
         publication_consent_at=now,
-        licence_grant_version="1",
-        terms_version="1",
-        privacy_notice_version="1",
         consent_locale="en",
     )
     target, token = request_account_closure(account.pk, now)
@@ -229,9 +226,6 @@ def test_published_closure_leaves_tombstone_and_reduces_consent() -> None:
         revision=revision,
         declared_age_band="16-or-over",
         publication_consent_at=now,
-        licence_grant_version="1",
-        terms_version="1",
-        privacy_notice_version="1",
         consent_locale="en",
     )
     target, token = request_account_closure(account.pk, now)

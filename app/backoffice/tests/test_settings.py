@@ -16,6 +16,7 @@ def load_private(overrides: dict[str, str]) -> subprocess.CompletedProcess[str]:
         "GUESTBOOK_PUBLIC_DB_PASSWORD": "reader-test-password",
         "GUESTBOOK_EMAIL_BACKEND": "django.core.mail.backends.smtp.EmailBackend",
         "GUESTBOOK_FROM_EMAIL": "test@example.org",
+        "GUESTBOOK_REPORT_URGENT_ALERT_EMAIL": "alerts@example.org",
         "GUESTBOOK_PUBLIC_BASE_URL": "https://example.org",
         "GUESTBOOK_EMAIL_HOST": "smtp.example.org",
         "GUESTBOOK_EMAIL_HOST_USER": "test",

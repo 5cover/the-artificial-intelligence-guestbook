@@ -162,12 +162,9 @@ class SubmissionForm(forms.Form):
         self,
         *,
         locale: Literal["en", "fr"],
-        licence_version: str,
-        terms_version: str,
-        privacy_version: str,
         parent_token_hash: str | None,
     ) -> Submission:
-        """Convert only valid form data; versions identify the texts actually shown."""
+        """Convert only valid form data into a submission."""
         if not self.is_valid():
             raise ValueError("a valid submission form is required")
         data = self.cleaned_data
@@ -186,9 +183,6 @@ class SubmissionForm(forms.Form):
             language=value("language") or "",
             age_band=cast(Literal["under-16", "16-or-over"], data["age_band"]),
             locale=locale,
-            licence_version=licence_version,
-            terms_version=terms_version,
-            privacy_version=privacy_version,
             parent_email=value("parent_email"),
             parent_token_hash=parent_token_hash,
             identity_mode=cast(

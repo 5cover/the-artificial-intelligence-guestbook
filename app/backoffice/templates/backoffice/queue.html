@@ -6,6 +6,8 @@
 <h1>Review queue</h1>
 <p><a href="{% url 'backoffice:tray' %}">View staged actions</a></p>
 <p>Approval, quarantine and return with hiding are unavailable until their recovery writers and restore verification are ready.</p>
+<h2>Reports needing review</h2>
+<ul>{% for case in report_cases %}<li><a href="{% url 'backoffice:report-case' case.pk %}">Report case {{ case.pk }}, testimony {{ case.target_public_id }}</a>, received {{ case.opened_at }}, deadline {{ case.deadline_at }}</li>{% empty %}<li>No open report cases.</li>{% endfor %}</ul>
 <h2>Pending candidates</h2>
 <ul>
 {% for revision in candidates %}

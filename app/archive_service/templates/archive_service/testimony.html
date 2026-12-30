@@ -16,6 +16,7 @@
     <article lang="{{ record.language }}">{{ body_html }}</article>
     <p>{{ record.citation }}</p>
   </main>
+  <p><a href="/{{ locale }}/testimonies/{{ record.public_id }}/report">{% if locale == 'fr' %}Signaler ce témoignage{% else %}Report this testimony{% endif %}</a></p>
   <footer><a href="https://github.com/5cover/the-artificial-intelligence-guestbook">{% if locale == 'fr' %}Code source{% else %}Source code{% endif %}</a></footer>
 </body>
 </html>

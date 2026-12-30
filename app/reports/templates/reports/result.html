@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="{{ locale }}"><head><meta charset="utf-8"><title>{% if locale == 'fr' %}Signalement{% else %}Report{% endif %}</title></head>
+<body><main>
+{% if status == 'received' %}<p>{% if locale == 'fr' %}Votre signalement a été reçu pour examen.{% else %}Your report has been received for review.{% endif %}</p>
+{% elif status == 'confirmation-sent' %}<p>{% if locale == 'fr' %}Un lien de confirmation a été envoyé. Votre signalement ne sera examiné qu'après confirmation.{% else %}A confirmation link has been sent. Your report will enter review only after confirmation.{% endif %}</p>
+{% elif status == 'delivery-failed' %}<p>{% if locale == 'fr' %}L'envoi du lien n'a pas pu être confirmé. Vérifiez votre boîte de réception ; si aucun lien n'arrive, vous pouvez envoyer un nouveau signalement.{% else %}The link delivery could not be confirmed. Check your inbox; if no link arrives, you can submit a new report.{% endif %}</p>
+{% elif status == 'limited' %}<p>{% if locale == 'fr' %}La limite de signalements a été atteinte. Veuillez réessayer plus tard.{% else %}The reporting limit has been reached. Please try again later.{% endif %}</p>
+{% else %}<p>{% if locale == 'fr' %}Ce lien est invalide ou a expiré.{% else %}This link is invalid or has expired.{% endif %}</p>{% endif %}
+</main></body></html>

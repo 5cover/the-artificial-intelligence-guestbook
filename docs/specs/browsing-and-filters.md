@@ -51,7 +51,7 @@ The interface cannot protect a combination of fields that the archive publishes.
 - every identity field is optional, and empty by default;
 - the form explains that details in the testimony and its public metadata can identify someone in combination, even without a name ([privacy research](../research/privacy-failures.md#ranked-lessons));
 - before approving an anonymous or pseudonymous testimony or edit, consider the text and metadata together. If the combination is too identifying for that publication mode, ask the contributor to omit or generalize the detail before approving it; do not edit their text on their behalf;
-- under-16 contributors' testimonies publish no age, link, organization, organization type or accompanying note, or region ([PublicIdentity](data-model/PublicIdentity.md));
+- under-16 contributors' testimonies publish no age, link, organization, organization type, or region ([PublicIdentity](data-model/PublicIdentity.md));
 - a field too identifying to publish should not be public at all; hiding it from filters would not help.
 
 ## Editions

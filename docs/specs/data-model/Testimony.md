@@ -17,7 +17,7 @@ Field|Type|Policy|Notes
 `body`|`derived markdown(50000)?`|`publishable`|The body of `public_revision`; absent when the reference is absent.
 `received_at`|`instant?`|`managed`|First submission. Decides the [edition period](../data-model.md#edition-periods).
 `published_at`|`instant?`|`publishable(date)`|First publication. Published and exported as its UTC date only, to limit correlation with events ([threat model](../threat-model.md#content)).
-`withdrawn_at`|`instant?`|`managed`|Kept privately to schedule privacy revisions. Never public.
+`withdrawn_at`|`instant?`|`managed`|Kept privately to schedule privacy revisions, and cleared once the privacy revision that removes the testimony is published. Never public.
 `edition_period`|`derived year?`|`publishable`|The UTC year of `received_at` when present; absent otherwise ([edition periods](../data-model.md#edition-periods)).
 `licence`|`enum(CC-BY-4.0)?`|`publishable`|Stored per testimony so a future change does not rewrite history (ADR 0009)
 
@@ -37,7 +37,7 @@ Field|Submitted|Published|Awaiting edit|Withdrawn
 `archived_revision`|Absent|Required|Optional|Absent
 `received_at`, `edition_period`|Required|Required|Required|Absent
 `published_at`|Absent|Required|Required|Absent
-`withdrawn_at`|Absent|Absent|Absent|Required
+`withdrawn_at`|Absent|Absent|Absent|Optional, cleared when the privacy revision is published
 `licence`|Required|Required|Required|Absent
 
 ## Writing a testimony
@@ -107,6 +107,7 @@ none|`submitted`|contributor|Assign `internal_id`; write consent and receipt tim
 `published` or `awaiting-edit`|`withdrawn`|contributor or moderator|On verified withdrawal, or when a scheduled removal falls due, run the deletion lifecycle and leave a tombstone. A removal first hides a published testimony in `awaiting-edit`; it withdraws at once only when the illegal-content protocol authorizes disposal ([deferred effects](ModerationRecord.md#deferred-effects)).
 `submitted`|deleted|system|Only if the latest revision was returned and the contributor did not edit it within the [retention period and reminder rule](../retention.md#schedule).
 `submitted`|deleted|system|On the parental path, the current candidate is pending or approved and its parental request expired unconfirmed ([ParentalRequest](ParentalRequest.md)). The contributor is told and can submit again.
+`submitted`|deleted|system|An unmoderated first submission expires `routine-case-retention` after submission. The contributor is told, as for an expired parental request.
 `submitted`|deleted|contributor|Cancel a never-published submission. Clear its content and consent; no public tombstone is needed. A legal hold may delay erasure.
 `submitted`|deleted|system|A scheduled final refusal or `unreviewable` closure falls due ([deferred effects](ModerationRecord.md#deferred-effects)). Until then the submission stays private and out of the review queue, and the contributor can cancel it. No public ID or tombstone is created.
 `submitted`|deleted|moderator|Remove a never-published testimony only when authorized under the illegal-content protocol. No public ID is assigned.
@@ -138,7 +139,7 @@ A testimony is quarantined when its `active_legal_hold` field is present. Quaran
 
 ## Tombstone
 
-What remains publicly of a withdrawn or removed testimony: its `public_id` and the fact that it was withdrawn. It is not a separate object: the testimony row is reduced to the Withdrawn column above, including its internal key and private `withdrawn_at` for deletion operations.
+What remains publicly of a withdrawn or removed testimony: its `public_id` and the fact that it was withdrawn. It is not a separate object: the testimony row is reduced to the Withdrawn column above, including its internal key, an opaque identifier kept while the journal may refer to it, and its private `withdrawn_at` until the privacy revision is published.
 
 Nothing else is shown or exported: no text, identity, language, country, edition labels, cause or date. Contributor withdrawal and moderation removal look the same publicly, so a tombstone never says "removed for illegal content". The cause stays in the operational records for as long as they are retained. The withdrawal date is not shown either, even coarsened to the month, because no reader or mirror needs it and each published detail narrows who withdrew and when.
 

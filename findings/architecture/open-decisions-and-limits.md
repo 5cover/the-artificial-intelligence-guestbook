@@ -22,7 +22,7 @@ C1. The parental address after early confirmation is already decided by [ADR 004
 
 C2. Effects of a failed operation. [ADR 0039](../../docs/decisions/0039-staged-back-office-work.md) already records that a multi-system operation can leave protective or uncertain external effects. Resolved: the [deletion lifecycle](../../docs/specs/deletion-lifecycle.md#effects-the-project-cannot-undo) records each effect the project cannot undo with its result, and warns the custodian when the effect was not intended, was repeated beyond its limit, or has an unknown result. A recorded success does not stand in for an unexpected effect.
 
-C3. Ambiguous recovery. Under review with D3. The [deletion lifecycle](../../docs/specs/deletion-lifecycle.md#backups) asks for investigation of an uncertain effect and forbids its automatic repetition. For idempotent instructions, repetition is safe, so the investigation the specification needs is about authorization and scope. Whether the database changed is not the question for them.
+C3. Ambiguous recovery. Resolved in the [deletion lifecycle](../../docs/specs/deletion-lifecycle.md#backups): an uncertain effect of an idempotent instruction is repeated on replay, and investigation is reserved for questions of authorization and scope, or for a non-idempotent instruction with an unknown outcome. ADR 0022 item 3 still describes the earlier rule; amending it needs the owner's approval.
 
 ## Decisions
 

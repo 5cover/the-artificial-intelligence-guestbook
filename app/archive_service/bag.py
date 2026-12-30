@@ -54,7 +54,12 @@ def build_bag(material: EditionMaterial, destination: Path, schema_dir: Path) ->
     index = validate_snapshot(snapshot, schema_dir)
     if material.built_on <= material.cutoff:
         raise ValueError("An annual edition cannot be built on or before its cutoff")
-    if material.cutoff != date(int(snapshot.edition_id[:4]), 12, 31):
+    year = int(snapshot.edition_id[:4])
+    if material.cutoff.year != year:
+        raise ValueError("Edition cutoff must be in its edition year")
+    if "-rehearsal." not in snapshot.edition_id and material.cutoff != date(
+        year, 12, 31
+    ):
         raise ValueError("Edition cutoff must be the end of its edition year")
     files = dict(material.rendered_files)
     required = {

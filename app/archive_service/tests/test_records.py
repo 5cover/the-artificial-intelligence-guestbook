@@ -94,3 +94,41 @@ def test_bag_build_preserves_canonical_data_and_refuses_overwrite(
     with pytest.raises(FileExistsError):
         build_bag(material, destination, SCHEMAS)
     assert (destination / "data/testimonies/2.json").is_file()
+
+
+def test_rehearsal_cutoff_and_annual_cutoff_rules(tmp_path: Path) -> None:
+    from dataclasses import replace
+    from datetime import date
+
+    from archive_service.bag import EditionMaterial, build_bag
+
+    empty = snapshot()
+    material = EditionMaterial(
+        snapshot=replace(empty, edition_id="2027-rehearsal.1"),
+        rendered_files={
+            name: "example"
+            for name in (
+                "README.txt",
+                "README.fr.txt",
+                "LICENSE.txt",
+                "CHANGELOG.txt",
+                "schema/README.txt",
+                "html/index.html",
+                "provenance.json",
+            )
+        },
+        built_on=date(2027, 7, 1),
+        cutoff=date(2027, 6, 30),
+        supersedes=None,
+    )
+    assert build_bag(material, tmp_path / "rehearsal", SCHEMAS).is_dir()
+    with pytest.raises(ValueError, match="end of its edition year"):
+        build_bag(replace(material, snapshot=empty), tmp_path / "annual", SCHEMAS)
+    with pytest.raises(ValueError, match="on or before"):
+        build_bag(
+            replace(material, built_on=material.cutoff), tmp_path / "early", SCHEMAS
+        )
+    with pytest.raises(ValueError, match="in its edition year"):
+        build_bag(
+            replace(material, cutoff=date(2026, 6, 30)), tmp_path / "year", SCHEMAS
+        )

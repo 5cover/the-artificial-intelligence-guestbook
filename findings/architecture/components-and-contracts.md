@@ -19,7 +19,7 @@ back-office|OperatorCase, CaseEvent, staged tray, queue order|Named actions disp
 context|Context and reference sources in the repository|Validation and publication of context pages and reference records|rendering, archive record builders
 composition|Nothing|Settings, routes, management commands, systemd timers, logging configuration|Everything, through entry points only
 
-The table follows the [Django app convention](../../AGENTS.md#development): one app per domain area with a model. Pure components (shared, rendering, archive) are plain packages, not Django apps.
+The table follows the Django app convention: one app per domain area with a model. Pure components (shared, rendering, archive) are plain packages, not Django apps.
 
 ## Dependency model
 

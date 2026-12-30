@@ -34,11 +34,11 @@ T1 Load only applicable skills from the table. Combine them for cross-cutting wo
 
 Task|Skill
 -|-
-Assessment|[Assessment](guestbook-assessment/SKILL.md)
-Implementation|[Implementation](guestbook-implementation/SKILL.md)
-Documentation|[Documentation](guestbook-documentation/SKILL.md)
-Tracking|[Tracking](guestbook-tracking/SKILL.md)
-Research|[Research](guestbook-research/SKILL.md)
+Assessment|[Assessment](.agents/skills/guestbook-assessment/SKILL.md)
+Implementation|[Implementation](.agents/skills/guestbook-implementation/SKILL.md)
+Documentation|[Documentation](.agents/skills/guestbook-documentation/SKILL.md)
+Tracking|[Tracking](.agents/skills/guestbook-tracking/SKILL.md)
+Research|[Research](.agents/skills/guestbook-research/SKILL.md)
 
 T2 For code-level reviews, also load implementation. For durable reports or research documents, also load documentation. Findings do not authorize fixes or changes to accepted decisions.
 

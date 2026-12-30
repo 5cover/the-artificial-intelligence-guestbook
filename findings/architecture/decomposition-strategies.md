@@ -37,7 +37,7 @@ Services: [ADR 0002](../../docs/decisions/0002-single-eu-vps.md) chooses a singl
 
 ## Why the core and satellites option is recommended
 
-It keeps one owner for the candidate lifecycle. Procedures call that owner's named operations rather than writing its tables, and satellites depend only on published contracts. This follows the project's [causal simplicity convention](../../AGENTS.md#causal-simplicity-and-proportionality): one authoritative mechanism where one suffices, and decisions that can be traced. It also follows the requirement that business rules stay free of the ORM and SQL ([AGENTS.md](../../AGENTS.md#development)).
+It keeps one owner for the candidate lifecycle. Procedures call that owner's named operations rather than writing its tables, and satellites depend only on published contracts. This follows the project's causal simplicity convention: one authoritative mechanism where one suffices, and decisions that can be traced. It also follows the requirement that business rules stay free of the ORM and SQL.
 
 The option does not make the core narrow. The owner's intuition of tall and narrow components holds for the satellites and not for the core. The core is tall and deep, but it can be a pure component with inputs made of candidate facts and outputs made of a write set and an effect list. That form can be checked exhaustively, which is the strongest verification available here.
 

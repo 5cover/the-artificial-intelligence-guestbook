@@ -57,7 +57,7 @@ The reverse proxy and the application are configured to log no raw IP address. A
 24|Project mailbox: correspondence about a request|Until the request is complete||Manual, part of the deletion procedure
 25|Project mailbox: other correspondence|Up to `correspondence-retention-limit`|Receipt|Manual, monthly review; delete at 11 months
 26|Backups|`backup-retention`, equal to the object-lock period ([ADR 0015](../decisions/0015-backups-and-transactional-email.md))|Backup|Lock expiry and rotation, plus erase-on-restore|Recovery ([deletion lifecycle](deletion-lifecycle.md#backups))
-27|Encrypted off-server erase-on-restore journal|Until no restorable backup can reintroduce the erased data|Erasure instruction recorded|Scheduled job|Deletion lifecycle
+27|Encrypted off-server erase-on-restore journal|Until no restorable backup can reintroduce the erased data|Erasure recorded in the journal|Scheduled job|Deletion lifecycle
 28|Hosted editions|As published; superseded revisions deleted when a privacy revision is published||Privacy revision|Consent; archival model
 29|Mirror-operator contacts|While they ask to be notified|Registration|On request|Legitimate interest
 30|Previously published testimonies in `awaiting-edit`|Indefinitely while hidden for a required correction, until an edit is approved or the testimony is withdrawn ([Revision](data-model/Revision.md), rule 6)|Hidden for correction|Deletion lifecycle on withdrawal|Consent (6(1)(a)); the contributor can still edit or withdraw

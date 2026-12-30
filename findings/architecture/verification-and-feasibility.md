@@ -18,7 +18,7 @@ Component|Primary evidence|Notes
 shared|Unit tests; boundary tests for time and IDs|I20
 lifecycle (pure core)|Exhaustive state tests; property-based stateful tests over operation sequences; a conformance test that parses the transition and presence tables in the specifications and compares them with the code|The specification table is the oracle. A mismatch fails the build. I2, I3, I5 to I9, I25
 lifecycle (adapter)|Constraint negative tests (one per constraint, [data model rule 4](../../docs/specs/data-model.md#constraints)); model-based tests that run the same operation sequences against the pure core and the adapter and compare observable state; two-connection race tests|The model-based comparison is the main check that the adapter does what the core says
-withdrawal|Phase fault injection, with interruption after each phase; a replay test from an older snapshot; a check that each erasure has a prior durable instruction|The earlier experiment in `ignore/` showed a replay gap. Such tests must be written before the procedure, not after
+withdrawal|Phase fault injection, with interruption after each phase; a replay test from an older snapshot; a check that each erasure has a prior journal version|The earlier experiment in `ignore/` showed a replay gap. Such tests must be written before the procedure, not after
 editions|Interleaving tests with a restriction at each boundary of freeze, build and release; predecessor and successor comparison; membership tests|I10, I11
 public-read|Exhaustive comparison of the view with the predicate over the state combinations; role tests (base tables not readable by the public role); sentinel tests on every public surface|I1, I14 (projection)
 archive|Pure tests with fixtures; schema validation; bag validation with an independent BagIt library; read-back of canonical records against the frozen input; sentinel tests on real packages|The [build steps](../../docs/specs/archive-format.md#building-and-validating) already require most of these
@@ -48,7 +48,7 @@ Individually verified components do not establish system correctness. The integr
 - Model-based end-to-end runs. Random operation sequences run through the real operations and the pure model. Their observable state and public eligibility must agree at each step.
 - Visibility sweep. After every hide, withdrawal, restriction or edition change, every public path returns the required response, including search and data URLs. A cached response is the known gap (open decision D1).
 - Release race. A restriction arrives at each point between freeze, build and release. The package must not be served after the restriction.
-- Restore drill. A snapshot from before an erasure is restored onto a temporary machine, the journal is loaded independently, instructions are replayed, and the public surface is checked. The [testing and drills](../../docs/specs/deletion-lifecycle.md#testing-and-drills) section requires this before launch and yearly.
+- Restore drill. A snapshot from before an erasure is restored onto a temporary machine, the journal is loaded independently, the journal state is replayed, and the public surface is checked. The [testing and drills](../../docs/specs/deletion-lifecycle.md#testing-and-drills) section requires this before launch and yearly.
 
 Not verifiable here: that a hosting control took effect, that a mirror honoured the withdrawal list, that an email was delivered, and that a legal analysis is correct.
 

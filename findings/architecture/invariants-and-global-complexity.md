@@ -17,7 +17,7 @@ I8|Hiding blocks public access at once and invalidates derivatives|lifecycle|pub
 I9|A deferred effect rechecks appeals and holds under the same lock as the effect|lifecycle|scheduled application operation|Appeal registered before application; duplicate run; race with appeal|Tested
 I10|A published package changes only by privacy revision; membership is recorded at freeze|editions|freeze writes membership; supersession|Predecessor and successor comparison; membership seeding|Tested
 I11|A disabled or superseded package is not served, including from a stale cache|editions|per-request download gate (open decision D2)|Fault injection at the gate; restriction interleaved with release|Tested
-I12|A withdrawal reaches live pages, search, containing packages and the withdrawal list; the instruction is durable before erasure|withdrawal|phases; journal; gate|Phase fault injection; replay of an older snapshot; mirror notification is not verifiable|Tested, partly external
+I12|A withdrawal reaches live pages, search, containing packages and the withdrawal list; the erasure is recorded in the journal before it commits|withdrawal|phases; journal; gate|Phase fault injection; replay of an older snapshot; mirror notification is not verifiable|Tested, partly external
 I13|Restore keeps the service offline without a verified journal; replay is idempotent; IDs, closed accounts and retention clocks are not reset|recovery-journal, withdrawal|restore procedure|Synthetic replay tests; restore drill on infrastructure|Tested, manual drill
 I14|Exports contain no private field, secret or account data|archive, public-read|allow-list projection; archive validation|Sentinel values in real packages; source-to-output checks|Mechanical and tested
 I15|The identification store has no reference to accounts, testimonies or revisions, and is not used for sign-in or moderation|identity|schema without references; read path restricted to the legal request command|Schema test for absent references; access-path test|Mechanical and tested
@@ -53,13 +53,13 @@ These parts cannot be moved into one component, and no amount of decomposition r
 
 G1. The candidate lifecycle. The two gates, consent paths, hiding, holds, moderation decisions and publication must be decided together, so they remain one component. Decomposing it duplicates the rule. What reduces it: a pure core, an exhaustive state space and one owner.
 
-G2. Withdrawal across systems. Downloads, the journal, mail, caches, search engines and mirrors are outside any database transaction. The procedure can only be phased, recorded and fail-closed. What reduces it: explicit phases, idempotent steps, an instruction recorded before erasure, and a visible case. The residual is that a mirror cannot be verified.
+G2. Withdrawal across systems. Downloads, the journal, mail, caches, search engines and mirrors are outside any database transaction. The procedure can only be phased, recorded and fail-closed. What reduces it: explicit phases, idempotent steps, an erasure recorded in the journal before it commits, and a visible case. The residual is that a mirror cannot be verified.
 
 G3. Visibility beyond the database. A view cannot revoke output that has already been generated, cached or downloaded. Only a per-request gate on downloads and a decision on caching address this. The residual is bytes already sent.
 
 G4. The gap between snapshot and release. An edition is frozen at one instant and released later. A restriction can arrive in between. What reduces it: the restriction operation locks the membership of released editions and disables them in the same transaction, and release re-checks under the same lock. The residual is the gate's enforcement mechanism (open decision D2).
 
-G5. Recovery ordering. A commit can be lost after its instruction was written. The specifications require investigation rather than automatic repetition for ambiguous effects. What reduces it: state-conditioned instructions, so that replay can compare the restored database with the instruction's precondition and postcondition (open decision D3). The residual is a manual investigation.
+G5. Recovery ordering. A commit can be lost after its journal version was written. What reduces it: additions written before their commit and removals after it, and replay of the whole journal state, which is idempotent, so a repeated replay changes nothing. The residual is the authorization of an entry, which needs a person, and the provider's object lock and listing guarantees, which are not yet verified (open decision D3).
 
 G6. Time-based obligations. Deadlines, grace periods and retention clocks are simple individually. Together they must survive restores without resetting. The daily job must be idempotent. The residual is operational: a missed run.
 

@@ -13,7 +13,7 @@ archive|Archive schemas (copies under `archive/schema`), record builders, bag wr
 rendering|Nothing|CommonMark source to sanitized HTML, plain text and search text|Nothing
 identity|Account, SignInToken, rate-limit counters, moderator credentials, keyed hashing, restricted identification store|Sign-in, sessions, request verification, account state, restriction primitive|notifications, shared
 notifications|Message catalogue, outbox rows ([OutboxMessage](../../docs/specs/data-model/OutboxMessage.md)), delivery status|Named bilingual messages, outbox writes, a send job|shared
-recovery-journal|The independent journal store|Durable instructions, completion marks, high-water marks, verified load|shared
+recovery-journal|The independent journal store|The journal state: erased targets, restrictions in force, high-water mark; versioned writes; verified load|shared
 reporting|Notice|Report intake, email confirmation, priority from reason, urgent alerts|lifecycle, identity, notifications, back-office case primitive
 back-office|OperatorCase, CaseEvent, staged tray, queue order|Named actions dispatched to owners, result display|All operation entry points
 context|Context and reference sources in the repository|Validation and publication of context pages and reference records|rendering, archive record builders
@@ -36,12 +36,12 @@ flowchart TD
   reporting -->|"MessageRequest"| notifications
   withdrawal -->|"ErasePlan / EraseResult"| lifecycle
   withdrawal -->|"DisableRequest / BlockResult"| editions
-  withdrawal -->|"ReplayInstruction / Durable"| journal[recovery-journal]
+  withdrawal -->|"JournalVersion / Durable"| journal[recovery-journal]
   withdrawal -->|"MessageRequest"| notifications
   withdrawal -->|"VerifiedRequest"| identity
   editions -->|"SelectionQuery / EligibleSet"| publicread[public-read]
   editions -->|"FrozenRecords / Package"| archive
-  editions -->|"ReplayInstruction"| journal
+  editions -->|"JournalVersion"| journal
   publicread -->|"EligibilityPredicate"| lifecycle
   publicread -->|"RecordProjection"| archive
   publicread -->|"MarkdownSource / Html"| rendering
@@ -66,7 +66,7 @@ Each edge is a dependency, labelled with the request and result types that cross
 - Primitives: where the owner of a decision must write another component's state in the same transaction, it calls that component's primitive, such as "set account restriction" or "append case event". Primitives carry no policy. The decision owner decides.
 - Reads: a component reads another's facts through the owner's query function or, for the public, through the public-read view.
 - Effects after commit: statement emails and other external notices are rows in the notification outbox, written inside the deciding transaction and sent by a job. Delivery is at least once.
-- External durability: the journal receives instructions and high-water marks before the database action they protect.
+- External durability: the journal receives versions recording erasures, restrictions and high-water marks before the database action they protect; removals are written after it.
 - Hosted downloads: a per-request gate, owned by editions, decides whether a package is served.
 - No event bus. Derivative invalidation, if kept, is an outbox row consumed by the owner of the caching mechanism (see [open decisions](open-decisions-and-limits.md)).
 
@@ -124,7 +124,7 @@ Each specification states what must be known before implementation can start. In
 
 - Purpose: ordered, durable phases for testimony withdrawal and account closure.
 - Owns: WithdrawalRequest and its phase record.
-- Phases, in the order the [deletion lifecycle](../../docs/specs/deletion-lifecycle.md#testimony-withdrawal-procedure) and [backups](../../docs/specs/deletion-lifecycle.md#backups) require: verify the request (identity); disable hosted downloads (editions); persist and verify the replay instruction (journal); erase through the lifecycle erase plan; invalidate derivatives (outbox); update the withdrawal list; schedule privacy revisions (editions); list manual follow-up; notify the contributor; record completion evidence. Account closure is the last phase, after the identification record is written.
+- Phases, in the order the [deletion lifecycle](../../docs/specs/deletion-lifecycle.md#testimony-withdrawal-procedure) and [backups](../../docs/specs/deletion-lifecycle.md#backups) require: verify the request (identity); disable hosted downloads (editions); record the erasure in the journal, and verify it (recovery-journal); erase through the lifecycle erase plan; invalidate derivatives (outbox); update the withdrawal list; schedule privacy revisions (editions); list manual follow-up; notify the contributor; record completion evidence. Account closure is the last phase, after the identification record is written.
 - Must enforce: I12, I13 (procedure part).
 - Must not: contain a generic workflow engine. The phase list is explicit and the current phase is stored in the case.
 - Needed before starting: the deletion lifecycle, the journal decision (see [open decisions](open-decisions-and-limits.md)) and [ADR 0022](../../docs/decisions/0022-restore-journal-and-closed-case-deletion.md).
@@ -179,9 +179,9 @@ Each specification states what must be known before implementation can start. In
 
 ### recovery-journal
 
-- Purpose: independent durable record of replay instructions, completion marks and high-water marks.
+- Purpose: independent durable record of the journal state that restore replays.
 - Must enforce: I13 (durability and verified load), with a fail-closed rule when it is missing or unverified.
-- Must not: know domain meaning. The instruction format is defined by the withdrawal owner and versioned.
+- Must not: know domain meaning. The state format is defined by the owner of each part and versioned.
 - Needed before starting: the journal rules in the [deletion lifecycle](../../docs/specs/deletion-lifecycle.md#backups), and the storage decision in [open decisions](open-decisions-and-limits.md).
 
 ### reporting
@@ -239,7 +239,7 @@ sequenceDiagram
   B->>W: start withdrawal (verified request)
   W->>E: disable downloads of containing packages
   E-->>W: block verified
-  W->>J: persist replay instruction
+  W->>J: write journal version with the erasure
   J-->>W: durable
   W->>L: erase (one transaction, erase plan)
   L->>N: outbox rows (statement, invalidation)

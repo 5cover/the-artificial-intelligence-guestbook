@@ -30,7 +30,7 @@ D1. Caching of public responses. Resolved by [ADR 0044](../../docs/decisions/004
 
 D2. Per-request download gate. Resolved by ADR 0044: the application checks the edition's current state on each package request before any byte is sent, and the response is `no-store`. The [identifiers](../../docs/specs/identifiers.md#data-urls) page is updated.
 
-D3. Recovery of ambiguous instructions. Under review; the earlier proposal is withdrawn in favour of a simpler one. Established erasure, high-water and restriction instructions are idempotent, so repeating one after an uncertain commit is safe, and a before-state and after-state check adds nothing for them. Two questions remain: whether an uncommitted instruction was authorized and in scope, which needs a person, and whether a replayed restriction can undo a later lawful change, which needs each entry to carry a sequence number per target and replay in order. The owner has not yet decided. It blocks the journal format.
+D3. Recovery of ambiguous instructions. Resolved in the [deletion lifecycle](../../docs/specs/deletion-lifecycle.md#backups): the journal holds a versioned state, which restore replays idempotently. Additions are written before their commit and removals after it, so a failed commit cannot lift a restriction. Open: whether the backup provider supports object lock and complete listings (deletion lifecycle, open question 2). Neither is verified.
 
 D4. Stored baseline or derived selection. Resolved as "keep the stored baseline" (see T4). The question of whether a derived selection would select the same revision in every restoration history remains a possible future check.
 

@@ -26,3 +26,4 @@ Constraints:
 1. `scope = 'other'` requires a request summary while the case is active.
 2. `requested_at <= verified_at <= completed_at`, where present.
 3. `completed_at IS NOT NULL` implies `testimony IS NULL`.
+4. At most one open request per testimony: a partial unique index on `testimony` where `completed_at IS NULL`.

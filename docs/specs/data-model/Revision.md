@@ -40,7 +40,7 @@ Constraints:
 3. A revision keeps its identity when it keeps its body. When the body is deleted under rule 7, clear the identity as well.
 4. `prediction_horizon IS NOT NULL` implies `prediction IS NOT NULL`.
 5. A retained revision body has a declared language. Clearing the body clears its language.
-6. An active returned candidate retains its review record until the candidate is superseded, withdrawn or deleted; the record may then expire under the retention schedule.
+6. An active candidate that was sent back to the contributor retains its review record until the candidate is superseded, withdrawn or deleted; the record may then expire under the retention schedule.
 
 Rules:
 

@@ -120,7 +120,7 @@ Constraints:
 
 1. A withdrawal request on a testimony under legal hold is recorded and answered within the deadline, but executed only once the hold ends. Without a hold, withdrawal proceeds normally in every state. Process a pending verified withdrawal before allowing public access again. Erasure can be limited where the data is needed for legal claims or a legal obligation (GDPR art. 17(3); to be confirmed in #41's open items).
 2. While a refusal or removal is scheduled, the contributor cannot submit an edit ([deferred effects](ModerationRecord.md#deferred-effects)).
-3. Consent records for submitted public revisions remain evidence while the testimony is published. A submitted correction uses its own age declaration and consent record; approving it applies the publication restrictions of that record without changing the consent evidence or captured identity of earlier revisions.
+3. Consent records for public revisions remain evidence while the testimony has a `public_revision`. A later correction uses its own age declaration and consent record; approving it applies the publication restrictions of that record without changing the consent evidence or captured identity of earlier revisions.
 4. **Domain layer:** the revision named by `archived_revision`, when present, has a body and is `approved`.
 
 ## Conflicting age declaration

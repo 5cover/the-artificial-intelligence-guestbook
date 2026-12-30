@@ -26,4 +26,4 @@ Rules:
 1. Write a `create` record with each first submission, an `edit` record with each submitted edit, and a `delete` record with each contributor cancellation, withdrawal or account closure, in the same transaction as the operation. Moderator actions are not contributor operations.
 2. Write the `account` record before the account row is deleted at closure.
 3. Restoring from a backup never resets the applicable retention clocks.
-4. No reference links a record to an account, testimony or revision, so the store stays separate from active data. Records are never used for sign-in, verification of requests or moderation. They are read only to answer a competent authority with a valid legal basis, through a documented project command.
+4. No reference links a record to an account, testimony or revision, so the store stays separate from active data. Records are never used for sign-in, verification of requests or moderation. They are read only to answer a competent authority with a valid legal basis, or a data subject's access request (GDPR art. 15), through a documented project command.

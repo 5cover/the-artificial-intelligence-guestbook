@@ -220,7 +220,7 @@ ConsentRecord|`revision`|Revision|Nullify|Cleared when the revision row is delet
 ModerationRecord|`testimony`|Testimony|Restrictive|Cleared at erase step 4, unless an open case or legal hold requires it
 ModerationRecord|`account`|Account|Restrictive|Cleared before the account row is deleted
 ModerationRecord|`revision`|Revision|Nullify|Cleared when the revision row is deleted at erase step 5
-ModerationRecord|`purged_revisions`|Revision, as a set|Restrictive|Blocks erase step 5 until the purge record is deleted ([open question](deletion-lifecycle.md#open-questions))
+ModerationRecord|`purged_revisions`|Revision, as a set|Restrictive|Cleared by erase step 4 unless an open case requires it ([erase order](deletion-lifecycle.md#erase-order))
 OperatorCase|`target_testimony`|Testimony|Nullify|Cleared when the testimony row is deleted
 OperatorCase|`target_revision`|Revision|Nullify|Cleared when the revision row is deleted at erase step 5
 WithdrawalRequest|`testimony`|Testimony|Restrictive|Cleared at erase step 4, when the request completes

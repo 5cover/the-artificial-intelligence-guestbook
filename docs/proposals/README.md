@@ -16,9 +16,7 @@ Open decisions are distinct from concluded studies. [AGENTS.md](../../AGENTS.md)
 
 - [Identification-data access and recovery](../research/legal-landscape.md#follow-up-2026-12-29-access-storage-and-recovery): the privacy review must reconcile the conflicting access rules before this part of the export is implemented and assess the loss window before launch.
 
-- [Purge records at withdrawal](../specs/deletion-lifecycle.md#open-questions): blocks erase step 5 for a testimony that has a purge record (open question 1).
-- [Outbox sender cadence and attempt limit](../specs/data-model/OutboxMessage.md#open-questions): blocks the outbox sender's schedule and its retry rules (open question 1).
-- [Backup provider object lock and listings](../specs/deletion-lifecycle.md#open-questions): blocks relying on the journal and the first production backup (open question 2).
+- [Backup provider object lock and listings](../specs/deletion-lifecycle.md#open-questions): blocks relying on the journal and the first production backup (open question 1).
 
 Recovery protocol implementation and its failure drills remain implementation work, not an accepted claim that the protocol has been proven.
 

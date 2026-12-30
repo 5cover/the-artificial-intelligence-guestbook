@@ -86,7 +86,7 @@ This order applies to every removal of a testimony's rows: a withdrawal, or the 
 1. Clear `Testimony.archived_revision`.
 2. Delete the `ParentalRequest` rows for the testimony's revisions.
 3. Delete the testimony's `ConsentRecord` rows, or for a published testimony reduce them to the evidence that the retention schedule keeps.
-4. Clear `Revision.review_record`, and clear the `ModerationRecord.testimony` and `WithdrawalRequest.testimony` links, unless an open case or legal hold still requires them.
+4. Clear `Revision.review_record`, the `ModerationRecord.testimony` and `ModerationRecord.purged_revisions` references, and the `WithdrawalRequest.testimony` link, unless an open case or legal hold still requires them.
 5. Delete the `Revision` rows. Their nullable references in `ConsentRecord`, `ModerationRecord` and `OperatorCase` are cleared by the database.
 6. Delete the `Testimony` row, unless a published testimony keeps its reduced row as the tombstone.
 
@@ -132,8 +132,4 @@ This order applies to every removal of a testimony's rows: a withdrawal, or the 
 
 ## Open questions
 
-1. [ ] A purge record references the revision rows it purged (`ModerationRecord.purged_revisions`), and those references block erase step 5 until the record is deleted. Options:
-   - A (proposed): erase step 4 also clears `purged_revisions`, unless an open case still requires them. The purge record keeps its decision, decision time, decider and reason, and the journal keeps the purged revisions as erased targets. The presence rule for `purged_revisions` is relaxed to match.
-   - B: purged revision rows keep their metadata without a testimony link, so a second kind of revision row survives withdrawal.
-   - C: the references stay until the purge record's retention ends, one year under `routine-case-retention`. This delays erasure of the testimony beyond the withdrawal procedure.
-2. [ ] Verify with the Hetzner test bucket, before the first production backup ([ADR 0015](../decisions/0015-backups-and-transactional-email.md), item 7), that: an object written under the bucket's compliance-mode object lock cannot be deleted before its retention ends; a GET by key right after a PUT returns the object; and a LIST right after a PUT includes its key. Writers depend on the second property to find the head, and restore depends on the third to find the newest version, because the head is the last version that verifies. The provider's documentation index does not state these properties, so they are not verified.
+1. [ ] Verify in the Hetzner console, before the first production backup ([ADR 0015](../decisions/0015-backups-and-transactional-email.md), item 7), that: an object written under the bucket's compliance-mode object lock cannot be deleted before its retention ends; a GET by key right after a PUT returns the object; and a LIST right after a PUT includes its key. Writers depend on the second property to find the head, and restore depends on the third to find the newest version, because the head is the last version that verifies. The provider's documentation index does not state these properties, so they are not verified. Record the outcome in this section.

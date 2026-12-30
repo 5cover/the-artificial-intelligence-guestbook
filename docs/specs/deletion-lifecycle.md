@@ -33,7 +33,7 @@ Deadline: without undue delay and within one month of receipt (GDPR art. 12(3), 
 \#|Place|What it may hold|Under project control|Removed by|Delay
 -|-|-|-|-|-
 1|PostgreSQL rows|Everything in the data model|Yes|Deletion job ([Testimony withdrawal procedure](#testimony-withdrawal-procedure), step 2)|Immediate
-2|PostgreSQL storage remnants|Dead row versions and WAL segments still on disk|Yes|Normal autovacuum and WAL recycling|Hours to days. The database volume is encrypted at rest, so remnants are not readable from a detached disk.
+2|PostgreSQL storage remnants|Dead row versions and WAL segments still on disk|Yes|Normal autovacuum and WAL recycling|Hours to days. Remnants are unreadable from a detached disk only if the volume is encrypted at rest, which the pre-launch review checks.
 3|Search vectors|Derived text|Yes|Derived in the database, so deleted with the row|Immediate
 4|Public pages and data|Live testimony page, listings, search and data response|Yes|Public eligibility check on every response; invalidate any deployed derivative|Immediate
 5|Hosted editions|Edition packages served for download|Yes|Disable an unsafe package immediately, then issue a privacy revision ([Privacy revisions of editions](#privacy-revisions-of-editions))|Access blocked immediately; replacement within the request deadline
@@ -49,6 +49,7 @@ Deadline: without undue delay and within one month of receipt (GDPR art. 12(3), 
 15|Third-party mirrors and downloads of editions|Full editions|No|The withdrawal list, and notification of known mirrors ([Withdrawal list and mirrors](#withdrawal-list-and-mirrors))|Not guaranteed
 16|Off-server erase-on-restore journal|Internal identifiers of erased targets and of restrictions in force, and the public-ID high-water mark|Yes|Pruning after affected backups expire ([Backups](#backups))|Until no restorable backup can undo the erasure
 17|Contributor's browser|An autosaved, never submitted draft ([ADR 0035](../decisions/0035-browser-only-drafts.md))|No: never sent to the project|Deleted on submission, by the discard button, or by the form 7 days after its last change|At most 7 days after the last change, once the form loads again
+18|Outbox messages|Account-addressed notices; for a closure notice, the recipient address until it is sent, withheld or fails permanently|Yes|Address cleared on send, withholding or permanent failure; rows deleted one year after queueing ([OutboxMessage](data-model/OutboxMessage.md), rules 7 and 8)|At send; rows at one year
 
 Places 13 to 15 are outside the project's control. Place 17 never reaches the project and holds nothing about a submitted testimony. Contributors are told so before they submit (deletion philosophy, principle 6), using the wording drafted in the [legal research on withdrawal and archival editions](../research/legal-landscape.md#right-to-erasure-withdrawal-and-archival-editions).
 
@@ -71,7 +72,7 @@ On a verified withdrawal, first disable affected hosted edition downloads and re
 5. Confirm that every hosted edition containing the testimony remains unavailable, then schedule its privacy revision ([Privacy revisions of editions](#privacy-revisions-of-editions)).
 6. Verify that the journal version recording the erasure is durable ([Backups](#backups)).
 7. File removal requests with major search engines for the URL if it was indexed, and with the Internet Archive if it holds captures. These are manual steps for the custodian, listed in the job's output.
-8. Notify known mirror operators ([Withdrawal list and mirrors](#withdrawal-list-and-mirrors)).
+8. The custodian may write to registered mirror contacts ([Withdrawal list and mirrors](#withdrawal-list-and-mirrors)) and lists each message in the job output. This step is manual and is not part of completion.
 9. Acknowledge that live and hosted exposure is blocked. Keep the case open while a privacy revision or notification remains pending. Once project-controlled copies are corrected, confirm completion to the contributor, including what could not be guaranteed (places 13 to 15), then delete the correspondence (place 11).
 10. At completion keep the evidence record: `public_id` and `completed_at`, with no account link. No age flag is kept: every erasure is handled at once without waiting for age evidence, which is what Loi I&L art. 51 II asks for people who were minors at collection ([WithdrawalRequest](data-model/WithdrawalRequest.md)).
 
@@ -81,7 +82,7 @@ Account closure runs the testimony withdrawal procedure, then writes the account
 
 ## Erase order
 
-This order applies to every removal of a testimony's rows: a withdrawal, or the erasure of a never-published submission. It runs only when no legal hold is active ([Testimony](data-model/Testimony.md), constraint 1). The references between the rows are restrictive unless they are declared `nullify`, so a row can be deleted only after the rows that point to it. Step 2 of the withdrawal procedure runs this order; the other data-model pages refer here rather than stating their own order.
+This order applies to every removal of a testimony's rows: a withdrawal, or the erasure of a never-published submission. It runs only when no legal hold is active ([Testimony](data-model/Testimony.md), constraint 1), except a disposal that the illegal-content protocol authorizes, which waits while an authority has asked for preservation ([ModerationRecord](data-model/ModerationRecord.md#deferred-effects)). The references between the rows are restrictive unless they are declared `nullify`, so a row can be deleted only after the rows that point to it. Step 2 of the withdrawal procedure runs this order; the other data-model pages refer here rather than stating their own order.
 
 1. Clear `Testimony.archived_revision`.
 2. Delete the `ParentalRequest` rows for the testimony's revisions.
@@ -108,7 +109,7 @@ This order applies to every removal of a testimony's rows: a withdrawal, or the 
 
 1. Backups rotate (ADR 0015) so that none is older than the [`backup-retention`](data-model.md#named-durations) window. A withdrawn testimony disappears from all backups within that window after withdrawal. The window is [`backup-retention`](data-model.md#named-durations), and the compliance-mode object lock of [ADR 0015](../decisions/0015-backups-and-transactional-email.md) holds each backup for that window. Each daily backup is immutable for that window, even against a compromised server, and expires when its lock ends. The window is published in the privacy notice. The tradeoff is recovery depth (60 or 90 days would allow later detection of corruption) against how long withdrawn data persists.
 2. Erase-on-restore journal: an encrypted journal kept with the backup provider, separate from snapshots and recoverable without the application server ([ADR 0022](../decisions/0022-restore-journal-and-closed-case-deletion.md)). Restore replays the journal state, which has three parts and no erased value:
-   - erased targets, by internal identifier and scope, covering withdrawals, narrower corrections, account closure, deletion of closed illegal-content files and secret purges;
+   - erased targets, by internal identifier and scope, covering every run of the erase order (withdrawals, and the cancellation, refusal and expiry of never-published submissions), narrower corrections, account closure, deletion of closed illegal-content files and secret purges;
    - restrictions in force, by internal identifier and kind, covering hides, holds, withdrawals and privacy corrections;
    - the public-ID high-water mark, the greatest public ID allocated.
    1. Each change writes a new version of the journal state, which holds the full state after the change and the digest of the previous version. A version is written once and is never overwritten. It is deleted only under item 4. Each version is protected by object lock for the backup retention window, if the provider supports it (see [open questions](#open-questions)). Writers are serialized by a row lock in the application database, held until the operation finishes. The lock coordinates runtime writers only; restore does not depend on it. A writer finds the head by checking for the next version number, and builds on any version it finds there, so a version left by an earlier writer whose commit failed is kept, not overwritten.

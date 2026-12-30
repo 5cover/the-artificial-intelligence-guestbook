@@ -17,7 +17,6 @@ Field|Type|Policy|Notes
 `testimony`|`ref(Testimony)?`|`managed(withdrawal)`|Cleared when the request completes
 `requested_at`|`instant`|`managed(withdrawal)`
 `verified_at`|`instant?`|`managed(withdrawal)`|Verification under the [deletion lifecycle](../deletion-lifecycle.md#requests)
-`steps`|`list(enum(...))`|`managed(withdrawal)`|Propagation checklist ([deletion lifecycle](../deletion-lifecycle.md#testimony-withdrawal-procedure))
 `public_id`|`public_id?`|`evidence(withdrawal)`|Kept after completion, with no account link ([legal research on withdrawal and archival editions](../../research/legal-landscape.md#right-to-erasure-withdrawal-and-archival-editions))
 `completed_at`|`instant?`|`evidence(withdrawal)`
 

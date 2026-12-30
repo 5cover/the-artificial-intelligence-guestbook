@@ -14,7 +14,7 @@ Concurrent operations on different testimonies do not interact: they touch diffe
 
 ## Lock order
 
-Within the lifecycle, every operation that locks more than one row takes the locks in this order: testimony, revision, consent record, parental request, moderation record, operator case. An operation reads the rows it decides on after taking their locks, and refuses a stale decision.
+Within the lifecycle, every operation that locks more than one row takes the locks in this order: account, testimony, withdrawal request, revision, consent record, parental request, moderation record, operator case, outbox message, edition gate. An operation reads the rows it decides on after taking their locks, and refuses a stale decision.
 
 A public ID is allocated from a database sequence inside the publication transaction. Gaps are allowed ([identifiers](identifiers.md#public-id-syntax)), so the sequence needs no lock.
 

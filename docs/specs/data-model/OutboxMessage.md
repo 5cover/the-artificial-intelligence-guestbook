@@ -10,7 +10,7 @@ Field|Type|Policy|Notes
 `locale`|`enum(en, fr)`|`managed(outbox)`|Required at enqueue. No default locale is applied.
 `facts`|`text(500)`|`managed(outbox)`|Codes and dates that the message's template needs. Never free text.
 `account`|`ref(Account, nullify)?`|`managed(outbox)`|Recipient account, read when the message is sent.
-`recipient_email`|`email?`|`managed(outbox)`|Set only for a closure notice, which is queued before the account row is deleted. Cleared when the message is sent or withheld.
+`recipient_email`|`email?`|`managed(outbox)`|Set only for a closure notice, which is queued before the account row is deleted. Cleared when the message is sent, withheld or fails permanently.
 `state`|`enum(pending, sent, failed, withheld)`|`managed(outbox)`|See the presence matrix and the rules below.
 `failure`|`enum(transient, permanent)?`|`managed(outbox)`|`transient`: another attempt is scheduled. `permanent`: no further attempt is made.
 `withheld_reason`|`enum(no-contact, recipient-erased)?`|`managed(outbox)`|Why the message was not sent.
@@ -24,7 +24,7 @@ State and field presence:
 
 Field|Pending|Sent|Failed|Withheld
 -|-|-|-|-
-`recipient_email`|Optional, for a closure notice only|Absent|Optional, for a closure notice only|Absent
+`recipient_email`|Optional, for a closure notice only|Absent|Optional, for a closure notice with a transient failure only|Absent
 `next_attempt_at`|Required|Absent|Required|Absent
 `claimed_until`|Optional|Absent|Optional|Absent
 `failure`|Absent|Absent|Required|Absent
@@ -44,6 +44,7 @@ Rules:
 4. A pending or failed message needs a recipient: an account reference or a `recipient_email`. When the account row is deleted and no `recipient_email` is held, the message is withheld with `recipient-erased`.
 5. A recipient without a usable contact channel is withheld with `no-contact`, as the [moderation record](ModerationRecord.md) notice rule requires.
 6. A crash after the provider accepts a message and before `sent` is recorded sends a duplicate later ([ADR 0045](../../decisions/0045-at-least-once-transactional-mail.md)).
-7. `recipient_email` is kept only until the message is sent or withheld.
+7. `recipient_email` is kept only while the message can still be attempted: it is cleared when the message is sent, withheld or fails permanently.
 8. Sent, withheld and permanently failed rows are deleted one year after `queued_at`, under `routine-case-retention` ([retention schedule](../retention.md), row 36).
 9. A closure notice carries its `recipient_email`, because its account row is deleted in the same closure, and the notice is sent only after that commit.
+10. Mail that carries a secret link is not queued. Sign-in, parental request and parental receipt mail are sent once, directly after the commit that causes them ([ADR 0045](../../decisions/0045-at-least-once-transactional-mail.md)).

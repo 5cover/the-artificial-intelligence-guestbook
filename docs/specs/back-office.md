@@ -70,7 +70,7 @@ Each card shows its kind, how long it has been waiting, its deadline where one a
 The named action "compile subject data" answers an access request (GDPR art. 15) without handwritten SQL. It is keyed by a verified account email and produces a ZIP archive that the custodian downloads through the tunnel.
 
 1. The archive contains one JSON file per kind of record and a `README.txt` in the requester's interface language. The README says what each file is, and includes a data dictionary generated from the data model's field descriptions, policies and conceptual types, so the result is intelligible without the application.
-2. It contains the account, the testimony and every retained revision (including a pending or returned candidate), the consent records, the moderation records and statements of reasons about them, the notices they filed as a reporter, and their identification records.
+2. It contains the account, the testimony and every retained revision (including a pending or returned candidate), the consent records, the moderation records and statements of reasons about them, the notices they filed as a reporter, and their identification records, and the notices sent to the account (outbox messages: message name, locale and times).
 3. It excludes other people's data, notably the identity of a reporter in a notice about the requester's testimony (GDPR art. 15(4); reporters are not identified to contributors).
 4. The case records the action and its outcome, never a copy. The custodian attaches the archive to the reply and deletes the local file; the mailbox copy is deleted with the correspondence when the request completes (retention row 24).
 

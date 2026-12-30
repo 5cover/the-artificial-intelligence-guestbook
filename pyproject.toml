@@ -17,6 +17,8 @@ dependencies = [
 [dependency-groups]
 dev = [
   "django-stubs[compatible-mypy]>=6.1.4,<6.2",
+  "hypothesis>=6.179.0",
+  "import-linter>=2.18",
   "jsonvet>=4.1.1",
   "mdlint>=0.6.0",
   "pytest>=9.2.0",

@@ -1,12 +1,10 @@
 # 0011. The interface calls a contribution a "testimony" ("témoignage")
 
-Status: Accepted (2026-11-15)
-
 Issue: #44
 
 ## Context
 
-[founding plan: Naming](../plans/main.md#naming) recommended plain interface copy built on "entry" ("write an entry", "anonymous entry"), keeping "testimony" for methodology and implementation. "Testimony" was already the term in code, URLs, identifiers and documentation, replacing "voices". That left only the visible interface wording open.
+[founding plan: Naming](../plans/main.md#naming) recommended plain interface copy built on "entry" ("write an entry", "anonymous entry"), keeping "testimony" for methodology and implementation. "Testimony" is already the term in code, URLs, identifiers and documentation, so only the visible interface wording is open.
 
 ## Decision
 

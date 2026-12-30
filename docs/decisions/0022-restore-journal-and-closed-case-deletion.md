@@ -1,7 +1,5 @@
 # 0022. Keep the erasure journal off-server and delete closed illegal-content files
 
-Status: Accepted (2026-11-29); items 2 and 3 amended (2026-12-30)
-
 Issue: #16, #18, #33, #41
 
 ## Context

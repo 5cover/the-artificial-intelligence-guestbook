@@ -1,10 +1,8 @@
 # 0036. Create accounts at the first successful sign-in
 
-Status: Accepted (2026-12-13)
-
 ## Context
 
-The account model recorded when an address was first verified, which implied that an account existed as soon as someone requested a sign-in link. Anyone could then make the service store an arbitrary person's address, and the retention clock for unused accounts had no starting event. The specifications also did not say whether deleting an account that never submitted anything sends its address to the restricted store of [ADR 0021](0021-hosting-identification-data-retention.md), or whether a contributor can change their address.
+An account created on request would let anyone make the service store an arbitrary person's address, and an unused account would have no starting event for its retention clock. The specifications must also say whether deleting an account that never submitted anything sends its address to the restricted store of [ADR 0021](0021-hosting-identification-data-retention.md), or whether a contributor can change their address.
 
 ## Decision
 
@@ -14,7 +12,7 @@ The account model recorded when an address was first verified, which implied tha
 
 ## Consequences
 
-- The account model no longer needs a verification timestamp, and every account has a last sign-in from which the inactivity clock runs.
+- Accounts need no verification timestamp; each has a last sign-in from which the inactivity clock runs.
 - A sign-in request for someone else's address leaves nothing beyond the short-lived token.
 - Losing a mailbox makes self-service withdrawal impossible; the privacy notice and the account page say so, as ADR 0003 already requires for throwaway addresses.
 - Revisit item 3 when repeated requests make the manual path a bottleneck ([roadmap](../roadmap.md#deferred-capabilities)), and item 2 if the legal review reads the decree differently.

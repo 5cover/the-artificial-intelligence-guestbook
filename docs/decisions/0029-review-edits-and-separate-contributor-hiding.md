@@ -1,7 +1,5 @@
 # 0029. Review public edits and let contributors hide independently
 
-Status: Accepted (2026-12-10)
-
 Issue: #24
 
 ## Context
@@ -18,4 +16,4 @@ Define the rule in the domain and enforce it for PostgreSQL public reads through
 
 ## Consequences
 
-The [testimony model](../specs/data-model/Testimony.md) defines visibility and the [revision model](../specs/data-model/Revision.md) defines retention and access. Exact screen layout remains for frontend design. The prototype is unchanged.
+The [testimony model](../specs/data-model/Testimony.md) defines visibility and the [revision model](../specs/data-model/Revision.md) defines retention and access. Exact screen layout remains for frontend design.

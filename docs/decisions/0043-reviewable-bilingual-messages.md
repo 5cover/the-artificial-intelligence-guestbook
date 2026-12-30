@@ -1,14 +1,12 @@
 # 0043. Keep transactional messages reviewable in French and English
 
-Status: Accepted (2026-12-19)
-
 Issue: #28, #48
 
 ## Context
 
 The [multilingual principles](../constitution/multilingual-principles.md) require French and English throughout the public interface and its notifications, independently of the testimony's language. Some transactional messages explain decisions, deadlines or requests for consent. A single custodian needs to be able to review both versions and compare the wording with the governing rules.
 
-The prototype embeds subjects and bodies in Python send helpers across accounts, testimonies, moderation and reports. Some messages are assembled from separate fragments. Marking those strings for translation does not give the custodian a way to review each complete message in both languages without following its Python code. The helpers also do not explicitly select the recipient's locale, which matters when a moderator triggers a send or a background job runs it. Do not retain that organization as the implementation baseline.
+Subjects and bodies embedded in Python send helpers across accounts, testimonies, moderation and reports cannot be reviewed as whole messages, and some are assembled from separate fragments. Marking those strings for translation does not give the custodian a way to review each complete message in both languages without following the code. The helpers also do not explicitly select the recipient's locale, which matters when a moderator triggers a send or a background job runs it.
 
 ## Decision
 

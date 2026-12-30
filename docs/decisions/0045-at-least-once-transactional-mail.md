@@ -1,9 +1,5 @@
 # 0045. At-least-once delivery of transactional mail
 
-Status: Accepted (2026-12-30)
-
-Issue: none
-
 ## Context
 
 Sign-in, parental confirmation, withdrawal and moderation notices are sent through a transactional mail provider after the decision that causes them is committed ([ModerationRecord](../specs/data-model/ModerationRecord.md)). The message is recorded in an outbox and sent with retry on failure. A process that stops after the provider accepts a message, and before the sent status is saved, will send the message again on recovery. Exactly-once delivery would need an idempotency key honoured by the provider end to end, and that has not been verified for the chosen provider.

@@ -1,7 +1,5 @@
 # 0031. Launch without a public moderation turnaround target
 
-Status: Accepted (2026-12-12)
-
 Issue: #19, #33
 
 ## Context

@@ -1,10 +1,8 @@
 # 0038. Defer the irreversible effects of moderation decisions
 
-Status: Accepted (2026-12-13)
-
 ## Context
 
-The publishing rules let either side ask for a review of any decision within 30 days. Two decisions made a successful review impossible. A final refusal cleared the submission's content at once, and no retention row covered it. A removal withdrew a published testimony, and nothing leads from `withdrawn` back to `published`. The decision list also had no way to restore a testimony hidden by mistake.
+The publishing rules let either side ask for a review of any decision within 30 days. A refusal that clears the submission's content at once, or a removal that withdraws a published testimony, would make a successful review impossible, since a withdrawn testimony does not return to published.
 
 Removal remains necessary although published content was reviewed before publication, for two cases no other decision serves. The first is a legal obligation to delete published content: a court decision, an authority's removal order, or the illegal-content protocol's disposal at the end of a legal hold. The second is a published testimony whose whole substance breaks a rule, so that no correction can fix it. Review is fallible, and the DSA notice mechanism exists for content already published. Hiding for correction alone would keep such content stored indefinitely and leave its disposal to the contributor.
 

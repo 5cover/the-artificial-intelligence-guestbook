@@ -1,7 +1,5 @@
 # 0016. Licences for the project's own material and for editions
 
-Status: Accepted (2026-11-19)
-
 Issue: #43
 
 ## Context

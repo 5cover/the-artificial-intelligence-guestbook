@@ -1,10 +1,8 @@
 # 0037. Retain only already collected identification data in the first release
 
-Status: Accepted (2026-12-13)
-
 ## Context
 
-[ADR 0021](0021-hosting-identification-data-retention.md) applies the hosting retention regime of Decree 2021-1362 and required mapping the fields actually collected before launch. Until that mapping existed, an implementation could not tell what a submission, edit or deletion must write to the restricted store, and the data model had no object for it. ADR 0021 forbids introducing raw IP logging for the decree alone, and says rotating anti-abuse hashes cannot be assumed to satisfy Article 5.
+[ADR 0021](0021-hosting-identification-data-retention.md) applies the hosting retention regime of Decree 2021-1362 and required mapping the fields actually collected before launch. The mapping decides what a submission, edit or deletion must write to the restricted store, and the data model needs an object for it. ADR 0021 forbids introducing raw IP logging for the decree alone, and says rotating anti-abuse hashes cannot be assumed to satisfy Article 5.
 
 The alternative was to collect originating IP addresses for content operations into the restricted store only. That would satisfy a broader reading of Article 5, but it contradicts the rule that no raw IP address enters a persistent store and would create a high-risk dataset.
 
@@ -16,6 +14,6 @@ The alternative was to collect originating IP addresses for content operations i
 
 ## Consequences
 
-- The restricted store is implementable and testable now, and the retention rows 5, 32 and 33 name concrete data.
+- The restricted store can be implemented and tested, and retention rows 5, 32 and 33 name concrete data.
 - The [legal review](0007-privacy-review-path.md) confirms this mapping, in particular that not collecting originating connection data is permissible under Article 8. If it is not, the field list of IdentificationRecord changes without a model redesign.
-- This records the mapping that ADR 0021's consequences required before launch.
+- This records the mapping that ADR 0021 requires before launch.

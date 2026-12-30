@@ -1,12 +1,10 @@
 # 0027. Two environments, invented test data, and an empty production at launch
 
-Status: Accepted (2026-12-01)
-
 Issue: #47
 
 ## Context
 
-Nothing specified how environments and test data are separated. The deletion drill ran "on the production system with a test testimony", and a published test testimony would leave a permanent tombstone, a used public ID and a withdrawal list entry. Rehearsals need data before any real testimony exists. The project has one custodian and one server.
+Nothing specified how environments and test data are separated. A deletion drill on the production system with a published test testimony would leave a permanent tombstone, a used public ID and a withdrawal list entry. Rehearsals need data before any real testimony exists. The project has one custodian and one server.
 
 ## Decision
 

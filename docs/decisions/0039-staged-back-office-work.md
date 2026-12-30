@@ -1,10 +1,8 @@
 # 0039. Stage back-office decisions and apply them as separate operations
 
-Status: Accepted (2026-12-13)
-
 ## Context
 
-[ADR 0034](0034-private-back-office-and-action-history.md) introduced the private workbench and required that an attempted action be distinguishable from a completed one, but left its layout and the moment decisions take effect open. Applying a decision on each click gives no chance to review a session's choices before they take effect. A failure partway through a multi-step operation could leave a state that only handwritten SQL would repair, which the project forbids. With several kinds of work, deadlines and deferred effects, the custodian needs the state of every item to be explicit and the most important work to be the most visible.
+[ADR 0034](0034-private-back-office-and-action-history.md) requires that an attempted action be distinguishable from a completed one. Applying a decision on each click gives no chance to review a session's choices before they take effect. A failure partway through a multi-step operation could leave a state that only handwritten SQL would repair, which the project forbids. With several kinds of work, deadlines and deferred effects, the custodian needs the state of every item to be explicit and the most important work to be the most visible.
 
 ## Decision
 

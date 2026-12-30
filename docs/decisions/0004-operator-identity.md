@@ -1,14 +1,12 @@
 # 0004. The operator is publicly named; the mentions légales use the non-professional route
 
-Status: Accepted (2026-11-15)
-
 Issue: #19
 
 ## Context
 
 An archive asks contributors and future readers to trust its custody and provenance, which favours a named custodian.
 
-LCEN art. 1-1 I 1 requires a natural-person publisher to publish their name, domicile and telephone number. Art. 1-1 II lets a non-professional publisher publish only the host's name and address, provided they have given their identification details to the host. The owner recalled that no physical address is needed. A follow-up search confirmed this for non-professional publishers ([legal research, section 1, follow-up](../research/legal-landscape.md#follow-up-2026-11-15-no-domicile-under-the-art-1-1-ii-route)).
+LCEN art. 1-1 I 1 requires a natural-person publisher to publish their name, domicile and telephone number. Art. 1-1 II lets a non-professional publisher publish only the host's name and address, provided they have given their identification details to the host. No physical address is needed for non-professional publishers ([legal research, section 1, follow-up](../research/legal-landscape.md#follow-up-2026-11-15-no-domicile-under-the-art-1-1-ii-route)).
 
 ## Decision
 

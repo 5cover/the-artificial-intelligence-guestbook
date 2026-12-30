@@ -1,12 +1,10 @@
 # 0005. Track work publicly
 
-Status: Accepted (2026-11-15)
-
 Issue: #1
 
 ## Context
 
-The repository is public. The owner first intended a private Kanban board, then chose to make it public.
+The repository is public, so its tracking is public too.
 
 ## Decision
 

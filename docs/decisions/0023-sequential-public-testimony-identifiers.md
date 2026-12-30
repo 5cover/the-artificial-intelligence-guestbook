@@ -1,7 +1,5 @@
 # 0023. Assign sequential public testimony IDs at first publication
 
-Status: Accepted (2026-11-30)
-
 Issue: #15, #24
 
 ## Context
@@ -16,4 +14,4 @@ Authors manage their testimony at the authenticated account route without an ID 
 
 ## Consequences
 
-IDs reveal allocation order, not the number of drafts or submissions. The archive serializes IDs as strings. Withdrawal codes and sign-in links remain unguessable credentials; this decision does not change them. The prototype's random public IDs are a known difference to address after the specification audit.
+IDs reveal allocation order, not the number of drafts or submissions. The archive serializes IDs as strings. Withdrawal codes and sign-in links remain unguessable credentials; this decision does not change them.

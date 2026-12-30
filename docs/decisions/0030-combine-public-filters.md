@@ -1,7 +1,5 @@
 # 0030. Combine public filters and reduce identification risk before publication
 
-Status: Accepted (2026-12-12)
-
 Issue: #27
 
 ## Context
@@ -16,4 +14,4 @@ Keep account linkage private and explain that publishing without a name does not
 
 ## Consequences
 
-[Privacy assumption 7](../constitution/privacy-assumptions.md#principles) and the [editorial principles](../constitution/editorial-principles.md#presentation) replace the filter ban with publication-time safeguards. The [browsing specification](../specs/browsing-and-filters.md#where-privacy-is-decided) defines those safeguards for the site and archive. The older filter-threshold suggestions in the privacy research remain historical recommendations, not requirements.
+[Privacy assumption 7](../constitution/privacy-assumptions.md#principles) and the [editorial principles](../constitution/editorial-principles.md#presentation) replace the filter ban with publication-time safeguards. The [browsing specification](../specs/browsing-and-filters.md#where-privacy-is-decided) defines those safeguards for the site and archive.

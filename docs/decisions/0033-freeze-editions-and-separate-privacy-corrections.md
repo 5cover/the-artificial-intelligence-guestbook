@@ -1,12 +1,10 @@
 # 0033. Freeze approved content for editions and separate privacy corrections
 
-Status: Accepted (2026-12-13)
-
 Issue: #13, #16, #38
 
 ## Context
 
-ADR 0026 made every pending edit of a testimony received before the cutoff block the cumulative annual edition, even when a safe approved version was already public. The archive specification also made a privacy correction depend on rebuilding an entire edition before an unsafe download could be removed.
+A pending edit of a testimony received before the cutoff must not block the cumulative annual edition when a safe approved version is already public. A privacy correction must not depend on rebuilding an entire edition before an unsafe download can be removed.
 
 ## Decision
 
@@ -18,4 +16,4 @@ The bag contains only intrinsic provenance. Digests of the completed bag and com
 
 ## Consequences
 
-This replaces ADR 0026 item 2 and its backlog consequence. The edition can proceed while ordinary review continues, but the custodian must tell readers what the snapshot includes and follow up on unpublished first submissions. Privacy correction is a separate, traceable release operation, not a fresh selection from the live database.
+The edition can proceed while ordinary review continues, but the custodian must tell readers what the snapshot includes and follow up on unpublished first submissions. Privacy correction is a separate, traceable release operation, not a fresh selection from the live database.

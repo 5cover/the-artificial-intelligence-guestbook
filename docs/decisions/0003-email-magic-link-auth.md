@@ -1,7 +1,5 @@
 # 0003. Authenticate contributors with email magic links, defended in depth
 
-Status: Accepted (2026-11-15)
-
 Issue: #22
 
 ## Context
@@ -10,7 +8,7 @@ Authentication exists for anti-abuse and to validate later withdrawal requests, 
 
 OAuth makes mass account creation somewhat harder but excludes people without those accounts, sends login metadata to non-EU companies, adds one maintained integration per provider, and complicates withdrawal if the contributor loses the account. Magic links work for everyone, including parents in a consent flow, and the private email doubles as the contact and withdrawal channel.
 
-The owner raised the risk of spam via temporary email addresses and asked whether to allowlist domains. An allowlist was rejected because it would exclude legitimate ISP, institutional, small and privacy-focused providers, contradicting "anybody can express themselves" ([founding plan: Who can contribute](../plans/main.md#who-can-contribute)). No authentication method stops a determined spammer, so the goal is to make spam unprofitable and cheap to clear.
+Temporary email addresses invite spam, but an allowlist of email domains is rejected: it would exclude legitimate ISP, institutional, small and privacy-focused providers, contradicting "anybody can express themselves" ([founding plan: Who can contribute](../plans/main.md#who-can-contribute)). No authentication method stops a determined spammer, so the goal is to make spam unprofitable and cheap to clear.
 
 ## Decision
 

@@ -1,7 +1,5 @@
 # 0024. Record the end of a legal hold
 
-Status: Accepted (2026-11-30)
-
 Issue: #24, #41
 
 ## Context
@@ -13,8 +11,7 @@ A legal hold opens with a `quarantine` moderation record, which the testimony's 
 1. Add `lift-hold` to the moderation decisions. Ending a moderator-opened hold writes a `lift-hold` moderation record and clears `active_legal_hold` in the same transaction. The record cites the authorizing rule or protocol step in `reason`, may carry a private `note`, and records `decided_by` and `decided_at`. It does not change the lifecycle state or the revisions.
 2. Any correction, return or removal that the hold requires is its own moderation decision, recorded before the `lift-hold` or in the same transaction. The `quarantine` record and the `lift-hold` record together give the history of each hold.
 3. Holds are never cleared by hand outside this decision.
-4. Replaced by [ADR 0042](0042-parallel-parental-confirmation.md), which gives parental confirmation links the 30-day lifetime of their request.
 
 ## Consequences
 
-Every hold has a traceable end in the moderation records, which also record destructive actions under [ADR 0025](0025-moderator-totp-and-recorded-destructive-actions.md). The prototype must be changed to write `lift-hold`.
+Every hold has a traceable end in the moderation records, which also record destructive actions under [ADR 0025](0025-moderator-totp-and-recorded-destructive-actions.md). Every ended hold is recorded as `lift-hold`.

@@ -1,7 +1,5 @@
 # 0032. Keep the first release small and defer testimony translations
 
-Status: Accepted (2026-12-13)
-
 ## Context
 
 Each public derivative and separate workflow has to be reviewed, preserved and removed when necessary. The first release is maintained by one person. The founding plan requires readable editions and French and English contributor flows, but does not require the project to publish translations of testimonies immediately.

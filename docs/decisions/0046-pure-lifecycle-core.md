@@ -1,9 +1,5 @@
 # 0046. The lifecycle is a pure core behind the persistence adapter
 
-Status: Accepted (2026-12-30)
-
-Issue: none
-
 ## Context
 
 The candidate lifecycle is one tall component: publication, consent gates, hiding, holds, moderation decisions and public identifiers must change together ([decomposition study](../../findings/architecture/README.md)). [AGENTS.md](../../AGENTS.md) requires business rules to stay free of the Django ORM and SQL. Keeping the rules in the ORM would couple them to one persistence technology, and a pure core is a second representation of the same facts. Two representations can diverge, so the choice has a cost that must be controlled by tests.

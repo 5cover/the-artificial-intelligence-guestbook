@@ -1,7 +1,5 @@
 # 0019. Context pages orient readers without becoming a knowledge archive
 
-Status: Accepted (2026-11-28)
-
 Issue: #36
 
 ## Context

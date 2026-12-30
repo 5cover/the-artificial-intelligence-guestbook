@@ -1,7 +1,5 @@
 # 0028. Purge secret-bearing revisions separately from the review decision
 
-Status: Accepted (2026-12-07)
-
 Issue: #24
 
 ## Context
@@ -14,4 +12,4 @@ Purge all affected retained revision bodies and fields, not just the latest vers
 
 ## Consequences
 
-The contributor corrects the testimony from safe material. If there is no safe approved revision, a previously published testimony stays hidden until a correction is approved. Affected hosted packages are taken down pending privacy revision. The prototype is unchanged during this design pass.
+The contributor corrects the testimony from safe material. If there is no safe approved revision, a previously published testimony stays hidden until a correction is approved. Affected hosted packages are taken down pending privacy revision.

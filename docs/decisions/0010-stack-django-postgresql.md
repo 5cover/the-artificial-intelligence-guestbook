@@ -1,22 +1,14 @@
 # 0010. Application stack: Django 5.2 LTS on PostgreSQL 18
 
-Status: Accepted (2026-11-15)
-
 Issue: #7
 
 ## Context
 
-The [stack RFP](../proposals/stack-rfp.md) applied pass/fail gates, then 15 weighted criteria derived from the plan and the ADRs, to thirteen candidates and a reference anti-stack. Its criteria were revised after owner review: churn was redefined as the cost of staying supported, a type-system criterion was added, and security was raised.
+The [stack RFP](../proposals/stack-rfp.md) applied pass/fail gates, then 15 weighted criteria derived from the plan and the ADRs, to thirteen candidates and a reference anti-stack.
 
-Django scored highest under both the original and the revised criteria (88.6 and 86.4), well ahead of Symfony (77.4). Its lead comes from the first-party admin for one-person moderation, gettext-based i18n, PostgreSQL full-text search with French and English configurations, foundation governance and a published security policy.
+Django scored highest under the criteria in force (86.4), well ahead of Symfony (77.4). Its lead comes from the first-party admin for one-person moderation, gettext-based i18n, PostgreSQL full-text search with French and English configurations, foundation governance and a published security policy.
 
-The owner values TypeScript for modelling complex data. Minimal TypeScript (68.8) and the other TypeScript options were considered as a possible axis and not adopted.
-
-Owner answers to the RFP's closing questions (2026-11-15):
-
-- no non-compensatory security floor (question 13);
-- the revised criteria and weights are accepted (question 14);
-- minimal TypeScript was a possible axis only (question 15).
+The owner values TypeScript for modelling complex data, but minimal TypeScript (68.8) and the other TypeScript options were considered and not adopted.
 
 ## Decision
 
@@ -28,10 +20,10 @@ Owner answers to the RFP's closing questions (2026-11-15):
 
 ## Consequences
 
-- The application language is Python. The supported Python version for Django 5.2 is chosen and verified at scaffold time, not assumed here.
+- The application language is Python, on the version fixed in [ADR 0017](0017-development-environment-and-unstyled-mvp.md).
 - The typing gap measured by criterion 15 is narrowed deliberately: strict static type checking with Django type stubs, and types generated from the archive JSON Schema where the domain model meets the export.
 - Upgrade calendar: Django 5.2 support ends in April 2028. The move to the next LTS must be planned well before then, and goes on the operations calendar (#33).
-- Implementation choices left open by the RFP (its questions 4 to 11), to be decided during scaffolding and authentication work (#21, #22):
+- Implementation choices the RFP left open (its questions 4 to 11), to be decided in implementation work (#21, #22):
   - job runner: systemd timers and management commands only, or a database-backed task package;
   - magic-link library, with a maintenance threshold, or a thin in-project flow on Django's signing tools;
   - admin: Django's admin on a restricted path, with a phishing-resistant second factor;

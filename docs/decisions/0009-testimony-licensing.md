@@ -1,7 +1,5 @@
 # 0009. Testimonies are licensed CC BY 4.0, separately from the project's own intellectual property
 
-Status: Accepted (2026-11-15)
-
 Issue: #11
 
 ## Context

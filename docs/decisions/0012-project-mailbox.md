@@ -1,12 +1,10 @@
 # 0012. Project mailbox: `contact@theaiguestbook.org` on OVHcloud's free hosting
 
-Status: Accepted (2026-11-18)
-
 Issue: #45
 
 ## Context
 
-ADR 0004 requires a project contact address for contributors, privacy requests and legal notices, separate from any personal mailbox. The domain procedure recommended the mailbox included with OVHcloud's free hosting plan, which comes with the domain: EU provider, DKIM configured automatically, no extra cost ([procedure](../procedures/register-and-configure-domain.md#recommended-activate-the-project-mailbox-now)). The owner created the mailbox on 2026-11-18.
+ADR 0004 requires a project contact address for contributors, privacy requests and legal notices, separate from any personal mailbox. The domain procedure recommended the mailbox included with OVHcloud's free hosting plan, which comes with the domain: EU provider, DKIM configured automatically, no extra cost ([procedure](../procedures/register-and-configure-domain.md#recommended-activate-the-project-mailbox-now)).
 
 ## Decision
 

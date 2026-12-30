@@ -1,7 +1,5 @@
 # 0015. Backups at Hetzner Object Storage, transactional email through Scaleway TEM
 
-Status: Accepted (2026-11-19)
-
 Issue: #10, #31
 
 ## Context
@@ -21,7 +19,7 @@ The server is an OVHcloud VPS-1 ([ADR 0014](0014-provisional-vps-ovhcloud.md)). 
 
 ## Consequences
 
-- Three providers, three accounts: OVHcloud (domain, DNS, mailbox, server), Hetzner (backups), Scaleway (mail). A lock at OVHcloud no longer reaches the backups or the mail account.
+- Three providers, three accounts: OVHcloud (domain, DNS, mailbox, server), Hetzner (backups), Scaleway (mail). A lock at OVHcloud does not reach the backups or the mail account.
 - Both providers need a DPA on file and an entry in the processing register (#19), and their credentials and two-factor setups go in the succession envelope (#33).
 - DMARC can be tightened only once Scaleway TEM passes SPF and DKIM alignment ([mailbox procedure](../procedures/project-mailbox-and-dmarc.md#tightening-the-policy)).
-- Expected cost: about EUR 11 per month excluding VAT with the VPS (proposal section 7).
+- Expected cost: about EUR 11 per month excluding VAT with the VPS ([infrastructure proposal](../proposals/infrastructure.md)).

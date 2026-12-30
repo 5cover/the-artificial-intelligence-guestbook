@@ -1,7 +1,5 @@
 # 0020. Build the reference shelf from reader needs
 
-Status: Accepted (2026-11-28)
-
 Issue: #37
 
 ## Context

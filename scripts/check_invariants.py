@@ -5,7 +5,7 @@ Run with `uv run --locked python scripts/check_invariants.py`.
 1. Every ID in the registry table is a capital I followed by a positive integer without leading zeros, and appears once.
 2. Every invariant cited in a Python file under app/ or scripts/, or in a Markdown file under docs/ or at the repository root, is registered and not retired. A citation is the text "invariant" followed by a space and the ID. In a Python file, a test name also counts: "invariant_" followed by the lowercase ID.
 3. Not checked: that each registered invariant is cited by a test. The check needs tests, which do not exist yet, so it is not implemented.
-4. Every ref(...) in a Type cell of an object page has a row in the references table with the same owner and field, and every row of that table names a field that its owner page defines.
+4. Every stored ref(...) in a Type cell of an object page, that is, not prefixed by derived, has a row in the references table with the same owner and field, and every row of that table names a field that its owner page defines.
 5. On each object page with a state enum, no item of its Constraints list names one of the state values as a whole word, ignoring case. A hyphen belongs to the word, so awaiting-edit matches only as a whole token.
 """
 
@@ -156,6 +156,8 @@ def check_references(root, pages):
     for stem, (path, fields, _) in pages.items():
         page = path.relative_to(root).as_posix()
         for field, type_text in fields.items():
+            if type_text.startswith("derived "):
+                continue
             for target in REFERENCE.findall(type_text):
                 if (stem, field) not in listed:
                     findings.append(

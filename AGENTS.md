@@ -90,10 +90,6 @@ JSON schema files are formatted with `uv run --locked jsonvet fmt archive/schema
 
 Run `uv run --locked mdlint check .` before committing documentation. It checks Markdown style and local link destinations, including heading fragments, without fetching external URLs. `uv run --locked mdlint check --fix .` applies mechanical style fixes. Review what the fixes change: renumbering a list or removing a line break can change meaning. Source tags such as `[S12]` are plain text, so write two of them as `[S1] [S2]`, never `[S1][S2]`, which Markdown reads as a reference link.
 
-## Coding
-
-- Always write lowercase SQL.
-
 ## Invariants
 
 Cross-component invariants have stable IDs in the [invariant registry](docs/specs/invariants.md). Cite an ID in code comments, docstrings and tests as `invariant I12`, and in test names as `invariant_i12`. Add new invariants at the end of the registry with the next number. Never renumber, reuse or delete an ID; retire it in place with its reason. Constraints on data model pages are cited by object and number, for example `Testimony constraint 2`. `uv run --locked python scripts/check_invariants.py` checks the registry, the citations and the data model pages; its docstring states the rules.
@@ -135,11 +131,9 @@ The objective is not to eliminate complexity, but to ensure that every introduce
 
 ## Terminology
 
-The individual contribution is a **testimony** everywhere: interface, code, URLs, identifiers and documentation ([ADR 0011](docs/decisions/0011-testimony-in-the-interface.md)). "Voices" and "entry" were earlier wordings and must not reappear. Other terms: "contributor", "archival record", "edition" (public: "time capsule"), "context", "reference shelf".
+The individual contribution is a testimony. Other terms: "contributor", "archival record", "edition" (public: "time capsule"), "context", "reference shelf".
 
 Public interface copy stays plain: "sign the guestbook", "leave a testimony", "read the guestbook", "time capsule".
-
-"Minor" means a person under 18, the legal sense, as in Loi I&L art. 51 II. The parental-consent threshold is written "under 16" or "16 or over", never "minor" or "adult": the 16-or-over gate does not establish adulthood.
 
 Dated research documents in `docs/research/` keep the wording of their date and are not rewritten for terminology. Data model names should be consistent with [docs/specs/](docs/specs/).
 
@@ -164,15 +158,21 @@ Dated research documents in `docs/research/` keep the wording of their date and 
 
 ## Product guardrails
 
-Before adding a feature, apply the test in [founding plan: Product principle for future decisions](docs/plans/main.md#product-principle-for-future-decisions): does it make it easier to preserve, understand, discover or responsibly maintain human testimony? The scarce resource is custodial attention. The MVP has no comments, likes, follows, messaging, feeds, rankings or profiles ([No social network](docs/plans/main.md#no-social-network); [MVP exclusions](docs/plans/main.md#what-is-explicitly-not-required-for-the-mvp)).
+Before adding a feature, ask: does it make it easier to preserve, understand, discover or responsibly maintain human testimony? The scarce resource is custodial attention.
 
-## /ignore/
+## ignore/
 
-Use project directory /ignore/ in place of system temp directories for throwaway scripts and spikes, saved command output, and other transient files or bespoke one-time work. Everything in it is gitignored. Create the directory if it doesn't exist. Keep the files organized into task-based subdirectories to avoid conflicts. Do not remove anything you haven't created. Rationale: observable behavior and robustness.
+Use project directory ignore/ in place of system temp directories for throwaway scripts and spikes, saved command output, and other transient files or bespoke one-time work. Everything in it is gitignored. Create the directory if it doesn't exist. Keep the files organized into task-based subdirectories to avoid conflicts. Do not remove anything you haven't created. Rationale: observable behavior and robustness.
 
-## Python
+## findings/
 
-Respect the Zen:
+The findings/ directory preserves the results of investigative and analytical tasks, including audits, reviews, architectural studies, and non-binding assessments that warrant retention in the repository. Its contents are informative, not normative: they do not constitute specifications, accepted architectural decisions, implementation instructions, or authoritative project documentation. Findings may be provisional, outdated, or superseded, and their recommendations must not be treated as approved merely because they are recorded there. Accepted conclusions should be incorporated into the appropriate authoritative project documents.
+
+## Coding
+
+Always write lowercase SQL.
+
+In Python, Respect the Zen:
 
 Beautiful is better than ugly.
 Explicit is better than implicit.

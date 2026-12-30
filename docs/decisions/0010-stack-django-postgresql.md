@@ -24,7 +24,6 @@ The owner values TypeScript for modelling complex data, but minimal TypeScript (
 - The typing gap measured by criterion 15 is narrowed deliberately: strict static type checking with Django type stubs, and types generated from the archive JSON Schema where the domain model meets the export.
 - Upgrade calendar: Django 5.2 support ends in April 2028. The move to the next LTS must be planned well before then, and goes on the operations calendar (#33).
 - Implementation choices the RFP left open (its questions 4 to 11), to be decided in implementation work (#21, #22):
-  - job runner: systemd timers and management commands only, or a database-backed task package;
   - magic-link library, with a maintenance threshold, or a thin in-project flow on Django's signing tools;
   - admin: Django's admin on a restricted path, with a phishing-resistant second factor;
   - context pages: Markdown in the repository (the default) or a CMS such as Wagtail;

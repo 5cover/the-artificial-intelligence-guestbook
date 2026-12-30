@@ -18,7 +18,7 @@ Contributors sign in with single-use, short-lived email magic links. No password
 2. Nothing auto-publishes ([founding plan: Publication and moderation](../plans/main.md#publication-and-moderation)). Spam can only cost moderator attention, so protect that attention: keep one pending candidate per testimony (a newer edit supersedes the earlier candidate), limit first submissions per day with a manual pause, and give the moderator account restriction, which also refuses the account's pending submission; with one testimony per account, no separate bulk rejection tool is needed.
 3. Proof-of-work is deferred under [ADR 0032](0032-simplify-first-release-and-defer-translations.md). Do not use a third-party tracking captcha.
 4. Per-account and per-hashed-IP rate limits with short retention.
-5. Outbound links in testimonies are marked `rel="ugc nofollow"`, removing the SEO incentive ([founding plan: Anti-abuse](../plans/main.md#anti-abuse)).
+5. Outbound links in testimonies are marked `rel="ugc nofollow noopener"`, removing the SEO incentive ([founding plan: Anti-abuse](../plans/main.md#anti-abuse)).
 
 The account email is private, never published and never exported to archives.
 

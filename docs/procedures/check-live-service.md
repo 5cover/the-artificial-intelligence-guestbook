@@ -4,12 +4,12 @@ Readiness: Draft. External provider instructions remain unverified.
 
 ## Inputs
 
-Retention and backup job reports, registrar and host notification mailboxes, the back-office status summary, dependency update proposals, and DMARC reports.
+The external monitor's status and the health job's results ([health checks](../specs/back-office.md#health-checks)), retention job reports, registrar and host notification mailboxes, the back-office status summary, dependency update proposals, and DMARC reports.
 
 ## Daily
 
-1. Check that the automated retention job reported counts, not content, and that failures raise alerts.
-2. Once backup infrastructure is in service, check that the automated backup upload and age check report a successful upload less than 26 hours old.
+1. Check in the external monitor that the health job's last ping is recent and that no alert is open. Route any open alert to [event response](respond-to-service-events.md).
+2. Check that the last retention run reported counts, not content, in the back-office status line.
 3. Read the registrar and host notification mailboxes. Route abuse reports and operational alerts to [event response](respond-to-service-events.md).
 
 ## Weekly

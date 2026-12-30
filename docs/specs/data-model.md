@@ -39,7 +39,6 @@ Name|Duration|Existing use
 `rate-limit-max-window`|24 hours|Maximum rate-limit counting window
 `parental-confirmation-validity`|30 days|Parental confirmation link and request
 `advance-notice`|30 days|Account and returned-submission reminders where specified
-`error-report-retention`|30 days|Error reports
 `backup-retention`|30 days|Backup rotation and object-lock window
 `returned-submission-grace`|6 months|Returned never-published submission inactivity period
 `inactive-account-grace`|1 year|Inactive account with no submission

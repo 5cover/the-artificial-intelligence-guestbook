@@ -19,7 +19,7 @@ Secret in a testimony or revision|Follow the [secret purge procedure](moderate-t
 Notice or suspected illegal content|Follow the [illegal-content protocol](../operations/illegal-content.md).|Moderation record
 Registrar or host abuse report|Answer the same day, within 24 hours at most.|Mailbox and domain record
 Security advisory for the OS, database, framework or a dependency|Apply the security update or document the mitigation.|Commit or operations log
-Operational alert, such as backup age, failed job, certificate or domain expiry, or error rate|Investigate and fix the cause.|Operations log
+Health-check alert, such as a missed ping, a stuck outbox message, an open failed operation, backup age or a failed job ([health checks](../specs/back-office.md#health-checks)); or certificate or domain expiry, or error rate|Investigate and fix the cause. The alert closes when the health job passes again.|Operations log
 Suspected personal data breach|Follow the breach response for #19, including CNIL notification within 72 hours where required and informing contributors where required.|Breach record
 
 ## Sources

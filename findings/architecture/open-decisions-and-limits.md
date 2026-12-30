@@ -16,6 +16,8 @@ S5. The project's index points to `ARCHITECTURE.md`, which the owner removed and
 
 S6. Account closure. Resolved: account row deletion is the final phase of the withdrawal procedure, in both the [deletion lifecycle](../../docs/specs/deletion-lifecycle.md#testimony-withdrawal-procedure) and the [Account](../../docs/specs/data-model/Account.md) page.
 
+S7. Revision numbers are outside the journal's high-water mark. The [revision](../../docs/specs/data-model/Revision.md) page says a revision number is never reused, but the [deletion lifecycle](../../docs/specs/deletion-lifecycle.md#backups) records only the public-ID high-water mark. A restore to a database that ends at revision 2 could issue a different revision 3 after readers had cited the first one. Proposal: record the greatest revision number exposed in the same journal state. The owner must decide, because this changes the journal contents.
+
 ## Corrections to the earlier findings
 
 C1. The parental address after early confirmation is already decided by [ADR 0042](../../docs/decisions/0042-parallel-parental-confirmation.md), rule 2. The open part is the assurance review under its rule 8, which does not block the design. The earlier system design assessment was removed from the repository; its history remains in Git.
@@ -23,6 +25,8 @@ C1. The parental address after early confirmation is already decided by [ADR 004
 C2. Effects of a failed operation. [ADR 0039](../../docs/decisions/0039-staged-back-office-work.md) already records that a multi-system operation can leave protective or uncertain external effects. Resolved: the [deletion lifecycle](../../docs/specs/deletion-lifecycle.md#effects-the-project-cannot-undo) records each effect the project cannot undo with its result, and warns the custodian when the effect was not intended, was repeated beyond its limit, or has an unknown result. A recorded success does not stand in for an unexpected effect.
 
 C3. Ambiguous recovery. Resolved in the [deletion lifecycle](../../docs/specs/deletion-lifecycle.md#backups): an uncertain effect of an idempotent instruction is repeated on replay, and investigation is reserved for questions of authorization and scope, or for a non-idempotent instruction with an unknown outcome. [ADR 0022](../../docs/decisions/0022-restore-journal-and-closed-case-deletion.md) item 3 states the same rule.
+
+C4. [docs/ARCHITECTURE.md](../../docs/ARCHITECTURE.md) conflicts with the [concurrency spec](../../docs/specs/concurrency.md) in three places. Its lines 73 and 125 place the edition gate before the account and testimony locks. Its line 195 makes the gate a shared lock, where the spec takes the gate row. Its line 151 leaves a crashed send for the custodian, where [ADR 0045](../../docs/decisions/0045-at-least-once-transactional-mail.md) and the spec reclaim the lease and accept a duplicate. The specification governs. The document needs correction. This study does not edit it.
 
 ## Decisions
 
@@ -60,10 +64,10 @@ T8. Lifecycle as a single tall component versus a fast team. Chosen: one tall co
 
 ## Limits
 
-- The study did not read the prototype under `app/`, as the brief requires, and did not read `docs/ARCHITECTURE.md`, which the owner removed and restored.
+- The study did not read the prototype under `app/`, as the brief requires. It did not read `docs/ARCHITECTURE.md` in its first pass. The comparison with it, recorded in C4, and the corrections to the lock order and intake were made afterwards.
 - No code was run, no experiment was repeated, and no benchmark was made. Statements about difficulty are judgments from the specifications.
 - The earlier restore experiment in `ignore/` was not re-run.
 - Nothing here is legal analysis. Statements about GDPR, the DSA or the LCEN are taken from the project's own specifications.
 - The study does not verify external services: hosting controls, mirrors, mail providers and search engines.
-- The lock order and the phase lists are proposals for the owner to accept. They are not yet decisions.
+- The lock order is the one in the [concurrency spec](../../docs/specs/concurrency.md#lock-order), which is binding. The phase lists, the intake counter location and the revision floor (S7) are proposals for the owner to accept. They are not yet decisions.
 - AGENTS.md asks for tables with leading and trailing pipes, while the mdlint configuration in `pyproject.toml` (MD055) requires the form without them. The lint configuration is what the repository enforces, so AGENTS.md is stale on this point.

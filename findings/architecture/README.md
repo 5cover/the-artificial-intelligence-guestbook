@@ -16,7 +16,7 @@ Only partly, and the boundary is informative.
 - Withdrawal and edition release are tall too. They cross from the database into hosting, the recovery journal, mail, caches, search engines and mirrors, so they cannot be atomic. They need explicit phases that record their current step and fail closed.
 - Global coherence then depends on three mechanisms rather than on prompting: one owner for each shared mechanism, a pure domain core that serves as the oracle for the database adapter, and checks that run mechanically (import boundaries, specification conformance, constraint tests, sentinel leak tests).
 
-The specifications contain one contradiction that blocks representing a scheduled removal of a published testimony, and one overstated statement about uniqueness. Several items in the earlier findings are already settled and should not be reopened. See [open decisions, specification defects and limits](open-decisions-and-limits.md).
+The study found one specification contradiction about scheduled removal of a published testimony and one overstated statement about uniqueness. The owner's review resolved both. Several items in the earlier findings are already settled and should not be reopened. See [open decisions, specification defects and limits](open-decisions-and-limits.md).
 
 ## Files
 
@@ -29,4 +29,4 @@ The specifications contain one contradiction that blocks representing a schedule
 
 ## Method and sources
 
-The study read the founding plan, the constitution, the README, the data model conventions and object specifications, the deletion lifecycle, the archive format, identifiers, retention, the back office, the threat model, reports, browsing, the decisions these cite, the decision queue, and the earlier analyses in [findings](../) (workflow stages, database integrity, and the system design assessment, which the owner's review then removed). It did not read the prototype under `app/`, as the study brief requires, nor `docs/ARCHITECTURE.md`, which the owner has removed and later restored. No experiment, benchmark or legal analysis was run. Citations point to the current text of the cited files.
+The study read the founding plan, the constitution, the README, the data model conventions and object specifications, the deletion lifecycle, the archive format, identifiers, retention, the back office, the threat model, reports, browsing, the decisions these cite, the decision queue, and the earlier analyses in [findings](../) (workflow stages, database integrity, and the system design assessment, which the owner's review then removed). It did not read the prototype under `app/`, as the study brief requires, and did not read `docs/ARCHITECTURE.md` in its first pass. A later comparison with it is recorded in [open decisions](open-decisions-and-limits.md#corrections-to-the-earlier-findings), item C4. No experiment, benchmark or legal analysis was run. Citations point to the current text of the cited files.

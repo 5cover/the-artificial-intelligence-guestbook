@@ -35,7 +35,7 @@ The reverse proxy and the application are configured to log no raw IP address. A
 1|Sign-in tokens (hashed)|`sign-in-validity` valid; deleted once used or expired, within `sign-in-cleanup-limit`|Creation|Scheduled job|Security (6(1)(f))
 2|Contributor sessions|30 days of inactivity|Last use|Session expiry|Service (6(1)(b))
 3|Admin sessions|12 hours|Sign-in|Session expiry|Security
-4|Account email of an active account|While the account exists||Account closure|Service, and the withdrawal channel
+4|Account email of an active, restricted or held account|While the account exists||Account closure|Service, and the withdrawal channel
 5|Account email after closure, with the account's creation and closure instants ([IdentificationRecord](data-model/IdentificationRecord.md) `account`)|`closed-account-identification-retention` in a restricted store, then deleted|End of user contract at closure|Scheduled job|Decree 2021-1362 art. 2
 6|Accounts with nothing submitted|Deleted after `inactive-account-grace` without sign-in, with a notice email `advance-notice` before. Nothing is kept in the restricted store, pending the legal review ([ADR 0036](../decisions/0036-create-accounts-at-first-sign-in.md)).|Last sign-in|Scheduled job|Storage limitation
 8|Submitted, unmoderated testimonies|Until a decision, and at most `routine-case-retention` after submission, when the submission expires ([Testimony](data-model/Testimony.md#state-transitions))|Submission|Moderation, or the scheduled expiry|Consent

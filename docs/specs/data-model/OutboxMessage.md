@@ -40,15 +40,14 @@ Rules:
 
 1. A message is written in the transaction that commits the decision or withdrawal step that causes it. A message exists exactly when its cause committed.
 2. A sender claims a pending message, or a failed message whose next attempt is due, by setting `claimed_until`. It then attempts the send and records the result: `sent`, `failed` with a `failure`, or withheld. Claims follow the [concurrency rules](../concurrency.md#conflicts-and-their-resolution).
-3. A transient failure sets `failure` to `transient` and schedules `next_attempt_at`. A permanent failure, or a message whose attempts reach the limit, sets `failure` to `permanent` and warns the custodian ([effects the project cannot undo](../deletion-lifecycle.md#effects-the-project-cannot-undo)).
+3. A transient failure sets `failure` to `transient` and schedules `next_attempt_at`. A permanent failure, or a message whose attempts reach the attempt limit ([open question 1](#open-questions)), sets `failure` to `permanent` and warns the custodian ([effects the project cannot undo](../deletion-lifecycle.md#effects-the-project-cannot-undo)).
 4. A pending or failed message needs a recipient: an account reference or a `recipient_email`. When the account row is deleted and no `recipient_email` is held, the message is withheld with `recipient-erased`.
 5. A recipient without a usable contact channel is withheld with `no-contact`, as the [moderation record](ModerationRecord.md) notice rule requires.
 6. A crash after the provider accepts a message and before `sent` is recorded sends a duplicate later ([ADR 0045](../../decisions/0045-at-least-once-transactional-mail.md)).
 7. `recipient_email` is kept only until the message is sent or withheld.
-8. Sent and withheld rows are deleted one year after `queued_at`, under `routine-case-retention`, until the [retention schedule](../retention.md) has a row for them.
+8. Sent, withheld and permanently failed rows are deleted one year after `queued_at`, under `routine-case-retention` ([retention schedule](../retention.md), row 36).
+9. A closure notice carries its `recipient_email`, because its account row is deleted in the same closure, and the notice is sent only after that commit.
 
-Open questions:
+## Open questions
 
-1. [ ] Set the attempt limit. It is one value for all messages.
-2. [ ] Confirm the closure-notice exception: `recipient_email` is held until the closure notice is sent. The alternative is to send the closure notice before the account row is deleted, and to accept that a notice sent later has no recipient.
-3. [ ] Add a retention schedule row for outbox records, using the one-year rule in rule 8 unless the owner chooses another period.
+1. [ ] Set the attempt limit and the sender's cadence. The proposal is a second systemd timer that runs the sender every 5 minutes, a wait of 15 minutes after a transient failure doubled after each failure, and a limit of 5 attempts. The alternative is to run the sender only in the daily job, with 3 attempts over 3 days. The proposal adds a scheduler unit, which the [retention schedule](../retention.md#scheduled-jobs) currently excludes ("There is no other scheduler").

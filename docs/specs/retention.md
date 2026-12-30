@@ -65,6 +65,7 @@ The reverse proxy and the application are configured to log no raw IP address. A
 33|Collected hosting connection data covered by Article 5: the account email and instant of each content operation by the contributor ([IdentificationRecord](data-model/IdentificationRecord.md) `create`, `edit`, `delete`)|`content-operation-identification-retention` in a restricted store|Each covered creation, edit or deletion|Scheduled job|Decree 2021-1362 arts. 5, 7 and 8
 34|Back-office case and action history|While open, then the period of the linked moderation, notice or privacy record; service cases `routine-case-retention` after closure|Case closure|Scheduled job|Operational traceability without a permanent global log
 35|Refused submissions, and submissions closed as unreviewable, with their revisions|Until the scheduled refusal falls due, 37 days after the decision, or until a registered review request concludes, if later|Refusal|Scheduled job|Allowing a review of the decision ([ADR 0038](../decisions/0038-defer-irreversible-moderation-effects.md))
+36|Outbox messages|Until sent, withheld or permanently failed, then `routine-case-retention` after queueing ([OutboxMessage](data-model/OutboxMessage.md), rule 8)|Queueing|Sender, then scheduled job|Service notices, and accountability for them
 
 Rows 7 and 31 are retired; unsubmitted drafts stay in the contributor's browser ([ADR 0035](../decisions/0035-browser-only-drafts.md)). Rows keep their numbers because other documents cite them.
 

@@ -323,6 +323,40 @@ def erase_published_testimony(
             request.save(update_fields=["journal_confirmed_at"])
 
 
+def _erase_account_payload(
+    account: Account, testimony: Testimony | None, now: datetime
+) -> str | None:
+    """Erase a locked account and its locked testimony after journal preparation.
+
+    The caller holds the edition gate and applicable account/testimony locks,
+    has checked any legal hold, and blocks affected hosted releases. Evidence
+    timestamps are the original domain event time, including on restore.
+    """
+    public_id = None
+    if testimony is not None and testimony.public_id is not None:
+        if testimony.state not in {"published", "awaiting-edit"}:
+            raise ErasureUnavailable
+        public_id = testimony.public_id
+        _erase_published_payload(testimony, now)
+    elif testimony is not None:
+        if testimony.state != "submitted":
+            raise ErasureUnavailable
+        WithdrawalConfirmation.objects.filter(testimony=testimony).delete()
+        WithdrawalRequest.objects.filter(testimony=testimony).update(testimony=None)
+        ConsentRecord.objects.filter(testimony=testimony).delete()
+        Revision.objects.filter(testimony=testimony).delete()
+        testimony.delete()
+    if account.has_contributed:
+        record_identification("delete", account.email, now)
+        record_identification(
+            "account", account.email, now, account_created_at=account.created_at
+        )
+    SignInToken.objects.filter(email=account.email).delete()
+    WithdrawalConfirmation.objects.filter(account=account).delete()
+    account.delete()
+    return public_id
+
+
 def close_account(
     request_id: int,
     now: datetime,
@@ -397,29 +431,7 @@ def close_account(
             }:
                 raise ErasureUnavailable
             prepare_erasure(target)
-            if testimony is not None and testimony.public_id is not None:
-                if testimony.state not in {"published", "awaiting-edit"}:
-                    raise ErasureUnavailable
-                request.public_id = testimony.public_id
-                _erase_published_payload(testimony, now)
-            elif testimony is not None:
-                if testimony.state != "submitted":
-                    raise ErasureUnavailable
-                WithdrawalConfirmation.objects.filter(testimony=testimony).delete()
-                WithdrawalRequest.objects.filter(testimony=testimony).update(
-                    testimony=None
-                )
-                ConsentRecord.objects.filter(testimony=testimony).delete()
-                Revision.objects.filter(testimony=testimony).delete()
-                testimony.delete()
-            if account.has_contributed:
-                record_identification("delete", account.email, now)
-                record_identification(
-                    "account", account.email, now, account_created_at=account.created_at
-                )
-            SignInToken.objects.filter(email=account.email).delete()
-            WithdrawalConfirmation.objects.filter(account=account).delete()
-            account.delete()
+            request.public_id = _erase_account_payload(account, testimony, now)
             request.erasure_committed_at = now
             request.save(update_fields=["public_id", "erasure_committed_at"])
         else:

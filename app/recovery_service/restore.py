@@ -241,3 +241,250 @@ def require_resolved_recovery_cases() -> None:
 
     if RecoveryCase.objects.filter(resolved_at__isnull=True).exists():
         raise ValueError("unresolved recovery cases prevent reopening")
+
+
+def replay_completed_testimony_withdrawals(records: list[RecoveryRecord]) -> set[int]:
+    """Replay established full-testimony erasures against an isolated restore.
+
+    Call only after independently loading and authenticating the complete current
+    journal. A preparation without matching confirmation blocks all replay.
+    Exact public identity must match, and an active legal hold is never lifted.
+    The journal's event time is preserved for deletion evidence and tombstones.
+    Missing testimony rows become content-free tombstones; no contributor data is
+    invented. Recovery cases remain unresolved because this operation does not
+    complete hosted edition correction, notification, or custodian review.
+    """
+    from datetime import datetime
+
+    from core.identification import record_identification
+    from core.models import Testimony
+    from privacy_service.models import EditionGate, EditionRelease
+    from privacy_service.operations import _erase_published_payload
+    from recovery_service.models import RecoveryCase
+
+    if not records:
+        raise ValueError("a verified nonempty journal inventory is required")
+    resolved = reconcile_records(records)
+    erasures = [
+        record
+        for record in resolved
+        if record.kind == "erasure" and record.scope == "testimony"
+    ]
+    if any(
+        record.kind == "erasure" and record.scope not in {"testimony", "account"}
+        for record in resolved
+    ):
+        raise ValueError("unsupported erasure scope")
+    for record in erasures:
+        if (
+            record.scope != "testimony"
+            or record.testimony_id is None
+            or record.revision_id is None
+            or record.account_id is None
+            or record.public_id is None
+            or record.request_id is None
+            or record.effective_at is None
+        ):
+            raise ValueError("unsupported or incomplete erasure evidence")
+    restore_allocation_floors(records)
+    applied: set[int] = set()
+    with transaction.atomic():
+        EditionGate.objects.select_for_update().get(pk=1)
+        for record in erasures:
+            assert record.testimony_id is not None
+            assert record.public_id is not None
+            assert record.effective_at is not None
+            at = datetime.fromisoformat(record.effective_at)
+            testimony = (
+                Testimony.objects.select_for_update()
+                .filter(pk=record.testimony_id)
+                .first()
+            )
+            if testimony is None:
+                if Testimony.objects.filter(public_id=str(record.public_id)).exists():
+                    raise ValueError("erasure public ID belongs to another testimony")
+                testimony = Testimony.objects.create(
+                    pk=record.testimony_id,
+                    public_id=str(record.public_id),
+                    state="withdrawn",
+                    withdrawn_at=at,
+                )
+            elif testimony.public_id != str(record.public_id):
+                raise ValueError("erasure target public ID does not match")
+            elif testimony.state == "withdrawn":
+                if testimony.withdrawn_at != at:
+                    raise ValueError(
+                        "withdrawal evidence conflicts with existing tombstone"
+                    )
+            else:
+                if testimony.active_legal_hold_id is not None:
+                    raise ValueError("legal hold prevents erasure replay")
+                if (
+                    testimony.account_id != record.account_id
+                    or testimony.account is None
+                ):
+                    raise ValueError("erasure target account does not match")
+                if testimony.state not in {"published", "awaiting-edit"}:
+                    raise ValueError("erasure target state is not replayable")
+                EditionRelease.objects.filter(membership__testimony=testimony).exclude(
+                    state="superseded"
+                ).update(state="blocked")
+                address = testimony.account.email
+                _erase_published_payload(testimony, at)
+                record_identification("delete", address, at)
+            case, created = RecoveryCase.objects.get_or_create(
+                operation_id=record.operation_id,
+                defaults={
+                    "order": record.order,
+                    "scope": "erasure-testimony",
+                    "testimony_id": record.testimony_id,
+                    "revision_id": record.revision_id,
+                    "account_id": record.account_id,
+                    "request_id": record.request_id,
+                    "committed_evidence": True,
+                },
+            )
+            if not created and (
+                case.scope != "erasure-testimony"
+                or case.order != record.order
+                or case.testimony_id != record.testimony_id
+                or case.revision_id != record.revision_id
+                or case.account_id != record.account_id
+                or case.request_id != record.request_id
+                or not case.committed_evidence
+            ):
+                raise ValueError("recovery case conflicts with erasure evidence")
+            applied.add(record.testimony_id)
+    return applied
+
+
+def replay_completed_account_closures(records: list[RecoveryRecord]) -> set[int]:
+    """Replay confirmed account closures against an isolated restored snapshot.
+
+    This must run after earlier completed testimony withdrawals are reconciled.
+    Missing or mismatched account/testimony history, a legal hold, uncertain
+    journal evidence or missing exact event time fails closed. A restored account
+    is erased with the same helper as ordinary closure, preserving the original
+    evidence clock. Accounts absent from the snapshot cannot supply lost LCEN
+    identification data; that accepted daily-backup gap remains a legal-review
+    question. Every replay leaves a case open for hosted artifacts and review.
+    """
+    from datetime import datetime
+
+    from core.models import Account, Testimony
+    from privacy_service.models import EditionGate, EditionRelease
+    from privacy_service.operations import _erase_account_payload
+    from recovery_service.models import RecoveryCase
+
+    if not records:
+        raise ValueError("a verified nonempty journal inventory is required")
+    resolved = reconcile_records(records)
+    closures = [
+        record
+        for record in resolved
+        if record.kind == "erasure" and record.scope == "account"
+    ]
+    for record in closures:
+        if (
+            record.account_id is None
+            or record.request_id is None
+            or record.effective_at is None
+            or (
+                record.testimony_id is None
+                and (record.revision_id is not None or record.public_id is not None)
+            )
+            or (record.testimony_id is not None and record.revision_id is None)
+        ):
+            raise ValueError("unsupported or incomplete account closure evidence")
+    restore_allocation_floors(records)
+    applied: set[int] = set()
+    with transaction.atomic():
+        EditionGate.objects.select_for_update().get(pk=1)
+        for record in closures:
+            assert record.account_id is not None
+            assert record.effective_at is not None
+            at = datetime.fromisoformat(record.effective_at)
+            account = (
+                Account.objects.select_for_update().filter(pk=record.account_id).first()
+            )
+            linked = (
+                Testimony.objects.select_for_update().filter(account=account).first()
+                if account is not None
+                else None
+            )
+            if linked is not None and linked.pk != record.testimony_id:
+                raise ValueError("restored account testimony history is unresolved")
+            if linked is not None:
+                if linked.active_legal_hold_id is not None:
+                    raise ValueError("legal hold prevents account closure replay")
+                if linked.public_id != (
+                    str(record.public_id) if record.public_id is not None else None
+                ):
+                    raise ValueError(
+                        "account closure testimony identity does not match"
+                    )
+                EditionRelease.objects.filter(membership__testimony=linked).exclude(
+                    state="superseded"
+                ).update(state="blocked")
+            if account is not None:
+                if account.created_at > at:
+                    raise ValueError(
+                        "restored account history conflicts with closure evidence"
+                    )
+                account.has_contributed = (
+                    account.has_contributed or record.testimony_id is not None
+                )
+                _erase_account_payload(account, linked, at)
+            if (
+                linked is None
+                and record.testimony_id is not None
+                and record.public_id is not None
+            ):
+                testimony = (
+                    Testimony.objects.select_for_update()
+                    .filter(pk=record.testimony_id)
+                    .first()
+                )
+                if testimony is None:
+                    if Testimony.objects.filter(
+                        public_id=str(record.public_id)
+                    ).exists():
+                        raise ValueError(
+                            "closure public ID belongs to another testimony"
+                        )
+                    Testimony.objects.create(
+                        pk=record.testimony_id,
+                        public_id=str(record.public_id),
+                        state="withdrawn",
+                        withdrawn_at=at,
+                    )
+                elif testimony.state != "withdrawn" or testimony.public_id != str(
+                    record.public_id
+                ):
+                    raise ValueError("closure testimony has unresolved restored state")
+            case, created = RecoveryCase.objects.get_or_create(
+                operation_id=record.operation_id,
+                defaults={
+                    "order": record.order,
+                    "scope": "erasure-account",
+                    "testimony_id": record.testimony_id,
+                    "revision_id": record.revision_id,
+                    "account_id": record.account_id,
+                    "request_id": record.request_id,
+                    "committed_evidence": True,
+                },
+            )
+            if not created and (
+                case.scope != "erasure-account"
+                or case.order != record.order
+                or case.testimony_id != record.testimony_id
+                or case.revision_id != record.revision_id
+                or case.account_id != record.account_id
+                or case.request_id != record.request_id
+                or not case.committed_evidence
+            ):
+                raise ValueError(
+                    "recovery case conflicts with account closure evidence"
+                )
+            applied.add(record.account_id)
+    return applied

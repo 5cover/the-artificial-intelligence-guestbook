@@ -49,6 +49,7 @@ class RecoveryRecord:
     scope: Literal["testimony", "account", "parental-editions-only"] = "testimony"
     request_id: int | None = None
     edition_ids: tuple[str, ...] = ()
+    effective_at: str | None = None
 
     def __post_init__(self) -> None:
         if not isinstance(self.operation_id, UUID):
@@ -119,6 +120,10 @@ class RecoveryRecord:
             and (self.revision_id is None or self.testimony_id is None)
         ):
             raise ValueError("restriction requires an exact revision identifier")
+        if self.effective_at is not None:
+            instant = datetime.fromisoformat(self.effective_at)
+            if instant.tzinfo is None or instant.utcoffset() is None:
+                raise ValueError("recovery timestamp requires a timezone")
 
 
 def append_record(
@@ -246,7 +251,7 @@ def load_record(
         tag, hmac.digest(authentication_key, canonical, "sha256").hex()
     ):
         raise ValueError("invalid recovery authentication")
-    if not isinstance(raw, dict) or set(raw) != {
+    expected_fields = {
         "operation_id",
         "kind",
         "stage",
@@ -259,7 +264,12 @@ def load_record(
         "scope",
         "request_id",
         "edition_ids",
-    }:
+        "effective_at",
+    }
+    if not isinstance(raw, dict) or set(raw) not in (
+        expected_fields,
+        expected_fields - {"effective_at"},
+    ):
         raise ValueError("invalid recovery record shape")
     try:
         return RecoveryRecord(
@@ -275,6 +285,7 @@ def load_record(
             scope=raw["scope"],
             request_id=raw["request_id"],
             edition_ids=tuple(raw["edition_ids"]),
+            effective_at=raw.get("effective_at"),
         )
     except (TypeError, KeyError, AttributeError) as exc:
         raise ValueError("invalid recovery record values") from exc

@@ -1,8 +1,6 @@
 # NNNN. Title
 
-Status: Accepted (YYYY-MM-DD)
-
-Issue: #N
+Issue: #N, if relevant
 
 ## Context
 

@@ -1,4 +1,4 @@
-name: Documentation lint
+name: Documentation and architecture checks
 
 on:
   push:
@@ -19,3 +19,7 @@ jobs:
         with:
           version: latest-known
       - run: uv run --locked mdlint check .
+      - name: Check archive import boundary
+        run: uv run --locked lint-imports --no-cache
+        env:
+          PYTHONPATH: app

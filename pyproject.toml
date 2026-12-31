@@ -106,3 +106,27 @@ style = "no_leading_or_trailing"
 
 [tool.mdlint.rules.MD060]
 style = "tight"
+
+[tool.importlinter]
+root_packages = ["accounts", "archive_service", "backoffice", "core", "guestbook", "notifications", "privacy_service", "recovery_service", "reports"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Offline archive records and rendering do not depend on operational adapters"
+type = "forbidden"
+source_modules = ["archive_service.records", "archive_service.rendering"]
+forbidden_modules = [
+  "accounts",
+  "archive_service.capture",
+  "archive_service.discovery",
+  "archive_service.projection",
+  "archive_service.views",
+  "backoffice",
+  "core",
+  "django",
+  "guestbook",
+  "notifications",
+  "privacy_service",
+  "recovery_service",
+  "reports",
+]

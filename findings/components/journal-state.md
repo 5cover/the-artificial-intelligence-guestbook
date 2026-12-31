@@ -1,5 +1,7 @@
 # Journal state component review
 
+{read: ../back-on-track/RECOVERY_RISK_FRONTIER.md} Historical assessment: the disconnected full-state prototype reviewed below was removed after the owner adopted one typed recovery log. Its earlier source remains in Git history; this assessment does not describe the current log implementation.
+
 {read: app/recovery_service/state.py, app/recovery_service/README.md} Scope: independent review of the isolated, provisional `state.py` value and codec. It is not connected to production or the existing event writer and does not claim to implement storage, replay, current-head discovery, authentication or cutover. Findings are nonbinding and do not authorize a fix.
 
 ## Findings

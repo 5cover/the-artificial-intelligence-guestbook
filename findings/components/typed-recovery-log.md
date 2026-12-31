@@ -1,6 +1,6 @@
 # Independent review: typed recovery log
 
-{read: ../../docs/decisions/0022-restore-journal-and-closed-case-deletion.md; ../../docs/specs/deletion-lifecycle.md; ../../docs/specs/concurrency.md; ../back-on-track/RECOVERY_RISK_FRONTIER.md; ../../app/recovery_service/README.md; ../../app/recovery_service/journal.py; ../../app/recovery_service/restrictions.py; ../../app/recovery_service/reservations.py; ../../app/recovery_service/erasures.py; ../../app/recovery_service/restore.py; ../../app/recovery_service/configuration.py; ../../app/recovery_service/state.py}
+{read: ../../docs/decisions/0022-restore-journal-and-closed-case-deletion.md; ../../docs/specs/deletion-lifecycle.md; ../../docs/specs/concurrency.md; ../back-on-track/RECOVERY_RISK_FRONTIER.md; ../../app/recovery_service/README.md; ../../app/recovery_service/journal.py; ../../app/recovery_service/restrictions.py; ../../app/recovery_service/reservations.py; ../../app/recovery_service/erasures.py; ../../app/recovery_service/restore.py; ../../app/recovery_service/configuration.py}
 This is a nonbinding code-reading assessment against the accepted one-log contract. It does not establish that provider storage works, that recovery is operational, or that tests pass. The implementation is a partial prototype, not evidence of launch readiness. The public Project was accessible via `gh project view 23 --owner 5cover --format json`; its item statuses were not examined.
 
 ## Retain and verify
@@ -9,7 +9,7 @@ This is a nonbinding code-reading assessment against the accepted one-log contra
 
 - Retain the idea of fixed, content-free typed records, explicit target identity, encrypting before upload, and refusing to equate a failed or timed-out write with an absent record. Retry deduplication and conflicting-evidence rejection are useful bounded behavior. The exact record schema and storage protocol still need to cover the accepted contract.
 - The allocation adapters record reservations before returning values; the restore floor code takes maxima instead of lowering a restored floor. Full-testimony and account adapters record before the database operation and confirm after its commit. The latter confirmation is evidence of a committed action, not authorization to disregard a hold. Existing exact-target and hold checks, and conservative handling of prepared-only restrictions, are useful candidates to retain when simplifying the protocol.
-- Existing tests under `app/recovery_service/tests/` are candidates for regression coverage of the retained behavior, not proof of actual storage, full integration, or safe reopening. The disconnected full-state codec in `state.py` is not the typed event log; its predecessor chain and full-state-per-change design are no longer requirements. Reuse its small value validation only if needed, rather than adopting the unused protocol.
+- Existing tests under `app/recovery_service/tests/` are candidates for regression coverage of the retained behavior, not proof of actual storage, full integration, or safe reopening. The disconnected full-state codec reviewed here was removed after this assessment; its predecessor chain and full-state-per-change design are no longer requirements.
 
 ## Concrete gaps and bounded next work
 

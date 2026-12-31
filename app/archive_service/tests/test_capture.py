@@ -9,9 +9,14 @@ import pytest
 from django.db import close_old_connections, connection, transaction
 from django.utils import timezone
 
-from archive_service.capture import capture_edition
+from archive_service.capture import CaptureRefused, capture_edition
 from core.models import Account, ConsentRecord, Revision, Testimony
-from privacy_service.models import EditionGate, EditionRelease, WithdrawalRequest
+from privacy_service.models import (
+    EditionGate,
+    EditionMembership,
+    EditionRelease,
+    WithdrawalRequest,
+)
 
 SCHEMAS = Path(__file__).resolve().parents[3] / "archive" / "schema"
 pytestmark = pytest.mark.django_db(transaction=True)
@@ -66,6 +71,38 @@ def test_capture_freezes_eligible_membership(monkeypatch: pytest.MonkeyPatch) ->
     assert release.frozen_snapshot["testimonies"][0]["body"] == "public body"
 
 
+def test_capture_reads_in_a_read_only_repeatable_read_transaction(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from archive_service.projection import public_record as project
+
+    monkeypatch.setattr(
+        "archive_service.capture.timezone.now", lambda: datetime(2028, 1, 1, tzinfo=UTC)
+    )
+    published()
+    observed: list[tuple[str, str]] = []
+
+    def checked_projection(testimony: Testimony, edition_id: str) -> dict[str, Any]:
+        with connection.cursor() as cursor:
+            cursor.execute("show transaction_isolation")
+            isolation = cursor.fetchone()
+            cursor.execute("show transaction_read_only")
+            read_only = cursor.fetchone()
+        assert isolation is not None and read_only is not None
+        observed.append((isolation[0], read_only[0]))
+        return project(testimony, edition_id)
+
+    monkeypatch.setattr("archive_service.capture.public_record", checked_projection)
+    release = EditionRelease.objects.get(pk=capture_edition("2026.0", SCHEMAS))
+    assert observed == [("repeatable read", "on")]
+    assert release.frozen_snapshot is not None
+    snapshot_at = datetime.fromisoformat(release.frozen_snapshot["snapshot_at"])
+    assert snapshot_at.utcoffset() is not None
+    assert release.frozen_snapshot["withdrawals"]["generated_on"] == (
+        snapshot_at.astimezone(UTC).date().isoformat()
+    )
+
+
 def test_waiting_capture_sees_protection_that_committed_first(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -114,10 +151,257 @@ def test_waiting_capture_sees_protection_that_committed_first(
                 verified_at=timezone.now(),
                 blocked=True,
             )
-        release = EditionRelease.objects.get(pk=future.result(timeout=5))
+        with pytest.raises(CaptureRefused, match="changed before membership"):
+            future.result(timeout=5)
+    assert not EditionRelease.objects.exists()
+    release = EditionRelease.objects.get(pk=capture_edition("2026.0", SCHEMAS))
     assert not release.membership.exists()
     assert release.frozen_snapshot is not None
     assert release.frozen_snapshot["testimonies"] == []
+
+
+def test_capture_membership_failure_rolls_back_candidate(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(
+        "archive_service.capture.timezone.now", lambda: datetime(2028, 1, 1, tzinfo=UTC)
+    )
+    published()
+
+    def fail_membership(**_kwargs: Any) -> None:
+        raise RuntimeError("membership failed")
+
+    monkeypatch.setattr(EditionMembership.objects, "create", fail_membership)
+    with pytest.raises(RuntimeError, match="membership failed"):
+        capture_edition("2026.0", SCHEMAS)
+    assert not EditionRelease.objects.exists()
+    assert not EditionMembership.objects.exists()
+
+
+@pytest.mark.parametrize(
+    "change",
+    ["public-id", "public-id-swap", "revision", "consent-path", "withdrawal-list"],
+)
+def test_capture_refuses_changed_handoff_facts(
+    monkeypatch: pytest.MonkeyPatch, change: str
+) -> None:
+    from archive_service.records import validate_snapshot as validate_original
+
+    monkeypatch.setattr(
+        "archive_service.capture.timezone.now", lambda: datetime(2028, 1, 1, tzinfo=UTC)
+    )
+    testimony = published()
+    revision = testimony.archived_revision
+    assert revision is not None
+    other: Testimony | None = None
+    if change == "public-id-swap":
+        account = Account.objects.create(email="second@example.org")
+        other = Testimony.objects.create(
+            account=account,
+            received_at=testimony.received_at,
+            published_at=testimony.published_at,
+            public_id="2",
+            state="published",
+            licence="CC-BY-4.0",
+        )
+        other_revision = Revision.objects.create(
+            testimony=other,
+            sequence=1,
+            state="approved",
+            body="second public body",
+            identity_mode="anonymous",
+            language="en",
+            submitted_at=revision.submitted_at,
+            reviewed_at=revision.reviewed_at,
+            revision_number=1,
+            live_at=revision.live_at,
+        )
+        ConsentRecord.objects.create(
+            testimony=other,
+            revision=other_revision,
+            declared_age_band="16-or-over",
+            publication_consent_at=timezone.now(),
+            consent_locale="en",
+        )
+        other.archived_revision = other_revision
+        other.save(update_fields=["archived_revision"])
+    if change == "consent-path":
+        consent = revision.consent
+        consent.declared_age_band = "under-16"
+        consent.parental_consent_at = timezone.now()
+        consent.parental_method = "email-link"
+        consent.parent_withdrawal_token_hash = "receipt-digest"
+        consent.save(
+            update_fields=[
+                "declared_age_band",
+                "parental_consent_at",
+                "parental_method",
+                "parent_withdrawal_token_hash",
+            ]
+        )
+    captured = Event()
+    resume = Event()
+
+    def pause_after_snapshot(*args: Any, **kwargs: Any) -> Any:
+        result = validate_original(*args, **kwargs)
+        captured.set()
+        assert resume.wait(10)
+        return result
+
+    monkeypatch.setattr(
+        "archive_service.capture.validate_snapshot", pause_after_snapshot
+    )
+
+    def capture() -> int:
+        close_old_connections()
+        try:
+            return capture_edition("2026.0", SCHEMAS)
+        finally:
+            close_old_connections()
+
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        future = pool.submit(capture)
+        try:
+            assert captured.wait(10)
+            with transaction.atomic():
+                EditionGate.objects.select_for_update().get(pk=1)
+                if change == "public-id":
+                    Testimony.objects.filter(pk=testimony.pk).update(public_id="3")
+                elif change == "public-id-swap":
+                    assert other is not None
+                    Testimony.objects.filter(pk=testimony.pk).update(public_id="3")
+                    Testimony.objects.filter(pk=other.pk).update(public_id="1")
+                    Testimony.objects.filter(pk=testimony.pk).update(public_id="2")
+                elif change == "revision":
+                    replacement = Revision.objects.create(
+                        testimony=testimony,
+                        sequence=2,
+                        state="approved",
+                        body="replacement body",
+                        identity_mode="anonymous",
+                        language="en",
+                        submitted_at=revision.submitted_at,
+                        reviewed_at=revision.reviewed_at,
+                        revision_number=2,
+                        live_at=revision.live_at,
+                    )
+                    ConsentRecord.objects.create(
+                        testimony=testimony,
+                        revision=replacement,
+                        declared_age_band="16-or-over",
+                        publication_consent_at=timezone.now(),
+                        consent_locale="en",
+                    )
+                    Testimony.objects.filter(pk=testimony.pk).update(
+                        archived_revision=replacement
+                    )
+                elif change == "consent-path":
+                    ConsentRecord.objects.filter(revision=revision).update(
+                        declared_age_band="16-or-over"
+                    )
+                else:
+                    removed = Testimony.objects.create(
+                        state="withdrawn", public_id="2", received_at=timezone.now()
+                    )
+                    older = EditionRelease.objects.create(
+                        edition_id="2025.0", state="published"
+                    )
+                    EditionMembership.objects.create(
+                        release=older, testimony=removed, consent_path="self"
+                    )
+        finally:
+            resume.set()
+        with pytest.raises(CaptureRefused, match="changed before membership"):
+            future.result(timeout=10)
+    assert not EditionRelease.objects.filter(edition_id="2026.0").exists()
+    assert not EditionMembership.objects.filter(release__edition_id="2026.0").exists()
+
+
+def test_capture_first_leaves_new_protection_to_refuse_activation(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from privacy_service.operations import (
+        UnsafeRelease,
+        activate_edition,
+        request_withdrawal,
+        verify_withdrawal,
+    )
+
+    monkeypatch.setattr(
+        "archive_service.capture.timezone.now", lambda: datetime(2028, 1, 1, tzinfo=UTC)
+    )
+    testimony = published()
+    assert testimony.account_id is not None
+    target, token = request_withdrawal(
+        testimony.account_id, testimony.pk, "testimony", timezone.now()
+    )
+    capture_holds_gate = Event()
+    release_capture = Event()
+    writer_started = Event()
+    writer_pid: list[int] = []
+    original = EditionRelease.objects.create
+
+    def pause_after_release(**kwargs: Any) -> EditionRelease:
+        release = original(**kwargs)
+        capture_holds_gate.set()
+        assert release_capture.wait(10)
+        return release
+
+    monkeypatch.setattr(EditionRelease.objects, "create", pause_after_release)
+
+    def capture() -> int:
+        close_old_connections()
+        try:
+            return capture_edition("2026.0", SCHEMAS)
+        finally:
+            close_old_connections()
+
+    def protect() -> None:
+        close_old_connections()
+        try:
+            with connection.cursor() as cursor:
+                cursor.execute("select pg_backend_pid()")
+                row = cursor.fetchone()
+                assert row is not None
+                writer_pid.append(row[0])
+            writer_started.set()
+            verify_withdrawal(target, token, timezone.now(), lambda _target: None)
+        finally:
+            close_old_connections()
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        future_capture = pool.submit(capture)
+        try:
+            assert capture_holds_gate.wait(10)
+            future_protection = pool.submit(protect)
+            assert writer_started.wait(10)
+            deadline = monotonic() + 5
+            while True:
+                with connection.cursor() as cursor:
+                    cursor.execute(
+                        "select wait_event_type from pg_stat_activity where pid = %s",
+                        [writer_pid[0]],
+                    )
+                    status = cursor.fetchone()
+                if status is not None and status[0] == "Lock":
+                    break
+                if monotonic() >= deadline:
+                    pytest.fail("protection did not wait for the edition gate")
+                sleep(0.02)
+        finally:
+            release_capture.set()
+        release_id = future_capture.result(timeout=10)
+        future_protection.result(timeout=10)
+    release = EditionRelease.objects.get(pk=release_id)
+    assert release.state == "candidate"
+    assert release.membership.count() == 1
+    release.digest = "a" * 128
+    release.package_path = "private/test-bag"
+    release.save(update_fields=["digest", "package_path"])
+    with pytest.raises(UnsafeRelease):
+        activate_edition(release_id, lambda _artifact: None, lambda _artifact: None)
+    release.refresh_from_db()
+    assert release.state == "candidate"
 
 
 def test_projection_excludes_private_data_and_refuses_incomplete_identity() -> None:

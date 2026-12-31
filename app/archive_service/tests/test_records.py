@@ -47,6 +47,13 @@ def test_index_is_numeric_and_excludes_body_and_timeline() -> None:
     assert "revisions" not in index["testimonies"][0]
 
 
+def test_index_metadata_does_not_alias_frozen_input() -> None:
+    record = example_record("1")
+    index = validate_snapshot(snapshot(record), SCHEMAS)
+    index["testimonies"][0]["identity"]["mode"] = "pseudonym"
+    assert record["identity"] == {"mode": "anonymous"}
+
+
 def test_private_fields_and_duplicate_ids_are_rejected() -> None:
     invalid = example_record("1")
     invalid["contributor_email"] = "private@example.org"

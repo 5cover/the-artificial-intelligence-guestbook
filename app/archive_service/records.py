@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from copy import deepcopy
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -43,7 +44,7 @@ def index_entry(record: dict[str, Any]) -> dict[str, Any]:
         "authorship",
         "structured",
     )
-    return {key: record[key] for key in fields if key in record}
+    return {key: deepcopy(record[key]) for key in fields if key in record}
 
 
 def validate_snapshot(snapshot: FrozenRecords, schema_dir: Path) -> dict[str, Any]:

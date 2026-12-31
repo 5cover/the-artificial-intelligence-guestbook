@@ -46,8 +46,10 @@ I then proposed moving a visibility calculation out of notifications. That is re
 
 ## Immediate next bounded piece
 
+**State: proposal complete; awaiting owner review.** The nonbinding [notification interaction contract](NOTIFICATION_INTERACTION_CONTRACT.md) specifies proposed inputs, outputs, transaction ownership and completion behavior. It identifies unresolved stale-acceptance, evidence, recipient, lease, lock-order and legacy-data questions. Do not implement the contract or change binding specifications until the applicable decisions and prerequisites are resolved.
+
 {inferred: M1 criteria in the reconciliation plan and the approved ownership baseline, both read} **Prepare the M1 notification interaction contract for your review, without implementing it.** This is a small, defined portion of step 1: specify which decision-time facts lifecycle supplies, what notifications records, who controls the transaction, and how completion and failure are handed back without either component writing the other's private state.
 
-It belongs here because the ownership _direction_ is approved, but the plan requires a usable transaction contract before the dependent implementation can be judged safe. On completion, you would have a concrete interface and failure-behavior proposal to accept or correct, plus a clear list of any owner decisions it genuinely requires. It would **not** implement leases, change the recovery log, resolve the edition-gate protocol, freeze a component, or start a component review.
+It belongs here because the ownership _direction_ is approved, but the plan requires a usable transaction contract before the dependent implementation can be judged safe. The proposal does **not** implement leases, change the recovery log, resolve the edition-gate protocol, freeze a component, or constitute a component review.
 
 {unverified} I cannot reconstruct every decision made during the long session from the current context. The status above is grounded in the cited repository files, commits and your recorded instructions; it is not a comprehensive audit of every commit against every plan criterion.

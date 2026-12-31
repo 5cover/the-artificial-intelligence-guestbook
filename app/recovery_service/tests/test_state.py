@@ -101,6 +101,57 @@ def test_allocation_floors_never_fall_and_are_independent() -> None:
     assert updated.revision_floors == ((1, 4), (2, 10))
 
 
+def test_successor_preserves_and_adds_metadata_and_floors() -> None:
+    target = RecoveryTarget("testimony", testimony_id=1, revision_id=2)
+    erased = ErasedTarget(UUID(int=1), target)
+    restriction = Restriction(UUID(int=2), "hold", target)
+    state = JournalState(3, "a" * 64, (erased,), (restriction,), 9, ((1, 8), (2, 4)))
+    extra_erasure = ErasedTarget(UUID(int=3), target)
+    extra_restriction = Restriction(UUID(int=4), "hide", target)
+
+    unchanged = state.successor("b" * 64)
+    assert unchanged == replace(state, version=4, predecessor_digest="b" * 64)
+    updated = state.successor(
+        "c" * 64,
+        erased_targets=(extra_erasure,),
+        restrictions=(extra_restriction,),
+        public_id_high_water=3,
+        revision_floors=((1, 1), (3, 5)),
+    )
+    assert updated.version == 4
+    assert updated.predecessor_digest == "c" * 64
+    assert updated.erased_targets == (erased, extra_erasure)
+    assert updated.restrictions == (restriction, extra_restriction)
+    assert updated.public_id_high_water == 9
+    assert updated.revision_floors == ((1, 8), (2, 4), (3, 5))
+    raised = updated.successor(
+        "d" * 64, public_id_high_water=12, revision_floors=((1, 10),)
+    )
+    assert raised.public_id_high_water == 12
+    assert raised.revision_floors == ((1, 10), (2, 4), (3, 5))
+    assert decode_state(encode_state(raised)) == raised
+
+
+def test_successor_rejects_reused_operation_ids_and_invalid_digest() -> None:
+    target = RecoveryTarget("testimony", testimony_id=1, revision_id=2)
+    erased = ErasedTarget(UUID(int=1), target)
+    restriction = Restriction(UUID(int=2), "hold", target)
+    state = JournalState(1, None, (erased,), (restriction,))
+    for additions in (
+        {"erased_targets": (erased,)},
+        {"restrictions": (replace(restriction, operation_id=erased.operation_id),)},
+        {"erased_targets": (replace(erased, operation_id=restriction.operation_id),)},
+        {
+            "erased_targets": (replace(erased, operation_id=UUID(int=3)),),
+            "restrictions": (replace(restriction, operation_id=UUID(int=3)),),
+        },
+    ):
+        with pytest.raises(ValueError, match="conflicting"):
+            state.successor("a" * 64, **additions)
+    with pytest.raises(ValueError, match="predecessor digest"):
+        state.successor("invalid")
+
+
 @pytest.mark.parametrize(
     "change",
     [

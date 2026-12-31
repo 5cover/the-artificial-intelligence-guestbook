@@ -189,6 +189,46 @@ class JournalState:
         floors[testimony_id] = max(floors.get(testimony_id, 0), number)
         return replace(self, revision_floors=tuple(sorted(floors.items())))
 
+    def successor(
+        self,
+        predecessor_digest: str,
+        *,
+        erased_targets: tuple[ErasedTarget, ...] = (),
+        restrictions: tuple[Restriction, ...] = (),
+        public_id_high_water: int | None = None,
+        revision_floors: tuple[tuple[int, int], ...] = (),
+    ) -> JournalState:
+        """Add metadata to a successor; the caller must verify the supplied digest."""
+        additions = JournalState(
+            1,
+            None,
+            erased_targets=erased_targets,
+            restrictions=restrictions,
+            revision_floors=revision_floors,
+        )
+        existing_ids = {item.operation_id for item in self.erased_targets} | {
+            item.operation_id for item in self.restrictions
+        }
+        added_ids = [item.operation_id for item in additions.erased_targets] + [
+            item.operation_id for item in additions.restrictions
+        ]
+        if len(set(added_ids)) != len(added_ids) or existing_ids.intersection(
+            added_ids
+        ):
+            raise ValueError("conflicting journal operation ID")
+        state = replace(
+            self,
+            version=self.version + 1,
+            predecessor_digest=predecessor_digest,
+            erased_targets=self.erased_targets + additions.erased_targets,
+            restrictions=self.restrictions + additions.restrictions,
+        )
+        if public_id_high_water is not None:
+            state = state.reserve_public_id(public_id_high_water)
+        for testimony_id, floor in additions.revision_floors:
+            state = state.reserve_revision(testimony_id, floor)
+        return state
+
 
 def encode_state(state: JournalState) -> bytes:
     """Encode only the fixed recovery metadata fields, without encryption."""

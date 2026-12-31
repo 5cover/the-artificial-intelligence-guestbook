@@ -11,7 +11,7 @@
   <nav><a href="/{{ locale }}/">{% if locale == 'fr' %}Accueil{% else %}Home{% endif %}</a> | <a href="/{{ locale }}/testimonies">{% if locale == 'fr' %}Lire le livre d'or{% else %}Read the guestbook{% endif %}</a> | <a href="/en/testimonies/{{ record.public_id }}" hreflang="en">English</a> | <a href="/fr/testimonies/{{ record.public_id }}" hreflang="fr">Français</a></nav>
   <main>
     <h1>{% if locale == 'fr' %}Témoignage{% else %}Testimony{% endif %} {{ record.public_id }}</h1>
-    <p>{% if locale == 'fr' %}Publié le{% else %}Published{% endif %} {{ record.published_on }}</p>
+    <p>{% if locale == 'fr' %}Publié le{% else %}Published{% endif %} {{ record.published_on }} (UTC)</p>
     <p>{% if record.identity.mode == 'anonymous' %}{% if locale == 'fr' %}Anonyme{% else %}Anonymous{% endif %}{% else %}{{ record.identity.display_name }}{% endif %}</p>
     <article lang="{{ record.language }}">{{ body_html }}</article>
     <p>{{ record.citation }}</p>

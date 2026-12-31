@@ -20,7 +20,7 @@ Single Django application, separate public/private composition|Compatible with d
 Stored archived baseline|Compatible, explicitly retained by the study|Preserve; do not replace with latest-approved query
 Pure lifecycle and named operations|Compatible intent, partially realized|Complete extraction required by ADR 0046, not a discretionary pattern rewrite
 Gate and snapshot order|Genuine conflict, not naming|Correct architecture text to binding specification; revise affected adapters together with race tests
-Outbox crash recovery|Incomplete handling|Interrupted or uncertain sends require visible investigation and independent alerting; known transient failures are retried
+Outbox crash recovery|Incomplete handling|Interrupted or uncertain sends require visible investigation and independent alerting; known transient failures require manual retry
 Recovery log|Independent durability and allocation floors are required|Apply the typed log contract and its recovery risk frontier
 No shared cache and download gate|Settled by ADR 0044|Do not reopen study D1/D2 or introduce purge infrastructure
 Tools and core shape|Settled by ADR 0046 and study D6|Use existing development dependencies; their presence alone enforces nothing

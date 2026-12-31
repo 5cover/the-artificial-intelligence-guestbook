@@ -56,7 +56,6 @@ def test_expiry_and_outcome_commit_together_without_parent_address() -> None:
     assert message.account_id == testimony.account_id
     assert message.locale == "fr" and message.template == "parental_expired_edit"
     assert "parent@example.com" not in str(message.__dict__)
-    assert deliver_one(timezone.now()) == "sent"
     message.refresh_from_db()
     assert message.state == "sent"
     assert len(mail.outbox) == 1
@@ -90,13 +89,46 @@ def test_returned_expiry_produces_no_notification() -> None:
 
 def test_failed_provider_handoff_is_ambiguous_and_never_automatically_retried() -> None:
     account = Account.objects.create(email="owner@example.com", locale="en")
-    with transaction.atomic():
-        message = queue_outcome(account, "parental_expired_edit", timezone.now())
     with patch("notifications.service.send_mail", side_effect=OSError("uncertain")):
-        assert deliver_one(timezone.now()) == "ambiguous"
+        with transaction.atomic():
+            message = queue_outcome(account, "parental_expired_edit", timezone.now())
     message.refresh_from_db()
     assert message.state == "ambiguous"
     assert deliver_one(timezone.now()) == "empty"
+
+
+def test_delivery_follows_commit_and_rollback_sends_nothing() -> None:
+    account = Account.objects.create(email="owner@example.com", locale="en")
+    with patch("notifications.service.send_mail", return_value=1) as send:
+        with transaction.atomic():
+            message = queue_outcome(account, "parental_expired_edit", timezone.now())
+            send.assert_not_called()
+        send.assert_called_once()
+        message.refresh_from_db()
+        assert message.state == "sent"
+
+        with pytest.raises(ValueError), transaction.atomic():
+            queue_outcome(account, "parental_expired_edit", timezone.now())
+            raise ValueError("rollback")
+        send.assert_called_once()
+    assert OutcomeMessage.objects.count() == 1
+
+
+def test_new_message_does_not_send_an_older_pending_message() -> None:
+    account = Account.objects.create(email="owner@example.com", locale="en")
+    old = OutcomeMessage.objects.create(
+        account=account,
+        template="parental_expired_edit",
+        locale="en",
+        created_at=timezone.now(),
+    )
+    with transaction.atomic():
+        new = queue_outcome(account, "parental_expired_edit", timezone.now())
+    old.refresh_from_db()
+    new.refresh_from_db()
+    assert old.state == "pending"
+    assert new.state == "sent"
+    assert len(mail.outbox) == 1
 
 
 def test_stale_expiry_is_refused_without_message() -> None:
@@ -116,8 +148,9 @@ def test_two_workers_do_not_send_the_same_claimed_message() -> None:
     from django.db import connections
 
     account = Account.objects.create(email="owner@example.com", locale="en")
-    with transaction.atomic():
-        message = queue_outcome(account, "parental_expired_edit", timezone.now())
+    with patch("notifications.service.transaction.on_commit"):
+        with transaction.atomic():
+            message = queue_outcome(account, "parental_expired_edit", timezone.now())
     started = Event()
     release = Event()
 

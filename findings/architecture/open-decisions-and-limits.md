@@ -36,7 +36,7 @@ D3. Recovery of ambiguous instructions follows the typed-log replay, ordering an
 
 D4. Stored baseline or derived selection. Resolved as "keep the stored baseline" (see T4). The question of whether a derived selection would select the same revision in every restoration history remains a possible future check.
 
-D5. Notification delivery. Resolved by [ADR 0045](../../docs/decisions/0045-at-least-once-transactional-mail.md): known transient failures are retried; interrupted or uncertain sends require investigation before resend, and duplicates remain possible.
+D5. Notification delivery. Resolved by [ADR 0045](../../docs/decisions/0045-at-least-once-transactional-mail.md): known transient failures require manual retry; interrupted or uncertain sends require investigation before resend, and duplicates remain possible.
 
 D6. Testing tools. `hypothesis` (property-based and stateful testing) and `import-linter` (import boundaries) are development dependencies; their evaluation is in [test tools for protocols](../../docs/research/2026-12-30-test-tools-for-protocols.md).
 

@@ -104,9 +104,6 @@ The absence of comments, messaging, profiles and follower graphs ([founding plan
 
 Before launch, the repository has a `SECURITY.md` with a private reporting channel (GitHub private vulnerability reporting plus an email address). Security issues are not discussed in public issues until they are fixed ([ADR 0005](../decisions/0005-public-tracking.md)).
 
-## Residual risks accepted for the MVP
+## Residual risks
 
-- A single VPS is a single point of failure. Recovery relies on tested backups.
-- A determined, well-resourced spammer can still create accounts. Moderation is the final barrier, and its capacity is the binding constraint.
-- Copies of editions downloaded by third parties cannot be recalled (deletion philosophy).
-- The custodian is a single person. Their account security is the project's security.
+The [launch risk frontier](launch-risk-frontier.md#other-accepted-residual-risks) records the residual risks accepted for the first release.

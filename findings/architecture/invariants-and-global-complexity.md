@@ -59,7 +59,7 @@ G3. Visibility beyond the database. A view cannot revoke output that has already
 
 G4. The gap between snapshot and release. An edition is frozen at one instant and released later. A restriction can arrive in between. What reduces it: the restriction operation locks the membership of released editions and disables them in the same transaction, and release re-checks under the same lock. The residual is the gate's enforcement mechanism (open decision D2).
 
-G5. Recovery ordering. A database commit and an independent recovery-log write can disagree. Record erasure before its database commit, restriction or allocation before acknowledgment or exposure, and restriction lifting after the database commit, as required by the [deletion lifecycle](../../docs/specs/deletion-lifecycle.md#backups). The accepted [risk frontier](../../docs/specs/deletion-lifecycle.md#recovery-risk-frontier) states the limits of detecting missing records and recovering data.
+G5. Recovery ordering. A database commit and an independent recovery-log write can disagree. Record erasure before its database commit, restriction or allocation before acknowledgment or exposure, and restriction lifting after the database commit, as required by the [deletion lifecycle](../../docs/specs/deletion-lifecycle.md#backups). The accepted [risk frontier](../../docs/specs/launch-risk-frontier.md#recovery) states the limits of detecting missing records and recovering data.
 
 G6. Time-based obligations. Deadlines, grace periods and retention clocks are simple individually. Together they must survive restores without resetting. The daily job must be idempotent. The residual is operational: a missed run.
 

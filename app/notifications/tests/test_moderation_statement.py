@@ -43,9 +43,8 @@ def decide() -> ModerationRecord:
 def test_decision_and_message_commit_and_delivery_marks_statement_sent() -> None:
     record = decide()
     message = OutcomeMessage.objects.get(moderation_record=record)
-    assert message.state == "pending"
+    assert message.state == "sent"
     assert message.public_at_decision is False
-    assert deliver_one(timezone.now()) == "sent"
     record.refresh_from_db()
     assert record.statement_status == "sent"
     assert record.statement_sent_at is not None
@@ -58,9 +57,8 @@ def test_decision_and_message_commit_and_delivery_marks_statement_sent() -> None
 
 
 def test_ambiguous_handoff_never_marks_statement_sent_or_retries() -> None:
-    record = decide()
     with patch("notifications.service.send_mail", side_effect=OSError("uncertain")):
-        assert deliver_one(timezone.now()) == "ambiguous"
+        record = decide()
     record.refresh_from_db()
     assert record.statement_status == "pending"
     assert record.statement_sent_at is None

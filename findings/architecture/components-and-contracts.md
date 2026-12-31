@@ -65,7 +65,7 @@ Each edge is a dependency, labelled with the request and result types that cross
 - Operations: a component exposes named operations with typed inputs, typed results and explicit outcomes. Callers in other components invoke them. No component writes another component's tables.
 - Primitives: where the owner of a decision must write another component's state in the same transaction, it calls that component's primitive, such as "set account restriction" or "append case event". Primitives carry no policy. The decision owner decides.
 - Reads: a component reads another's facts through the owner's query function or, for the public, through the public-read view.
-- Effects after commit: statement emails and other external notices are rows in the notification outbox, written inside the deciding transaction and sent by a job. Known transient failures are retried; interrupted or uncertain sends require custodian investigation before a resend.
+- Effects after commit: statement emails and other external notices are rows in the notification outbox, written inside the deciding transaction and attempted by the application immediately after commit. Known transient failures require manual retry; interrupted or uncertain sends require custodian investigation before a resend.
 - External durability: the journal receives versions recording erasures, restrictions and high-water marks before the database action they protect; removals are written after it.
 - Hosted downloads: a per-request gate, owned by editions, decides whether a package is served.
 - No event bus. Derivative invalidation, if kept, is an outbox row consumed by the owner of the caching mechanism (see [open decisions](open-decisions-and-limits.md)).
@@ -174,7 +174,7 @@ Each specification states what must be known before implementation can start. In
 
 - Purpose: transactional messages with reviewable French and English texts.
 - Owns: the message catalogue (one plain-text template per message name, both languages), the outbox, the send job.
-- Operations: enqueue (inside the caller's transaction, with an explicit locale and no default); send due messages, recording the outcome and withheld reasons. One sender records processing before sending; an interrupted or uncertain send is investigated before any resend, which can produce a duplicate ([concurrency conflicts](../../docs/specs/concurrency.md#conflicts-and-their-resolution), conflict 7; [ADR 0045](../../docs/decisions/0045-at-least-once-transactional-mail.md)).
+- Operations: enqueue (inside the caller's transaction, with an explicit locale and no default); attempt messages after commit or manually retry known transient failures, recording the outcome and withheld reasons. One sender records processing before sending; an interrupted or uncertain send is investigated before any resend, which can produce a duplicate ([concurrency conflicts](../../docs/specs/concurrency.md#conflicts-and-their-resolution), conflict 7; [ADR 0045](../../docs/decisions/0045-at-least-once-transactional-mail.md)).
 - Must enforce: I18.
 - Must not: be given prose. Callers supply facts, not sentences.
 - Needed before starting: [ADR 0043](../../docs/decisions/0043-reviewable-bilingual-messages.md) and the [moderation record](../../docs/specs/data-model/ModerationRecord.md) notification rule.

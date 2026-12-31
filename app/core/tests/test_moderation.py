@@ -300,7 +300,8 @@ def test_due_refusal_waits_for_appeal_and_never_treats_uncertainty_as_complete()
     revision = testimony.revisions.get()
     decision = schedule_refusal(testimony.pk, revision.pk, "moderator", "Rule 1", None)
     decision.statement_status = "unavailable"
-    decision.save(update_fields=["statement_status"])
+    decision.statement_sent_at = None
+    decision.save(update_fields=["statement_status", "statement_sent_at"])
     now = timezone.now()
     register_appeal(testimony.pk, decision.pk, "moderator", now, "Request 42")
     writes: list[tuple[int, int]] = []
@@ -352,7 +353,8 @@ def test_refusal_preparation_failure_rolls_back_erasure() -> None:
     revision = testimony.revisions.get()
     decision = schedule_refusal(testimony.pk, revision.pk, "moderator", "Rule 1", None)
     decision.statement_status = "unavailable"
-    decision.save(update_fields=["statement_status"])
+    decision.statement_sent_at = None
+    decision.save(update_fields=["statement_status", "statement_sent_at"])
 
     def fail(target_id: int, record_id: int) -> None:
         raise OSError("journal unavailable")
@@ -381,7 +383,8 @@ def test_refusal_recovery_confirmation_only_completes_after_writer_success() -> 
     revision = testimony.revisions.get()
     decision = schedule_refusal(testimony.pk, revision.pk, "moderator", "Rule 1", None)
     decision.statement_status = "unavailable"
-    decision.save(update_fields=["statement_status"])
+    decision.statement_sent_at = None
+    decision.save(update_fields=["statement_status", "statement_sent_at"])
     apply_due_refusal(
         testimony.pk,
         decision.pk,

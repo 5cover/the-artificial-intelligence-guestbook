@@ -32,9 +32,13 @@ def queue_outcome(
         "parental_expired_submission",
     }:
         raise ValueError("unsupported message locale or template")
-    return OutcomeMessage.objects.create(
+    message = OutcomeMessage.objects.create(
         account=account, template=template, locale=account.locale, created_at=now
     )
+    transaction.on_commit(
+        lambda: deliver_one(timezone.now(), message_id=message.pk), robust=True
+    )
+    return message
 
 
 def queue_moderation_statement(
@@ -61,7 +65,7 @@ def queue_moderation_statement(
             testimony=testimony, blocked=True
         ).exists()
     )
-    return OutcomeMessage.objects.create(
+    message = OutcomeMessage.objects.create(
         account=account,
         template="moderation_statement",
         locale=account.locale,
@@ -69,6 +73,10 @@ def queue_moderation_statement(
         moderation_record=record,
         public_at_decision=visible,
     )
+    transaction.on_commit(
+        lambda: deliver_one(timezone.now(), message_id=message.pk), robust=True
+    )
+    return message
 
 
 def _finish(message_id: int, state: str, now: datetime) -> None:
@@ -97,27 +105,35 @@ def queue_notice_effects(notice: object, now: datetime) -> None:
 
     if not connection.in_atomic_block or not isinstance(notice, Notice):
         raise RuntimeError("notice effects require the notice transaction")
+    acknowledgement = None
     if notice.notifier_contact is not None:
         assert notice.reply_locale is not None
-        OutcomeMessage.objects.create(
+        acknowledgement = OutcomeMessage.objects.create(
             notice=notice,
             template="report_received",
             locale=notice.reply_locale,
             created_at=now,
         )
     if notice.priority == "urgent":
-        OutcomeMessage.objects.create(
+        alert = OutcomeMessage.objects.create(
             notice=notice,
             template="report_urgent_alert",
             locale="en",
             created_at=now,
         )
         transaction.on_commit(
-            lambda: deliver_one(timezone.now(), urgent_notice_id=notice.pk), robust=True
+            lambda: deliver_one(timezone.now(), message_id=alert.pk), robust=True
+        )
+    if acknowledgement is not None:
+        transaction.on_commit(
+            lambda: deliver_one(timezone.now(), message_id=acknowledgement.pk),
+            robust=True,
         )
 
 
-def deliver_one(now: datetime, *, urgent_notice_id: int | None = None) -> str:
+def deliver_one(
+    now: datetime, *, message_id: int | None = None, urgent_notice_id: int | None = None
+) -> str:
     """Durably claim one pending intent before provider handoff.
 
     A second worker cannot claim it concurrently. A process crash or provider
@@ -131,6 +147,8 @@ def deliver_one(now: datetime, *, urgent_notice_id: int | None = None) -> str:
         pending = OutcomeMessage.objects.select_for_update(skip_locked=True).filter(
             state="pending"
         )
+        if message_id is not None:
+            pending = pending.filter(pk=message_id)
         if urgent_notice_id is not None:
             pending = pending.filter(
                 template="report_urgent_alert", notice_id=urgent_notice_id

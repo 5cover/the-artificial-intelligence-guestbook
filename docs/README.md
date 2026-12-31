@@ -89,6 +89,7 @@ The [decision queue and concluded studies](proposals/README.md) are indexed sepa
 
 - [Identifiers and permanent URLs](specs/identifiers.md) (#15)
 - [Threat model](specs/threat-model.md) (#20)
+- [Launch risk frontier](specs/launch-risk-frontier.md): accepted first-release recovery, notification and residual risks.
 - [Data model and testimony lifecycle](specs/data-model.md) (#14)
 - [Withdrawal and deletion lifecycle](specs/deletion-lifecycle.md) (#16)
 - [Archive format and edition packaging](specs/archive-format.md) (#13), with its JSON Schemas in [archive/schema/](../archive/schema/)

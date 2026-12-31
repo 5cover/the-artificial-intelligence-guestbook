@@ -14,7 +14,7 @@ Open decisions are distinct from concluded studies. [AGENTS.md](../../AGENTS.md)
 
 ## Decision queue
 
-- [Moderation review and disposal](../../findings/APPEAL_SIMPLIFICATION_ASSESSMENT.md): determine the legal position and whether to retain the current substantive review promise or adopt a narrower route for ordinary never-published refusals. This blocks changing the review and deferred-destruction policy, not the existing launch work; the current rules remain binding.
+- [Moderation review and disposal](../../findings/APPEAL_SIMPLIFICATION_ASSESSMENT.md): the [pre-launch legal review](../procedures/pre-launch-privacy-and-security-review.md#questions-to-answer) assesses the narrower route for ordinary never-published refusals and records the owner's choice. It does not block unrelated implementation; the current rules remain binding until changed.
 
 - [Identification-data access and recovery](../research/legal-landscape.md#follow-up-2026-12-29-access-storage-and-recovery): the privacy review must reconcile the conflicting access rules before this part of the export is implemented and assess the loss window before launch.
 
@@ -30,7 +30,7 @@ No current work is blocked by these choices. Reopen each when its trigger occurs
 
 Decision|Trigger|Where
 -|-|-
-Institution for deposit of editions, as a further copy and second custody|There are testimonies to deposit|[Archive format](../specs/archive-format.md#copies-and-fixity); [institutional custodians](../research/institutional-custodians.md)
+Third edition-copy site, including whether an institutional deposit supplies it|Before the annual procedure places three edition copies|[Archive format](../specs/archive-format.md#copies-and-fixity); [institutional custodians](../research/institutional-custodians.md)
 Whether documentation and schemas are deposited on Zenodo|Same as above|[Institutional custodians](../research/institutional-custodians.md)
 Who reviews moderation appeals|A second moderator joins|[Publishing rules](../legal/publishing-rules.md), "Asking for a review"
 A standby transactional mail provider|Sign-in outages become a problem|[ADR 0015](../decisions/0015-backups-and-transactional-email.md), item 6

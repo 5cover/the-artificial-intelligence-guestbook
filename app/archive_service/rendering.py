@@ -63,6 +63,8 @@ def _renderer(heading_base: int) -> MarkdownIt:
 
 def render_markdown(source: str, heading_base: int = 1) -> str:
     """Return sanitized HTML; no raw HTML, images or non-web link schemes survive."""
+    if heading_base < 1:
+        raise ValueError("heading base must be positive")
     return nh3.clean(
         _renderer(heading_base).render(source),
         tags=TAGS,

@@ -66,6 +66,12 @@ def test_invariant_i19_heading_rebase(base, level):
     assert output == expected
 
 
+@pytest.mark.parametrize("base", [0, -1])
+def test_invariant_i19_heading_base_rejects_nonpositive_values(base):
+    with pytest.raises(ValueError, match="heading base must be positive"):
+        render_markdown("# title", base)
+
+
 def test_visible_text_and_plain_commonmark():
     source = (
         "# Heading\n\n**bold** [label](https://example.test/path)\n\n- first\n- second"

@@ -9,7 +9,7 @@ This is a nonbinding code-reading assessment against the accepted one-log contra
 
 - Retain the idea of fixed, content-free typed records, explicit target identity, encrypting before upload, and refusing to equate a failed or timed-out write with an absent record. Retry deduplication and conflicting-evidence rejection are useful bounded behavior. The exact record schema and storage protocol still need to cover the accepted contract.
 - The allocation adapters record reservations before returning values; the restore floor code takes maxima instead of lowering a restored floor. Full-testimony and account adapters record before the database operation and confirm after its commit. The latter confirmation is evidence of a committed action, not authorization to disregard a hold. Existing exact-target and hold checks, and conservative handling of prepared-only restrictions, are useful candidates to retain when simplifying the protocol.
-- Existing tests under `app/recovery_service/tests/` are candidates for regression coverage of the retained behavior, not proof of actual storage, full integration, or safe reopening. The disconnected full-state codec reviewed here was removed after this assessment; its predecessor chain and full-state-per-change design are no longer requirements.
+- Existing tests under `app/recovery_service/tests/` are candidates for regression coverage of the retained behavior, not proof of actual storage, full integration, or safe reopening.
 
 ## Concrete gaps and bounded next work
 

@@ -12,11 +12,9 @@ S3. Deletion order was stated in several places. Resolved: the order is written 
 
 S4. The job runner. Not changed. [Retention](../../docs/specs/retention.md#scheduled-jobs) is the current decision (a systemd timer and a management command). [ADR 0010](../../docs/decisions/0010-stack-django-postgresql.md) is historical and was not edited.
 
-S5. The project's index points to `ARCHITECTURE.md`, which the owner removed and then restored. Not changed by this study.
-
 S6. Account closure. Resolved: account row deletion is the final phase of the withdrawal procedure, in both the [deletion lifecycle](../../docs/specs/deletion-lifecycle.md#testimony-withdrawal-procedure) and the [Account](../../docs/specs/data-model/Account.md) page.
 
-S7. Revision numbers are outside the journal's high-water mark. The [revision](../../docs/specs/data-model/Revision.md) page says a revision number is never reused, but the [deletion lifecycle](../../docs/specs/deletion-lifecycle.md#backups) records only the public-ID high-water mark. A restore to a database that ends at revision 2 could issue a different revision 3 after readers had cited the first one. Proposal: record the greatest revision number exposed in the same journal state. The owner must decide, because this changes the journal contents.
+S7. The [deletion lifecycle](../../docs/specs/deletion-lifecycle.md#backups) requires the recovery log to retain per-testimony public revision floors so restoration does not reuse an exposed revision number.
 
 ## Corrections to the earlier findings
 
@@ -34,13 +32,13 @@ D1. Caching of public responses. Resolved by [ADR 0044](../../docs/decisions/004
 
 D2. Per-request download gate. Resolved by ADR 0044: the application checks the edition's current state on each package request before any byte is sent, and the response is `no-store`. The [identifiers](../../docs/specs/identifiers.md#data-urls) page is updated.
 
-D3. Recovery of ambiguous instructions. Resolved in the [deletion lifecycle](../../docs/specs/deletion-lifecycle.md#backups): the journal holds a versioned state, which restore replays idempotently. Additions are written before their commit and removals after it, so a failed commit cannot lift a restriction. Open: whether the backup provider supports object lock and complete listings (deletion lifecycle, open question 2). Neither is verified.
+D3. Recovery of ambiguous instructions follows the typed-log replay, ordering and risk-frontier rules in the [deletion lifecycle](../../docs/specs/deletion-lifecycle.md#backups). The recovery log storage and write method still need selection and testing.
 
 D4. Stored baseline or derived selection. Resolved as "keep the stored baseline" (see T4). The question of whether a derived selection would select the same revision in every restoration history remains a possible future check.
 
 D5. Notification delivery. Resolved by [ADR 0045](../../docs/decisions/0045-at-least-once-transactional-mail.md): delivery is at least once, and duplicates are accepted.
 
-D6. Testing tools. Resolved: `hypothesis` (property-based and stateful testing) and `import-linter` (import boundaries) are added as development dependencies, with the research in [test tools for protocols](../../docs/research/2026-12-30-test-tools-for-protocols.md). No contracts or stateful tests are written yet.
+D6. Testing tools. `hypothesis` (property-based and stateful testing) and `import-linter` (import boundaries) are development dependencies; their evaluation is in [test tools for protocols](../../docs/research/2026-12-30-test-tools-for-protocols.md).
 
 D7. Formal modelling of the withdrawal and journal protocol. Not justified for the first release unless D3 changes or the restore drill fails. Trigger: either of those.
 

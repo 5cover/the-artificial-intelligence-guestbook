@@ -4,15 +4,9 @@
 
 {read: app/recovery_service/journal.py; app/recovery_service/configuration.py; docs/specs/deletion-lifecycle.md; docs/specs/concurrency.md; docs/specs/invariants.md; docs/decisions/0015-backups-and-transactional-email.md; docs/decisions/0022-restore-journal-and-closed-case-deletion.md} This independent, nonbinding assessment covers journal storage and configuration, their callers at the interface boundary, the backup contract and invariant I13. It does not authorize implementation changes or amendments to binding documents.
 
-{inferred: contract and implementation read; targeted tests verified below} **Provisional freeze readiness: not ready.** The current record store is a useful prototype but does not implement the binding full-state chained journal. A successful record read or local mock test cannot establish a current, complete journal or authorize reopening. The required provider and independent-recovery checks remain open.
+{inferred: typed recovery log review (read)} **Provisional freeze readiness: not ready.** A successful local record read does not establish a current, complete log or authorize reopening. Provider and independent-recovery checks remain open. See the [typed recovery log review](typed-recovery-log.md) for the accepted contract and current gaps.
 
 ## Findings
-
-### RJ-1: Storage protocol differs from the binding journal protocol
-
-{read: docs/specs/deletion-lifecycle.md, Backups; docs/specs/concurrency.md, Journal writes; app/recovery_service/journal.py; app/recovery_service/reservations.py; app/recovery_service/restrictions.py} The specification requires each numbered, write-once version to contain the full resulting state and predecessor digest, with writers holding a database row lock, adopting a previously written next version, and restore verifying the chain. The implementation writes individually encrypted prepared and committed operation records under random keys; neither full state, predecessor digest, numbered head nor head adoption exists. Callers use a transaction-scoped PostgreSQL advisory lock and a sequence rather than the specified row lock. Post-commit confirmations run separately. No digest chain can be verified by the reader.
-
-{inferred: binding contract and implementation read} This is a material contract mismatch, not just a storage naming difference. Resolving it requires an explicitly authorized change to the implementation or, subject to project authority, the binding documents. The assessment does not select either outcome. In particular, pruning individual records as if each object were a full-state head can lose evidence still required by a restorable backup.
 
 ### RJ-2: Completeness and currentness are not independently established
 
@@ -22,7 +16,7 @@
 
 ### RJ-3: Retention and lifecycle of evidence are not implemented end to end
 
-{read: app/recovery_service/journal.py; docs/specs/deletion-lifecycle.md, Backups; app/recovery_service/README.md} Each append requests compliance retention until 31 days after caller-supplied time and verifies the returned version's retention. Listing requires at least 30 days from the provider's modification timestamp, but does not itself check that the lock is still active at restore time. There is no snapshot-aware pruning, checkpoint, or carry-forward of the full current state here. The specification permits pruning only when no remaining restorable backup can reintroduce the data and the full-state head verifies.
+{read: app/recovery_service/journal.py; docs/specs/deletion-lifecycle.md, Backups; app/recovery_service/README.md} Each append requests compliance retention until 31 days after caller-supplied time and verifies the returned version's retention. Listing requires at least 30 days from the provider's modification timestamp, but does not itself check that the lock is still active at restore time. There is no pruning procedure here. Retention must preserve evidence required by restorable backups and allocation floors.
 
 {inferred: storage and contract read} Retention of each standalone record alone does not demonstrate preservation of all evidence needed across subsequent backups or safe deletion of old evidence. Clock accuracy and provider enforcement are deployment prerequisites; a real provider check and recovery drill are needed.
 
@@ -44,6 +38,6 @@
 
 ## Verification and limits
 
-{verified: uv run --locked pytest app/recovery_service/tests/test_journal.py app/recovery_service/tests/test_configuration.py -q, exit 0} The bounded existing suite reported **10 passed**. It exercises mocked object writes, encryption and retention acknowledgment, record loading and reconciliation, listing with an anchor, and configuration validation. These tests do not establish actual provider consistency, durable independent custody, current inventory, full-state chain compliance, full lifecycle replay or offline gating. No database integration suite, real-provider operation, restore drill, security audit or production deployment was performed.
+{verified: uv run --locked pytest app/recovery_service/tests/test_journal.py app/recovery_service/tests/test_configuration.py -q, exit 0} The bounded existing suite reported **10 passed**. It exercises mocked object writes, encryption and retention acknowledgment, record loading and reconciliation, listing with an anchor, and configuration validation. These tests do not establish actual provider consistency, durable independent custody, current inventory, full lifecycle replay or offline gating. No database integration suite, real-provider operation, restore drill, security audit or production deployment was performed.
 
 {verified: gh project view 23 --owner 5cover --format json, exit 0} The public project was accessible; this metadata query did not examine individual project items or verify their status.

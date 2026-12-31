@@ -30,10 +30,7 @@ The private `snapshot_at` records the timestamp of the statement pinning the MVC
 Currently a verified withdrawal sets `WithdrawalRequest.blocked`; the lifecycle, public SQL view and activation query that flag. A parental authorization withdrawal blocks the testimony only when the current baseline is not self-consented; otherwise it blocks parental-path editions only. Restore can encounter an older backup without the request row: it currently installs manual hiding for an exact matching baseline and records that action in a recovery case. A replacement that backfills only extant request rows would not reproduce all recovery protections or establish safe exact-identity clearing.
 
 {read: ../../docs/specs/deletion-lifecycle.md#backups; ../../app/recovery_service/journal.py}
-The journal specification requires each version to hold the full current erased-target set, restrictions in force, public-ID high-water mark and per-testimony revision floors, plus the preceding version's digest. The owner approved retaining revision floors in the authoritative state to support the existing non-reuse requirement. The current authenticated `RecoveryRecord` holds one operation with `operation_id`, `kind`, `stage`, `order`, target IDs and optional `revision_number`; its loader rejects extra record fields. It is not a full-state linked version and does not implement that decision.
-
-{inferred: binding journal version and pruning rules (read); current RecoveryRecord and loader (read); revision non-reuse requirement (read)}
-Retaining an unbounded legacy event stream as an extra authority has its own custody, completeness and retention consequences and does not by itself satisfy the full-state-head contract. Until a verified implementation exists, keep recovery and affected clearing paths fail-closed rather than treating an old event inventory as proof of the current journal head.
+The typed recovery log must retain protective records and allocation floors. The current record and replay gaps are assessed in the [typed recovery log review](typed-recovery-log.md). Recovery and affected clearing paths must remain fail-closed when required information cannot be verified.
 
 ## Remaining coordinated work
 

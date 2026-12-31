@@ -13,7 +13,7 @@ archive|Archive schemas (copies under `archive/schema`), record builders, bag wr
 rendering|Nothing|CommonMark source to sanitized HTML, plain text and search text|Nothing
 identity|Account, SignInToken, rate-limit counters, moderator credentials, keyed hashing, restricted identification store|Sign-in, sessions, request verification, account state, restriction primitive|notifications, shared
 notifications|Message catalogue, outbox rows ([OutboxMessage](../../docs/specs/data-model/OutboxMessage.md)), delivery status|Named bilingual messages, outbox writes, a send job|shared
-recovery-journal|The independent journal store|The journal state: erased targets, restrictions in force, high-water mark; versioned writes; verified load|shared
+recovery-journal|The independent recovery log|Typed records of erased targets, restrictions, and allocation floors; durable writes; verified load|shared
 reporting|Notice|Report intake, email confirmation, priority from reason, urgent alerts|lifecycle, identity, notifications, back-office case primitive
 back-office|OperatorCase, CaseEvent, staged tray, queue order|Named actions dispatched to owners, result display|All operation entry points
 context|Context and reference sources in the repository|Validation and publication of context pages and reference records|rendering, archive record builders
@@ -181,10 +181,10 @@ Each specification states what must be known before implementation can start. In
 
 ### recovery-journal
 
-- Purpose: independent durable record of the journal state that restore replays.
+- Purpose: independent durable recovery log that restore replays.
 - Must enforce: I13 (durability and verified load), with a fail-closed rule when it is missing or unverified.
-- Must not: know domain meaning. The state format is defined by the owner of each part and versioned.
-- Needed before starting: the journal rules in the [deletion lifecycle](../../docs/specs/deletion-lifecycle.md#backups), and the storage decision in [open decisions](open-decisions-and-limits.md).
+- Must not: retain erased values, testimony text or account email.
+- Needed before starting: the recovery log rules and storage selection in the [deletion lifecycle](../../docs/specs/deletion-lifecycle.md#backups).
 
 ### reporting
 
@@ -241,7 +241,7 @@ sequenceDiagram
   B->>W: start withdrawal (verified request)
   W->>E: disable downloads of containing packages
   E-->>W: block verified
-  W->>J: write journal version with the erasure
+  W->>J: write the erasure record
   J-->>W: durable
   W->>L: erase (one transaction, erase plan)
   L->>N: outbox rows (statement, invalidation)

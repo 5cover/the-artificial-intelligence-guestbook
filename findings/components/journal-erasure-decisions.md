@@ -52,7 +52,7 @@ A field selector is metadata naming a precise field or other target, without the
 
 Once authorization and the choices above are settled, exact operation IDs, stable unambiguous target IDs, idempotent application, original effective times where clocks depend on them, allocation floors, complete affected-copy inventory, verification of current holds and later lawful edits, and fail-closed reconciliation are implementation and specification-detail work within the existing boundaries. The [scope assessment](journal-erasure-scopes.md) gives the per-operation metadata, including the distinction between published withdrawal and never-published erasure. These details do not authorize a wider effect, select a retention policy or resolve a missing evidence source.
 
-The independent [storage assessment](recovery-journal.md) also identifies a mismatch between the implemented record store and the binding full-state chained journal. A scope decision does not resolve that separate implementation gap, prove current journal completeness, or authorize reopening.
+The independent [storage assessment](recovery-journal.md) identifies unresolved storage and recovery verification gaps. A scope decision does not prove current log completeness or authorize reopening.
 
 ## Verification and limits
 

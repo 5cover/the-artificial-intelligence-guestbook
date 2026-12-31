@@ -1,0 +1,51 @@
+# The task stack
+
+## 1. Original goal: make the application maintainable by component
+
+{read: findings/back-on-track/APP_RECONCILIATION.md; your original instruction} You asked for a **structural migration**, in reviewable commits, so that components can be understood, changed and, when necessary, replaced without rebuilding the application. The archive remains the primary deliverable; this work is intended to make the application a responsible, replaceable front end for it.
+
+{read: findings/back-on-track/APP_RECONCILIATION.md; git history} The [reconciliation report](APP_RECONCILIATION.md) is the migration plan. Some structural changes have landed, notably `212f359`, which separates case-record operations from back-office action dispatch. **The migration is not complete**: lifecycle extraction, cross-component ownership, and shared coordination still have unmet acceptance criteria.
+
+## 2. First requested step: perform the migration
+
+{read: findings/back-on-track/APP_RECONCILIATION.md#minimal-structural-migration-plan; docs/memory/component-ownership-baseline.md} The plan breaks this into M0-M5. In practical terms, it starts by making checks reproducible and deciding who owns each cross-component fact; then it creates usable boundaries, extracts lifecycle decisions, repairs coordination, and verifies component handoffs. It permits parallel work where a component's own prerequisites are satisfied; it does not require every M1 item to finish before all other work.
+
+{read: docs/memory/component-ownership-baseline.md; findings/components/migration-inventory.md; findings/components/protection-coordination.md}
+
+- **Established:** you approved three ownership directions: lifecycle owns publication protection; case records are separate from action dispatch; notifications own delivery evidence, with lifecycle completion coordinated through a callback. They are recorded in [the ownership baseline](../../docs/memory/component-ownership-baseline.md). Checks run, and the legacy database was inventoried without resetting it.
+- **Partly implemented:** the case-record boundary was extracted in `212f359`; consistent edition capture and a guarded handoff were added in `b0f0fd5`.
+- **Unfinished:** the approved directions are not yet complete working contracts. Publication protection still relies on withdrawal-owned data; notification delivery still crosses lifecycle boundaries; lifecycle extraction and coordination remain incomplete. The [legacy database history](../components/migration-inventory.md) also has a migration discrepancy and unconfirmed data provenance, so it has not been repaired or migrated.
+
+**Why this matters:** a boundary is useful only if a component can make its decisions without reaching into another component's private tables, while still keeping operations atomic and safe under concurrency.
+
+## 3. Decision made during migration: simplify recovery
+
+{read: docs/specs/deletion-lifecycle.md#backups; docs/specs/deletion-lifecycle.md#recovery-risk-frontier; findings/components/typed-recovery-log.md} Recovery uses **one log with typed records** and a binding, proportionate risk frontier. Revision floors and a separate runtime journal key remain part of the requirements.
+
+{read: findings/components/typed-recovery-log.md; findings/back-on-track/APP_RECONCILIATION.md} The implementation is still partial. The [typed recovery log assessment](../components/typed-recovery-log.md) describes its limits.
+
+**Why this matters:** recovery must prevent a restored backup from silently undoing known erasures or protections, within the losses and operational burden you explicitly accepted.
+
+## 4. Second and third requested steps: stabilize, then review components
+
+{read: findings/components/rendering-contract.md; findings/components/archive-records-contract.md; git history} I carried out component reviews, fixes, and provisional freezes while migration work was still incomplete. For example, rendering and offline archive-record contracts were provisionally frozen (`9445dee`, `085be07`); archive and bag-builder defects were subsequently fixed, including `a7f1ccb` and `ba164e7`.
+
+{inferred: your requested sequence, the plan's parallel-work provisions, and the cited commits, all read} This needs a careful distinction: the **migration plan allowed** some independent offline work in parallel, but I did not keep your overarching sequence clear or demonstrate that each review used a stable applicable contract. Those reviews and fixes are preserved, not discarded. They may need to be revisited where migration changes their contracts, dependencies or assumptions.
+
+**Why the sequence matters:** once the structural baseline is stable, an independent reviewer can judge one component against a known contract without having to reconstruct another implementation agent's reasoning or a moving boundary.
+
+## 5. Most recent work: publication coordination and notifications
+
+{read: findings/components/edition-gate-lock-order.md; app/notifications/service.py} The latest structural investigation found that a shared edition gate is used by publication, withdrawal, capture, recovery and reads. Reordering just one path could deadlock against paths that retain the old order; the [lock-order inventory](../components/edition-gate-lock-order.md) records the dependencies. It is an inventory, **not a proven replacement protocol**.
+
+I then proposed moving a visibility calculation out of notifications. That is relevant to M1, but I proposed the code change before establishing its complete transaction and failure contract. You correctly asked me to stop and restore the context.
+
+{verified: previous pytest run} The last full test run reported 299 passed; it did not prove the missing concurrency protocol, release readiness, or a safe migration of the existing database.
+
+## Immediate next bounded piece
+
+{inferred: M1 criteria in the reconciliation plan and the approved ownership baseline, both read} **Prepare the M1 notification interaction contract for your review, without implementing it.** This is a small, defined portion of step 1: specify which decision-time facts lifecycle supplies, what notifications records, who controls the transaction, and how completion and failure are handed back without either component writing the other's private state.
+
+It belongs here because the ownership _direction_ is approved, but the plan requires a usable transaction contract before the dependent implementation can be judged safe. On completion, you would have a concrete interface and failure-behavior proposal to accept or correct, plus a clear list of any owner decisions it genuinely requires. It would **not** implement leases, change the recovery log, resolve the edition-gate protocol, freeze a component, or start a component review.
+
+{unverified} I cannot reconstruct every decision made during the long session from the current context. The status above is grounded in the cited repository files, commits and your recorded instructions; it is not a comprehensive audit of every commit against every plan criterion.

@@ -15,11 +15,11 @@ Closed illegal-content notice and moderation file|Exact internal identifiers and
 
 ## Cross-cutting boundaries
 
-The full journal state covers erased targets, restrictions, a public-ID high-water mark and per-testimony public revision floors. It is recorded before the protected erasure commits and replayed idempotently before reopening, including hosted artifacts. Current restrictions and allocation floors are not substitutes for precise erasure targets. When authorization or scope is in doubt, the custodian investigates and the restriction remains; an unavailable required correction keeps the affected artifact unavailable ([backup rules](../../docs/specs/deletion-lifecycle.md#backups)).
+The typed recovery log covers erased targets, restrictions, public-ID allocations and per-testimony public revision floors. It is recorded before the protected erasure commits and replayed idempotently before reopening, including hosted artifacts. Current restrictions and allocation floors are not substitutes for precise erasure targets. When authorization or scope is in doubt, the custodian investigates and the restriction remains; an unavailable required correction keeps the affected artifact unavailable ([backup rules](../../docs/specs/deletion-lifecycle.md#backups)).
 
 Exact internal identifiers must remain unambiguous across the restored snapshot and subsequent allocations. A selector identifies a target without containing the erased value; neither a field path nor an identifier is permission to erase a larger scope. Edition identifiers alone do not preserve a safe replacement. Restoring evidence absent from the snapshot is a separate availability problem, not something an empty content-free selector can solve.
 
-The former partial full-state value permitted `testimony` and `account` erasure targets only; it was removed after the full-state journal protocol was superseded. The [recovery implementation README](../../app/recovery_service/README.md) limits its replay claim to confirmed published withdrawal and account closure, and says narrower corrections, secret purges, hosted reconciliation and the full reopening gate are incomplete. These are observations of code and its stated contract, not evidence that recovery has been tested or is ready.
+The [recovery implementation README](../../app/recovery_service/README.md) limits its replay claim to confirmed published withdrawal and account closure, and says narrower corrections, secret purges, hosted reconciliation and the full reopening gate are incomplete. These are observations of code and its stated contract, not evidence that recovery has been tested or is ready.
 
 ## Decisions and specification gaps
 

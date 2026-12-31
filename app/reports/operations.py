@@ -12,7 +12,8 @@ from django.utils import timezone
 
 from accounts.rate_limits import consume_report_limit
 from archive_service.projection import public_status
-from core.models import OperatorCase, Testimony
+from backoffice.cases import report_case
+from core.models import Testimony
 from privacy_service.models import EditionGate
 from reports.models import Notice, PendingReport
 
@@ -56,32 +57,23 @@ def _accept(
 
     priority = _PRIORITIES[reason]
     deadline = received_at + _DEADLINE[priority]
-    case = None
-    if email is not None:
-        case = (
-            OperatorCase.objects.filter(
-                kind="report",
-                target_testimony=testimony,
-                state__in=["open", "waiting"],
-                notices__notifier_contact__iexact=email,
-            )
-            .distinct()
-            .first()
+    matching_cases = (
+        Notice.objects.filter(notifier_contact__iexact=email).values_list(
+            "case_id", flat=True
         )
-    if case is None:
-        case = OperatorCase.objects.create(
-            kind="report",
-            target_testimony=testimony,
-            target_public_id=testimony.public_id,
-            opened_at=received_at,
-            deadline_at=deadline,
-        )
-    elif case.deadline_at is None or deadline < case.deadline_at:
-        case.deadline_at = deadline
-        case.save(update_fields=["deadline_at"])
+        if email is not None
+        else []
+    )
+    case_id = report_case(
+        testimony_id=testimony.pk,
+        public_id=testimony.public_id,
+        received_at=received_at,
+        deadline=deadline,
+        matching_case_ids=matching_cases,
+    )
     assert testimony.public_id is not None
     notice = Notice.objects.create(
-        case=case,
+        case_id=case_id,
         received_at=received_at,
         reason=reason,
         priority=priority,

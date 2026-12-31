@@ -6,6 +6,11 @@ from datetime import datetime
 from django.db import transaction
 from django.utils import timezone
 
+from backoffice.cases import (
+    close_review_requests,
+    register_review_request,
+    review_request_pending,
+)
 from core.models import ModerationRecord, OperatorCase, ParentalRequest, Testimony
 from core.operations import OperationRefused, _current
 from privacy_service.models import EditionGate
@@ -171,8 +176,6 @@ def register_appeal(
     The common testimony lock orders registration against effect execution.
     Executors must check for open or waiting appeal cases while holding it.
     """
-    from core.models import CaseEvent, OperatorCase
-
     if not moderator.strip() or len(moderator) > 100:
         raise OperationRefused("moderator required")
     if not request_reference.strip() or len(request_reference) > 200:
@@ -186,22 +189,15 @@ def register_appeal(
     ).first()
     if decision is None:
         raise OperationRefused("no scheduled decision")
-    case = OperatorCase.objects.create(
-        kind="appeal",
-        target_testimony=testimony,
-        target_public_id=testimony.public_id,
-        opened_at=received_at,
-    )
-    CaseEvent.objects.create(
-        case=case,
-        at=timezone.now(),
+    return register_review_request(
+        testimony_id=testimony.pk,
+        public_id=testimony.public_id,
+        revision_id=decision.revision_id,
+        received_at=received_at,
+        recorded_at=timezone.now(),
         actor=moderator,
-        action="register-review-request",
-        target_revision=decision.revision,
-        rule_or_request=request_reference,
-        outcome="succeeded",
+        reference=request_reference,
     )
-    return case
 
 
 @transaction.atomic
@@ -213,8 +209,6 @@ def cancel_scheduled_decision(
     This restores review eligibility, not public access. It cannot undo an
     already-applied deletion. The reason is recorded on each affected appeal.
     """
-    from core.models import CaseEvent, OperatorCase
-
     _decision_details(moderator, reason, None)
     if len(reason) > 200:
         raise OperationRefused("cancellation reference too long")
@@ -228,33 +222,14 @@ def cancel_scheduled_decision(
     now = timezone.now()
     decision.state = "cancelled"
     decision.save(update_fields=["state"])
-    cases = list(
-        OperatorCase.objects.filter(
-            kind="appeal", target_testimony=testimony, state__in=["open", "waiting"]
-        )
+    close_review_requests(
+        testimony_id=testimony.pk,
+        public_id=testimony.public_id,
+        revision_id=decision.revision_id,
+        at=now,
+        actor=moderator,
+        reason=reason,
     )
-    if not cases:
-        cases.append(
-            OperatorCase.objects.create(
-                kind="moderation",
-                target_testimony=testimony,
-                target_public_id=testimony.public_id,
-                opened_at=now,
-            )
-        )
-    for case in cases:
-        CaseEvent.objects.create(
-            case=case,
-            at=now,
-            actor=moderator,
-            action="cancel-scheduled-decision",
-            target_revision=decision.revision,
-            rule_or_request=reason,
-            outcome="succeeded",
-        )
-        case.state = "closed"
-        case.closed_at = now
-        case.save(update_fields=["state", "closed_at"])
 
 
 @transaction.atomic
@@ -296,9 +271,7 @@ def apply_due_refusal(
         or WithdrawalRequest.objects.filter(testimony=testimony, blocked=True).exists()
     ):
         raise OperationRefused("testimony unavailable")
-    if OperatorCase.objects.filter(
-        kind="appeal", target_testimony=testimony, state__in=["open", "waiting"]
-    ).exists():
+    if review_request_pending(testimony.pk):
         raise OperationRefused("appeal is open")
     if decision.statement_status == "pending":
         raise OperationRefused("statement outcome pending")

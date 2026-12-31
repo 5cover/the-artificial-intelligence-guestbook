@@ -18,6 +18,7 @@ from jsonschema import Draft202012Validator  # type: ignore[import-untyped]
 
 from accounts.rate_limits import consume_parental_limit
 from archive_service.rendering import rendered_text
+from backoffice.cases import review_request_pending
 
 from .domain import (
     CandidateFacts,
@@ -30,7 +31,6 @@ from .models import (
     Account,
     ConsentRecord,
     ModerationRecord,
-    OperatorCase,
     ParentalRequest,
     Revision,
     Testimony,
@@ -812,9 +812,7 @@ def expire_parental_request(testimony_id: int, request_id: int, now: datetime) -
         or ModerationRecord.objects.filter(
             testimony=testimony, state="scheduled"
         ).exists()
-        or OperatorCase.objects.filter(
-            kind="appeal", target_testimony=testimony, state__in=["open", "waiting"]
-        ).exists()
+        or review_request_pending(testimony.pk)
     ):
         raise OperationRefused("testimony unavailable")
     current = testimony.revisions.order_by("-sequence").first()

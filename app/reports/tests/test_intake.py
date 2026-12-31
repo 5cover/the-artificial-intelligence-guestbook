@@ -73,6 +73,23 @@ def test_expired_confirmation_cannot_enter_review() -> None:
     assert not Notice.objects.exists()
 
 
+def test_notice_and_case_roll_back_when_enqueue_fails(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from core.models import OperatorCase
+
+    published()
+
+    def fail_enqueue(_notice: object, _now: object) -> None:
+        raise RuntimeError("enqueue failed")
+
+    monkeypatch.setattr("notifications.service.queue_notice_effects", fail_enqueue)
+    with pytest.raises(RuntimeError, match="enqueue failed"):
+        submit_report("1", "csam", "A report", "fr", None, "192.0.2.2", timezone.now())
+    assert not Notice.objects.exists()
+    assert not OperatorCase.objects.filter(kind="report").exists()
+
+
 def test_repeated_reports_share_case_but_email_limit_is_enforced() -> None:
     published()
     now = timezone.now()

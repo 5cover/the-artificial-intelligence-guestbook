@@ -248,6 +248,40 @@ def test_appeal_records_receipt_and_cancellation_closes_case() -> None:
     assert case.events.count() == 2
 
 
+def test_case_and_decision_roll_back_together(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from django.utils import timezone
+
+    from backoffice.cases import close_review_requests as close_cases
+    from core import moderation
+
+    testimony = candidate()
+    revision = testimony.revisions.get()
+    decision = moderation.schedule_refusal(
+        testimony.pk, revision.pk, "moderator", "Rule 1", None
+    )
+    case = moderation.register_appeal(
+        testimony.pk, decision.pk, "moderator", timezone.now(), "Request 42"
+    )
+
+    def fail_after_case_write(**kwargs: object) -> None:
+        close_cases(**kwargs)  # type: ignore[arg-type]
+        raise RuntimeError("after case write")
+
+    monkeypatch.setattr(moderation, "close_review_requests", fail_after_case_write)
+    with pytest.raises(RuntimeError, match="after case write"):
+        moderation.cancel_scheduled_decision(
+            testimony.pk, decision.pk, "moderator", "Review upheld"
+        )
+    case.refresh_from_db()
+    decision.refresh_from_db()
+    assert case.state == "open"
+    assert case.closed_at is None
+    assert case.events.count() == 1
+    assert decision.state == "scheduled"
+
+
 def test_due_refusal_waits_for_appeal_and_never_treats_uncertainty_as_complete() -> (
     None
 ):

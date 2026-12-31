@@ -1,5 +1,7 @@
 # Recovery journal implementation
 
+`state.py` is an isolated partial value and codec for a future full-state journal. It preserves independent restriction identities and allocation floors, but cannot represent all required erasure scopes. It is not connected to the existing event writers or restore and must not be used to establish a current journal, replay or reopening readiness.
+
 This package is an incomplete building block, not a launch-ready recovery service. Publication callbacks, allocation-floor recovery, conservative restriction containment, and replay for full testimony withdrawal and account closure are implemented, but the application must not open public access after a restore until all required privacy operations and hosted editions have also been reconciled. The current code does not replay narrower corrections or secret purges, establish an independently witnessed current anchor, or construct edition release receipts.
 
 ## Production prerequisites

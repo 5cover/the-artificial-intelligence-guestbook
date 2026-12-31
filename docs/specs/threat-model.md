@@ -17,6 +17,7 @@ Privacy and withdrawal requests|Reveal who asked for what|Database, mailbox, bac
 Admin access|Full control over all of the above|App, VPS
 Custodian accounts|Email, registrar, VPS provider, backup provider, GitHub, DNS. Each one can take over the project|External providers
 Backup encryption keys and edition signing keys|Confidentiality of backups; authenticity of editions|Offline, escrow
+Journal decryption key|Confidentiality of recovery metadata|Application server; independent recovery copy separately from the server
 Published archive and editions|Integrity and availability; the project's purpose|Database, static files, mirrors
 The domain|Every permanent URL depends on it|Registrar, DNS
 
@@ -82,6 +83,7 @@ The domain|Every permanent URL depends on it|Registrar, DNS
 ### Backups and editions
 
 - **Backup theft.** Backups are encrypted client-side before leaving the VPS **(required)**. Keys are held offline and in succession escrow.
+- **Journal exposure on server compromise.** The server holds a separate journal decryption key for runtime writers. An attacker compromising it can obtain that key and decrypt journal metadata accessible to the server. An independent recovery copy is kept separately from the server; the backup decryption key remains offline ([ADR 0022](../decisions/0022-restore-journal-and-closed-case-deletion.md)).
 - **Ransomware or account compromise deleting backups.** The backup target is append-only or object-locked for the retention window, and held at a different provider with separate credentials **(required)**.
 - **Forged or tampered editions.** Editions ship with checksums (BagIt manifests) and a detached signature. The public key is published on the site, in the repository and in each edition. Key rotation and succession are documented.
 

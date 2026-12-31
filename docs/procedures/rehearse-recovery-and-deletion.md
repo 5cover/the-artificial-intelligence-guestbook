@@ -4,7 +4,7 @@ Readiness: Draft. Deployment-specific recovery commands are not yet established.
 
 ## Inputs
 
-Before launch, a test account and an unpublished test testimony on the not yet open production server; after launch, the journal's real entries ([environments and test data](../specs/environments-and-test-data.md#rehearsals-and-drills)). A backup taken before the erasures, the backup decryption key, the current encrypted erase-on-restore journal kept outside the backups, an empty restore server, and the deletion inventory.
+Before launch, a test account and an unpublished test testimony on the not yet open production server; after launch, the journal's real entries ([environments and test data](../specs/environments-and-test-data.md#rehearsals-and-drills)). A backup taken before the erasures, the offline backup decryption key, the current encrypted erase-on-restore journal kept outside the backups, its independent recovery key copy kept separately from the application server, an empty restore server, and the deletion inventory.
 
 ## Steps
 

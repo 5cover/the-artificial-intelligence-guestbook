@@ -6,10 +6,10 @@
 The specified recovery journal is a sequence of encrypted, full-state versions. A runtime writer holds the journal row lock, reads the next version if a previous writer left it after a failed database commit, and builds on that version. The current implementation instead writes individual encrypted event records using a transaction-scoped advisory lock. Its runtime configuration supplies an age recipient but no age identity. It therefore does not implement full-state head adoption.
 
 {read: ../../docs/decisions/0015-backups-and-transactional-email.md; ../../docs/specs/threat-model.md#backups-and-editions}
-The backup encryption private key is held offline. The journal must also be recoverable independently of the original application server. Neither requirement establishes that the backup private key may be placed on the application server for journal writers. A separate journal key and its custody are not established by these sources.
+The backup encryption private key is held offline. The journal must also be recoverable independently of the original application server. The approved arrangement uses a separate journal decryption key on the server and an independent recovery copy held separately from it; the backup key remains offline ([ADR 0022](../../docs/decisions/0022-restore-journal-and-closed-case-deletion.md)).
 
 {inferred: encrypted full-state head adoption and independent recovery requirements (read); runtime recipient-only configuration (read)}
-The writer needs a way to interpret the current full state, including a durable version left by a failed commit, while recovery must remain possible without the server. Key custody and the security consequences of that access need a concrete, owner-reviewed design before runtime cutover. This finding does not select a key arrangement, authorize a change to the backup key policy, or establish that a specific arrangement is compliant.
+The writer needs a way to interpret the current full state, including a durable version left by a failed commit, while recovery must remain possible without the server. Server compromise can expose the runtime journal key and accessible journal metadata. The approved custody arrangement does not establish that keys have been provisioned, independent recovery demonstrated, or runtime cutover completed.
 
 ## Failure and verification boundaries
 

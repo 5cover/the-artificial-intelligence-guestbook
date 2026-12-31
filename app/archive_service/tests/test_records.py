@@ -1,6 +1,8 @@
+import json
 from pathlib import Path
 
 import pytest
+from jsonschema import Draft202012Validator, FormatChecker  # type: ignore[import-untyped]
 from jsonschema.exceptions import ValidationError  # type: ignore[import-untyped]
 
 from archive_service.records import FrozenRecords, validate_snapshot
@@ -68,6 +70,37 @@ def test_mismatched_edition_is_rejected() -> None:
     invalid["edition_id"] = "2028.0"
     with pytest.raises(ValueError, match="belong"):
         validate_snapshot(snapshot(invalid), SCHEMAS)
+
+
+def test_invalid_calendar_date_is_rejected() -> None:
+    invalid = example_record("1")
+    invalid["published_on"] = "2027-02-31"
+    with pytest.raises(ValidationError):
+        validate_snapshot(snapshot(invalid), SCHEMAS)
+    valid = example_record("1")
+    valid["published_on"] = "2028-02-29"
+    validate_snapshot(snapshot(valid), SCHEMAS)
+
+
+@pytest.mark.parametrize(
+    ("name", "section", "field"),
+    [
+        ("testimony", "$defs", "date"),
+        ("context", "$defs", "date"),
+        ("reference", "properties", "verified_on"),
+        ("withdrawals", "properties", "generated_on"),
+        ("registry", "$defs", "date"),
+    ],
+)
+def test_date_schemas_reject_impossible_dates(
+    name: str, section: str, field: str
+) -> None:
+    schema = json.loads((SCHEMAS / f"{name}.schema.json").read_text(encoding="utf-8"))
+    validator = Draft202012Validator(
+        schema[section][field], format_checker=FormatChecker()
+    )
+    assert not validator.is_valid("2027-02-31")
+    assert validator.is_valid("2028-02-29")
 
 
 def test_bag_build_preserves_canonical_data_and_refuses_overwrite(

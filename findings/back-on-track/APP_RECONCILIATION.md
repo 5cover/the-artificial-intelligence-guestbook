@@ -1,5 +1,7 @@
 # Application architectural reconciliation
 
+{read: ../../docs/memory/component-ownership-baseline.md; ../../docs/specs/deletion-lifecycle.md#recovery-risk-frontier} Execution note: the owner approved the structural migration and the three internal ownership directions, and later selected one typed recovery log with an explicit risk frontier. The report below preserves its original review-time findings; statements that these choices remain open or that a full-state journal is required are historical, not current requirements. Approval of the migration does not establish that its acceptance criteria are complete.
+
 ## Scope and evidence
 
 {read: repository at 4b9044b90487668d6538463f96317d1ba2efa29d} Review date: 2026-12-31. This is an analytical report, not approval of a new architecture or a claim of launch readiness. Application code, database state, specifications and architecture documents were not changed. Recommendations below are proposals. The requested report is the only durable artifact added.

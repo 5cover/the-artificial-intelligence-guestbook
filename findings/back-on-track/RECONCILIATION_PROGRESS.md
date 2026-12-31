@@ -1,5 +1,7 @@
 # The task stack
 
+This file records the active reconciliation task stack: the work being pursued, why each task matters, and what must happen before work can return to it. Each numbered section is a stack item; when a task requires another task first, add that dependency as a new section at the bottom, and remove it when completed, recording its outcome or linking to the relevant result in its parent. Name dependencies and affected documents so that changes can be carried through and documentation kept current. Keep the stack structured and updated as work progresses, including the current state, blockers, and next action, so it remains useful after an interruption or handover.
+
 ## 1. Original goal: make the application maintainable by component
 
 {read: findings/back-on-track/APP_RECONCILIATION.md; your original instruction} You asked for a **structural migration**, in reviewable commits, so that components can be understood, changed and, when necessary, replaced without rebuilding the application. The archive remains the primary deliverable; this work is intended to make the application a responsible, replaceable front end for it.

@@ -10,7 +10,7 @@ This is a nonbinding assessment of `app/notifications`, not an authorization to 
 
 ### Delivery can be lost permanently after a crash or transient error
 
-[The sender](../../app/notifications/service.py) claims only `pending` rows, commits `claimed`, and never reclaims them. Exceptions and a zero return become `ambiguous`, also never selected again; the [command](../../app/notifications/management/commands/deliver_outcomes.py) stops on a non-sent result. A crash even before handoff leaves a claim indefinitely, and an uncertain or transient failure is not retried. The [model](../../app/notifications/models.py) has no lease expiry, retry time, attempt count or transient/permanent classification. This contradicts ADR 0045, concurrency conflict 7 and OutboxMessage rules 2, 3 and 6. The existing test explicitly expects no retry, so passing it would not establish the binding guarantee. A non-sent oldest message also stops the command before later messages are processed in that run.
+[The sender](../../app/notifications/service.py) claims only `pending` rows and commits `claimed`. Exceptions and a zero return become `ambiguous`, and the [command](../../app/notifications/management/commands/deliver_outcomes.py) stops on a non-sent result. Manual investigation of an interrupted or uncertain send agrees with the selected direction, but the model has no retry time, attempt count or transient/permanent classification, and known transient failures are not retried. Interrupted work also needs visible, independently alerted custodian follow-up without handwritten SQL. A non-sent oldest message stops the command before later messages are processed in that run.
 
 ### Recipient and lifecycle outcomes are incomplete
 
@@ -34,5 +34,5 @@ The four user-facing template names currently in the outcome model have paired F
 ## Checks and limits
 
 - `uv run --locked ruff check app/notifications` and `uv run --locked ruff format --check app/notifications` exited 0; they check lint and formatting, not delivery behavior.
-- `uv run --locked --env-file .env pytest app/notifications/tests -q` exited 0 with 11 tests passed, including atomic expiry enqueue and concurrent claim coverage. It does not test lease recovery or the specified retries; one test instead requires no retry. An initial run without the documented environment file exited 1 at setup because PostgreSQL received no password.
+- `uv run --locked --env-file .env pytest app/notifications/tests -q` exited 0 with 11 tests passed, including atomic expiry enqueue and concurrent claim coverage. It does not test the specified known-failure retries or independent alerting and custodian investigation of uncertain sends. An initial run without the documented environment file exited 1 at setup because PostgreSQL received no password.
 - Source inspection covered the notification files, templates, tests, direct enqueue callers, settings and declared dependencies. It did not exercise the real provider, delivery timer, retention job, full account closure or withdrawal, or every cross-component race. No runtime code was changed.

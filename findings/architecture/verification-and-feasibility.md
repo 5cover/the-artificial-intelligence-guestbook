@@ -24,7 +24,7 @@ public-read|Exhaustive comparison of the view with the predicate over the state 
 archive|Pure tests with fixtures; schema validation; bag validation with an independent BagIt library; read-back of canonical records against the frozen input; sentinel tests on real packages|The [build steps](../../docs/specs/archive-format.md#building-and-validating) already require most of these
 rendering|Hostile input corpus; property tests on output (no tags outside the allow-list, links restricted, no images); golden files for headings|I19
 identity|Unit tests for single use and expiry; response comparison for enumeration; keyed-hash path tests; freshness tests per action|I15, I21 to I23
-notifications|Completeness test for each message name in both languages; a test that the locale is required; crash test between send acceptance and status save|At-least-once delivery is expected, so the test checks the record, not exactly-once delivery
+notifications|Completeness test for each message name in both languages; a test that the locale is required; crash test between send acceptance and status save|The interrupted send remains visible for investigation; a manual resend may duplicate it, and acceptance is not receipt
 recovery-journal|Append-only and verification tests; fail-closed tests when missing or unverified; an infrastructure restore drill|The drill cannot run in continuous integration
 reporting|Mapping table tests from reason to priority; rate-limit tests; state tests after an urgent report|I24
 back-office|Pure queue-order tests; tray tests; import rules that forbid decision logic|I26

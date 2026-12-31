@@ -60,7 +60,7 @@ The authoritative principles are indexed in the [constitution](constitution/READ
 - [0042. Confirm parental authorization in parallel with moderation](decisions/0042-parallel-parental-confirmation.md)
 - [0043. Keep transactional messages reviewable in French and English](decisions/0043-reviewable-bilingual-messages.md)
 - [0044. No shared cache, and per-request edition downloads](decisions/0044-no-shared-cache-and-per-request-downloads.md)
-- [0045. At-least-once delivery of transactional mail](decisions/0045-at-least-once-transactional-mail.md)
+- [0045. Transactional mail and uncertain outcomes](decisions/0045-at-least-once-transactional-mail.md)
 - [0046. The lifecycle is a pure core behind the persistence adapter](decisions/0046-pure-lifecycle-core.md)
 
 ## Proposals

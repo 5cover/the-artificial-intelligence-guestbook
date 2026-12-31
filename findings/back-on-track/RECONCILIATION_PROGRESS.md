@@ -46,7 +46,7 @@ I then proposed moving a visibility calculation out of notifications. That is re
 
 ## Immediate next bounded piece
 
-**State: proposal complete; awaiting owner review.** The nonbinding [notification interaction contract](NOTIFICATION_INTERACTION_CONTRACT.md) specifies proposed inputs, outputs, transaction ownership and completion behavior. It identifies unresolved stale-acceptance, evidence, recipient, lease, lock-order and legacy-data questions. Do not implement the contract or change binding specifications until the applicable decisions and prerequisites are resolved.
+**State: owner selected manual resolution for interrupted or uncertain sends.** The binding [notification risk frontier](../../docs/specs/data-model/OutboxMessage.md#notification-risk-frontier) records the accepted delay, uncertainty and possible duplicates. The immediate urgent-alert requirement remains; test operational response and review applicable notice obligations before launch. The nonbinding [notification interaction contract](NOTIFICATION_INTERACTION_CONTRACT.md) reflects the selection and retains the remaining interaction questions. Do not implement the sender.
 
 {inferred: M1 criteria in the reconciliation plan and the approved ownership baseline, both read} **Prepare the M1 notification interaction contract for your review, without implementing it.** This is a small, defined portion of step 1: specify which decision-time facts lifecycle supplies, what notifications records, who controls the transaction, and how completion and failure are handed back without either component writing the other's private state.
 

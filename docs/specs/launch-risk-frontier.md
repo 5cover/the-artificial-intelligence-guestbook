@@ -21,6 +21,19 @@ The first release accepts that a crash or an uncertain provider response can lea
 
 This boundary does not accept silently treating an unknown outcome as a successful send, silently discarding an unresolved notice, or waiving applicable notification duties. Known transient failures are retried manually under the [outbox rules](data-model/OutboxMessage.md). The custodian must be able to identify unresolved messages and act without handwritten SQL; monitoring must surface interrupted or uncertain work through a channel independent of the project's mail provider. Preserve the immediate external urgent-report alert, including when the back office is unavailable ([reports](reports.md#what-a-report-triggers); [health checks](back-office.md#health-checks)). Before launch, test the alert and operational response and review whether manual handling and its response times meet applicable notice obligations. The accepted delay is not a determination of legal compliance.
 
+## Candidates awaiting owner decision
+
+This section is a nonbinding assessment index, not an extension of the accepted risks above or below. Existing ADRs and specifications remain binding until the owner selects a proposal and the affected documents are amended. The [launch complexity review](../../findings/LAUNCH_COMPLEXITY_REVIEW.md) explains the underlying needs, interactions, documentary origins, alternatives and legal or project-commitment boundaries. No implementation change is authorized by listing a candidate.
+
+Candidate|Recommended direction|Consequence to accept|Decision boundary
+-|-|-|-
+[F1: workbench](../../findings/LAUNCH_COMPLEXITY_REVIEW.md#f1-replace-session-wide-staging-with-one-confirmed-action)|Replace session-wide staging with one confirmed action; retain exact-target checks, case outcomes, deadlines and interrupted-work follow-up|No whole-session review/reordering; potentially slower batch moderation|Reopen ADR 0039 and agree the simpler interface before implementation
+[F2: hosted editions](../../findings/LAUNCH_COMPLEXITY_REVIEW.md#f2-separate-public-collection-from-the-first-hosted-edition-release)|Separate collection readiness from first hosted-edition readiness; retain the builder and private rehearsal, and require complete privacy/release controls before any edition is hosted|Initially no public bulk edition copies or independent edition replication; integration work deferred, not removed|Clarify roadmap and launch/edition procedures; retain the first annual cutoff and constitutional preservation/deletion commitments
+[F3: review and disposal](../../findings/LAUNCH_COMPLEXITY_REVIEW.md#f3-reconsider-the-broad-appeal-promise-before-simplifying-deferred-destruction)|Decide whether to retain substantive reversibility for every decision in the review window before changing deferred destruction|A narrower promise could require resubmission rather than restoration after some mistakes; manual disposal instead risks backlog and excess retention|Separate legal assessment and explicit policy scope before reopening ADR 0038, publishing rules, retention and related flows
+[F4: parental flow](../../findings/LAUNCH_COMPLEXITY_REVIEW.md#f4-require-direct-parental-confirmation-before-moderation)|Where direct confirmation is needed, obtain it before moderation; retain minors' inclusion, exact-candidate proof, standing authorization and withdrawal|Longer publication delay; no parallel parent/moderator progress|Reopen ADR 0042 and dependent transitions/concurrency/messages; preserve required consent protections
+
+The review recommends F1 first, F2 as a delivery-boundary clarification, and F3 only after assessing the commitment and legal questions. F4 is lower priority because it removes fewer obligations. Recovery and notification limits already accepted are not counted as new simplifications.
+
 ## Other accepted residual risks
 
 - A single VPS is a single point of failure. Recovery relies on tested backups.

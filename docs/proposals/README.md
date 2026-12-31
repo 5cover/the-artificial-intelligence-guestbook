@@ -14,6 +14,8 @@ Open decisions are distinct from concluded studies. [AGENTS.md](../../AGENTS.md)
 
 ## Decision queue
 
+- [Launch simplification candidates](../specs/launch-risk-frontier.md#candidates-awaiting-owner-decision): owner selection is needed before amending the workbench, hosted-edition delivery boundary, review/disposal policy or parental flow. These are nonbinding candidates, not additional launch gates; existing requirements remain in force.
+
 - [Identification-data access and recovery](../research/legal-landscape.md#follow-up-2026-12-29-access-storage-and-recovery): the privacy review must reconcile the conflicting access rules before this part of the export is implemented and assess the loss window before launch.
 
 - [Backup provider object lock and listings](../specs/deletion-lifecycle.md#open-questions): blocks relying on the journal and the first production backup (open question 1).

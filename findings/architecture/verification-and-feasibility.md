@@ -27,7 +27,7 @@ identity|Unit tests for single use and expiry; response comparison for enumerati
 notifications|Completeness test for each message name in both languages; a test that the locale is required; crash test between send acceptance and status save|The interrupted send remains visible for investigation; a manual resend may duplicate it, and acceptance is not receipt
 recovery-journal|Append-only and verification tests; fail-closed tests when missing or unverified; an infrastructure restore drill|The drill cannot run in continuous integration
 reporting|Mapping table tests from reason to priority; rate-limit tests; state tests after an urgent report|I24
-back-office|Pure queue-order tests; tray tests; import rules that forbid decision logic|I26
+back-office|Task-list and individual-action confirmation tests; import rules that forbid decision logic|I26; no session-wide tray is required
 context|Validation of pages and records; rendering through the shared renderer|I19
 composition|Idempotent job tests; conformance of the retention categories to jobs|I16
 
@@ -62,14 +62,14 @@ shared|Yes|None
 rendering|Yes|Security corpus is large but self-contained
 archive|Yes, from schemas and fixtures|Bag validation library behaviour must be checked
 notifications|Yes|Message texts need owner review
-recovery-journal|Yes for storage and verification|Instruction semantics wait for open decision D3
+recovery-journal|Partly|Typed-log reconciliation and storage behavior still need an implementable contract and verification within the accepted risk frontier
 context|Yes|Content, not code, is the work
 identity|Mostly|Magic-link library choice is open ([ADR 0010](../../docs/decisions/0010-stack-django-postgresql.md))
 public-read|Yes, given the predicate contract and the allow-list|Conformance tests need the core
-editions|Partly|Release gate mechanism waits for open decision D2
+editions|Partly|The selected per-request gate and release coordination need implementation and verification before the first hosted edition
 reporting|Yes|Depends on lifecycle decision contracts
 back-office|Partly|Dispatch depends on every owner's signatures
-withdrawal|Partly|Phase list is explicit; semantics of ambiguous phases wait for D3
+withdrawal|Partly|Phase list is explicit; uncertain external effects and recovery require the specified investigation and coordination
 lifecycle core|Partly. Needs a human-written transition contract|The core's rules are judgment-heavy and interacting. It is one serial task
 
 Three components can be implemented in parallel right away without any shared file: archive, rendering and notifications. Context and the journal's storage layer can follow. The lifecycle core must be serial and owned by one agent or person, because every other stateful component depends on its decisions.

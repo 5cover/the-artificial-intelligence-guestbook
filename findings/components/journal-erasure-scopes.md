@@ -1,6 +1,6 @@
 # Erase-on-restore scope assessment
 
-This assessment is nonbinding. It distinguishes metadata necessary to identify an authorized erasure from a complete replay implementation. The journal must never contain erased values. An unavailable or unreplayable journal keeps the restored service offline. A legal hold must not be overridden, and replay must not undo a later lawful edit ([deletion lifecycle](../../docs/specs/deletion-lifecycle.md#backups); [ADR 0022](../../docs/decisions/0022-restore-journal-and-closed-case-deletion.md)).
+This assessment is nonbinding. Its exact-replay analysis identifies risks and possible metadata, not a requirement for a general automatic replay engine. The [launch risk frontier](../../docs/specs/launch-risk-frontier.md#recovery) permits manual investigation, temporary unavailability and authorized omission where appropriate. The journal must never contain erased values. An unavailable or known-incomplete journal blocks safe reopening. A legal hold must not be overridden, and reconciliation must not undo a later lawful edit ([deletion lifecycle](../../docs/specs/deletion-lifecycle.md#backups); [ADR 0022](../../docs/decisions/0022-restore-journal-and-closed-case-deletion.md)).
 
 ## Findings
 
@@ -15,7 +15,7 @@ Closed illegal-content notice and moderation file|Exact internal identifiers and
 
 ## Cross-cutting boundaries
 
-The typed recovery log covers erased targets, restrictions, public-ID allocations and per-testimony public revision floors. It is recorded before the protected erasure commits and replayed idempotently before reopening, including hosted artifacts. Current restrictions and allocation floors are not substitutes for precise erasure targets. When authorization or scope is in doubt, the custodian investigates and the restriction remains; an unavailable required correction keeps the affected artifact unavailable ([backup rules](../../docs/specs/deletion-lifecycle.md#backups)).
+The typed recovery log covers erased targets, restrictions, public-ID allocations and per-testimony public revision floors. Erasure is recorded before its commit; the log is reconciled with the database and hosted artifacts before safe reopening. Current restrictions and allocation floors are not substitutes for identifying erasure targets. When authorization or scope is in doubt, the custodian investigates and the restriction remains; an unavailable required correction keeps the affected artifact unavailable ([backup rules](../../docs/specs/deletion-lifecycle.md#backups)).
 
 Exact internal identifiers must remain unambiguous across the restored snapshot and subsequent allocations. A selector identifies a target without containing the erased value; neither a field path nor an identifier is permission to erase a larger scope. Edition identifiers alone do not preserve a safe replacement. Restoring evidence absent from the snapshot is a separate availability problem, not something an empty content-free selector can solve.
 
@@ -23,9 +23,9 @@ The [recovery implementation README](../../app/recovery_service/README.md) limit
 
 ## Decisions and specification gaps
 
-1. Define the allowable content-free selector and exact effect for narrower corrections and purges, including sub-field cases, structured fields, derived copies and later lawful revisions. Decide the authorized fallback where exact replay would require the removed value; do not silently widen erasure.
-2. Define machine-addressable closed-case file membership and selected-evidence exclusions, including separately retained records and mailbox copies, and how preservation duties are checked during recovery.
-3. Resolve the recovery gap for required identification records created after the restored snapshot without putting erased account values into the journal. This is a retention and architecture decision, not a choice to fabricate missing evidence.
-4. Specify how affected editions and independently retained safe replacements are recovered and reconciled, including when a replacement is absent. Until resolved, keep affected output unavailable and do not claim complete replay.
+1. Establish sufficient content-free target and scope information for actual corrections and purges, including manual investigation where exact automation is not proportionate. Do not silently widen erasure or undo a later lawful edit.
+2. Establish how the custodian identifies closed-case files and preservation exceptions during recovery; machine-addressable membership for every copy is not assumed necessary.
+3. Post-backup identification records can be lost under the accepted frontier. Review the applicable retention duties before launch; do not fabricate missing evidence or add erased account values to the log.
+4. Reconcile affected editions and available replacements. Where a safe replacement is unavailable, keep affected output unavailable or use authorized omission; independently retaining every replacement is not required.
 
 These questions may require changes to binding specifications or decisions; this assessment does not authorize them. No provider, production recovery, external mailbox or legal-preservation behavior was tested.

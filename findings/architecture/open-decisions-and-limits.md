@@ -67,5 +67,5 @@ T8. Lifecycle as a single tall component versus a fast team. Chosen: one tall co
 - The earlier restore experiment in `ignore/` was not re-run.
 - Nothing here is legal analysis. Statements about GDPR, the DSA or the LCEN are taken from the project's own specifications.
 - The study does not verify external services: hosting controls, mirrors, mail providers and search engines.
-- The lock order is the one in the [concurrency spec](../../docs/specs/concurrency.md#lock-order), which is binding. The phase lists, the intake counter location and the revision floor (S7) are proposals for the owner to accept. They are not yet decisions.
+- The lock order is the one in the [concurrency spec](../../docs/specs/concurrency.md#lock-order), which is binding. The revision floor is settled in the recovery specification; the phase lists and intake counter location remain proposals where not otherwise specified.
 - AGENTS.md asks for tables with leading and trailing pipes, while the mdlint configuration in `pyproject.toml` (MD055) requires the form without them. The lint configuration is what the repository enforces, so AGENTS.md is stale on this point.

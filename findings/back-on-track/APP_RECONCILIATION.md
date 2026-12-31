@@ -45,7 +45,7 @@ identity|accounts authentication/rate_limits/views; Account, SignInToken and Ide
 notifications|notifications models/service/templates/parental_expiry|Imports core records, reports and privacy state; writes moderation delivery status|Not ready unchanged: explicit facts/locale contract, owner acknowledgments and manual uncertainty handling first; I18
 recovery-journal|recovery_service journal/configuration/reservations/restrictions/erasures/restore|Storage verification separable; domain replay currently mixed with journal protocol and ORM|Storage and replay require verification against the typed log contract; I4, I13
 reporting|reports forms/views/operations/models|Notice and PendingReport confirmation storage belong here (the study omits PendingReport); account rate limits, cases, notifications and target lookup needed|Bounded review possible; implementation needs owner queries/case primitive and shared credential/mail paths; I24
-back-office|backoffice auth, workbench, models, forms/views, session tray|Dispatches core moderation; owns cases and staged intent, requires exact candidate results|Partial readiness: auth/tray review now, expanded actions wait for owner APIs; I26
+back-office|backoffice auth, workbench, models, forms/views; prototype session tray|Dispatches core moderation and owns cases; the target is individual confirmed actions with exact candidate results, not a session-wide staging tray|Partial readiness: expanded actions wait for owner APIs; I26
 context|Schema validation supports context/reference records; no complete live content pipeline identified in mounted routes|Needs repository input validation and shared rendering/record contract|Deferred content pipeline; do not invent a CMS; can hand off schema-only validation independently
 composition|guestbook settings/urls, management commands, check commands and retention runner|Depends on owner operations, public/private database connections, scheduling|Reviewable wiring; incomplete retention and operational deployment are later work; I16
 
@@ -128,9 +128,9 @@ I5|Partial tests|Core moderation/publication fixtures exercise holds and hiding;
 I6|Partial mechanical/domain enforcement|Consent models and submission/confirmation checks; standing authority and all negative cases require full matrix
 I7|Domain checks and rejection scenarios|Submission identity validation and under-16 tests; retain through extraction and publication gate review
 I8|Partial|Live queries filter visibility; no shared cache is accepted policy; sweep all paths and edition disabling together
-I9|Partial tests|Moderation deferred effects/appeal tests; missing full two-connection lock-order matrix
-I10|Partial implemented building blocks|Capture membership and frozen privacy transformation tests; complete immutable release/supersession workflow absent
-I11|Incomplete|Activation/blocking helpers are not a complete per-request hosted download gate; release race remains required
+I9|Partial tests|Deferred unreviewable closure and published removal, and review requests, need conformance and lock-order tests; ordinary refusal is no longer deferred
+I10|Partial implemented building blocks|Capture membership and frozen privacy transformation tests; complete immutable release/supersession workflow is required before the first hosted edition, not before initial public collection
+I11|Incomplete|Activation/blocking helpers are not a complete per-request hosted download gate; the release race must be addressed before the first hosted edition
 I12|Incomplete with partial tests|Privacy and journal erasure paths; public execution closed, derivative/list/package/completion phases not end to end
 I13|Partial, external evidence absent|Verified journal load/replay code; protocol mismatch, reopening and real restore drill unresolved
 I14|Mechanical schema checks plus partial privacy verification|Draft 2020-12 validators, allowed projection, bag tests; schemas alone do not prove permitted provenance; package sentinels required
@@ -144,8 +144,8 @@ I21|Partial|Identity session/freshness helpers and privacy operations; closed ir
 I22|Implemented response-path mechanism, tests present|Account sign-in response tests; do not infer provider timing or deployed enumeration resistance
 I23|Violated on withdrawal tokens; keyed mechanisms elsewhere|privacy_service operations hash withdrawal proofs with raw SHA-256; accounts use keyed mechanisms; consolidate with compatibility for outstanding proofs, without treating file digests as credentials
 I24|Implemented reporting intent, partial verification|Notice intake/urgent alert paths do not themselves authorize hiding; preserve state tests across case integration
-I25|Implemented exact-candidate mechanism, partial races|core _current and publication/edit tests; staged tray must retain exact locator through dispatch
-I26|Partial|Back-office case/tray/events and tests; every owner must report attempt versus durable completion, including uncertain external effects
+I25|Implemented exact-candidate mechanism, partial races|core _current and publication/edit tests; each individually confirmed action must retain and recheck the exact candidate through dispatch
+I26|Partial|Back-office case/events and tests; every owner must report attempt versus durable completion, including uncertain external effects; the prototype tray is not a target requirement
 
 ## Minimal structural migration plan
 

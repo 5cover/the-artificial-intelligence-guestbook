@@ -18,7 +18,7 @@ Family|Examples|Where it can be guaranteed
 Row-local data integrity|Presence matrices, enumerations, lengths, the consent path check on one row|Database constraints in the persistence adapter
 Cross-row data integrity|Revision sequence, revision ownership, one testimony per account|Foreign keys and unique indexes. A unique index gives at most one; the other half of an "exactly one" rule needs a separate mechanism (see [specification defects](open-decisions-and-limits.md))
 Cross-object and transitional rules|Parental path only for under-16 declarations, identity limits for under-16 testimony, publication gates, permitted transitions|Domain core, enforced by named operations. The data model rejects triggers for these ([constraint 3](../../docs/specs/data-model.md#constraints))
-Concurrency|Two gates racing, a deferred effect against an appeal, a stale candidate|Row locks in a documented order, or compare-and-set. Constraints cannot express these
+Concurrency|Confirmation racing approval or expiry, a deferred effect against an appeal, a stale candidate|Row locks in a documented order, or compare-and-set. Constraints cannot express these
 Public visibility|Eligibility on every public response, edition selection|Domain predicate, filtered view, restricted role, and conformance tests
 External effects|Hosted packages, caches, mail, journal, search engines, mirrors|No transaction covers them. Phases, an outbox, a journal and fail-closed behavior
 Time|Sign-in validity, parental request expiry, review windows, retention clocks|Domain functions over instants, and an idempotent daily job
@@ -28,7 +28,7 @@ Judgment|Moderation reading, under-16 classification, display-name plausibility,
 
 ### Candidate lifecycle
 
-Testimony, Revision, ConsentRecord, ParentalRequest, the moderation decision that produced a transition, public ID allocation, and the hiding and hold fields must change together. The evidence is in the [state transitions](../../docs/specs/data-model/Testimony.md#state-transitions) and the [revision rules](../../docs/specs/data-model/Revision.md). Approval installs a baseline only once consent is present. [ConsentRecord](../../docs/specs/data-model/ConsentRecord.md) constraint 4 requires confirmation of the exact candidate or standing authorization. [ADR 0042](../../docs/decisions/0042-parallel-parental-confirmation.md) requires that the two gates may arrive in either order and that whichever comes second publishes.
+Testimony, Revision, ConsentRecord, ParentalRequest, the moderation decision that produced a transition, public ID allocation, and the hiding and hold fields are coupled across transitions. The evidence is in the [state transitions](../../docs/specs/data-model/Testimony.md#state-transitions) and the [revision rules](../../docs/specs/data-model/Revision.md). [ConsentRecord](../../docs/specs/data-model/ConsentRecord.md) constraint 4 requires confirmation of the exact candidate or standing authorization. When direct confirmation is needed, [ADR 0042](../../docs/decisions/0042-parallel-parental-confirmation.md) places it before moderation; confirmation does not publish, and approval without required consent refuses.
 
 ### Edition and withdrawal
 
@@ -36,7 +36,7 @@ Membership of a testimony in an edition is a fact written when the edition is fr
 
 ### Notifications and case records
 
-Every consequential decision produces a statement email after commit. The [back office](../../docs/specs/back-office.md#applying-decisions) requires that the email be recorded as a pending record in the same transaction and sent later by a job. That is an outbox. Case events are written by many operations, so the case is a shared sink with one owner.
+Where a statement email is required, the [back office](../../docs/specs/back-office.md#applying-decisions) records a pending outbox message in the decision transaction and the application attempts it after commit. Known transient failures are retried manually, and uncertain sends are investigated. Case events are written by many operations, so the case is a shared sink with one owner.
 
 ### Identity
 

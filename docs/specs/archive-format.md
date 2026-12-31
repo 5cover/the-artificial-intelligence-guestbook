@@ -280,6 +280,19 @@ It never records who moderated what.
 7. The build is run manually by the custodian once a year, in two steps. On the server, a management command writes the unsigned bag, which contains public data only. On the custodian's own machine, the bag is validated, compressed and signed with the offline key. No private data reaches the custodian's machine, and the signing key never reaches the server.
 8. Yearly drill: restore one edition from a copy into an empty directory, verify it, and read its records without the application. Record the result and elapsed time.
 
+## First hosted edition readiness
+
+Public collection does not require an edition to be hosted. Before collection the builder is verified in a private local rehearsal on invented data, including the validation and public-field checks above; the withdrawal-during-build rehearsal remains a launch requirement. A rehearsal is not published, served, registered or cited. Before a real edition, a rehearsal on production is allowed under [ADR 0027](../decisions/0027-environments-and-test-data.md); its output stays on production and is deleted once checked. A rehearsal output containing real testimony is a project-controlled copy: include it in the copy inventory, protect it from access, and delete or correct affected content under the deletion lifecycle. A pending withdrawal or restriction affecting the output blocks its use.
+
+Before the first hosted edition is released, demonstrate the following with invented data and record the results without creating a production test edition:
+
+1. A restriction or withdrawal during a build or before release prevents an affected package from being released. A release must recheck restrictions under the edition gate; an unsafe package stays unavailable.
+2. A verified withdrawal or narrower privacy correction makes every affected hosted download unavailable immediately, including direct package URLs. An interruption or failed correction does not reopen it.
+3. A privacy revision starts from the frozen predecessor, changes only authorized records and their derived renderings, and passes the validation, packaging and signing checks. The old project-controlled copies are replaced or removed, and the registry preserves superseded identifiers and digests. The operator path uses named actions, not handwritten production SQL.
+4. The complete package can be independently validated and read, and the project-controlled copies and their correction path are accounted for. The published withdrawal list and mirror instructions remain available as specified.
+
+These are release-readiness checks, not permission to use invented data in production or publish a rehearsal. They do not defer any live withdrawal, recovery or legal requirement. The first major edition retains its 2027-12-31 cutoff, and at least one rehearsal precedes it ([archival model](../constitution/archival-model.md)).
+
 ## Privacy revisions
 
 1. A privacy revision is a new, complete bag, `Y.(n+1)`, following the [privacy revision rules](deletion-lifecycle.md#privacy-revisions-of-editions). Withdrawn testimonies appear as tombstones in `withdrawals.json` and the HTML rendering.

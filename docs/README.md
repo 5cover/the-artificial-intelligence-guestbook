@@ -54,10 +54,10 @@ The authoritative principles are indexed in the [constitution](constitution/READ
 - [0036. Create accounts at the first successful sign-in](decisions/0036-create-accounts-at-first-sign-in.md)
 - [0037. Retain only already collected identification data in the first release](decisions/0037-first-release-identification-records.md)
 - [0038. Defer the irreversible effects of moderation decisions](decisions/0038-defer-irreversible-moderation-effects.md)
-- [0039. Stage back-office decisions and apply them as separate operations](decisions/0039-staged-back-office-work.md)
+- [0039. Confirm back-office actions individually](decisions/0039-staged-back-office-work.md)
 - [0040. Moderators sign in without email](decisions/0040-moderator-sign-in-without-email.md)
 - [0041. Review unfamiliar languages with local machine translation](decisions/0041-review-unfamiliar-languages-locally.md)
-- [0042. Confirm parental authorization in parallel with moderation](decisions/0042-parallel-parental-confirmation.md)
+- [0042. Confirm parental authorization before moderation](decisions/0042-parallel-parental-confirmation.md)
 - [0043. Keep transactional messages reviewable in French and English](decisions/0043-reviewable-bilingual-messages.md)
 - [0044. No shared cache, and per-request edition downloads](decisions/0044-no-shared-cache-and-per-request-downloads.md)
 - [0045. Transactional mail and uncertain outcomes](decisions/0045-at-least-once-transactional-mail.md)
@@ -89,7 +89,7 @@ The [decision queue and concluded studies](proposals/README.md) are indexed sepa
 
 - [Identifiers and permanent URLs](specs/identifiers.md) (#15)
 - [Threat model](specs/threat-model.md) (#20)
-- [Launch risk frontier](specs/launch-risk-frontier.md): accepted first-release recovery, notification and residual risks, with a separately marked index of unaccepted simplification candidates.
+- [Launch risk frontier](specs/launch-risk-frontier.md): accepted first-release recovery, notification and residual risks, and the outstanding moderation-review candidate.
 - [Data model and testimony lifecycle](specs/data-model.md) (#14)
 - [Withdrawal and deletion lifecycle](specs/deletion-lifecycle.md) (#16)
 - [Archive format and edition packaging](specs/archive-format.md) (#13), with its JSON Schemas in [archive/schema/](../archive/schema/)

@@ -12,7 +12,7 @@ A submission, revision, or report; the testimony and its retained revisions; the
 
 Action|Use when|Effect
 -|-|-
-Approve (`approve`)|The candidate meets the publishing rules, or a testimony was hidden by mistake (for example after an unfounded impersonation report) and its retained safe approved revision can be restored.|Publishes if consent is in place and no access block applies. If direct parental confirmation is still missing, records approval without publishing.
+Approve (`approve`)|The candidate meets the publishing rules, or a testimony was hidden by mistake (for example after an unfounded impersonation report) and its retained safe approved revision can be restored.|Installs the current candidate if required consent is in place; public access still depends on access blocks. A candidate needing direct parental confirmation is not reviewable before confirmation.
 Return (`return`)|A candidate has a correctable problem. The ordinary outcome.|At once. A safe approved version stays public only if otherwise eligible.
 Unreviewable (`unreviewable`)|The custodian cannot assess the candidate safely even with [local translation](#reviewing-a-language-you-cannot-read). Not a sanction; cites no rule.|A never-published submission leaves the queue and is deleted when the deferred effect falls due; an edit is returned without changing access to the prior approved version.
 Return and hide (`return-and-hide`)|The published version itself has a correctable problem, or a plausible report needs checking.|Hides at once in `awaiting-edit` until a correction is approved or the testimony is withdrawn.

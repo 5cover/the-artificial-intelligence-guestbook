@@ -5,8 +5,8 @@ This is the operator contract for [ADR 0034](../decisions/0034-private-back-offi
 ## Access and orientation
 
 1. The back office has a separate HTTP listener bound to the production host's loopback interface, with no public reverse-proxy route or inbound firewall opening. The operator forwards a local loopback port to that listener over SSH and visits the forwarded local address. The [operating procedure](../procedures/operate-back-office.md) gives the connection shape; the deployment runbook must supply tested host, account and port values before public collection. The moderator signs in with a moderator account name and a TOTP code or a passkey, with no email step and no password ([ADR 0040](../decisions/0040-moderator-sign-in-without-email.md)), so a mail outage never blocks moderation. All actions require authorization again on submission. Domain tables in the Django admin are read-only.
-2. The back office is a set of tabs ([layout](#layout)). A status line may show backup freshness and the last successful retention run. External alerts from the [health checks](#health-checks) report a site outage, a missed job and a failed check, including when the back office itself is unavailable.
-3. Each card opens a case with its current state, safe identifiers, source, receipt time, deadline where applicable, and history. Never expose held content by default.
+2. The back office provides task lists ([layout](#layout)). A status line may show backup freshness and the last successful retention run. External alerts from the [health checks](#health-checks) report a site outage, a missed job and a failed check, including when the back office itself is unavailable.
+3. Each task opens a case with its current state, safe identifiers, source, receipt time, deadline where applicable, and history. Never expose held content by default.
 
 ## Intake
 
@@ -14,21 +14,21 @@ The back office holds the intake controls: a configurable daily limit on first s
 
 ## Layout
 
-Each tab is a split view: a single-column list of cards on the left, and the selected card's details and actions on the right. A card is one [OperatorCase](data-model/OperatorCase.md); an action moves it between tabs. A table is not used, because the many columns it would need dilute attention ([ADR 0039](../decisions/0039-staged-back-office-work.md)).
+Small task lists link to [OperatorCase](data-model/OperatorCase.md) details and named actions. The following work must be accessible without prescribing a split view, card layout or separate tab for each group ([ADR 0039](../decisions/0039-staged-back-office-work.md)).
 
 Tab|Contents
 -|-
 To do|Everything that needs the custodian, including failed operations
 Awaiting contributor|Returned candidates, testimonies awaiting an edit and previously published testimonies whose current edit needs resubmission after a parental request expired
-Awaiting parent|Approved candidates with a current parental request, with its status and expiry ([ParentalRequest](data-model/ParentalRequest.md))
+Awaiting parent|Candidates with an unconfirmed parental request, outside the moderation queue, with its status and expiry ([ParentalRequest](data-model/ParentalRequest.md))
 Scheduled|[Deferred decisions](data-model/ModerationRecord.md#deferred-effects) and upcoming automated expiries, with their due dates
 History|Closed cases, for their retention period
 
-The Scheduled tab reads the same queries as the daily job ([retention schedule](retention.md#scheduled-jobs)), so what it shows is what will run.
+Scheduled work shows the same eligibility as the daily job ([retention schedule](retention.md#scheduled-jobs)), so what it shows is what will run.
 
 An unresolved age-declaration review that still requires the custodian stays in To do even if the replacement edit is waiting for its parent or needs resubmission. Expiry is not a decision about the earlier consent.
 
-Each card shows its kind, how long it has been waiting, its deadline where one applies, and a warning when it is late. Ordinary review has no deadline ([ADR 0031](../decisions/0031-no-public-moderation-turnaround-target.md)), so it shows waiting time only.
+Each task shows its kind, how long it has been waiting, its deadline where one applies, and a warning when it is late. Ordinary review has no deadline ([ADR 0031](../decisions/0031-no-public-moderation-turnaround-target.md)), so it shows waiting time only.
 
 "To do" is ordered by priority level, then past deadline first, then nearest deadline, then longest waiting:
 
@@ -44,8 +44,8 @@ Each card shows its kind, how long it has been waiting, its deadline where one a
 
 ## Applying decisions
 
-1. Actions chosen on cards are staged during the session in a visible tray, each showing its target revision and its effect. The custodian applies the tray at the end of the session, or applies a single urgent action at once, such as a quarantine, a purge or a hide. Staged actions live in the server-side session; if it expires before they are applied, nothing was applied.
-2. Each staged action runs as one domain operation, with the stale-candidate check made when it is applied. Each atomic database change has its own transaction; a multi-system operation may require several durable steps. One transaction for the whole tray is not used: unrelated testimonies gain nothing from all-or-nothing, and one candidate edited in the meantime would roll back a whole session.
+1. The custodian selects and confirms one named action at a time, after seeing its target, relevant revision, reason and public effect. Urgent actions follow the same direct confirmation path. There is no session-wide staging tray.
+2. Each action runs as one domain operation, with the stale-candidate check made when it is applied. Each atomic database change has its own transaction; a multi-system operation may require several durable steps.
 3. Within one database transaction, commit the decision record, associated state change and pending statement email together. External effects do not roll back with that transaction. Order reversible work first where safe, but block affected output and write the erase-on-restore instruction before erasure ([deletion lifecycle](deletion-lifecycle.md#backups)). Attempt the statement email after commit. Retry only when the outcome and retry are known to be safe; an uncertain provider response requires investigation rather than an assumption that nothing was sent.
 4. The result screen distinguishes completed, pending and failed work, and shows its current meaningful step, known outcome and next action. For work that must survive interruption or human follow-up, persist the current step before executing it; that marker does not prove whether the action happened. Advance only after its required success evidence is durable. Unexpected or ambiguous external failures remain visible for custodian investigation, with protective blocks retained. Only the final state asserts the operation's stated completion criteria. Do not expose each internal transaction failure to contributors as a separate outcome or report a pending request as completed.
 

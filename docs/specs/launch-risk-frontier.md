@@ -23,17 +23,18 @@ This boundary does not accept silently treating an unknown outcome as a successf
 
 ## Accepted launch simplifications
 
-The owner selected individual back-office actions, a separate first-hosted-edition gate, and direct parental confirmation before moderation. Their accepted consequences and governing details are recorded in [ADR 0039](../decisions/0039-staged-back-office-work.md), the [roadmap](../roadmap.md#before-the-first-hosted-edition), and [ADR 0042](../decisions/0042-parallel-parental-confirmation.md). The [launch complexity review](../../findings/LAUNCH_COMPLEXITY_REVIEW.md) preserves the nonbinding assessment and origins.
+The first release uses individual back-office actions, a separate first-hosted-edition gate, direct parental confirmation before moderation, and two edition-copy sites. Their governing details are in [ADR 0039](../decisions/0039-staged-back-office-work.md), the [roadmap](../roadmap.md#before-the-first-hosted-edition), [ADR 0042](../decisions/0042-parallel-parental-confirmation.md), and [edition copies](archive-format.md#copies-and-fixity). The [launch complexity review](../../findings/LAUNCH_COMPLEXITY_REVIEW.md) preserves the assessment and origins.
 
-## Review and disposal candidate
+## Moderation reconsideration
 
-The [appeal simplification assessment](../../findings/APPEAL_SIMPLIFICATION_ASSESSMENT.md) examines a narrower reconsideration route for ordinary refusals of never-published submissions. It may require contributors to supply erased text again, and it has not been accepted. Legal applicability, permissible retention and the scope of any mandatory remedy need assessment before a choice. The existing review promise and deferred-destruction rules remain in force.
+For ordinary refusals of never-published submissions, the first release does not keep the original body for the review window solely to permit reconsideration. A contributor seeking reconsideration after erasure must provide the text again, and may be unable to reconstruct it. This accepts the loss of original text and a greater burden on contributors without a copy. Published removals and other protected cases retain their separate rules ([ADR 0038](../decisions/0038-defer-irreversible-moderation-effects.md)). The [pre-launch review](../procedures/pre-launch-privacy-and-security-review.md#questions-to-answer) must assess the applicable legal remedy, notice and retention duties; this design choice does not establish legal compliance.
 
 ## Other accepted residual risks
 
 - A single VPS is a single point of failure. Recovery relies on tested backups.
 - A determined, well-resourced spammer can still create accounts. Moderation is the final barrier, and its capacity is the binding constraint.
 - Copies of editions downloaded by third parties cannot be recalled (deletion philosophy).
+- An edition has two project-controlled copies, one on project hosting and one on the custodian's offline drive. If neither copy matches the published digest, the project may lack an intact edition from which to repair it.
 - The custodian is a single person. Their account security is the project's security.
 - The domain, mailbox and server share a provider; a provider account lock can disrupt all three despite account security measures ([ADR 0014](../decisions/0014-provisional-vps-ovhcloud.md)).
 - A browser-saved draft can be read by another person using the same browser profile, lost when browser storage is lost, or unavailable on another device ([ADR 0035](../decisions/0035-browser-only-drafts.md)).

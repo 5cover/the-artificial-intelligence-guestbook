@@ -109,7 +109,7 @@ none|`submitted`|contributor|Assign `internal_id`; write consent and receipt tim
 `submitted`|deleted|system|On the parental path, the current candidate's parental request expired unconfirmed ([ParentalRequest](ParentalRequest.md)). The contributor is told and can submit again.
 `submitted`|deleted|system|An unmoderated first submission expires `routine-case-retention` after submission. The contributor is told, as for an expired parental request.
 `submitted`|deleted|contributor|Cancel a never-published submission. Clear its content and consent; no public tombstone is needed. A legal hold may delay erasure.
-`submitted`|deleted|system|A scheduled final refusal or `unreviewable` closure falls due ([deferred effects](ModerationRecord.md#deferred-effects)). Until then the submission stays private and out of the review queue, and the contributor can cancel it. No public ID or tombstone is created.
+`submitted`|deleted|moderator or system|An ordinary final refusal is erased promptly subject to holds, the erase order and recovery-log requirements. A scheduled `unreviewable` closure is erased when due ([deferred effects](ModerationRecord.md#deferred-effects)); until then it stays private and out of the review queue, and the contributor can cancel it. No public ID or tombstone is created.
 `submitted`|deleted|moderator|Remove a never-published testimony only when authorized under the illegal-content protocol. No public ID is assigned.
 
 Access and transition rules:
@@ -120,7 +120,7 @@ Access and transition rules:
 Constraints:
 
 1. A withdrawal request on a testimony under legal hold is recorded and answered within the deadline, but executed only once the hold ends. Without a hold, withdrawal proceeds normally in every state. Process a pending verified withdrawal before allowing public access again. Erasure can be limited where the data is needed for legal claims or a legal obligation (GDPR art. 17(3); to be confirmed in #41's open items).
-2. While a refusal or removal is scheduled, the contributor cannot submit an edit ([deferred effects](ModerationRecord.md#deferred-effects)).
+2. While an `unreviewable` closure or removal is scheduled, the contributor cannot submit an edit ([deferred effects](ModerationRecord.md#deferred-effects)).
 3. Consent records for public revisions remain evidence while the testimony has a `public_revision`. A later correction uses its own age declaration and consent record; approving it applies the publication restrictions of that record without changing the consent evidence or captured identity of earlier revisions.
 4. **Domain layer:** the revision named by `archived_revision`, when present, has a body and is `approved`.
 

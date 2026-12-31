@@ -53,7 +53,7 @@ The authoritative principles are indexed in the [constitution](constitution/READ
 - [0035. Keep unsubmitted drafts in the contributor's browser only](decisions/0035-browser-only-drafts.md)
 - [0036. Create accounts at the first successful sign-in](decisions/0036-create-accounts-at-first-sign-in.md)
 - [0037. Retain only already collected identification data in the first release](decisions/0037-first-release-identification-records.md)
-- [0038. Defer the irreversible effects of moderation decisions](decisions/0038-defer-irreversible-moderation-effects.md)
+- [0038. Review and irreversible moderation effects](decisions/0038-defer-irreversible-moderation-effects.md)
 - [0039. Confirm back-office actions individually](decisions/0039-staged-back-office-work.md)
 - [0040. Moderators sign in without email](decisions/0040-moderator-sign-in-without-email.md)
 - [0041. Review unfamiliar languages with local machine translation](decisions/0041-review-unfamiliar-languages-locally.md)
@@ -89,7 +89,7 @@ The [decision queue and concluded studies](proposals/README.md) are indexed sepa
 
 - [Identifiers and permanent URLs](specs/identifiers.md) (#15)
 - [Threat model](specs/threat-model.md) (#20)
-- [Launch risk frontier](specs/launch-risk-frontier.md): accepted first-release recovery, notification and residual risks, and the outstanding moderation-review candidate.
+- [Launch risk frontier](specs/launch-risk-frontier.md): accepted first-release recovery, notification and residual risks, including moderation reconsideration.
 - [Data model and testimony lifecycle](specs/data-model.md) (#14)
 - [Withdrawal and deletion lifecycle](specs/deletion-lifecycle.md) (#16)
 - [Archive format and edition packaging](specs/archive-format.md) (#13), with its JSON Schemas in [archive/schema/](../archive/schema/)

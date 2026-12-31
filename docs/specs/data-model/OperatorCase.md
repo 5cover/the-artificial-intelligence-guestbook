@@ -2,7 +2,7 @@
 
 Operational.
 
-One item of private back-office work, shown as a card ([back office](../back-office.md); [ADR 0034](../../decisions/0034-private-back-office-and-action-history.md)). A case groups the actions about one operational issue over time; it is not an immutable global log.
+One item of private back-office work, accessible from the task lists ([back office](../back-office.md); [ADR 0034](../../decisions/0034-private-back-office-and-action-history.md)). A case groups the actions about one operational issue over time; it is not an immutable global log.
 
 ## Field policy
 
@@ -37,6 +37,8 @@ Field|Type|Policy|Notes
 `outcome`|`enum(succeeded, failed, pending)`|`managed(case)`|An attempted action is never assumed successful
 `follow_up`|`line(500)?`|`managed(case)`|Minimal next step, not testimony text or email body
 
-The card's history view merges the case's events with its linked records (moderation records, withdrawal requests, notices and edition registry entries), ordered by time, so the same decision is never stored twice. An event is written with its operation where practical. For interrupted external work, record the current step, observed facts, any uncertainty and the investigation or permitted follow-up; do not infer completion from an attempt or repeat an ambiguous effect automatically. Only an established state change authorizes a public-effect confirmation. Keep the case and its events for the case's retention period and delete them together when it ends under the [retention schedule](../retention.md); minimal statutory evidence lives in its existing record. Do not copy secret text, erased values or entire messages into a case.
+The case history view merges the case's events with its linked records (moderation records, withdrawal requests, notices and edition registry entries), ordered by time, so the same decision is never stored twice. An event is written with its operation where practical. For interrupted external work, record the current step, observed facts, any uncertainty and the investigation or permitted follow-up; do not infer completion from an attempt or repeat an ambiguous effect automatically. Only an established state change authorizes a public-effect confirmation. Keep the case and its events for the case's retention period and delete them together when it ends under the [retention schedule](../retention.md); minimal statutory evidence lives in its existing record. Do not copy secret text, erased values or entire messages into a case.
+
+When a refused never-published submission is erased, its nullable testimony and revision references no longer identify it. The custodian uses the contributor's reply to the decision email and retained decision details to identify the review manually; the deleted text is not restored or retained in the case. If identification remains uncertain, ask the contributor for the relevant decision details before acting. Record the review and outcome without creating a public testimony ID for the refused submission.
 
 For a recoverable multi-step operation, the case history or linked operation record must identify the operation and its current step unambiguously, including after a restart. Serialize competing attempts to advance that operation. Where the action and advancement are both database changes, commit them together; where the action is external, record its step before attempting it and advance only after recording the evidence required by that step. A marker alone cannot distinguish an action not started from an external action completed immediately before a crash.

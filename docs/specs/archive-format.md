@@ -229,13 +229,13 @@ Nothing else is listed: no text, identity or reason ([deletion lifecycle](deleti
 
 ### Copies and fixity
 
-1. Each current edition revision should exist in three copies at three separate sites. The planned locations include:
+1. Keep each current edition revision in two copies at two separate sites:
    - project hosting, which will serve downloads (ADR 0014);
    - an offline copy on a drive kept by the custodian at home. Editions hold public data only, so this copy needs no encryption; it is replaced, like the other copies, when a privacy revision supersedes it.
 
-   The third site remains to be selected before the annual procedure can place three copies: an institutional deposit, or a second off-site provider. The VPS and backup provider are selected for implementation but their provisioning and deployed behavior must be verified before production use. Edition copies are not kept in the database backup storage (ADR 0015), which is object-locked. Local development may implement and test the selected interfaces without production credentials; those checks do not establish that the real services work.
+   Two copies are the launch requirement. The VPS and backup provider are selected for implementation but their provisioning and deployed behavior must be verified before production use. Edition copies are not kept in the database backup storage (ADR 0015), which is object-locked. Local development may implement and test the selected interfaces without production credentials; those checks do not establish that the real services work.
 
-   An institutional deposit is added as a further copy and a second custody when an agreement exists ([deferred decision](../proposals/README.md#deferred-decisions)). Copies are about retrievability in 50 years; the database backups (ADR 0015) are about restoring the service today, and are not edition copies.
+   An institutional deposit may be added as a further copy and a second custody when an agreement exists ([deferred decision](../proposals/README.md#deferred-decisions)); it is not required for launch or the first edition. Copies are about retrievability in 50 years; the database backups (ADR 0015) are about restoring the service today, and are not edition copies.
 
    An institutional deposit must permit privacy revisions and removal of superseded packages under a signed agreement. A revocable deposit is preferred to an irrevocable gift. Repositories retaining DOI records or withdrawn captures do not meet that requirement for editions with personal data ([institutional-custodians research](../research/institutional-custodians.md)).
 

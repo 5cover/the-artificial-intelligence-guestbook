@@ -2,8 +2,8 @@
 
 ## Status and scope
 
-{read: ../docs/specs/launch-risk-frontier.md#review-and-disposal-candidate; ../docs/decisions/0038-defer-irreversible-moderation-effects.md}
-Assessment dated 2026-12-31, checked against the sources linked below. This is a nonbinding assessment of candidate F3, not permission to change the appeal promise, moderation, retention or deletion. The current [ADR 0038](../docs/decisions/0038-defer-irreversible-moderation-effects.md) and specifications remain binding. The owner's request authorized assessment, not selection of a weaker remedy. This is not a legal opinion, and no conclusion is reached on the project's legal classification or compliance.
+{read: ../docs/specs/launch-risk-frontier.md#moderation-reconsideration; ../docs/decisions/0038-defer-irreversible-moderation-effects.md}
+Assessment dated 2026-12-31, checked against the sources linked below. This is a nonbinding analysis of the alternatives as they stood before the owner selected the narrower ordinary-refusal route. Current requirements are in [ADR 0038](../docs/decisions/0038-defer-irreversible-moderation-effects.md) and the specifications; the pre-launch legal review remains required. This is not a legal opinion, and no conclusion is reached on the project's legal classification or compliance.
 
 ## Current commitment and the source of complexity
 
@@ -42,7 +42,7 @@ Before a narrower review is adopted, the privacy/legal review should determine t
 **C. Retain the full review promise but make final disposal a custodian decision from a due-work list.** This keeps the original available for meaningful reconsideration, with a defined latest retention limit and missed-work alert. It could remove an automatic execution path, but the scheduled record, review suspension, locks, recovery record and other retention work remain. It risks operator backlog, delayed erasure and excess retention; it is not the highest-saving choice and must not silently introduce indefinite storage. The existing timer already serves other retention obligations.
 
 {inferred: current rules and conditional legal boundaries (read)}
-The proportionate next step is **B as a scoped question for the privacy/legal review**, not immediate adoption. If legal review cannot support immediate deletion for the named category, retain A and its necessary protections. Do not infer that B applies to a published testimony: preserving an existing public identifier, correcting edition copies and remedying a mistaken removal are separate issues with more consequential archival effects. Do not adopt a new arbitrary deadline or automatically narrow the reporter's redress.
+The assessment recommended **B as a scoped question for the privacy/legal review**. The owner has since selected the narrower route for implementation; that selection does not decide the legal question. Do not infer that B applies to a published testimony: preserving an existing public identifier, correcting edition copies and remedying a mistaken removal are separate issues with more consequential archival effects. Do not automatically narrow the reporter's redress.
 
 ## Decision and document impact
 

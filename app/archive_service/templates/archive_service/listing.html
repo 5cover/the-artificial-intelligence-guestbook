@@ -18,7 +18,7 @@
 <p>{{ results.total }} {% if locale == 'fr' %}témoignage(s){% else %}testimony or testimonies{% endif %}</p>
 {% for record in results.records %}
 <article><a href="/{{ locale }}/testimonies/{{ record.public_id }}">
-<p>{% if record.attribution %}{{ record.attribution }}{% elif locale == 'fr' %}Anonyme{% else %}Anonymous{% endif %} - {{ record.published_on|date:'Y-m-d' }} - {{ record.language }}</p>
+<p>{% if record.attribution %}{{ record.attribution }}{% elif locale == 'fr' %}Anonyme{% else %}Anonymous{% endif %} - {{ record.published_on|date:'Y-m-d' }} (UTC) - {{ record.language }}</p>
 <p lang="{{ record.language }}">{{ record.preview }}</p></a></article>
 {% empty %}<p>{% if locale == 'fr' %}Aucun témoignage trouvé.{% else %}No testimonies found.{% endif %}</p>{% endfor %}
 <nav aria-label="{% if locale == 'fr' %}Pages{% else %}Pages{% endif %}">{% if previous_url %}<a href="{{ previous_url }}">{% if locale == 'fr' %}Précédent{% else %}Previous{% endif %}</a>{% endif %} <span>{{ results.page }}</span> {% if next_url %}<a href="{{ next_url }}">{% if locale == 'fr' %}Suivant{% else %}Next{% endif %}</a>{% endif %}</nav>

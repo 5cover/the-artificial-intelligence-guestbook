@@ -64,6 +64,21 @@ def build_bag(material: EditionMaterial, destination: Path, schema_dir: Path) ->
         year, 12, 31
     ):
         raise ValueError("Edition cutoff must be the end of its edition year")
+    if "-rehearsal." not in snapshot.edition_id:
+        edition_year, revision = snapshot.edition_id.split(".")
+        if int(revision) == 0:
+            if material.supersedes is not None:
+                raise ValueError("Original edition must not supersede another edition")
+        else:
+            previous = (material.supersedes or "").split(".")
+            if (
+                len(previous) != 2
+                or previous[0] != edition_year
+                or not previous[1].isascii()
+                or not previous[1].isdigit()
+                or int(previous[1]) != int(revision) - 1
+            ):
+                raise ValueError("Privacy revision must name its immediate predecessor")
     files = dict(material.rendered_files)
     required = {
         "README.txt",

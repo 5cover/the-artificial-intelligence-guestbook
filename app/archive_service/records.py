@@ -77,6 +77,8 @@ def validate_snapshot(snapshot: FrozenRecords, schema_dir: Path) -> dict[str, An
         if record.get("edition_id") != snapshot.edition_id:
             raise ValueError("Every testimony must belong to this edition")
         public_id = record["public_id"]
+        if record["url"] != f"https://theaiguestbook.org/testimonies/{public_id}":
+            raise ValueError("Testimony URL must match its public ID")
         if public_id in ids:
             raise ValueError("Duplicate testimony in edition")
         ids.add(public_id)
@@ -100,6 +102,10 @@ def validate_snapshot(snapshot: FrozenRecords, schema_dir: Path) -> dict[str, An
     context_keys: set[tuple[str, str]] = set()
     for record in snapshot.context:
         validate("context", record)
+        if "history" in record and record["history"][-1]["on"] != record.get(
+            "updated_on"
+        ):
+            raise ValueError("Context history must end on its update date")
         key = (record["slug"], record["language"])
         if key in context_keys:
             raise ValueError("Duplicate context document")

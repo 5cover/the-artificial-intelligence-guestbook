@@ -46,7 +46,7 @@ ADR 0026 rules 4 and 6 explicitly allow any rehearsal cutoff before its build da
 
 ### ARC-02: Structural schemas accept invalid domain values and relationships
 
-{read: ../../archive/schema/testimony.schema.json} Follow-up: the testimony schema now rejects a prediction horizon without a prediction, predictions over 2,000 code points and tool names over 100 code points. Calendar-date validation was corrected separately. These changes do not resolve the other semantic and text constraints identified below.
+{read: ../../archive/schema/testimony.schema.json; ../../app/archive_service/records.py} Follow-up: the testimony schema now rejects a prediction horizon without a prediction, predictions over 2,000 code points and tool names over 100 code points. Snapshot validation rejects a testimony URL that names another public ID and a context history whose final date differs from or lacks its update date. Calendar-date validation was corrected separately. These changes do not resolve the other text constraints identified below.
 
 {verified: ignore/archive-review/probe.py impossible_date, orphan_prediction_horizon, overlength_prediction, control_character, context_history_mismatch, mismatched_url}
 Severity: medium. `validate_snapshot` accepted `published_on: 2027-02-31`, a prediction horizon with no prediction, a 2,001-character prediction, a NUL in a body, a context history ending on a date different from `updated_on`, and testimony `1` with testimony `999`'s URL. The date definitions use a lexical pattern rather than `format: date`, so the supplied `FormatChecker` cannot enforce calendar validity. Testimony structured prediction and tool items omit some conceptual-model limits; cross-field checks beyond edition identity and duplicates are absent.

@@ -72,6 +72,37 @@ def test_mismatched_edition_is_rejected() -> None:
         validate_snapshot(snapshot(invalid), SCHEMAS)
 
 
+def test_testimony_url_must_match_public_id() -> None:
+    invalid = example_record("1")
+    invalid["url"] = "https://theaiguestbook.org/testimonies/2"
+    with pytest.raises(ValueError, match="URL must match"):
+        validate_snapshot(snapshot(invalid), SCHEMAS)
+
+
+def test_context_history_must_end_on_update_date() -> None:
+    from dataclasses import replace
+
+    context = {
+        "format_version": 0,
+        "slug": "example",
+        "language": "en",
+        "title": "Example",
+        "period": "2027",
+        "body": "Example",
+        "published_on": "2027-01-01",
+        "updated_on": "2027-02-01",
+        "history": [{"on": "2027-02-01", "summary": "Updated"}],
+        "sources": [],
+    }
+    validate_snapshot(replace(snapshot(), context=(context,)), SCHEMAS)
+    context["updated_on"] = "2027-03-01"
+    with pytest.raises(ValueError, match="history must end"):
+        validate_snapshot(replace(snapshot(), context=(context,)), SCHEMAS)
+    del context["updated_on"]
+    with pytest.raises(ValueError, match="history must end"):
+        validate_snapshot(replace(snapshot(), context=(context,)), SCHEMAS)
+
+
 def test_invalid_calendar_date_is_rejected() -> None:
     invalid = example_record("1")
     invalid["published_on"] = "2027-02-31"

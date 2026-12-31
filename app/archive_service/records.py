@@ -169,6 +169,9 @@ def validate_snapshot(snapshot: FrozenRecords, schema_dir: Path) -> dict[str, An
             "updated_on"
         ):
             raise ValueError("Context history must end on its update date")
+        dates = [revision["on"] for revision in record.get("history", [])]
+        if dates != sorted(dates):
+            raise ValueError("Context history must be oldest first")
         key = (record["slug"], record["language"])
         if key in context_keys:
             raise ValueError("Duplicate context document")

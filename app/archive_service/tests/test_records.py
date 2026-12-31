@@ -103,6 +103,32 @@ def test_context_history_must_end_on_update_date() -> None:
         validate_snapshot(replace(snapshot(), context=(context,)), SCHEMAS)
 
 
+def test_context_history_must_be_oldest_first() -> None:
+    from dataclasses import replace
+
+    history = [
+        {"on": "2027-01-01", "summary": "First"},
+        {"on": "2027-02-01", "summary": "Second"},
+        {"on": "2027-03-01", "summary": "Third"},
+    ]
+    context = {
+        "format_version": 0,
+        "slug": "history",
+        "language": "en",
+        "title": "History",
+        "period": "2027",
+        "body": "Context",
+        "published_on": "2027-01-01",
+        "updated_on": "2027-03-01",
+        "sources": [],
+        "history": history,
+    }
+    validate_snapshot(replace(snapshot(), context=(context,)), SCHEMAS)
+    history[0], history[1] = history[1], history[0]
+    with pytest.raises(ValueError, match="oldest first"):
+        validate_snapshot(replace(snapshot(), context=(context,)), SCHEMAS)
+
+
 def test_invalid_calendar_date_is_rejected() -> None:
     invalid = example_record("1")
     invalid["published_on"] = "2027-02-31"

@@ -198,7 +198,7 @@
         },
         "tools_used": {
           "type": "array",
-          "items": { "type": "string", "minLength": 1 }
+          "items": { "type": "string", "minLength": 1, "maxLength": 100 }
         },
         "attitude": {
           "enum": [
@@ -212,9 +212,10 @@
             "other"
           ]
         },
-        "prediction": { "type": "string", "minLength": 1 },
+        "prediction": { "type": "string", "minLength": 1, "maxLength": 2000 },
         "prediction_horizon": { "type": "integer", "minimum": 2026 }
-      }
+      },
+      "dependentRequired": { "prediction_horizon": ["prediction"] }
     }
   }
 }

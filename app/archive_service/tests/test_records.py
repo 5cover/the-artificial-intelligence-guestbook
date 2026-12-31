@@ -82,6 +82,24 @@ def test_invalid_calendar_date_is_rejected() -> None:
     validate_snapshot(snapshot(valid), SCHEMAS)
 
 
+def test_structured_prediction_and_tool_limits() -> None:
+    record = example_record("1")
+    record["structured"] = {
+        "prediction": "x" * 2000,
+        "prediction_horizon": 2030,
+        "tools_used": ["x" * 100],
+    }
+    validate_snapshot(snapshot(record), SCHEMAS)
+    for structured in (
+        {"prediction_horizon": 2030},
+        {"prediction": "x" * 2001},
+        {"tools_used": ["x" * 101]},
+    ):
+        record["structured"] = structured
+        with pytest.raises(ValidationError):
+            validate_snapshot(snapshot(record), SCHEMAS)
+
+
 @pytest.mark.parametrize(
     ("name", "section", "field"),
     [

@@ -88,6 +88,11 @@ def revise_snapshot(
                 raise ValueError(
                     "replacement must target the same testimony and new edition"
                 )
+            citation = record.get("citation")
+            if not isinstance(citation, str) or not citation.endswith(
+                f" Time capsule {edition_id}."
+            ):
+                raise ValueError("replacement citation does not identify its edition")
         else:
             record = deepcopy(original)
             suffix = f" Time capsule {predecessor.edition_id}."

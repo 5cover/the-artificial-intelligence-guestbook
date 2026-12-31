@@ -53,6 +53,16 @@ def test_replacement_is_explicit_and_unrelated_content_is_not_refreshed() -> Non
         body="Safe replacement",
         citation="Corrected. Time capsule 2027.1.",
     )
+    invalid = deepcopy(replacement)
+    invalid["citation"] = "Corrected. Time capsule 2027.0."
+    with pytest.raises(ValueError, match="replacement citation"):
+        revise_snapshot(
+            previous,
+            "2027.1",
+            (PrivacyCorrection("1", "replace", replacement=invalid),),
+            date(2028, 2, 1),
+            SCHEMAS,
+        )
     result = revise_snapshot(
         previous,
         "2027.1",

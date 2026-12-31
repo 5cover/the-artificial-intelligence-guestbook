@@ -221,6 +221,58 @@ def test_bag_build_preserves_canonical_data_and_refuses_overwrite(
     assert (destination / "data/testimonies/2.json").is_file()
 
 
+def test_bag_isolates_nested_records_and_renderings_at_entry(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from datetime import date
+
+    import archive_service.bag as bag
+
+    record = example_record("2")
+    identity = record["identity"]
+    assert isinstance(identity, dict)
+    frozen = snapshot(record)
+    renderings = {
+        "README.txt": "English",
+        "README.fr.txt": "French",
+        "LICENSE.txt": "Licence",
+        "CHANGELOG.txt": "First edition",
+        "schema/README.txt": "Schema",
+        "html/index.html": "Index",
+        "provenance.json": "{}",
+        "testimonies/2.txt": "Example body",
+        "html/testimonies/2.html": "Example body",
+    }
+    material = bag.EditionMaterial(
+        snapshot=frozen,
+        rendered_files=renderings,
+        built_on=date(2028, 1, 1),
+        cutoff=date(2027, 12, 31),
+        supersedes=None,
+    )
+    original_validate = validate_snapshot
+
+    def mutate_input(records: FrozenRecords, directory: Path) -> dict[str, object]:
+        record["body"] = "Changed body"
+        identity["mode"] = "pseudonym"
+        identity["display_name"] = "Changed"
+        frozen.withdrawals["generated_on"] = "2028-01-02"
+        renderings["testimonies/2.txt"] = "Changed body"
+        return original_validate(records, directory)
+
+    monkeypatch.setattr(bag, "validate_snapshot", mutate_input)
+    destination = bag.build_bag(material, tmp_path / "edition", SCHEMAS)
+    data = destination / "data"
+    testimony = json.loads((data / "testimonies/2.json").read_text(encoding="utf-8"))
+    index = json.loads((data / "index.json").read_text(encoding="utf-8"))
+    withdrawals = json.loads((data / "withdrawals.json").read_text(encoding="utf-8"))
+    assert testimony["body"] == "Example body"
+    assert testimony["identity"] == {"mode": "anonymous"}
+    assert index["testimonies"][0]["identity"] == testimony["identity"]
+    assert withdrawals["generated_on"] == "2028-01-01"
+    assert (data / "testimonies/2.txt").read_text(encoding="utf-8") == "Example body\n"
+
+
 def test_rehearsal_cutoff_and_annual_cutoff_rules(tmp_path: Path) -> None:
     from dataclasses import replace
     from datetime import date

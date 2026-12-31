@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import shutil
 import unicodedata
+from copy import deepcopy
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path, PurePosixPath
@@ -49,7 +50,9 @@ def build_bag(material: EditionMaterial, destination: Path, schema_dir: Path) ->
     The caller supplies already captured and authorized public data and renderings.
     This operation never makes a bag publicly downloadable or claims it is signed.
     It refuses existing destinations and removes only its own directory on failure.
+    Callers must not mutate material while the initial copy is being made.
     """
+    material = deepcopy(material)
     snapshot = material.snapshot
     index = validate_snapshot(snapshot, schema_dir)
     if material.built_on <= material.cutoff:

@@ -26,7 +26,7 @@ C2. Effects of a failed operation. [ADR 0039](../../docs/decisions/0039-staged-b
 
 C3. Ambiguous recovery. Resolved in the [deletion lifecycle](../../docs/specs/deletion-lifecycle.md#backups): an uncertain effect of an idempotent instruction is repeated on replay, and investigation is reserved for questions of authorization and scope, or for a non-idempotent instruction with an unknown outcome. [ADR 0022](../../docs/decisions/0022-restore-journal-and-closed-case-deletion.md) item 3 states the same rule.
 
-C4. [docs/ARCHITECTURE.md](../../docs/ARCHITECTURE.md) conflicts with the [concurrency spec](../../docs/specs/concurrency.md) in three places. Its lines 73 and 125 place the edition gate before the account and testimony locks. Its line 195 makes the gate a shared lock, where the spec takes the gate row. Its line 151 leaves a crashed send for the custodian, where [ADR 0045](../../docs/decisions/0045-at-least-once-transactional-mail.md) and the spec reclaim the lease and accept a duplicate. The specification governs. The document needs correction. This study does not edit it.
+C4. The former `docs/ARCHITECTURE.md` conflicted with the [concurrency spec](../../docs/specs/concurrency.md) in three places. Its lines 73 and 125 placed the edition gate before the account and testimony locks. Its line 195 made the gate a shared lock, where the spec takes the gate row. Its line 151 left a crashed send for the custodian, where [ADR 0045](../../docs/decisions/0045-at-least-once-transactional-mail.md) and the spec reclaim the lease and accept a duplicate. The specification governs. The owner subsequently removed the stale architecture document.
 
 ## Decisions
 

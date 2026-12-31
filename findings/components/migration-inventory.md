@@ -11,6 +11,9 @@ The copy contains 12 migration records from an earlier application structure, in
 {verified: pg_restore --data-only and counts of COPY rows}
 The copy contains two account rows, three magic links, seven rate-limit rows, one moderation record, one testimony, one revision, one consent record and one session. Notice and withdrawal-request tables are empty. These counts do not classify the data as synthetic, establish ownership, or assess its content. No row contents are included here.
 
+{verified: schema-only pg_restore and a value-redacting check of the copied testimony row}
+The legacy testimony table constrains public identifiers to eight characters from a non-decimal alphabet. Its single testimony has a public identifier, and that identifier does not match the current canonical positive-decimal syntax. The identifier itself was not printed. Preserving that identifier in the current public route is not a mechanical migration under the current identifier rules; whether the record represents synthetic prototype data or an actual persistent citation remains unestablished.
+
 {verified: uv run --locked --env-file .env pytest -x --tb=short}
 The fresh pytest database passed the application suite before this inventory. That result does not establish a safe migration from this existing history.
 

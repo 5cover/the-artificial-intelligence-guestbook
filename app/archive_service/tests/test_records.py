@@ -259,6 +259,54 @@ def test_rehearsal_cutoff_and_annual_cutoff_rules(tmp_path: Path) -> None:
         )
 
 
+def test_bag_rejects_schemas_changed_after_initial_validation(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import shutil
+    from datetime import date
+
+    import archive_service.bag as bag
+
+    schema_dir = tmp_path / "schemas"
+    shutil.copytree(SCHEMAS, schema_dir)
+    original_validate = validate_snapshot
+
+    def change_schema_after_validation(
+        records: FrozenRecords, directory: Path
+    ) -> dict[str, object]:
+        index = original_validate(records, directory)
+        if directory == schema_dir:
+            path = schema_dir / "index.schema.json"
+            schema = json.loads(path.read_text(encoding="utf-8"))
+            schema["not"] = {}
+            path.write_text(json.dumps(schema), encoding="utf-8")
+        return index
+
+    monkeypatch.setattr(bag, "validate_snapshot", change_schema_after_validation)
+    material = bag.EditionMaterial(
+        snapshot=snapshot(),
+        rendered_files={
+            name: "example"
+            for name in (
+                "README.txt",
+                "README.fr.txt",
+                "LICENSE.txt",
+                "CHANGELOG.txt",
+                "schema/README.txt",
+                "html/index.html",
+                "provenance.json",
+            )
+        },
+        built_on=date(2028, 1, 1),
+        cutoff=date(2027, 12, 31),
+        supersedes=None,
+    )
+    destination = tmp_path / "edition"
+    with pytest.raises(ValidationError):
+        bag.build_bag(material, destination, schema_dir)
+    assert not destination.exists()
+
+
 @pytest.mark.parametrize(
     "value", ["Cafe\u0301", "bad\ttext", "bad\x7ftext", "bad\u0085text"]
 )

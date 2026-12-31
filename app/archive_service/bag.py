@@ -141,6 +141,8 @@ def build_bag(material: EditionMaterial, destination: Path, schema_dir: Path) ->
             actual = (destination / "data" / name).read_text(encoding="utf-8")
             if actual != _text(expected):
                 raise ValueError(f"Canonical record changed while building: {name}")
+        if validate_snapshot(snapshot, destination / "data" / "schema") != index:
+            raise ValueError("Index changed while building")
     except BaseException:
         shutil.rmtree(destination)
         raise

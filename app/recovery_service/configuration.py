@@ -5,6 +5,7 @@ from typing import cast
 from urllib.parse import urlsplit
 
 import boto3  # type: ignore[import-untyped]
+import pyrage  # type: ignore[import-untyped]
 from botocore.config import Config  # type: ignore[import-untyped]
 
 from recovery_service.journal import ObjectWriter
@@ -20,6 +21,7 @@ class JournalConfiguration:
     region: str
     bucket: str
     recipient: str
+    identity: str = field(repr=False)
     access_key: str = field(repr=False)
     secret_key: str = field(repr=False)
     authentication_key: bytes = field(repr=False)
@@ -42,6 +44,20 @@ class JournalConfiguration:
             or len(self.authentication_key) < 32
         ):
             raise ValueError("invalid journal configuration")
+        try:
+            recipient = pyrage.x25519.Recipient.from_str(self.recipient)
+        except (ValueError, TypeError, pyrage.RecipientError):
+            raise ValueError(
+                "invalid required setting: RECOVERY_JOURNAL_AGE_RECIPIENT"
+            ) from None
+        try:
+            identity = pyrage.x25519.Identity.from_str(self.identity)
+        except (ValueError, TypeError, pyrage.IdentityError):
+            raise ValueError(
+                "invalid required setting: RECOVERY_JOURNAL_AGE_IDENTITY"
+            ) from None
+        if str(identity.to_public()) != str(recipient):
+            raise ValueError("RECOVERY_JOURNAL_AGE_IDENTITY does not match recipient")
         client = cast(
             ObjectWriter,
             boto3.client(
@@ -78,7 +94,6 @@ def journal_configuration_from_settings() -> JournalConfiguration:
     """
     import re
 
-    import pyrage  # type: ignore[import-untyped]
     from django.conf import settings
 
     names = (
@@ -86,6 +101,7 @@ def journal_configuration_from_settings() -> JournalConfiguration:
         "RECOVERY_JOURNAL_REGION",
         "RECOVERY_JOURNAL_BUCKET",
         "RECOVERY_JOURNAL_AGE_RECIPIENT",
+        "RECOVERY_JOURNAL_AGE_IDENTITY",
         "RECOVERY_JOURNAL_ACCESS_KEY",
         "RECOVERY_JOURNAL_SECRET_KEY",
         "RECOVERY_JOURNAL_AUTHENTICATION_KEY_HEX",
@@ -96,22 +112,19 @@ def journal_configuration_from_settings() -> JournalConfiguration:
         if not isinstance(value, str) or not value:
             raise ValueError(f"missing or invalid required setting: {name}")
         values.append(value)
-    endpoint, region, bucket, recipient, access_key, secret_key, key_hex = values
+    endpoint, region, bucket, recipient, identity, access_key, secret_key, key_hex = (
+        values
+    )
     if re.fullmatch(r"(?:[0-9a-fA-F]{2}){32,}", key_hex) is None:
         raise ValueError(
             "invalid required setting: RECOVERY_JOURNAL_AUTHENTICATION_KEY_HEX"
         )
-    try:
-        pyrage.x25519.Recipient.from_str(recipient)
-    except (ValueError, TypeError, pyrage.RecipientError) as exc:
-        raise ValueError(
-            "invalid required setting: RECOVERY_JOURNAL_AGE_RECIPIENT"
-        ) from exc
     configuration = JournalConfiguration(
         endpoint_url=endpoint,
         region=region,
         bucket=bucket,
         recipient=recipient,
+        identity=identity,
         access_key=access_key,
         secret_key=secret_key,
         authentication_key=bytes.fromhex(key_hex),

@@ -7,6 +7,7 @@ from copy import deepcopy
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+from unicodedata import category, normalize
 
 from jsonschema import Draft202012Validator, FormatChecker  # type: ignore[import-untyped]
 from referencing import Registry, Resource
@@ -47,6 +48,67 @@ def index_entry(record: dict[str, Any]) -> dict[str, Any]:
     return {key: deepcopy(record[key]) for key in fields if key in record}
 
 
+def _validate_text_fields(record: dict[str, Any], name: str) -> None:
+    def fields(
+        values: dict[str, Any], lines: tuple[str, ...], texts: tuple[str, ...]
+    ) -> None:
+        for field in lines + texts:
+            if field not in values:
+                continue
+            value = values[field]
+            if (
+                value != normalize("NFC", value)
+                or (field in lines and value != value.strip())
+                or any(
+                    category(char) == "Cc" and (field in lines or char != "\n")
+                    for char in value
+                )
+            ):
+                raise ValueError(f"Invalid domain text in {name}.{field}")
+
+    def authorship(values: dict[str, Any]) -> None:
+        fields(
+            values,
+            (
+                "uses_note",
+                "provider",
+                "product",
+                "model",
+                "model_version",
+                "mode_or_setting",
+            ),
+            ("inputs", "workflow", "changes_after", "comment"),
+        )
+
+    if name == "testimony":
+        fields(record, (), ("body",))
+        fields(
+            record["identity"],
+            ("display_name", "region", "profession", "organization"),
+            (),
+        )
+        for revision in record["revisions"]:
+            fields(revision, ("summary",), ())
+        structured = record.get("structured", {})
+        fields(structured, (), ("prediction",))
+        for tool in structured.get("tools_used", []):
+            fields({"tool": tool}, ("tool",), ())
+    elif name == "context":
+        fields(record, ("title", "period"), ("body",))
+        for source in record.get("sources", []):
+            fields({"source": source}, (), ("source",))
+        for item in record.get("history", []):
+            fields(item, ("summary",), ())
+    elif name == "reference":
+        fields(
+            record,
+            ("name", "role", "category", "operator"),
+            ("description", "last_known_status", "licence", "notes"),
+        )
+    if name in ("testimony", "context") and "authorship" in record:
+        authorship(record["authorship"])
+
+
 def validate_snapshot(snapshot: FrozenRecords, schema_dir: Path) -> dict[str, Any]:
     """Validate records offline and return the numerically ordered edition index.
 
@@ -69,6 +131,7 @@ def validate_snapshot(snapshot: FrozenRecords, schema_dir: Path) -> dict[str, An
         Draft202012Validator(
             schemas[name], registry=registry, format_checker=FormatChecker()
         ).validate(record)
+        _validate_text_fields(record, name)
 
     ids: set[str] = set()
     entries: list[dict[str, Any]] = []

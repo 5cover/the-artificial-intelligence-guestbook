@@ -176,6 +176,16 @@ def test_bag_build_preserves_canonical_data_and_refuses_overwrite(
         cutoff=date(2027, 12, 31),
         supersedes=None,
     )
+    from dataclasses import replace
+
+    invalid = example_record("3")
+    invalid["body"] = "Invalid\ttext"
+    invalid_destination = tmp_path / "invalid-edition"
+    with pytest.raises(ValueError, match="domain text"):
+        build_bag(
+            replace(material, snapshot=snapshot(invalid)), invalid_destination, SCHEMAS
+        )
+    assert not invalid_destination.exists()
     destination = tmp_path / "edition"
     build_bag(material, destination, SCHEMAS)
     assert (destination / "data/testimonies/2.json").is_file()
@@ -221,3 +231,69 @@ def test_rehearsal_cutoff_and_annual_cutoff_rules(tmp_path: Path) -> None:
         build_bag(
             replace(material, cutoff=date(2026, 6, 30)), tmp_path / "year", SCHEMAS
         )
+
+
+@pytest.mark.parametrize(
+    "value", ["Cafe\u0301", "bad\ttext", "bad\x7ftext", "bad\u0085text"]
+)
+def test_domain_text_rejects_non_nfc_and_controls(value: str) -> None:
+    record = example_record("1")
+    record["body"] = value
+    with pytest.raises(ValueError, match="domain text"):
+        validate_snapshot(snapshot(record), SCHEMAS)
+    assert record["body"] == value
+
+
+@pytest.mark.parametrize(
+    "value", [" leading", "trailing\u00a0", "two\nlines", "bad\ttext", "Cafe\u0301"]
+)
+def test_domain_line_rejects_whitespace_controls_and_non_nfc(value: str) -> None:
+    record = example_record("1")
+    record["structured"] = {"tools_used": [value]}
+    with pytest.raises(ValueError, match="domain text"):
+        validate_snapshot(snapshot(record), SCHEMAS)
+
+
+def test_domain_text_accepts_nfc_multiline_and_format_characters() -> None:
+    record = example_record("1")
+    record["body"] = "Caf\u00e9\n\u0645\u0631\u062d\u0628\u0627\u200f"
+    record["structured"] = {"prediction": " first\nlast ", "tools_used": ["Caf\u00e9"]}
+    validate_snapshot(snapshot(record), SCHEMAS)
+
+
+def test_context_and_reference_domain_fields_are_checked() -> None:
+    from dataclasses import replace
+
+    context = {
+        "format_version": 0,
+        "slug": "example",
+        "language": "en",
+        "title": "Example",
+        "period": "2027",
+        "body": "Example",
+        "published_on": "2027-01-01",
+        "sources": ["Source\ncontinued"],
+    }
+    reference = {
+        "format_version": 0,
+        "slug": "example",
+        "name": "Example",
+        "role": "Reading",
+        "category": "Example",
+        "operator": "Operator",
+        "homepage": "https://example.org",
+        "description": "Description\ncontinued",
+        "verified_on": "2027-01-01",
+        "last_known_status": "Available",
+        "licence": "Not stated",
+        "notes": "None",
+    }
+    frozen = replace(snapshot(), context=(context,), references=(reference,))
+    validate_snapshot(frozen, SCHEMAS)
+    context["sources"] = ["bad\ttext"]
+    with pytest.raises(ValueError, match="domain text"):
+        validate_snapshot(frozen, SCHEMAS)
+    context["sources"] = []
+    reference["name"] = " trailing "
+    with pytest.raises(ValueError, match="domain text"):
+        validate_snapshot(frozen, SCHEMAS)

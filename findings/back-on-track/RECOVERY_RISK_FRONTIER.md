@@ -1,14 +1,14 @@
-# Recovery risk frontier: proposed first release
+# Recovery risk frontier: accepted first release
 
 {read: ../../docs/constitution/deletion-philosophy.md; ../../docs/constitution/archival-model.md; ../../docs/decisions/0015-backups-and-transactional-email.md; ../../docs/decisions/0022-restore-journal-and-closed-case-deletion.md}
-This is a nonbinding draft for owner review. The current constitution, decisions and specifications still govern. The proposed design is one independently recoverable, encrypted log of typed records, not an IDs-only list and not the current full-state version chain.
+The owner accepted this risk frontier. The binding decision and requirements are recorded in [ADR 0022](../../docs/decisions/0022-restore-journal-and-closed-case-deletion.md), [ADR 0015](../../docs/decisions/0015-backups-and-transactional-email.md), and the [deletion lifecycle](../../docs/specs/deletion-lifecycle.md#backups). The design is one independently recoverable, encrypted log of typed records.
 
 ## Purpose
 
 {inferred: deletion philosophy and archival model (read)}
 Recover from an ordinary server loss without silently restoring a testimony already withdrawn, re-exposing content known to be restricted, or reusing an already issued testimony identifier. Preserve the archive with a small operation that its custodian can understand, rehearse and carry out. Accept bounded data loss, manual work and downtime rather than automate every disaster scenario.
 
-## Proposed boundary
+## Accepted boundary
 
 {inferred: owner direction for one typed log; current journal and identifier requirements (read)}
 Keep one logical log outside the server and separate from database backups. Each record has a type and only the identifiers and facts needed for its job, not testimony text, erased values or account email. The minimal record families are: an authorized erasure and its target and scope; a protective restriction or its lifting; a public testimony ID allocation; and a public revision-number allocation for a testimony while the current non-reuse rule remains. Account-only and closed-case erasures require their own typed targets when they occur; a testimony ID cannot identify them. Exact field and edition effects are recorded only where the actual operation needs them, rather than designing a general disaster-recovery workflow in advance.
@@ -19,7 +19,7 @@ Use the existing backup retention window and independently recoverable keys. A p
 {inferred: backup and recovery requirements (read)}
 Restore offline. The custodian obtains the log independently, checks that the available log is the intended current copy as far as the chosen storage and operational evidence can establish, and reconciles typed records with the restored database. Apply withdrawals and other authorized erasures, retain applicable restrictions and holds, and ensure the allocators do not reuse recorded public IDs or revision numbers. Keep affected hosted editions unavailable until their privacy status is reconciled. A missing, unreadable or known-incomplete log, ambiguous target or unresolved hold blocks the affected action and, when safe public operation cannot be established, reopening. These checks are a recovery procedure, not a promise of fully automatic replay.
 
-## Risks accepted in this proposal
+## Risks accepted
 
 {inferred: ADR 0015 daily backup policy and proposed manual recovery (read)}
 
@@ -43,7 +43,7 @@ Add a recovery mechanism only when it addresses a concrete failure inside this f
 ## What this changes and does not change
 
 {read: ../../docs/specs/deletion-lifecycle.md#backups; ../../docs/specs/concurrency.md; ../../docs/decisions/0022-restore-journal-and-closed-case-deletion.md}
-If adopted, the full-state-per-change format, predecessor digest chain, mandatory orphan-head adoption and associated protocol are no longer assumed; ADR 0022 and the backup, concurrency, retention and recovery-procedure documents must be reconciled with the selected log. The owner's previously approved revision-floor and runtime-key decisions remain binding until explicitly revised. The record types above preserve the revision-floor objective without requiring a full-state head, but do not by themselves prove a storage protocol or implement it.
+The full-state-per-change format, predecessor digest chain, mandatory orphan-head adoption and associated protocol are no longer required; the binding documents record the selected boundary. The owner's previously approved revision-floor and runtime-key decisions remain binding until explicitly revised. The record types above preserve the revision-floor objective without requiring a full-state head, but do not by themselves prove a storage protocol or implement it.
 
 {unverified}
-No provider, restore drill, key custody, complete-log detection or legal compliance has been verified by this draft. No production recovery behavior is changed by it.
+No provider, restore drill, key custody, complete-log detection or legal compliance has been verified by this document. No production recovery behavior is changed by it.

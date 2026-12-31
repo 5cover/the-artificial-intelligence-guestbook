@@ -28,7 +28,7 @@ A public ID is allocated from a database sequence inside the publication transac
 6. Daily job. It selects candidates without locks, then takes each row's lock and re-checks the condition before acting. A repeated run finds nothing left to do.
 7. Outbox sending. A sender claims rows with `SKIP LOCKED` and sets a lease (`claimed_until`) on each. A lease that expires makes the row claimable again. The resulting duplicate send is accepted ([ADR 0045](../decisions/0045-at-least-once-transactional-mail.md)).
 8. Staged back-office work. Each staged decision is its own operation with its own locks ([ADR 0039](../decisions/0039-staged-back-office-work.md)). A decision on a candidate that has been superseded is refused as stale.
-9. Journal writes. Each journal version is written by a writer holding the application database's row lock for the journal, and the writer builds on the head it finds. Two writers cannot write the same version, and a version left by a failed commit is adopted by the next writer. The lock orders runtime writers only; restore reads the journal without it ([deletion lifecycle](deletion-lifecycle.md#backups)).
+9. Recovery log writes. The selected storage and write method must preserve each required typed record under concurrent writers and uncertain outcomes, and must not expose an allocation or acknowledge a protected action before its record is durable. Restore does not depend on the application database surviving ([deletion lifecycle](deletion-lifecycle.md#backups)).
 
 ## Isolation levels
 

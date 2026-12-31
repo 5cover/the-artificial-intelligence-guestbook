@@ -84,6 +84,7 @@ The domain|Every permanent URL depends on it|Registrar, DNS
 
 - **Backup theft.** Backups are encrypted client-side before leaving the VPS **(required)**. Keys are held offline and in succession escrow.
 - **Journal exposure on server compromise.** The server holds a separate journal decryption key for runtime writers. An attacker compromising it can obtain that key and decrypt journal metadata accessible to the server. An independent recovery copy is kept separately from the server; the backup decryption key remains offline ([ADR 0022](../decisions/0022-restore-journal-and-closed-case-deletion.md)).
+- **Incomplete recovery log.** Storage and operational evidence can support a currency check, but cannot prove that every silently omitted later record is present. A known missing, unreadable or incomplete log blocks affected recovery and reopening when safe public operation cannot be established. Simultaneous loss of independent copies and unknown provider omissions remain accepted risks ([deletion lifecycle](deletion-lifecycle.md#backups)).
 - **Ransomware or account compromise deleting backups.** The backup target is append-only or object-locked for the retention window, and held at a different provider with separate credentials **(required)**.
 - **Forged or tampered editions.** Editions ship with checksums (BagIt manifests) and a detached signature. The public key is published on the site, in the repository and in each edition. Key rotation and succession are documented.
 

@@ -5,6 +5,7 @@ from datetime import datetime
 from django.db import transaction
 from django.utils import timezone
 
+from accounts.notification_recipient import load_account_email
 from core.notification_completion import complete_statement, lock_statement_target
 from core.notification_content import load_moderation_content
 from notifications.service import (
@@ -13,6 +14,7 @@ from notifications.service import (
     lock_claimed_completion,
     record_completion,
 )
+from reports.notification_content import load_notice_delivery
 
 
 def complete(message_id: int, state: str, occurred_at: datetime) -> None:
@@ -32,6 +34,8 @@ def dispatch_message(message_id: int) -> None:
         timezone.now(),
         complete=complete,
         load_moderation_content=load_moderation_content,
+        load_account_email=load_account_email,
+        load_notice_delivery=load_notice_delivery,
         message_id=message_id,
     )
 
@@ -41,4 +45,6 @@ def deliver_pending() -> str:
         timezone.now(),
         complete=complete,
         load_moderation_content=load_moderation_content,
+        load_account_email=load_account_email,
+        load_notice_delivery=load_notice_delivery,
     )

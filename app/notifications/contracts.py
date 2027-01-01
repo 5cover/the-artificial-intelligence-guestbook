@@ -9,3 +9,11 @@ class ModerationNoticeFacts:
     decision: str
     reason: str | None
     effect_due_at: datetime | None
+
+
+@dataclass(frozen=True)
+class NoticeDeliveryFacts:
+    pk: int
+    case_id: int
+    testimony_public_id: str
+    notifier_contact: str | None

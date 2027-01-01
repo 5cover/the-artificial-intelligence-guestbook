@@ -11,15 +11,15 @@ from django.template import TemplateDoesNotExist
 from django.template.loader import render_to_string
 from django.utils import timezone
 
-from core.models import Account
-from notifications.contracts import ModerationNoticeFacts
+from notifications.contracts import ModerationNoticeFacts, NoticeDeliveryFacts
 from notifications.models import OutcomeMessage
 
 OutcomeTemplate = Literal["parental_expired_edit", "parental_expired_submission"]
 
 
 def queue_outcome(
-    account: Account,
+    account_id: int,
+    locale: str,
     template: OutcomeTemplate,
     now: datetime,
     *,
@@ -33,13 +33,13 @@ def queue_outcome(
     """
     if not connection.in_atomic_block:
         raise RuntimeError("outcome messages must be queued in the outcome transaction")
-    if account.locale not in {"en", "fr"} or template not in {
+    if locale not in {"en", "fr"} or template not in {
         "parental_expired_edit",
         "parental_expired_submission",
     }:
         raise ValueError("unsupported message locale or template")
     message = OutcomeMessage.objects.create(
-        account=account, template=template, locale=account.locale, created_at=now
+        account_id=account_id, template=template, locale=locale, created_at=now
     )
     transaction.on_commit(lambda: dispatch(message.pk), robust=True)
     return message
@@ -100,25 +100,29 @@ def record_completion(message: OutcomeMessage, state: str, now: datetime) -> Non
 
 
 def queue_notice_effects(
-    notice: object, now: datetime, *, dispatch: Callable[[int], None]
+    notice_id: int,
+    now: datetime,
+    *,
+    has_contact: bool,
+    reply_locale: str | None,
+    urgent: bool,
+    dispatch: Callable[[int], None],
 ) -> None:
     """Queue acknowledgement and urgent alert with the accepted notice transaction."""
-    from reports.models import Notice
-
-    if not connection.in_atomic_block or not isinstance(notice, Notice):
+    if not connection.in_atomic_block:
         raise RuntimeError("notice effects require the notice transaction")
     acknowledgement = None
-    if notice.notifier_contact is not None:
-        assert notice.reply_locale is not None
+    if has_contact:
+        assert reply_locale is not None
         acknowledgement = OutcomeMessage.objects.create(
-            notice=notice,
+            notice_id=notice_id,
             template="report_received",
-            locale=notice.reply_locale,
+            locale=reply_locale,
             created_at=now,
         )
-    if notice.priority == "urgent":
+    if urgent:
         alert = OutcomeMessage.objects.create(
-            notice=notice,
+            notice_id=notice_id,
             template="report_urgent_alert",
             locale="en",
             created_at=now,
@@ -136,6 +140,8 @@ def deliver_one(
     *,
     complete: Callable[[int, str, datetime], None],
     load_moderation_content: Callable[[int], ModerationNoticeFacts | None],
+    load_account_email: Callable[[int], str | None],
+    load_notice_delivery: Callable[[int], NoticeDeliveryFacts | None],
     message_id: int | None = None,
     urgent_notice_id: int | None = None,
 ) -> str:
@@ -175,20 +181,22 @@ def deliver_one(
         message.claimed_at = now
         message.save(update_fields=["state", "claimed_at"])
         message_id = message.pk
-    message = OutcomeMessage.objects.select_related("account", "notice").get(
-        pk=message_id
-    )
-    recipient = message.account.email if message.account else None
+    message = OutcomeMessage.objects.get(pk=message_id)
+    notice = None
+    recipient = None
+    if message.account_id is not None:
+        recipient = load_account_email(message.account_id)
+    if message.template in {"report_received", "report_urgent_alert"}:
+        if message.notice_id is not None:
+            notice = load_notice_delivery(message.notice_id)
+        if notice is None:
+            complete(message_id, "failed", timezone.now())
+            return "failed"
     if message.template == "report_received":
-        recipient = message.notice.notifier_contact if message.notice else None
+        assert notice is not None
+        recipient = notice.notifier_contact
     elif message.template == "report_urgent_alert":
         recipient = getattr(settings, "REPORT_URGENT_ALERT_EMAIL", "")
-    if (
-        message.template in {"report_received", "report_urgent_alert"}
-        and message.notice is None
-    ):
-        complete(message_id, "failed", timezone.now())
-        return "failed"
     if not recipient:
         complete(message_id, "failed", timezone.now())
         return "failed"
@@ -202,7 +210,7 @@ def deliver_one(
     context = {
         "decision": decision,
         "public_at_decision": message.public_at_decision,
-        "notice": message.notice,
+        "notice": notice,
     }
     try:
         subject = render_to_string(

@@ -85,7 +85,14 @@ def _accept(
         reply_locale=locale if email else None,
         grounds=grounds,
     )
-    queue_notice_effects(notice, timezone.now(), dispatch=dispatch)
+    queue_notice_effects(
+        notice.pk,
+        timezone.now(),
+        has_contact=notice.notifier_contact is not None,
+        reply_locale=notice.reply_locale,
+        urgent=notice.priority == "urgent",
+        dispatch=dispatch,
+    )
     return notice
 
 

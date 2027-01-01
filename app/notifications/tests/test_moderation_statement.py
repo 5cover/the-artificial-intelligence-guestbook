@@ -5,6 +5,7 @@ import pytest
 from django.core import mail
 from django.utils import timezone
 
+from accounts.notification_recipient import load_account_email
 from core.models import Account, ModerationRecord, Revision
 from core.moderation import return_candidate
 from core.notification_content import load_moderation_content
@@ -13,6 +14,7 @@ from guestbook.notification_delivery import complete, dispatch_message
 from notifications.models import OutcomeMessage
 from notifications.service import deliver_one
 from privacy_service.models import EditionGate
+from reports.notification_content import load_notice_delivery
 
 pytestmark = pytest.mark.django_db(transaction=True)
 
@@ -71,6 +73,8 @@ def test_ambiguous_handoff_never_marks_statement_sent_or_retries() -> None:
             timezone.now(),
             complete=complete,
             load_moderation_content=load_moderation_content,
+            load_account_email=load_account_email,
+            load_notice_delivery=load_notice_delivery,
         )
         == "empty"
     )
@@ -169,6 +173,8 @@ def test_completion_failure_after_provider_acceptance_leaves_claim_unresolved() 
             timezone.now(),
             complete=complete,
             load_moderation_content=load_moderation_content,
+            load_account_email=load_account_email,
+            load_notice_delivery=load_notice_delivery,
         )
         == "empty"
     )
@@ -261,6 +267,8 @@ def test_sender_uses_only_the_supplied_moderation_content() -> None:
             timezone.now(),
             complete=complete,
             load_moderation_content=content,
+            load_account_email=load_account_email,
+            load_notice_delivery=load_notice_delivery,
             message_id=message.pk,
         )
         == "sent"
@@ -289,6 +297,8 @@ def test_missing_moderation_content_is_not_recreated_or_sent() -> None:
             timezone.now(),
             complete=complete,
             load_moderation_content=lambda _record_id: None,
+            load_account_email=load_account_email,
+            load_notice_delivery=load_notice_delivery,
             message_id=message.pk,
         )
         == "failed"

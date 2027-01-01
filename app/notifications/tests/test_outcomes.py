@@ -6,6 +6,7 @@ from django.core import mail
 from django.db import transaction
 from django.utils import timezone
 
+from accounts.notification_recipient import load_account_email
 from core.domain import OperationRefused
 from core.models import Account, ParentalRequest, Revision, Testimony
 from core.notification_content import load_moderation_content
@@ -14,6 +15,7 @@ from guestbook.parental_expiry import expire_and_notify
 from notifications.models import OutcomeMessage
 from notifications.service import deliver_one, queue_outcome
 from privacy_service.models import EditionGate
+from reports.notification_content import load_notice_delivery
 
 pytestmark = pytest.mark.django_db(transaction=True)
 
@@ -70,6 +72,8 @@ def test_expiry_and_outcome_commit_together_without_parent_address() -> None:
             timezone.now(),
             complete=complete,
             load_moderation_content=load_moderation_content,
+            load_account_email=load_account_email,
+            load_notice_delivery=load_notice_delivery,
         )
         == "empty"
     )
@@ -107,7 +111,8 @@ def test_failed_provider_handoff_is_ambiguous_and_never_automatically_retried() 
     with patch("notifications.service.send_mail", side_effect=OSError("uncertain")):
         with transaction.atomic():
             message = queue_outcome(
-                account,
+                account.pk,
+                account.locale,
                 "parental_expired_edit",
                 timezone.now(),
                 dispatch=dispatch_message,
@@ -119,6 +124,8 @@ def test_failed_provider_handoff_is_ambiguous_and_never_automatically_retried() 
             timezone.now(),
             complete=complete,
             load_moderation_content=load_moderation_content,
+            load_account_email=load_account_email,
+            load_notice_delivery=load_notice_delivery,
         )
         == "empty"
     )
@@ -129,7 +136,8 @@ def test_delivery_follows_commit_and_rollback_sends_nothing() -> None:
     with patch("notifications.service.send_mail", return_value=1) as send:
         with transaction.atomic():
             message = queue_outcome(
-                account,
+                account.pk,
+                account.locale,
                 "parental_expired_edit",
                 timezone.now(),
                 dispatch=dispatch_message,
@@ -141,7 +149,8 @@ def test_delivery_follows_commit_and_rollback_sends_nothing() -> None:
 
         with pytest.raises(ValueError), transaction.atomic():
             queue_outcome(
-                account,
+                account.pk,
+                account.locale,
                 "parental_expired_edit",
                 timezone.now(),
                 dispatch=dispatch_message,
@@ -161,13 +170,45 @@ def test_new_message_does_not_send_an_older_pending_message() -> None:
     )
     with transaction.atomic():
         new = queue_outcome(
-            account, "parental_expired_edit", timezone.now(), dispatch=dispatch_message
+            account.pk,
+            account.locale,
+            "parental_expired_edit",
+            timezone.now(),
+            dispatch=dispatch_message,
         )
     old.refresh_from_db()
     new.refresh_from_db()
     assert old.state == "pending"
     assert new.state == "sent"
     assert len(mail.outbox) == 1
+
+
+def test_delivery_uses_current_account_address_without_copying_it_to_queue() -> None:
+    account = Account.objects.create(email="old@example.org", locale="en")
+    with patch("notifications.service.transaction.on_commit"):
+        with transaction.atomic():
+            message = queue_outcome(
+                account.pk,
+                account.locale,
+                "parental_expired_edit",
+                timezone.now(),
+                dispatch=dispatch_message,
+            )
+    assert "old@example.org" not in str(message.__dict__)
+    account.email = "new@example.org"
+    account.save(update_fields=["email"])
+    assert (
+        deliver_one(
+            timezone.now(),
+            complete=complete,
+            load_moderation_content=load_moderation_content,
+            load_account_email=load_account_email,
+            load_notice_delivery=load_notice_delivery,
+            message_id=message.pk,
+        )
+        == "sent"
+    )
+    assert mail.outbox[0].to == ["new@example.org"]
 
 
 def test_manual_delivery_command_uses_the_same_completion_wiring() -> None:
@@ -212,7 +253,8 @@ def test_two_workers_do_not_send_the_same_claimed_message() -> None:
     with patch("notifications.service.transaction.on_commit"):
         with transaction.atomic():
             message = queue_outcome(
-                account,
+                account.pk,
+                account.locale,
                 "parental_expired_edit",
                 timezone.now(),
                 dispatch=dispatch_message,
@@ -231,6 +273,8 @@ def test_two_workers_do_not_send_the_same_claimed_message() -> None:
                 timezone.now(),
                 complete=complete,
                 load_moderation_content=load_moderation_content,
+                load_account_email=load_account_email,
+                load_notice_delivery=load_notice_delivery,
             )
         finally:
             connections.close_all()

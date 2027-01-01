@@ -3,12 +3,14 @@ from datetime import timedelta
 import pytest
 from django.utils import timezone
 
+from accounts.notification_recipient import load_account_email
 from accounts.rate_limits import RateLimitExceeded
 from archive_service.tests.test_capture import published
 from core.notification_content import load_moderation_content
 from guestbook.notification_delivery import complete, dispatch_message
 from notifications.models import OutcomeMessage
 from reports.models import Notice, PendingReport
+from reports.notification_content import load_notice_delivery
 from reports.operations import ReportRefused, confirm_report, submit_report
 
 pytestmark = pytest.mark.django_db(transaction=True)
@@ -99,7 +101,7 @@ def test_notice_and_case_roll_back_when_enqueue_fails(
 
     published()
 
-    def fail_enqueue(_notice: object, _now: object, *, dispatch: object) -> None:
+    def fail_enqueue(_notice: object, _now: object, **_kwargs: object) -> None:
         raise RuntimeError("enqueue failed")
 
     monkeypatch.setattr("notifications.service.queue_notice_effects", fail_enqueue)
@@ -174,6 +176,49 @@ def test_urgent_report_alert_is_attempted_at_commit_and_contains_no_grounds() ->
     assert "private grounds" not in mail.outbox[0].body
 
 
+def test_acknowledgement_uses_current_contact_and_only_public_facts() -> None:
+    from unittest.mock import patch
+
+    from django.core import mail
+
+    from notifications.service import deliver_one
+
+    published()
+    now = timezone.now()
+    token = submit_report(
+        "1",
+        "spam",
+        "private grounds",
+        "en",
+        "old@example.org",
+        "192.0.2.8",
+        now,
+        dispatch=dispatch_message,
+    )
+    assert token is not None
+    with patch("notifications.service.transaction.on_commit"):
+        notice = confirm_report(token, now, dispatch=dispatch_message)
+    message = OutcomeMessage.objects.get(notice=notice, template="report_received")
+    assert "old@example.org" not in str(message.__dict__)
+    assert "private grounds" not in str(message.__dict__)
+    notice.notifier_contact = "new@example.org"
+    notice.save(update_fields=["notifier_contact"])
+    assert (
+        deliver_one(
+            now,
+            complete=complete,
+            load_moderation_content=load_moderation_content,
+            load_account_email=load_account_email,
+            load_notice_delivery=load_notice_delivery,
+            message_id=message.pk,
+        )
+        == "sent"
+    )
+    assert mail.outbox[0].to == ["new@example.org"]
+    assert "testimony 1" in mail.outbox[0].body
+    assert "private grounds" not in mail.outbox[0].body
+
+
 def test_uncertain_alert_is_visible_and_not_automatically_retried(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -202,6 +247,8 @@ def test_uncertain_alert_is_visible_and_not_automatically_retried(
             timezone.now(),
             complete=complete,
             load_moderation_content=load_moderation_content,
+            load_account_email=load_account_email,
+            load_notice_delivery=load_notice_delivery,
         )
         == "empty"
     )

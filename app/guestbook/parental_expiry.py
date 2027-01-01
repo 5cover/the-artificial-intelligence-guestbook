@@ -35,5 +35,7 @@ def expire_and_notify(
         raise OperationRefused("contributor unavailable for expiry notification")
     outcome = expire_parental_request(testimony_id, request_id, now)
     if outcome == "edit-request-expired":
-        queue_outcome(account, "parental_expired_edit", now, dispatch=dispatch)
+        queue_outcome(
+            account.pk, account.locale, "parental_expired_edit", now, dispatch=dispatch
+        )
     return outcome

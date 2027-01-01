@@ -32,6 +32,16 @@ A verified withdrawal retains `WithdrawalRequest.blocked` as a workflow mileston
 {read: ../../docs/specs/deletion-lifecycle.md#backups; ../../app/recovery_service/journal.py}
 The typed recovery log must retain protective records and allocation floors. The current record and replay gaps are assessed in the [typed recovery log review](typed-recovery-log.md). Recovery and affected clearing paths must remain fail-closed when required information cannot be verified.
 
+## M1 contract: exact protection clearing
+
+{read: ../../docs/memory/component-ownership-baseline.md; ../../docs/specs/deletion-lifecycle.md#backups; ../../app/core/protection.py} Lifecycle owns the protection identity `(testimony_id, source_kind, source_id)`. The authority responsible for that cause requests a clear only after determining that the exact cause may be lifted. Clearing one identity does not clear a different cause, contributor hiding, a legal hold, or an edition restriction. For example, clearing withdrawal 10 must not remove withdrawal 11 on the same testimony.
+
+{inferred: ownership baseline and concurrency specification (read)} The coordinating operation owns the outer transaction. It locks and re-reads the testimony and the authoritative cause in the applicable shared lock protocol, then asks lifecycle to clear only the exact current identity. A missing identity returns an explicit absent or stale outcome; it is not proof that the cause was lifted or that the testimony is public. Authorization, source-ID reuse after restore, and the correct action for an absent identity belong to the owning operation and recovery contract, not to an unchecked ID-only delete. Rollback preserves the protection and cannot produce a journal lift.
+
+{read: ../../docs/specs/deletion-lifecycle.md#backups; ../../docs/specs/launch-risk-frontier.md#recovery} The independent lift record must follow the actual outer database commit, not exit from a nested transaction. A failure or uncertain result is not proof that the lift was recorded: do not claim success or reopen affected output while it is unresolved. The existing typed log is the only selected log; manual investigation and temporary unavailability are permitted within the launch frontier. This contract does not prescribe automatic replay or claim that a callback alone meets the durability requirement.
+
+{inferred: current implementation and requirements above (read)} No clear primitive or complete live-publication gate for an unresolved lift exists yet. The M4 implementation must settle durable identity across restore, safe handling of post-commit failure, actual visibility while unresolved, stale-clear and overlapping-protection cases, and the coordinated gate protocol. Until those are implemented and tested, callers must not use a direct delete as a substitute for this contract.
+
 ## Remaining coordinated work
 
 {inferred: source paths and binding requirements above (read); gate reproduction and capture tests (verified)}

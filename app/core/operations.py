@@ -12,7 +12,7 @@ from unicodedata import category, normalize
 
 from django.core.exceptions import ValidationError
 from django.core.validators import URLValidator, validate_email
-from django.db import transaction
+from django.db import connection, transaction
 from django.utils import timezone
 from jsonschema import Draft202012Validator  # type: ignore[import-untyped]
 
@@ -77,12 +77,13 @@ class Submission:
 
 
 def _moderation_notice_visibility(testimony: Testimony) -> bool:
-    return (
-        testimony.state == "published"
-        and testimony.contributor_hiding is None
-        and testimony.active_legal_hold_id is None
-        and not is_protected(testimony.pk)
-    )
+    with connection.cursor() as cursor:
+        cursor.execute(
+            "select exists (select 1 from core_publication_eligibility "
+            "where testimony_id = %s)",
+            [testimony.pk],
+        )
+        return bool(cursor.fetchone()[0])
 
 
 @lru_cache(maxsize=1)

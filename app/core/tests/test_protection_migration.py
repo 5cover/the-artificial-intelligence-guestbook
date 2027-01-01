@@ -72,8 +72,26 @@ def test_blocked_requests_are_backfilled_before_public_view_changes() -> None:
                 "select pg_get_viewdef('archive_public_testimony'::regclass)"
             )
             view_definition = cursor.fetchone()[0]
-        assert "core_publicationprotection" in view_definition
-        assert "privacy_service_withdrawalrequest" not in view_definition
+            cursor.execute(
+                "select pg_get_viewdef('core_publication_eligibility'::regclass)"
+            )
+            eligibility_definition = cursor.fetchone()[0]
+        assert "core_publication_eligibility" in view_definition
+        assert "core_publicationprotection" in eligibility_definition
+        assert "privacy_service_withdrawalrequest" not in eligibility_definition
+        before_eligibility = [node for node in latest if node[0] != "core"] + [
+            ("core", "0020_publication_protection")
+        ]
+        executor = MigrationExecutor(rehearsal)
+        executor.migrate(before_eligibility)
+        with rehearsal.cursor() as cursor:
+            cursor.execute(
+                "select pg_get_viewdef('archive_public_testimony'::regclass)"
+            )
+            assert "core_publicationprotection" in cursor.fetchone()[0]
+            cursor.execute("select to_regclass('core_publication_eligibility')")
+            assert cursor.fetchone() == (None,)
+        MigrationExecutor(rehearsal).migrate(latest)
     finally:
         if swapped:
             rehearsal.close()

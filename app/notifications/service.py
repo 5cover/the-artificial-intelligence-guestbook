@@ -101,12 +101,27 @@ def lock_claimed_completion(
 
 
 def record_completion(
-    message: OutcomeMessage, state: str, now: datetime, withheld_reason: str | None
+    message: OutcomeMessage,
+    state: str,
+    now: datetime,
+    withheld_reason: str | None,
+    failure: str | None,
+    failure_reason: str | None,
 ) -> None:
     message.state = state
     message.completed_at = now
     message.withheld_reason = withheld_reason
-    message.save(update_fields=["state", "completed_at", "withheld_reason"])
+    message.failure = failure
+    message.failure_reason = failure_reason
+    message.save(
+        update_fields=[
+            "state",
+            "completed_at",
+            "withheld_reason",
+            "failure",
+            "failure_reason",
+        ]
+    )
 
 
 def queue_notice_effects(
@@ -150,7 +165,7 @@ def queue_notice_effects(
 def deliver_one(
     now: datetime,
     *,
-    complete: Callable[[int, str, datetime, str | None], None],
+    complete: Callable[[int, str, datetime, str | None, str | None, str | None], None],
     load_moderation_content: Callable[[int], ModerationNoticeFacts | None],
     load_account_email: Callable[[int], str | None],
     load_notice_delivery: Callable[[int], NoticeDeliveryFacts | None],
@@ -191,7 +206,9 @@ def deliver_one(
             return "empty"
         message.state = "claimed"
         message.claimed_at = now
-        message.save(update_fields=["state", "claimed_at"])
+        if message.attempts is not None:
+            message.attempts += 1
+        message.save(update_fields=["state", "claimed_at", "attempts"])
         message_id = message.pk
     message = OutcomeMessage.objects.get(pk=message_id)
     notice = None
@@ -200,16 +217,32 @@ def deliver_one(
         if message.account_id is not None:
             recipient = load_account_email(message.account_id)
         if recipient is None:
-            complete(message_id, "withheld", timezone.now(), "recipient-erased")
+            complete(
+                message_id, "withheld", timezone.now(), "recipient-erased", None, None
+            )
             return "withheld"
     elif message.recipient_kind in {"reporter", "custodian"}:
         if message.notice_id is not None:
             notice = load_notice_delivery(message.notice_id)
         if notice is None:
             if message.recipient_kind == "reporter":
-                complete(message_id, "withheld", timezone.now(), "recipient-erased")
+                complete(
+                    message_id,
+                    "withheld",
+                    timezone.now(),
+                    "recipient-erased",
+                    None,
+                    None,
+                )
                 return "withheld"
-            complete(message_id, "failed", timezone.now(), None)
+            complete(
+                message_id,
+                "failed",
+                timezone.now(),
+                None,
+                None,
+                "missing-notice",
+            )
             return "failed"
     if message.recipient_kind == "reporter":
         assert notice is not None
@@ -222,9 +255,16 @@ def deliver_one(
         validate_email(recipient)
     except ValidationError:
         if message.recipient_kind == "custodian":
-            complete(message_id, "failed", timezone.now(), None)
+            complete(
+                message_id,
+                "failed",
+                timezone.now(),
+                None,
+                "transient",
+                "invalid-custodian",
+            )
             return "failed"
-        complete(message_id, "withheld", timezone.now(), "no-contact")
+        complete(message_id, "withheld", timezone.now(), "no-contact", None, None)
         return "withheld"
     assert recipient is not None
     decision = None
@@ -232,7 +272,14 @@ def deliver_one(
         if message.moderation_record_id is not None:
             decision = load_moderation_content(message.moderation_record_id)
         if decision is None:
-            complete(message_id, "failed", timezone.now(), None)
+            complete(
+                message_id,
+                "failed",
+                timezone.now(),
+                None,
+                None,
+                "missing-content",
+            )
             return "failed"
     context = {
         "decision": decision,
@@ -248,15 +295,17 @@ def deliver_one(
             f"notifications/mail/{message.template}/{message.locale}_body.txt", context
         )
     except TemplateDoesNotExist:
-        complete(message_id, "failed", timezone.now(), None)
+        complete(
+            message_id, "failed", timezone.now(), None, "transient", "missing-template"
+        )
         return "failed"
     try:
         delivered = send_mail(subject, body, settings.DEFAULT_FROM_EMAIL, [recipient])
     except Exception:
-        complete(message_id, "ambiguous", timezone.now(), None)
+        complete(message_id, "ambiguous", timezone.now(), None, None, None)
         return "ambiguous"
     if delivered != 1:
-        complete(message_id, "ambiguous", timezone.now(), None)
+        complete(message_id, "ambiguous", timezone.now(), None, None, None)
         return "ambiguous"
-    complete(message_id, "sent", timezone.now(), None)
+    complete(message_id, "sent", timezone.now(), None, None, None)
     return "sent"

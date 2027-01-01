@@ -22,6 +22,8 @@ def complete(
     state: str,
     occurred_at: datetime,
     withheld_reason: str | None = None,
+    failure: str | None = None,
+    failure_reason: str | None = None,
 ) -> None:
     with transaction.atomic():
         target_id = completion_target(message_id)
@@ -29,7 +31,9 @@ def complete(
         message = lock_claimed_completion(message_id, target_id)
         if target_id is not None and target is None:
             raise RuntimeError("outcome target disappeared during delivery")
-        record_completion(message, state, occurred_at, withheld_reason)
+        record_completion(
+            message, state, occurred_at, withheld_reason, failure, failure_reason
+        )
         if target is not None:
             complete_statement(target, state, occurred_at, withheld_reason)
 

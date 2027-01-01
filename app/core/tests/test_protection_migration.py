@@ -92,6 +92,11 @@ def test_protection_and_notification_history_migrate_without_inventing_outcomes(
             .values_list("template", "state", "recipient_kind", "withheld_reason")
         )
         assert migrated_messages == [(*message, None) for message in historic_messages]
+        assert list(
+            message_model.objects.using(alias)
+            .order_by("pk")
+            .values_list("attempts", "failure", "failure_reason")
+        ) == [(None, None, None)] * len(historic_messages)
         protections = list(
             protection_model.objects.using(alias).values_list(
                 "testimony_id", "source_kind", "source_id"

@@ -15,6 +15,9 @@ class OutcomeMessage(models.Model):
     locale = models.CharField(max_length=2)
     state = models.CharField(max_length=12, default="pending")
     withheld_reason = models.CharField(max_length=20, null=True)
+    attempts = models.PositiveIntegerField(null=True, default=0)
+    failure = models.CharField(max_length=10, null=True)
+    failure_reason = models.CharField(max_length=20, null=True)
     created_at = models.DateTimeField()
     claimed_at = models.DateTimeField(null=True)
     completed_at = models.DateTimeField(null=True)
@@ -38,6 +41,11 @@ class OutcomeMessage(models.Model):
             ),
             models.CheckConstraint(
                 condition=models.Q(locale__in=["en", "fr"]), name="outcome_locale_valid"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(failure__isnull=True)
+                | models.Q(failure__in=["transient", "permanent"]),
+                name="outcome_failure_valid",
             ),
             models.CheckConstraint(
                 condition=models.Q(

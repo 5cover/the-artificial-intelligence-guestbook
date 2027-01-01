@@ -158,6 +158,9 @@ def test_missing_urgent_notice_is_failure_not_reporter_withholding() -> None:
     assert deliver(message) == "failed"
     message.refresh_from_db()
     assert message.withheld_reason is None
+    assert message.failure is None
+    assert message.failure_reason == "missing-notice"
+    assert message.attempts == 1
     assert not mail.outbox
 
 
@@ -179,4 +182,7 @@ def test_missing_custodian_address_is_failure_not_withholding() -> None:
     assert deliver(message) == "failed"
     message.refresh_from_db()
     assert message.withheld_reason is None
+    assert message.failure == "transient"
+    assert message.failure_reason == "invalid-custodian"
+    assert message.attempts == 1
     assert not mail.outbox

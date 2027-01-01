@@ -119,6 +119,9 @@ def test_failed_provider_handoff_is_ambiguous_and_never_automatically_retried() 
             )
     message.refresh_from_db()
     assert message.state == "ambiguous"
+    assert message.failure is None
+    assert message.failure_reason is None
+    assert message.attempts == 1
     assert (
         deliver_one(
             timezone.now(),
@@ -129,6 +132,33 @@ def test_failed_provider_handoff_is_ambiguous_and_never_automatically_retried() 
         )
         == "empty"
     )
+
+
+def test_missing_template_is_known_before_provider_handoff() -> None:
+    from django.template import TemplateDoesNotExist
+
+    account = Account.objects.create(email="owner@example.com", locale="en")
+    with (
+        patch(
+            "notifications.service.render_to_string",
+            side_effect=TemplateDoesNotExist("missing"),
+        ),
+        patch("notifications.service.send_mail") as send,
+        transaction.atomic(),
+    ):
+        message = queue_outcome(
+            account.pk,
+            account.locale,
+            "parental_expired_edit",
+            timezone.now(),
+            dispatch=dispatch_message,
+        )
+    message.refresh_from_db()
+    assert message.state == "failed"
+    assert message.failure == "transient"
+    assert message.failure_reason == "missing-template"
+    assert message.attempts == 1
+    send.assert_not_called()
 
 
 def test_delivery_follows_commit_and_rollback_sends_nothing() -> None:

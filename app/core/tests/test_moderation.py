@@ -11,6 +11,7 @@ from core.operations import (
     approve_candidate,
     submit_testimony,
 )
+from guestbook.notification_delivery import dispatch_message
 from privacy_service.models import EditionGate
 
 pytestmark = pytest.mark.django_db(transaction=True)
@@ -47,6 +48,7 @@ def test_return_records_guidance_and_invalidates_parent_request() -> None:
         None,
         hide_baseline=False,
         prepare_hide=no_hide,
+        dispatch=dispatch_message,
     )
     revision.refresh_from_db()
     assert revision.state == "returned"
@@ -63,6 +65,7 @@ def test_return_records_guidance_and_invalidates_parent_request() -> None:
             None,
             hide_baseline=False,
             prepare_hide=no_hide,
+            dispatch=dispatch_message,
         )
 
 
@@ -76,7 +79,13 @@ def test_hold_records_authority_and_blocks_approval() -> None:
     assert testimony.active_legal_hold_id == record.pk
     assert record.decision == "quarantine"
     with pytest.raises(OperationRefused, match="testimony unavailable"):
-        approve_candidate(testimony.pk, revision.pk, "moderator", lambda _t, _r: "1")
+        approve_candidate(
+            testimony.pk,
+            revision.pk,
+            "moderator",
+            lambda _t, _r: "1",
+            dispatch=dispatch_message,
+        )
     with pytest.raises(OperationRefused, match="hold not available"):
         open_hold(testimony.pk, "moderator", "Rule 2", None, written.append)
     assert written == [testimony.pk]
@@ -150,6 +159,7 @@ def test_return_hiding_requires_instruction_and_keeps_baseline() -> None:
             None,
             hide_baseline=True,
             prepare_hide=fail,
+            dispatch=dispatch_message,
         )
     testimony.refresh_from_db()
     revision.refresh_from_db()
@@ -165,6 +175,7 @@ def test_return_hiding_requires_instruction_and_keeps_baseline() -> None:
         None,
         hide_baseline=True,
         prepare_hide=lambda t, r: writes.append((t, r)),
+        dispatch=dispatch_message,
     )
     testimony.refresh_from_db()
     assert writes == [(testimony.pk, baseline.pk)]
@@ -179,12 +190,25 @@ def test_scheduled_refusal_blocks_review_and_edit_until_cancelled() -> None:
 
     testimony = candidate()
     revision = testimony.revisions.get()
-    decision = schedule_refusal(testimony.pk, revision.pk, "moderator", "Rule 1", None)
+    decision = schedule_refusal(
+        testimony.pk,
+        revision.pk,
+        "moderator",
+        "Rule 1",
+        None,
+        dispatch=dispatch_message,
+    )
     assert decision.effect_due_at is not None
     assert (decision.effect_due_at - decision.decided_at).days == 37
     assert decision.state == "scheduled"
     with pytest.raises(OperationRefused):
-        approve_candidate(testimony.pk, revision.pk, "moderator", lambda _t, _r: "1")
+        approve_candidate(
+            testimony.pk,
+            revision.pk,
+            "moderator",
+            lambda _t, _r: "1",
+            dispatch=dispatch_message,
+        )
     with pytest.raises(OperationRefused):
         confirm_parental_authorization(
             testimony.pk,
@@ -218,6 +242,7 @@ def test_scheduled_refusal_blocks_review_and_edit_until_cancelled() -> None:
         None,
         hide_baseline=False,
         prepare_hide=no_hide,
+        dispatch=dispatch_message,
     )
     assert record.decision == "return"
 
@@ -233,7 +258,14 @@ def test_appeal_records_receipt_and_cancellation_closes_case() -> None:
 
     testimony = candidate()
     revision = testimony.revisions.get()
-    decision = schedule_refusal(testimony.pk, revision.pk, "moderator", "Rule 1", None)
+    decision = schedule_refusal(
+        testimony.pk,
+        revision.pk,
+        "moderator",
+        "Rule 1",
+        None,
+        dispatch=dispatch_message,
+    )
     received = timezone.now()
     case = register_appeal(
         testimony.pk, decision.pk, "moderator", received, "Request 42"
@@ -259,7 +291,12 @@ def test_case_and_decision_roll_back_together(
     testimony = candidate()
     revision = testimony.revisions.get()
     decision = moderation.schedule_refusal(
-        testimony.pk, revision.pk, "moderator", "Rule 1", None
+        testimony.pk,
+        revision.pk,
+        "moderator",
+        "Rule 1",
+        None,
+        dispatch=dispatch_message,
     )
     case = moderation.register_appeal(
         testimony.pk, decision.pk, "moderator", timezone.now(), "Request 42"
@@ -298,7 +335,14 @@ def test_due_refusal_waits_for_appeal_and_never_treats_uncertainty_as_complete()
 
     testimony = candidate()
     revision = testimony.revisions.get()
-    decision = schedule_refusal(testimony.pk, revision.pk, "moderator", "Rule 1", None)
+    decision = schedule_refusal(
+        testimony.pk,
+        revision.pk,
+        "moderator",
+        "Rule 1",
+        None,
+        dispatch=dispatch_message,
+    )
     decision.statement_status = "unavailable"
     decision.statement_sent_at = None
     decision.save(update_fields=["statement_status", "statement_sent_at"])
@@ -351,7 +395,14 @@ def test_refusal_preparation_failure_rolls_back_erasure() -> None:
 
     testimony = candidate()
     revision = testimony.revisions.get()
-    decision = schedule_refusal(testimony.pk, revision.pk, "moderator", "Rule 1", None)
+    decision = schedule_refusal(
+        testimony.pk,
+        revision.pk,
+        "moderator",
+        "Rule 1",
+        None,
+        dispatch=dispatch_message,
+    )
     decision.statement_status = "unavailable"
     decision.statement_sent_at = None
     decision.save(update_fields=["statement_status", "statement_sent_at"])
@@ -381,7 +432,14 @@ def test_refusal_recovery_confirmation_only_completes_after_writer_success() -> 
 
     testimony = candidate()
     revision = testimony.revisions.get()
-    decision = schedule_refusal(testimony.pk, revision.pk, "moderator", "Rule 1", None)
+    decision = schedule_refusal(
+        testimony.pk,
+        revision.pk,
+        "moderator",
+        "Rule 1",
+        None,
+        dispatch=dispatch_message,
+    )
     decision.statement_status = "unavailable"
     decision.statement_sent_at = None
     decision.save(update_fields=["statement_status", "statement_sent_at"])

@@ -1,5 +1,6 @@
 """Private session intentions, applied one domain operation at a time."""
 
+from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from datetime import datetime
 from typing import Literal, TypedDict, cast
@@ -62,7 +63,7 @@ def discard(session: SessionBase, index: int) -> None:
     session[_KEY] = [asdict(item) for item in staged]
 
 
-def apply(intention: Intent, moderator: str) -> str:
+def apply(intention: Intent, moderator: str, *, dispatch: Callable[[int], None]) -> str:
     """Apply exactly one intention; the caller authenticates each submission.
 
     Each named operation owns its transaction and checks the target again. No
@@ -82,6 +83,7 @@ def apply(intention: Intent, moderator: str) -> str:
             intention.note,
             hide_baseline=False,
             prepare_hide=no_hide,
+            dispatch=dispatch,
         )
         return "Returned. A statement of reasons is pending."
     if intention.action == "refuse":
@@ -92,6 +94,7 @@ def apply(intention: Intent, moderator: str) -> str:
             moderator,
             intention.reason,
             intention.note,
+            dispatch=dispatch,
         )
         return f"Refusal scheduled for {record.effect_due_at}. A statement is pending; erasure is not complete."
     if intention.action == "appeal":

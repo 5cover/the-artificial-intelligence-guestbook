@@ -22,6 +22,7 @@ from core.operations import (
 from core.operations import (
     confirm_parental_authorization as apply_parental_confirmation,
 )
+from guestbook.notification_delivery import dispatch_message
 from privacy_service.models import EditionGate
 
 pytestmark = pytest.mark.django_db(transaction=True)
@@ -63,7 +64,12 @@ def approve_candidate(
     reserve_revision: Callable[[int, int, int], int] | None = reserve_next,
 ) -> str | None:
     return apply_approval(
-        testimony_id, revision_id, moderator, reserve_id, reserve_revision
+        testimony_id,
+        revision_id,
+        moderator,
+        reserve_id,
+        reserve_revision,
+        dispatch=dispatch_message,
     )
 
 

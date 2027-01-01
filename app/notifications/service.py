@@ -1,5 +1,6 @@
 """Commit outcome intents with domain changes; serialize provider handoff."""
 
+from collections.abc import Callable
 from datetime import datetime
 from typing import Literal
 
@@ -17,7 +18,11 @@ OutcomeTemplate = Literal["parental_expired_edit", "parental_expired_submission"
 
 
 def queue_outcome(
-    account: Account, template: OutcomeTemplate, now: datetime
+    account: Account,
+    template: OutcomeTemplate,
+    now: datetime,
+    *,
+    dispatch: Callable[[int], None],
 ) -> OutcomeMessage:
     """Record an ordinary outcome inside the transaction that caused it.
 
@@ -35,9 +40,7 @@ def queue_outcome(
     message = OutcomeMessage.objects.create(
         account=account, template=template, locale=account.locale, created_at=now
     )
-    transaction.on_commit(
-        lambda: deliver_one(timezone.now(), message_id=message.pk), robust=True
-    )
+    transaction.on_commit(lambda: dispatch(message.pk), robust=True)
     return message
 
 
@@ -47,6 +50,7 @@ def queue_moderation_statement(
     now: datetime,
     *,
     visible_at_decision: bool,
+    dispatch: Callable[[int], None],
 ) -> OutcomeMessage:
     """Record a decision email and its decision-time visibility atomically.
 
@@ -66,33 +70,36 @@ def queue_moderation_statement(
         moderation_record=record,
         public_at_decision=visible_at_decision,
     )
-    transaction.on_commit(
-        lambda: deliver_one(timezone.now(), message_id=message.pk), robust=True
-    )
+    transaction.on_commit(lambda: dispatch(message.pk), robust=True)
     return message
 
 
-def _finish(message_id: int, state: str, now: datetime) -> None:
-    """Persist provider outcome and the corresponding decision evidence together."""
-    with transaction.atomic():
-        message = OutcomeMessage.objects.select_for_update().get(pk=message_id)
-        if message.state != "claimed":
-            raise RuntimeError("outcome claim changed during delivery")
-        message.state = state
-        message.completed_at = now
-        message.save(update_fields=["state", "completed_at"])
-        if message.moderation_record_id is not None:
-            if state == "sent":
-                ModerationRecord.objects.filter(
-                    pk=message.moderation_record_id, statement_status="pending"
-                ).update(statement_status="sent", statement_sent_at=now)
-            elif state == "failed" and message.account_id is None:
-                ModerationRecord.objects.filter(
-                    pk=message.moderation_record_id, statement_status="pending"
-                ).update(statement_status="unavailable")
+def completion_target(message_id: int) -> int | None:
+    return OutcomeMessage.objects.values_list("moderation_record_id", flat=True).get(
+        pk=message_id
+    )
 
 
-def queue_notice_effects(notice: object, now: datetime) -> None:
+def lock_claimed_completion(
+    message_id: int, expected_target: int | None
+) -> OutcomeMessage:
+    message = OutcomeMessage.objects.select_for_update().get(pk=message_id)
+    if message.state != "claimed":
+        raise RuntimeError("outcome claim changed during delivery")
+    if message.moderation_record_id != expected_target:
+        raise RuntimeError("outcome target changed during delivery")
+    return message
+
+
+def record_completion(message: OutcomeMessage, state: str, now: datetime) -> None:
+    message.state = state
+    message.completed_at = now
+    message.save(update_fields=["state", "completed_at"])
+
+
+def queue_notice_effects(
+    notice: object, now: datetime, *, dispatch: Callable[[int], None]
+) -> None:
     """Queue acknowledgement and urgent alert with the accepted notice transaction."""
     from reports.models import Notice
 
@@ -114,18 +121,20 @@ def queue_notice_effects(notice: object, now: datetime) -> None:
             locale="en",
             created_at=now,
         )
-        transaction.on_commit(
-            lambda: deliver_one(timezone.now(), message_id=alert.pk), robust=True
-        )
+        transaction.on_commit(lambda: dispatch(alert.pk), robust=True)
     if acknowledgement is not None:
         transaction.on_commit(
-            lambda: deliver_one(timezone.now(), message_id=acknowledgement.pk),
+            lambda: dispatch(acknowledgement.pk),
             robust=True,
         )
 
 
 def deliver_one(
-    now: datetime, *, message_id: int | None = None, urgent_notice_id: int | None = None
+    now: datetime,
+    *,
+    complete: Callable[[int, str, datetime], None],
+    message_id: int | None = None,
+    urgent_notice_id: int | None = None,
 ) -> str:
     """Durably claim one pending intent before provider handoff.
 
@@ -175,13 +184,13 @@ def deliver_one(
         message.template in {"report_received", "report_urgent_alert"}
         and message.notice is None
     ):
-        _finish(message_id, "failed", timezone.now())
+        complete(message_id, "failed", timezone.now())
         return "failed"
     if not recipient:
-        _finish(message_id, "failed", timezone.now())
+        complete(message_id, "failed", timezone.now())
         return "failed"
     if message.template == "moderation_statement" and message.moderation_record is None:
-        _finish(message_id, "failed", timezone.now())
+        complete(message_id, "failed", timezone.now())
         return "failed"
     context = {
         "decision": message.moderation_record,
@@ -197,15 +206,15 @@ def deliver_one(
             f"notifications/mail/{message.template}/{message.locale}_body.txt", context
         )
     except TemplateDoesNotExist:
-        _finish(message_id, "failed", timezone.now())
+        complete(message_id, "failed", timezone.now())
         return "failed"
     try:
         delivered = send_mail(subject, body, settings.DEFAULT_FROM_EMAIL, [recipient])
     except Exception:
-        _finish(message_id, "ambiguous", timezone.now())
+        complete(message_id, "ambiguous", timezone.now())
         return "ambiguous"
     if delivered != 1:
-        _finish(message_id, "ambiguous", timezone.now())
+        complete(message_id, "ambiguous", timezone.now())
         return "ambiguous"
-    _finish(message_id, "sent", timezone.now())
+    complete(message_id, "sent", timezone.now())
     return "sent"

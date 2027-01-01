@@ -13,6 +13,7 @@ from core.operations import (
     confirm_parental_authorization,
     submit_testimony,
 )
+from guestbook.notification_delivery import dispatch_message
 from privacy_service.models import EditionGate
 from recovery_service.reservations import PublicationReservations
 from recovery_service.tests.test_journal import KEY, Writer
@@ -45,6 +46,7 @@ def test_two_authorities_and_independent_reservations_compose(client: Client) ->
             "moderator",
             journal.reserve_public_id,
             journal.reserve_revision,
+            dispatch=dispatch_message,
         )
         is None
     )

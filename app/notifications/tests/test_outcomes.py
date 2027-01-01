@@ -8,6 +8,7 @@ from django.utils import timezone
 
 from core.domain import OperationRefused
 from core.models import Account, ParentalRequest, Revision, Testimony
+from guestbook.notification_delivery import complete, dispatch_message
 from notifications.models import OutcomeMessage
 from notifications.parental_expiry import expire_and_notify
 from notifications.service import deliver_one, queue_outcome
@@ -48,7 +49,9 @@ def due_request(state: str = "pending") -> tuple[Testimony, ParentalRequest]:
 def test_expiry_and_outcome_commit_together_without_parent_address() -> None:
     testimony, request = due_request()
     assert (
-        expire_and_notify(testimony.pk, request.pk, timezone.now())
+        expire_and_notify(
+            testimony.pk, request.pk, timezone.now(), dispatch=dispatch_message
+        )
         == "edit-request-expired"
     )
     assert not ParentalRequest.objects.filter(pk=request.pk).exists()
@@ -61,7 +64,7 @@ def test_expiry_and_outcome_commit_together_without_parent_address() -> None:
     assert len(mail.outbox) == 1
     assert mail.outbox[0].to == ["child@example.com"]
     assert "expiré" in str(mail.outbox[0].body)
-    assert deliver_one(timezone.now()) == "empty"
+    assert deliver_one(timezone.now(), complete=complete) == "empty"
 
 
 def test_outcome_enqueue_failure_rolls_back_expiry() -> None:
@@ -73,7 +76,9 @@ def test_outcome_enqueue_failure_rolls_back_expiry() -> None:
         ),
         pytest.raises(RuntimeError),
     ):
-        expire_and_notify(testimony.pk, request.pk, timezone.now())
+        expire_and_notify(
+            testimony.pk, request.pk, timezone.now(), dispatch=dispatch_message
+        )
     assert ParentalRequest.objects.filter(pk=request.pk).exists()
     assert not OutcomeMessage.objects.exists()
 
@@ -81,7 +86,9 @@ def test_outcome_enqueue_failure_rolls_back_expiry() -> None:
 def test_returned_expiry_produces_no_notification() -> None:
     testimony, request = due_request("returned")
     assert (
-        expire_and_notify(testimony.pk, request.pk, timezone.now())
+        expire_and_notify(
+            testimony.pk, request.pk, timezone.now(), dispatch=dispatch_message
+        )
         == "returned-request-expired"
     )
     assert not OutcomeMessage.objects.exists()
@@ -91,24 +98,39 @@ def test_failed_provider_handoff_is_ambiguous_and_never_automatically_retried() 
     account = Account.objects.create(email="owner@example.com", locale="en")
     with patch("notifications.service.send_mail", side_effect=OSError("uncertain")):
         with transaction.atomic():
-            message = queue_outcome(account, "parental_expired_edit", timezone.now())
+            message = queue_outcome(
+                account,
+                "parental_expired_edit",
+                timezone.now(),
+                dispatch=dispatch_message,
+            )
     message.refresh_from_db()
     assert message.state == "ambiguous"
-    assert deliver_one(timezone.now()) == "empty"
+    assert deliver_one(timezone.now(), complete=complete) == "empty"
 
 
 def test_delivery_follows_commit_and_rollback_sends_nothing() -> None:
     account = Account.objects.create(email="owner@example.com", locale="en")
     with patch("notifications.service.send_mail", return_value=1) as send:
         with transaction.atomic():
-            message = queue_outcome(account, "parental_expired_edit", timezone.now())
+            message = queue_outcome(
+                account,
+                "parental_expired_edit",
+                timezone.now(),
+                dispatch=dispatch_message,
+            )
             send.assert_not_called()
         send.assert_called_once()
         message.refresh_from_db()
         assert message.state == "sent"
 
         with pytest.raises(ValueError), transaction.atomic():
-            queue_outcome(account, "parental_expired_edit", timezone.now())
+            queue_outcome(
+                account,
+                "parental_expired_edit",
+                timezone.now(),
+                dispatch=dispatch_message,
+            )
             raise ValueError("rollback")
         send.assert_called_once()
     assert OutcomeMessage.objects.count() == 1
@@ -123,7 +145,9 @@ def test_new_message_does_not_send_an_older_pending_message() -> None:
         created_at=timezone.now(),
     )
     with transaction.atomic():
-        new = queue_outcome(account, "parental_expired_edit", timezone.now())
+        new = queue_outcome(
+            account, "parental_expired_edit", timezone.now(), dispatch=dispatch_message
+        )
     old.refresh_from_db()
     new.refresh_from_db()
     assert old.state == "pending"
@@ -131,12 +155,34 @@ def test_new_message_does_not_send_an_older_pending_message() -> None:
     assert len(mail.outbox) == 1
 
 
+def test_manual_delivery_command_uses_the_same_completion_wiring() -> None:
+    from io import StringIO
+
+    from django.core.management import call_command
+
+    account = Account.objects.create(email="owner@example.com", locale="en")
+    message = OutcomeMessage.objects.create(
+        account=account,
+        template="parental_expired_edit",
+        locale="en",
+        created_at=timezone.now(),
+    )
+    output = StringIO()
+    call_command("deliver_outcomes", stdout=output)
+    message.refresh_from_db()
+    assert message.state == "sent"
+    assert len(mail.outbox) == 1
+    assert "outcome messages sent: 1" in output.getvalue()
+
+
 def test_stale_expiry_is_refused_without_message() -> None:
     testimony, request = due_request()
     request.expires_at = timezone.now() + timedelta(days=1)
     request.save(update_fields=["expires_at"])
     with pytest.raises(OperationRefused):
-        expire_and_notify(testimony.pk, request.pk, timezone.now())
+        expire_and_notify(
+            testimony.pk, request.pk, timezone.now(), dispatch=dispatch_message
+        )
     assert ParentalRequest.objects.filter(pk=request.pk).exists()
     assert not OutcomeMessage.objects.exists()
 
@@ -150,7 +196,12 @@ def test_two_workers_do_not_send_the_same_claimed_message() -> None:
     account = Account.objects.create(email="owner@example.com", locale="en")
     with patch("notifications.service.transaction.on_commit"):
         with transaction.atomic():
-            message = queue_outcome(account, "parental_expired_edit", timezone.now())
+            message = queue_outcome(
+                account,
+                "parental_expired_edit",
+                timezone.now(),
+                dispatch=dispatch_message,
+            )
     started = Event()
     release = Event()
 
@@ -161,7 +212,7 @@ def test_two_workers_do_not_send_the_same_claimed_message() -> None:
 
     def worker() -> str:
         try:
-            return deliver_one(timezone.now())
+            return deliver_one(timezone.now(), complete=complete)
         finally:
             connections.close_all()
 
@@ -191,7 +242,9 @@ def test_open_appeal_blocks_expiry_and_queues_nothing() -> None:
         opened_at=timezone.now(),
     )
     with pytest.raises(OperationRefused):
-        expire_and_notify(testimony.pk, request.pk, timezone.now())
+        expire_and_notify(
+            testimony.pk, request.pk, timezone.now(), dispatch=dispatch_message
+        )
     assert ParentalRequest.objects.filter(pk=request.pk).exists()
     assert not OutcomeMessage.objects.exists()
 
@@ -228,7 +281,9 @@ def test_expiry_waits_for_concurrent_appeal_registration() -> None:
 
     def expire() -> str:
         try:
-            expire_and_notify(testimony.pk, request.pk, timezone.now())
+            expire_and_notify(
+                testimony.pk, request.pk, timezone.now(), dispatch=dispatch_message
+            )
             return "expired"
         except OperationRefused:
             return "deferred"

@@ -1,5 +1,6 @@
 """Safe ephemeral-data portion of the daily retention schedule."""
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime
 
@@ -44,7 +45,9 @@ class ParentalExpiryRun:
     deferred: int
 
 
-def expire_due_parental_requests(now: datetime) -> ParentalExpiryRun:
+def expire_due_parental_requests(
+    now: datetime, *, dispatch: Callable[[int], None]
+) -> ParentalExpiryRun:
     """Select due work, then recheck each request and its restrictions under lock.
 
     Each supported expiry commits separately with its outcome message. Stale,
@@ -66,7 +69,7 @@ def expire_due_parental_requests(now: datetime) -> ParentalExpiryRun:
     deferred = 0
     for testimony_id, request_id in due:
         try:
-            expire_and_notify(testimony_id, request_id, now)
+            expire_and_notify(testimony_id, request_id, now, dispatch=dispatch)
         except (OperationRefused, Testimony.DoesNotExist):
             deferred += 1
         else:

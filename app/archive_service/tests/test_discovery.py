@@ -4,6 +4,7 @@ from django.test import Client
 from archive_service.rendering import rendered_text
 from core.models import Account, Testimony
 from core.operations import Submission, approve_candidate, submit_testimony
+from guestbook.notification_delivery import dispatch_message
 from privacy_service.models import EditionGate
 
 pytestmark = pytest.mark.django_db(transaction=True)
@@ -39,6 +40,7 @@ def publish(
         "moderator",
         lambda _t, _r: public_id,
         lambda _t, _r, latest: latest + 1,
+        dispatch=dispatch_message,
     )
     return testimony
 

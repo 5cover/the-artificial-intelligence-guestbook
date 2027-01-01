@@ -1,0 +1,34 @@
+"""Compose notification delivery and lifecycle completion."""
+
+from datetime import datetime
+
+from django.db import transaction
+from django.utils import timezone
+
+from core.notification_completion import complete_statement, lock_statement_target
+from notifications.service import (
+    completion_target,
+    deliver_one,
+    lock_claimed_completion,
+    record_completion,
+)
+
+
+def complete(message_id: int, state: str, occurred_at: datetime) -> None:
+    with transaction.atomic():
+        target_id = completion_target(message_id)
+        target = lock_statement_target(target_id) if target_id is not None else None
+        message = lock_claimed_completion(message_id, target_id)
+        if target_id is not None and target is None:
+            raise RuntimeError("outcome target disappeared during delivery")
+        record_completion(message, state, occurred_at)
+        if target is not None:
+            complete_statement(target, state, occurred_at, message.account_id)
+
+
+def dispatch_message(message_id: int) -> None:
+    deliver_one(timezone.now(), complete=complete, message_id=message_id)
+
+
+def deliver_pending() -> str:
+    return deliver_one(timezone.now(), complete=complete)

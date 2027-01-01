@@ -1,6 +1,7 @@
 """Report intake and confirmation; reports never modify testimony visibility."""
 
 import re
+from collections.abc import Callable
 from datetime import datetime, timedelta
 from hashlib import sha256
 from secrets import token_urlsafe
@@ -51,6 +52,7 @@ def _accept(
     grounds: str,
     received_at: datetime,
     confirmed_at: datetime | None,
+    dispatch: Callable[[int], None],
 ) -> Notice:
     """Create a notice and its case while the caller holds the testimony lock."""
     from notifications.service import queue_notice_effects
@@ -83,7 +85,7 @@ def _accept(
         reply_locale=locale if email else None,
         grounds=grounds,
     )
-    queue_notice_effects(notice, timezone.now())
+    queue_notice_effects(notice, timezone.now(), dispatch=dispatch)
     return notice
 
 
@@ -96,6 +98,8 @@ def submit_report(
     email: str | None,
     remote_ip: str,
     now: datetime,
+    *,
+    dispatch: Callable[[int], None],
 ) -> str | None:
     """Accept anonymous CSAM reports or issue one email-confirmation proof.
 
@@ -137,6 +141,7 @@ def submit_report(
             grounds=grounds,
             received_at=now,
             confirmed_at=None,
+            dispatch=dispatch,
         )
         return None
     token = token_urlsafe(32)
@@ -154,7 +159,9 @@ def submit_report(
 
 
 @transaction.atomic
-def confirm_report(token: str, now: datetime) -> Notice:
+def confirm_report(
+    token: str, now: datetime, *, dispatch: Callable[[int], None]
+) -> Notice:
     """Consume one live email proof, creating its notice, case and effects once.
 
     Confirmation serializes on the target testimony and proof row. Reporter
@@ -187,6 +194,7 @@ def confirm_report(token: str, now: datetime) -> Notice:
         grounds=pending.grounds,
         received_at=pending.received_at,
         confirmed_at=now,
+        dispatch=dispatch,
     )
     pending.delete()
     return notice

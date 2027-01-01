@@ -7,6 +7,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
 from accounts.rate_limits import RateLimitExceeded
+from guestbook.notification_delivery import dispatch_message
 from reports.forms import ReportForm
 from reports.operations import ReportRefused, confirm_report, submit_report
 
@@ -35,6 +36,7 @@ def report(request: HttpRequest, public_id: str) -> HttpResponse:
                     email,
                     request.META["REMOTE_ADDR"],
                     timezone.now(),
+                    dispatch=dispatch_message,
                 )
             except RateLimitExceeded:
                 return render(
@@ -96,7 +98,7 @@ def confirm(request: HttpRequest, token: str) -> HttpResponse:
         from django.utils import timezone
 
         try:
-            confirm_report(token, timezone.now())
+            confirm_report(token, timezone.now(), dispatch=dispatch_message)
         except RateLimitExceeded:
             return render(
                 request,

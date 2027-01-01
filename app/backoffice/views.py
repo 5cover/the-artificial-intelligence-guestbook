@@ -242,7 +242,11 @@ def tray(request: HttpRequest) -> HttpResponse:
             result = "Staged action discarded; no decision was applied."
         elif request.POST.get("operation") == "apply":
             try:
-                result = apply(actions[index], moderator.name)
+                from guestbook.notification_delivery import dispatch_message
+
+                result = apply(
+                    actions[index], moderator.name, dispatch=dispatch_message
+                )
             except OperationRefused as exc:
                 result = f"Not applied: {exc}. Review or discard this staged action."
             else:

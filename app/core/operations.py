@@ -513,6 +513,8 @@ def approve_candidate(
     moderator: str,
     reserve: Callable[[int, int], str],
     reserve_revision: Callable[[int, int, int], int] | None = None,
+    *,
+    dispatch: Callable[[int], None],
 ) -> str | None:
     """Approve the current candidate; commit publication only after reservation.
 
@@ -550,6 +552,7 @@ def approve_candidate(
         testimony.account,
         now,
         visible_at_decision=_moderation_notice_visibility(testimony),
+        dispatch=dispatch,
     )
     return public_id
 

@@ -1,9 +1,8 @@
 """Deliver pending ordinary outcomes without retrying uncertain handoffs."""
 
 from django.core.management.base import BaseCommand, CommandError
-from django.utils import timezone
 
-from notifications.service import deliver_one
+from guestbook.notification_delivery import deliver_pending
 
 
 class Command(BaseCommand):
@@ -12,7 +11,7 @@ class Command(BaseCommand):
     def handle(self, *args: object, **options: object) -> None:
         sent = 0
         while True:
-            outcome = deliver_one(timezone.now())
+            outcome = deliver_pending()
             if outcome == "empty":
                 self.stdout.write(f"outcome messages sent: {sent}")
                 return

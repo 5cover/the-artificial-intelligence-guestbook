@@ -35,6 +35,7 @@ def return_candidate(
     *,
     hide_baseline: bool,
     prepare_hide: Callable[[int, int], None],
+    dispatch: Callable[[int], None],
 ) -> ModerationRecord:
     """Return the exact current candidate with guidance and a pending statement.
 
@@ -81,6 +82,7 @@ def return_candidate(
         testimony.account,
         now,
         visible_at_decision=_moderation_notice_visibility(testimony),
+        dispatch=dispatch,
     )
     return record
 
@@ -128,6 +130,8 @@ def schedule_refusal(
     moderator: str,
     reason: str,
     note: str | None,
+    *,
+    dispatch: Callable[[int], None],
 ) -> ModerationRecord:
     """Schedule refusal of an exact never-published candidate after 37 days.
 
@@ -168,6 +172,7 @@ def schedule_refusal(
         testimony.account,
         now,
         visible_at_decision=_moderation_notice_visibility(testimony),
+        dispatch=dispatch,
     )
     return record
 

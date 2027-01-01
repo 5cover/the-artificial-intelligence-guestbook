@@ -5,6 +5,7 @@ from django.utils import timezone
 
 from accounts.rate_limits import RateLimitExceeded
 from archive_service.tests.test_capture import published
+from guestbook.notification_delivery import complete, dispatch_message
 from notifications.models import OutcomeMessage
 from reports.models import Notice, PendingReport
 from reports.operations import ReportRefused, confirm_report, submit_report
@@ -23,6 +24,7 @@ def test_email_report_requires_confirmation_and_preserves_visibility() -> None:
         "reporter@example.org",
         "192.0.2.1",
         now,
+        dispatch=dispatch_message,
     )
     assert token is not None
     assert PendingReport.objects.count() == 1
@@ -30,7 +32,9 @@ def test_email_report_requires_confirmation_and_preserves_visibility() -> None:
     testimony.refresh_from_db()
     assert testimony.state == "published" and testimony.contributor_hiding is None
 
-    notice = confirm_report(token, now + timedelta(minutes=1))
+    notice = confirm_report(
+        token, now + timedelta(minutes=1), dispatch=dispatch_message
+    )
     assert notice.priority == "high"
     assert notice.notifier_contact == "reporter@example.org"
     assert not PendingReport.objects.exists()
@@ -38,7 +42,7 @@ def test_email_report_requires_confirmation_and_preserves_visibility() -> None:
         notice=notice, template="report_received"
     ).exists()
     with pytest.raises(ReportRefused):
-        confirm_report(token, now + timedelta(minutes=2))
+        confirm_report(token, now + timedelta(minutes=2), dispatch=dispatch_message)
 
 
 def test_anonymous_csam_report_is_accepted_without_hiding(
@@ -49,7 +53,14 @@ def test_anonymous_csam_report_is_accepted_without_hiding(
         "notifications.service.deliver_one", lambda *args, **kwargs: "pending"
     )
     token = submit_report(
-        "1", "csam", "A report", "fr", None, "192.0.2.2", timezone.now()
+        "1",
+        "csam",
+        "A report",
+        "fr",
+        None,
+        "192.0.2.2",
+        timezone.now(),
+        dispatch=dispatch_message,
     )
     assert token is None
     notice = Notice.objects.get()
@@ -65,11 +76,18 @@ def test_expired_confirmation_cannot_enter_review() -> None:
     published()
     now = timezone.now()
     token = submit_report(
-        "1", "spam", "Advertising", "en", "reporter@example.org", "192.0.2.3", now
+        "1",
+        "spam",
+        "Advertising",
+        "en",
+        "reporter@example.org",
+        "192.0.2.3",
+        now,
+        dispatch=dispatch_message,
     )
     assert token is not None
     with pytest.raises(ReportRefused):
-        confirm_report(token, now + timedelta(hours=24))
+        confirm_report(token, now + timedelta(hours=24), dispatch=dispatch_message)
     assert not Notice.objects.exists()
 
 
@@ -80,12 +98,21 @@ def test_notice_and_case_roll_back_when_enqueue_fails(
 
     published()
 
-    def fail_enqueue(_notice: object, _now: object) -> None:
+    def fail_enqueue(_notice: object, _now: object, *, dispatch: object) -> None:
         raise RuntimeError("enqueue failed")
 
     monkeypatch.setattr("notifications.service.queue_notice_effects", fail_enqueue)
     with pytest.raises(RuntimeError, match="enqueue failed"):
-        submit_report("1", "csam", "A report", "fr", None, "192.0.2.2", timezone.now())
+        submit_report(
+            "1",
+            "csam",
+            "A report",
+            "fr",
+            None,
+            "192.0.2.2",
+            timezone.now(),
+            dispatch=dispatch_message,
+        )
     assert not Notice.objects.exists()
     assert not OperatorCase.objects.filter(kind="report").exists()
 
@@ -103,9 +130,10 @@ def test_repeated_reports_share_case_but_email_limit_is_enforced() -> None:
             "reporter@example.org",
             "192.0.2.4",
             now,
+            dispatch=dispatch_message,
         )
         assert token is not None
-        notices.append(confirm_report(token, now))
+        notices.append(confirm_report(token, now, dispatch=dispatch_message))
     assert len({notice.case_id for notice in notices}) == 1
     token = submit_report(
         "1",
@@ -115,10 +143,11 @@ def test_repeated_reports_share_case_but_email_limit_is_enforced() -> None:
         "reporter@example.org",
         "192.0.2.4",
         now,
+        dispatch=dispatch_message,
     )
     assert token is not None
     with pytest.raises(RateLimitExceeded):
-        confirm_report(token, now)
+        confirm_report(token, now, dispatch=dispatch_message)
     assert Notice.objects.count() == 3
     assert PendingReport.objects.count() == 1
 
@@ -128,7 +157,14 @@ def test_urgent_report_alert_is_attempted_at_commit_and_contains_no_grounds() ->
 
     published()
     submit_report(
-        "1", "csam", "private grounds", "en", None, "192.0.2.5", timezone.now()
+        "1",
+        "csam",
+        "private grounds",
+        "en",
+        None,
+        "192.0.2.5",
+        timezone.now(),
+        dispatch=dispatch_message,
     )
     effect = OutcomeMessage.objects.get(template="report_urgent_alert")
     assert effect.state == "sent"
@@ -148,25 +184,48 @@ def test_uncertain_alert_is_visible_and_not_automatically_retried(
         raise OSError("uncertain provider response")
 
     monkeypatch.setattr("notifications.service.send_mail", fail)
-    submit_report("1", "csam", "sensitive", "en", None, "192.0.2.6", timezone.now())
+    submit_report(
+        "1",
+        "csam",
+        "sensitive",
+        "en",
+        None,
+        "192.0.2.6",
+        timezone.now(),
+        dispatch=dispatch_message,
+    )
     effect = OutcomeMessage.objects.get(template="report_urgent_alert")
     assert effect.state == "ambiguous"
-    assert deliver_one(timezone.now()) == "empty"
+    assert deliver_one(timezone.now(), complete=complete) == "empty"
 
 
 def test_later_urgent_grounds_escalate_existing_report_case() -> None:
     published()
     now = timezone.now()
     low = submit_report(
-        "1", "spam", "advertising", "en", "reporter@example.org", "192.0.2.7", now
+        "1",
+        "spam",
+        "advertising",
+        "en",
+        "reporter@example.org",
+        "192.0.2.7",
+        now,
+        dispatch=dispatch_message,
     )
     assert low is not None
-    first = confirm_report(low, now)
+    first = confirm_report(low, now, dispatch=dispatch_message)
     urgent = submit_report(
-        "1", "threat", "threat", "en", "reporter@example.org", "192.0.2.7", now
+        "1",
+        "threat",
+        "threat",
+        "en",
+        "reporter@example.org",
+        "192.0.2.7",
+        now,
+        dispatch=dispatch_message,
     )
     assert urgent is not None
-    second = confirm_report(urgent, now)
+    second = confirm_report(urgent, now, dispatch=dispatch_message)
     assert first.case_id == second.case_id
     second.case.refresh_from_db()
     assert second.case.deadline_at == now + timedelta(days=1)
@@ -189,10 +248,18 @@ def test_ip_limit_is_enforced_without_storing_address() -> None:
             f"person{number}@example.org",
             "192.0.2.8",
             now,
+            dispatch=dispatch_message,
         )
     with pytest.raises(RateLimitExceeded):
         submit_report(
-            "1", "spam", "Extra", "en", "person@example.org", "192.0.2.8", now
+            "1",
+            "spam",
+            "Extra",
+            "en",
+            "person@example.org",
+            "192.0.2.8",
+            now,
+            dispatch=dispatch_message,
         )
     assert not RateLimitEvent.objects.filter(key_digest__contains="192.0.2.8").exists()
 
@@ -204,7 +271,14 @@ def test_confirmation_get_is_read_only_and_post_is_single_use(client: object) ->
     published()
     now = timezone.now()
     token = submit_report(
-        "1", "spam", "advertising", "en", "reporter@example.org", "192.0.2.9", now
+        "1",
+        "spam",
+        "advertising",
+        "en",
+        "reporter@example.org",
+        "192.0.2.9",
+        now,
+        dispatch=dispatch_message,
     )
     assert token is not None
     path = f"/en/report/confirm/{token}"
@@ -234,9 +308,10 @@ def test_private_report_case_requires_authentication_and_hides_grounds_by_defaul
         "reporter@example.org",
         "192.0.2.10",
         now,
+        dispatch=dispatch_message,
     )
     assert token is not None
-    notice = confirm_report(token, now)
+    notice = confirm_report(token, now, dispatch=dispatch_message)
     moderator = ModeratorCredential.objects.create(
         name="custodian", totp_secret=pyotp.random_base32()
     )

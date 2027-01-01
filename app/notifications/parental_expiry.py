@@ -1,5 +1,6 @@
 """Compose expiry and its required contributor message in one transaction."""
 
+from collections.abc import Callable
 from datetime import datetime
 
 from django.db import transaction
@@ -12,7 +13,13 @@ from privacy_service.models import EditionGate
 
 
 @transaction.atomic
-def expire_and_notify(testimony_id: int, request_id: int, now: datetime) -> str:
+def expire_and_notify(
+    testimony_id: int,
+    request_id: int,
+    now: datetime,
+    *,
+    dispatch: Callable[[int], None],
+) -> str:
     """Recheck a due request under the shared lock and persist its outcome message.
 
     Returned candidates expire without a message. For an edit of a previously
@@ -28,5 +35,5 @@ def expire_and_notify(testimony_id: int, request_id: int, now: datetime) -> str:
         raise OperationRefused("contributor unavailable for expiry notification")
     outcome = expire_parental_request(testimony_id, request_id, now)
     if outcome == "edit-request-expired":
-        queue_outcome(account, "parental_expired_edit", now)
+        queue_outcome(account, "parental_expired_edit", now, dispatch=dispatch)
     return outcome

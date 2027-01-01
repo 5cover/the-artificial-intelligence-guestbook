@@ -38,7 +38,7 @@ The form asks for the reasons, the exact passage where relevant, and a statement
 
 ## What a report triggers
 
-1. A [Notice](data-model/Notice.md) record is created and the reporter receives an automatic acknowledgement (DSA art. 16(4)).
+1. A [Notice](data-model/Notice.md) record is created and, where a usable reporter email contact is supplied, the reporter receives an automatic acknowledgement (DSA art. 16(4)). The acknowledgement and urgent alert use the [outbox](data-model/OutboxMessage.md); an anonymous report has no acknowledgement address.
 2. The testimony enters the moderation queue at the report's priority, ahead of ordinary reviews of the same priority. Its current public revision, and any pending revisions, are reviewed against the reason given.
 3. **The testimony stays up** while it is reviewed. A report does not hide it.
 4. An urgent report alerts the custodian immediately. It never automatically hides content or opens a legal hold. The custodian uses the named hide or quarantine action after triage. The external alert remains necessary when the back office is unavailable.

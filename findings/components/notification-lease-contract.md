@@ -16,7 +16,7 @@ The cause and outbox message commit together. The provider call is outside the d
 
 1. Establish how known failure attempts are counted without counting an interrupted or uncertain send as a known failed provider response. Preserve manual retry and the fifth-failure rule; automatic retry delays are no longer specified.
 2. Settle how acceptance evidence and lifecycle completion are represented if completion fails or the lifecycle target is erased, including retention and deletion. The prototype's direct mutation of `ModerationRecord` is not the approved ownership boundary.
-3. [Reports](../../docs/specs/reports.md) require acknowledgements and urgent alerts, including for anonymous urgent reports. Establish governed recipients, retention and failure signaling for notice contacts and configured operator addresses without silently dropping immediate external alerts.
+3. [Reports](../../docs/specs/reports.md) require acknowledgements and urgent alerts, including for anonymous urgent reports. Implement the selected [outbox recipient rules](../../docs/specs/data-model/OutboxMessage.md) and failure signaling without silently dropping immediate external alerts.
 4. Resolve the coordinated lock protocol against the [edition-gate inventory](edition-gate-lock-order.md), including lifecycle completion. Changing this sender alone does not establish system-wide deadlock freedom.
 
 ## Migration and verification

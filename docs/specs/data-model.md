@@ -224,6 +224,7 @@ OperatorCase|`target_testimony`|Testimony|Nullify|Cleared when the testimony row
 OperatorCase|`target_revision`|Revision|Nullify|Cleared when the revision row is deleted at erase step 5
 WithdrawalRequest|`testimony`|Testimony|Restrictive|Cleared at erase step 4, when the request completes
 OutboxMessage|`account`|Account|Nullify|Cleared when the account row is deleted; a pending message then uses its `recipient_email` or is withheld
+OutboxMessage|`notice`|Notice|Nullify|Cleared when the notice is deleted; handle the missing source under the outbox recipient rules
 
 ### Edition periods
 

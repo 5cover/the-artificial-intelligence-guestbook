@@ -2,7 +2,7 @@
 
 ## Context
 
-Notices addressed to an account, such as withdrawal, moderation and closure notices, are written in the same transaction as the decision or step that causes them. They are sent through a transactional mail provider from an outbox. A process can stop after the provider accepts a message and before the outcome is saved, leaving the outcome uncertain.
+Account notices, report acknowledgements and urgent custodian alerts are written in the same transaction as the decision, step or report that causes them. They are sent through a transactional mail provider from one outbox. Report acknowledgements use the notice's contact and urgent alerts use the configured custodian address; neither copies that address into the outbox. A process can stop after the provider accepts a message and before the outcome is saved, leaving the outcome uncertain.
 
 Mail that carries a secret link cannot be retried from an outbox row without storing the link or the parent's address, which the deletion lifecycle and [ADR 0042](0042-parallel-parental-confirmation.md) forbid. Sign-in mail also goes to an address that has no account yet ([ADR 0036](0036-create-accounts-at-first-sign-in.md)), which an outbox row cannot address.
 

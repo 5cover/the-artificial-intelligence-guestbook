@@ -18,7 +18,7 @@ The model has no closure-notice recipient, withheld state or reason, and the sen
 
 ### Lock order contradicts the concurrency specification
 
-[Expiry orchestration](../../app/notifications/parental_expiry.py) locks the edition gate before the testimony, although the specified lifecycle lock order puts the gate last. `_finish` locks the outbox row and then updates the moderation record, acquiring a write lock in the reverse of the specified moderation-record-before-outbox order. These are concrete order violations, not proof that a deadlock was observed. Concurrent callers and lock acquisition must be tested in both orders after correction.
+[Expiry orchestration](../../app/guestbook/parental_expiry.py) locks the edition gate before the testimony, although the specified lifecycle lock order puts the gate last. Notification completion now uses the composition callback to lock and recheck the moderation record before the outbox row. A future moderation-record deletion must use the same order before Django clears its references. The remaining gate-order conflict is not proof that a deadlock was observed; it requires a coordinated protocol across callers.
 
 ### Catalogue completeness and dispatch guarantees are not established
 
@@ -29,7 +29,7 @@ The four user-facing template names currently in the outcome model have paired F
 - `queue_outcome`, `queue_moderation_statement` and `queue_notice_effects` require an existing database transaction. Enqueue failure can roll back the causing operation when callers propagate it. The expiry wrapper provides the outer transaction; moderation and report operations call the enqueue functions within their operation boundaries. This is a source inspection, not a complete proof of every path.
 - `deliver_one` rejects an enclosing transaction; it commits a `SKIP LOCKED` claim, reads the recipient and related facts, sends outside the transaction, then separately commits the outcome and moderation status. Thus provider acceptance and database completion are not atomic. A provider acknowledgment is not receipt, and ADR 0045 explicitly accepts duplicates after a crash.
 - The queue holds account, moderation and report references rather than parent addresses or bearer links. The actual content of moderation/report mail depends on the referenced rows at send time, and missing references prevent delivery. Whether all retention/deletion races and retained facts satisfy their upstream contracts remains unverified.
-- Django's template loader, mail backend and database transaction APIs, and PostgreSQL `SKIP LOCKED` are the direct infrastructure dependencies. Django and psycopg are declared in `pyproject.toml`; settings select the backend and require SMTP configuration outside debug mode. No provider idempotency contract was verified. The specified immediate post-commit attempt and operational alerting were not demonstrated by this component review.
+- Django's template loader, mail backend and database transaction APIs, and PostgreSQL `SKIP LOCKED` are the direct infrastructure dependencies. Django and psycopg are declared in `pyproject.toml`; settings select the backend and require SMTP configuration outside debug mode. No provider idempotency contract was verified. Post-commit attempts are implemented; independent operational alerting has not been demonstrated by this review.
 
 ## Checks and limits
 

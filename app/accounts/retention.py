@@ -46,7 +46,7 @@ class ParentalExpiryRun:
 
 
 def expire_due_parental_requests(
-    now: datetime, *, dispatch: Callable[[int], None]
+    now: datetime, *, expire: Callable[[int, int, datetime], str]
 ) -> ParentalExpiryRun:
     """Select due work, then recheck each request and its restrictions under lock.
 
@@ -56,7 +56,6 @@ def expire_due_parental_requests(
     """
     from core.domain import OperationRefused
     from core.models import ParentalRequest, Testimony
-    from notifications.parental_expiry import expire_and_notify
 
     if timezone.is_naive(now):
         raise ValueError("a timezone-aware instant is required")
@@ -69,7 +68,7 @@ def expire_due_parental_requests(
     deferred = 0
     for testimony_id, request_id in due:
         try:
-            expire_and_notify(testimony_id, request_id, now, dispatch=dispatch)
+            expire(testimony_id, request_id, now)
         except (OperationRefused, Testimony.DoesNotExist):
             deferred += 1
         else:

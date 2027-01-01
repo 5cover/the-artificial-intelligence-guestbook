@@ -10,7 +10,7 @@ The owner selected lifecycle ownership of exact publication-protection identitie
 {verified: uv run --locked --env-file .env pytest ignore/protection-boundary/test_gate_progress.py -q --tb=short}
 One two-connection test passed. It paused an actual first-testimony approval in its reservation callback after the approval acquired `EditionGate` row 1. A second connection attempted approval of a different testimony with a 500 ms PostgreSQL lock timeout and received the expected lock-timeout error; the first approval then completed. This demonstrates that the existing shared gate prevents unrelated approval progress under those conditions. It does not prove a deadlock or characterize every possible operation. The disposable reproduction is retained under `ignore/protection-boundary/`.
 
-{read: ../../app/core/operations.py; ../../app/core/moderation.py; ../../app/privacy_service/operations.py; ../../app/privacy_service/parental.py; ../../app/archive_service/views.py; ../../app/notifications/parental_expiry.py}
+{read: ../../app/core/operations.py; ../../app/core/moderation.py; ../../app/privacy_service/operations.py; ../../app/privacy_service/parental.py; ../../app/archive_service/views.py; ../../app/guestbook/parental_expiry.py}
 The gate still serializes lifecycle, protective, edition and several read paths. Removing it from only one writer would invalidate assumptions made by the remaining paths. A complete replacement must coordinate the lock order and public reads, not merely change the name or location of the blocking flag.
 
 ## Independent capture prerequisite

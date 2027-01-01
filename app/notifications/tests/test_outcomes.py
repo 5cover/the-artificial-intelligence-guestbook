@@ -10,8 +10,8 @@ from core.domain import OperationRefused
 from core.models import Account, ParentalRequest, Revision, Testimony
 from core.notification_content import load_moderation_content
 from guestbook.notification_delivery import complete, dispatch_message
+from guestbook.parental_expiry import expire_and_notify
 from notifications.models import OutcomeMessage
-from notifications.parental_expiry import expire_and_notify
 from notifications.service import deliver_one, queue_outcome
 from privacy_service.models import EditionGate
 
@@ -79,7 +79,7 @@ def test_outcome_enqueue_failure_rolls_back_expiry() -> None:
     testimony, request = due_request()
     with (
         patch(
-            "notifications.parental_expiry.queue_outcome",
+            "guestbook.parental_expiry.queue_outcome",
             side_effect=RuntimeError("failure"),
         ),
         pytest.raises(RuntimeError),

@@ -17,16 +17,21 @@ from notifications.service import (
 from reports.notification_content import load_notice_delivery
 
 
-def complete(message_id: int, state: str, occurred_at: datetime) -> None:
+def complete(
+    message_id: int,
+    state: str,
+    occurred_at: datetime,
+    withheld_reason: str | None = None,
+) -> None:
     with transaction.atomic():
         target_id = completion_target(message_id)
         target = lock_statement_target(target_id) if target_id is not None else None
         message = lock_claimed_completion(message_id, target_id)
         if target_id is not None and target is None:
             raise RuntimeError("outcome target disappeared during delivery")
-        record_completion(message, state, occurred_at)
+        record_completion(message, state, occurred_at, withheld_reason)
         if target is not None:
-            complete_statement(target, state, occurred_at, message.account_id)
+            complete_statement(target, state, occurred_at, withheld_reason)
 
 
 def dispatch_message(message_id: int) -> None:

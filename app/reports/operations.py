@@ -88,7 +88,7 @@ def _accept(
     queue_notice_effects(
         notice.pk,
         timezone.now(),
-        has_contact=notice.notifier_contact is not None,
+        has_contact=bool(notice.notifier_contact),
         reply_locale=notice.reply_locale,
         urgent=notice.priority == "urgent",
         dispatch=dispatch,

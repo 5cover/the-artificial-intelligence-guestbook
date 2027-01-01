@@ -5,7 +5,9 @@ from datetime import datetime
 from typing import Literal
 
 from django.conf import settings
+from django.core.exceptions import ValidationError
 from django.core.mail import send_mail
+from django.core.validators import validate_email
 from django.db import connection, transaction
 from django.template import TemplateDoesNotExist
 from django.template.loader import render_to_string
@@ -39,7 +41,11 @@ def queue_outcome(
     }:
         raise ValueError("unsupported message locale or template")
     message = OutcomeMessage.objects.create(
-        account_id=account_id, template=template, locale=locale, created_at=now
+        account_id=account_id,
+        recipient_kind="account",
+        template=template,
+        locale=locale,
+        created_at=now,
     )
     transaction.on_commit(lambda: dispatch(message.pk), robust=True)
     return message
@@ -66,6 +72,7 @@ def queue_moderation_statement(
         raise ValueError("unsupported message locale")
     message = OutcomeMessage.objects.create(
         account_id=account_id,
+        recipient_kind="account",
         template="moderation_statement",
         locale=locale,
         created_at=now,
@@ -93,10 +100,13 @@ def lock_claimed_completion(
     return message
 
 
-def record_completion(message: OutcomeMessage, state: str, now: datetime) -> None:
+def record_completion(
+    message: OutcomeMessage, state: str, now: datetime, withheld_reason: str | None
+) -> None:
     message.state = state
     message.completed_at = now
-    message.save(update_fields=["state", "completed_at"])
+    message.withheld_reason = withheld_reason
+    message.save(update_fields=["state", "completed_at", "withheld_reason"])
 
 
 def queue_notice_effects(
@@ -116,6 +126,7 @@ def queue_notice_effects(
         assert reply_locale is not None
         acknowledgement = OutcomeMessage.objects.create(
             notice_id=notice_id,
+            recipient_kind="reporter",
             template="report_received",
             locale=reply_locale,
             created_at=now,
@@ -123,6 +134,7 @@ def queue_notice_effects(
     if urgent:
         alert = OutcomeMessage.objects.create(
             notice_id=notice_id,
+            recipient_kind="custodian",
             template="report_urgent_alert",
             locale="en",
             created_at=now,
@@ -138,7 +150,7 @@ def queue_notice_effects(
 def deliver_one(
     now: datetime,
     *,
-    complete: Callable[[int, str, datetime], None],
+    complete: Callable[[int, str, datetime, str | None], None],
     load_moderation_content: Callable[[int], ModerationNoticeFacts | None],
     load_account_email: Callable[[int], str | None],
     load_notice_delivery: Callable[[int], NoticeDeliveryFacts | None],
@@ -184,28 +196,43 @@ def deliver_one(
     message = OutcomeMessage.objects.get(pk=message_id)
     notice = None
     recipient = None
-    if message.account_id is not None:
-        recipient = load_account_email(message.account_id)
-    if message.template in {"report_received", "report_urgent_alert"}:
+    if message.recipient_kind == "account":
+        if message.account_id is not None:
+            recipient = load_account_email(message.account_id)
+        if recipient is None:
+            complete(message_id, "withheld", timezone.now(), "recipient-erased")
+            return "withheld"
+    elif message.recipient_kind in {"reporter", "custodian"}:
         if message.notice_id is not None:
             notice = load_notice_delivery(message.notice_id)
         if notice is None:
-            complete(message_id, "failed", timezone.now())
+            if message.recipient_kind == "reporter":
+                complete(message_id, "withheld", timezone.now(), "recipient-erased")
+                return "withheld"
+            complete(message_id, "failed", timezone.now(), None)
             return "failed"
-    if message.template == "report_received":
+    if message.recipient_kind == "reporter":
         assert notice is not None
         recipient = notice.notifier_contact
-    elif message.template == "report_urgent_alert":
+    elif message.recipient_kind == "custodian":
         recipient = getattr(settings, "REPORT_URGENT_ALERT_EMAIL", "")
-    if not recipient:
-        complete(message_id, "failed", timezone.now())
-        return "failed"
+    else:
+        assert message.recipient_kind == "account"
+    try:
+        validate_email(recipient)
+    except ValidationError:
+        if message.recipient_kind == "custodian":
+            complete(message_id, "failed", timezone.now(), None)
+            return "failed"
+        complete(message_id, "withheld", timezone.now(), "no-contact")
+        return "withheld"
+    assert recipient is not None
     decision = None
     if message.template == "moderation_statement":
         if message.moderation_record_id is not None:
             decision = load_moderation_content(message.moderation_record_id)
         if decision is None:
-            complete(message_id, "failed", timezone.now())
+            complete(message_id, "failed", timezone.now(), None)
             return "failed"
     context = {
         "decision": decision,
@@ -221,15 +248,15 @@ def deliver_one(
             f"notifications/mail/{message.template}/{message.locale}_body.txt", context
         )
     except TemplateDoesNotExist:
-        complete(message_id, "failed", timezone.now())
+        complete(message_id, "failed", timezone.now(), None)
         return "failed"
     try:
         delivered = send_mail(subject, body, settings.DEFAULT_FROM_EMAIL, [recipient])
     except Exception:
-        complete(message_id, "ambiguous", timezone.now())
+        complete(message_id, "ambiguous", timezone.now(), None)
         return "ambiguous"
     if delivered != 1:
-        complete(message_id, "ambiguous", timezone.now())
+        complete(message_id, "ambiguous", timezone.now(), None)
         return "ambiguous"
-    complete(message_id, "sent", timezone.now())
+    complete(message_id, "sent", timezone.now(), None)
     return "sent"

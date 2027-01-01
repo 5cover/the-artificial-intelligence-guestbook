@@ -8,7 +8,15 @@ from django.utils import timezone
 pytestmark = pytest.mark.django_db(transaction=True)
 
 
-def test_blocked_requests_are_backfilled_before_public_view_changes() -> None:
+def test_model_state_has_no_unrecorded_migration() -> None:
+    from django.core.management import call_command
+
+    call_command("makemigrations", check=True, dry_run=True, verbosity=0)
+
+
+def test_protection_and_notification_history_migrate_without_inventing_outcomes() -> (
+    None
+):
     with connection.cursor() as cursor:
         cursor.execute("select current_database()")
         test_database = cursor.fetchone()[0]
@@ -35,11 +43,16 @@ def test_blocked_requests_are_backfilled_before_public_view_changes() -> None:
             ("core", "0020_publication_protection"),
             ("privacy_service", "0005_withdrawalconfirmation_account_and_more"),
             ("archive_service", "0001_public_views"),
+            (
+                "notifications",
+                "0003_remove_outcomemessage_outcome_template_valid_and_more",
+            ),
         ]
         executor.migrate(old_targets)
         old_apps = executor.loader.project_state(old_targets).apps
         testimony_model = old_apps.get_model("core", "Testimony")
         request_model = old_apps.get_model("privacy_service", "WithdrawalRequest")
+        message_model = old_apps.get_model("notifications", "OutcomeMessage")
         testimony = testimony_model.objects.using(alias).create(state="submitted")
         now = timezone.now()
         blocked = request_model.objects.using(alias).create(
@@ -55,12 +68,30 @@ def test_blocked_requests_are_backfilled_before_public_view_changes() -> None:
         request_model.objects.using(alias).create(
             scope="account", requested_at=now, verified_at=now, blocked=True
         )
+        historic_messages = [
+            ("parental_expired_edit", "pending", "account"),
+            ("parental_expired_submission", "claimed", "account"),
+            ("moderation_statement", "sent", "account"),
+            ("report_received", "ambiguous", "reporter"),
+            ("report_urgent_alert", "failed", "custodian"),
+        ]
+        for template, state, _kind in historic_messages:
+            message_model.objects.using(alias).create(
+                template=template, state=state, locale="en", created_at=now
+            )
 
         executor = MigrationExecutor(rehearsal)
         latest = executor.loader.graph.leaf_nodes()
         executor.migrate(latest)
         apps = executor.loader.project_state(latest).apps
         protection_model = apps.get_model("core", "PublicationProtection")
+        message_model = apps.get_model("notifications", "OutcomeMessage")
+        migrated_messages = list(
+            message_model.objects.using(alias)
+            .order_by("pk")
+            .values_list("template", "state", "recipient_kind", "withheld_reason")
+        )
+        assert migrated_messages == [(*message, None) for message in historic_messages]
         protections = list(
             protection_model.objects.using(alias).values_list(
                 "testimony_id", "source_kind", "source_id"

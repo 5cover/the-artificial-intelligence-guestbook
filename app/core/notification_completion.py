@@ -10,7 +10,10 @@ def lock_statement_target(record_id: int) -> ModerationRecord | None:
 
 
 def complete_statement(
-    record: ModerationRecord, state: str, occurred_at: datetime, account_id: int | None
+    record: ModerationRecord,
+    state: str,
+    occurred_at: datetime,
+    withheld_reason: str | None,
 ) -> None:
     if record.statement_status != "pending":
         return
@@ -18,6 +21,9 @@ def complete_statement(
         record.statement_status = "sent"
         record.statement_sent_at = occurred_at
         record.save(update_fields=["statement_status", "statement_sent_at"])
-    elif state == "failed" and account_id is None:
-        record.statement_status = "unavailable"
+    elif state == "withheld":
+        assert withheld_reason in {"no-contact", "recipient-erased"}
+        record.statement_status = (
+            "unavailable" if withheld_reason == "recipient-erased" else "withheld"
+        )
         record.save(update_fields=["statement_status"])

@@ -188,6 +188,7 @@ def test_completion_does_not_recreate_a_deleted_moderation_record() -> None:
         decision="return", actor="moderator", decided_at=timezone.now()
     )
     message = OutcomeMessage.objects.create(
+        recipient_kind="account",
         account=account,
         moderation_record=record,
         template="moderation_statement",
@@ -211,6 +212,7 @@ def test_changed_completion_target_rolls_back_notification_evidence() -> None:
         decision="return", actor="moderator", decided_at=timezone.now()
     )
     message = OutcomeMessage.objects.create(
+        recipient_kind="account",
         account=account,
         moderation_record=record,
         template="moderation_statement",
@@ -249,6 +251,7 @@ def test_sender_uses_only_the_supplied_moderation_content() -> None:
         note="Private note",
     )
     message = OutcomeMessage.objects.create(
+        recipient_kind="account",
         account=account,
         moderation_record=record,
         template="moderation_statement",
@@ -285,6 +288,7 @@ def test_missing_moderation_content_is_not_recreated_or_sent() -> None:
         decision="return", actor="moderator", decided_at=timezone.now()
     )
     message = OutcomeMessage.objects.create(
+        recipient_kind="account",
         account=account,
         moderation_record=record,
         template="moderation_statement",
@@ -325,6 +329,7 @@ def test_guarded_deletion_and_completion_keep_their_lock_order(
         decision="return", actor="moderator", decided_at=timezone.now()
     )
     message = OutcomeMessage.objects.create(
+        recipient_kind="account",
         account=account,
         moderation_record=record,
         template="moderation_statement",

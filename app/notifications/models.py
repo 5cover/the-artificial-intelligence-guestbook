@@ -11,8 +11,10 @@ class OutcomeMessage(models.Model):
     )
     public_at_decision = models.BooleanField(null=True)
     notice = models.ForeignKey("reports.Notice", null=True, on_delete=models.SET_NULL)
+    recipient_kind = models.CharField(max_length=12)
     locale = models.CharField(max_length=2)
     state = models.CharField(max_length=12, default="pending")
+    withheld_reason = models.CharField(max_length=20, null=True)
     created_at = models.DateTimeField()
     claimed_at = models.DateTimeField(null=True)
     completed_at = models.DateTimeField(null=True)
@@ -39,8 +41,35 @@ class OutcomeMessage(models.Model):
             ),
             models.CheckConstraint(
                 condition=models.Q(
-                    state__in=["pending", "claimed", "sent", "ambiguous", "failed"]
+                    state__in=[
+                        "pending",
+                        "claimed",
+                        "sent",
+                        "ambiguous",
+                        "failed",
+                        "withheld",
+                    ]
                 ),
                 name="outcome_state_valid",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(
+                    recipient_kind__in=["account", "closure", "reporter", "custodian"]
+                ),
+                name="outcome_recipient_kind_valid",
+            ),
+            models.CheckConstraint(
+                condition=(
+                    models.Q(
+                        state="withheld",
+                        withheld_reason__isnull=False,
+                        withheld_reason__in=["no-contact", "recipient-erased"],
+                    )
+                    | (
+                        ~models.Q(state="withheld")
+                        & models.Q(withheld_reason__isnull=True)
+                    )
+                ),
+                name="outcome_withheld_reason_valid",
             ),
         ]

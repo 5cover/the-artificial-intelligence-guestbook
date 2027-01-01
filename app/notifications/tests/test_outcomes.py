@@ -163,6 +163,7 @@ def test_delivery_follows_commit_and_rollback_sends_nothing() -> None:
 def test_new_message_does_not_send_an_older_pending_message() -> None:
     account = Account.objects.create(email="owner@example.com", locale="en")
     old = OutcomeMessage.objects.create(
+        recipient_kind="account",
         account=account,
         template="parental_expired_edit",
         locale="en",
@@ -218,6 +219,7 @@ def test_manual_delivery_command_uses_the_same_completion_wiring() -> None:
 
     account = Account.objects.create(email="owner@example.com", locale="en")
     message = OutcomeMessage.objects.create(
+        recipient_kind="account",
         account=account,
         template="parental_expired_edit",
         locale="en",

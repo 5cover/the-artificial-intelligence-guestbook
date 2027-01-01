@@ -130,3 +130,18 @@ forbidden_modules = [
   "recovery_service",
   "reports",
 ]
+
+[[tool.importlinter.contracts]]
+name = "Notification service does not import foreign domain implementations"
+type = "forbidden"
+source_modules = ["notifications.service"]
+forbidden_modules = [
+  "accounts",
+  "archive_service",
+  "backoffice",
+  "core",
+  "guestbook",
+  "privacy_service",
+  "recovery_service",
+  "reports",
+]

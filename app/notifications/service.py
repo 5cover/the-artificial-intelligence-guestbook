@@ -124,6 +124,36 @@ def record_completion(
     )
 
 
+def link_service_case(message: OutcomeMessage, case_id: int) -> None:
+    message.service_case_id = case_id
+    message.save(update_fields=["service_case"])
+
+
+def reset_transient_for_retry(message: OutcomeMessage) -> None:
+    if (
+        message.state != "failed"
+        or message.failure != "transient"
+        or message.attempts is None
+        or message.attempts < 1
+        or message.attempts >= 4
+    ):
+        raise ValueError("notification cannot be retried here")
+    message.state = "pending"
+    message.failure = None
+    message.failure_reason = None
+    message.completed_at = None
+    message.claimed_at = None
+    message.save(
+        update_fields=[
+            "state",
+            "failure",
+            "failure_reason",
+            "completed_at",
+            "claimed_at",
+        ]
+    )
+
+
 def queue_notice_effects(
     notice_id: int,
     now: datetime,

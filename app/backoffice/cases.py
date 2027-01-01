@@ -19,6 +19,42 @@ def _require_transaction() -> None:
         raise RuntimeError("case operations require the caller's transaction")
 
 
+def notification_event(
+    *,
+    case_id: int | None,
+    message_id: int,
+    at: datetime,
+    action: str,
+    outcome: str,
+    actor: str | None,
+    follow_up: str | None = None,
+    close: bool = False,
+) -> int:
+    """Append one notification event while the caller holds its message lock."""
+    _require_transaction()
+    if case_id is None:
+        case = OperatorCase.objects.create(kind="service", opened_at=at)
+    else:
+        case = OperatorCase.objects.select_for_update().get(pk=case_id, kind="service")
+        if case.state == "closed":
+            raise RuntimeError("notification case is closed")
+    CaseEvent.objects.create(
+        case=case,
+        at=at,
+        actor=actor,
+        job_name=None if actor else "notification-delivery",
+        action=action,
+        rule_or_request=f"message:{message_id}",
+        outcome=outcome,
+        follow_up=follow_up,
+    )
+    if close:
+        case.state = "closed"
+        case.closed_at = at
+        case.save(update_fields=["state", "closed_at"])
+    return case.pk
+
+
 def report_case(
     *,
     testimony_id: int,

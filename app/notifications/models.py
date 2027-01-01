@@ -11,6 +11,9 @@ class OutcomeMessage(models.Model):
     )
     public_at_decision = models.BooleanField(null=True)
     notice = models.ForeignKey("reports.Notice", null=True, on_delete=models.SET_NULL)
+    service_case = models.ForeignKey(
+        "core.OperatorCase", null=True, on_delete=models.SET_NULL
+    )
     recipient_kind = models.CharField(max_length=12)
     locale = models.CharField(max_length=2)
     state = models.CharField(max_length=12, default="pending")

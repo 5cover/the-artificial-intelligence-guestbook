@@ -30,6 +30,38 @@ def logout(request: HttpRequest) -> HttpResponse:
 
 @never_cache
 @require_http_methods(["GET"])
+def notifications(request: HttpRequest) -> HttpResponse:
+    if moderator_for_session(request.session) is None:
+        return redirect("backoffice:login")
+    from notifications.models import OutcomeMessage
+
+    messages = OutcomeMessage.objects.filter(
+        state__in=["pending", "claimed", "ambiguous", "failed"]
+    ).order_by("created_at", "pk")
+    return render(request, "backoffice/notifications.html", {"messages": messages})
+
+
+@never_cache
+@require_POST
+def retry_notification(request: HttpRequest, message_id: int) -> HttpResponse:
+    moderator = moderator_for_session(request.session)
+    if moderator is None:
+        return redirect("backoffice:login")
+    from django.utils import timezone
+
+    from guestbook.notification_delivery import retry_transient
+    from notifications.models import OutcomeMessage
+
+    try:
+        attempts = int(request.POST.get("attempts", ""))
+        retry_transient(message_id, moderator.name, timezone.now(), attempts)
+    except (OutcomeMessage.DoesNotExist, ValueError):
+        return HttpResponse("Notification is not eligible for this retry.", status=409)
+    return redirect("backoffice:notifications")
+
+
+@never_cache
+@require_http_methods(["GET"])
 def queue(request: HttpRequest) -> HttpResponse:
     moderator = moderator_for_session(request.session)
     if moderator is None:

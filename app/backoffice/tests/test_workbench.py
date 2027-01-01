@@ -201,3 +201,36 @@ def test_inactive_session_cannot_stage_or_apply(client: Client) -> None:
         == 302
     )
     assert not ModerationRecord.objects.exists()
+
+
+def test_notification_retry_requires_private_session_and_records_operator(
+    client: Client,
+) -> None:
+    from unittest.mock import patch
+
+    from core.models import CaseEvent
+    from notifications.models import OutcomeMessage
+
+    now = timezone.now()
+    message = OutcomeMessage.objects.create(
+        recipient_kind="account",
+        template="parental_expired_edit",
+        locale="en",
+        state="failed",
+        failure="transient",
+        failure_reason="missing-template",
+        attempts=1,
+        created_at=now,
+        completed_at=now,
+    )
+    retry_url = reverse("backoffice:retry-notification", args=[message.pk])
+    assert client.get(reverse("backoffice:notifications")).status_code == 302
+    assert client.post(retry_url, {"attempts": "1"}).status_code == 302
+    signed_in(client)
+    response = client.get(reverse("backoffice:notifications"))
+    assert retry_url.encode() in response.content
+    with patch("guestbook.notification_delivery.dispatch_message") as dispatch:
+        assert client.post(retry_url, {"attempts": "1"}).status_code == 302
+        assert client.post(retry_url, {"attempts": "1"}).status_code == 409
+    dispatch.assert_called_once_with(message.pk)
+    assert CaseEvent.objects.get(action="notification-retry").actor == "custodian"

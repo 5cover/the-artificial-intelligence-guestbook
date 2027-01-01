@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Unresolved notifications</title></head>
+<body><main>
+<h1>Unresolved notifications</h1>
+<p>Interrupted and uncertain sends require investigation. This page does not provide independent alerts.</p>
+<ul>
+{% for message in messages %}
+<li>Message {{ message.pk }}, {{ message.template }}, {{ message.state }}, queued {{ message.created_at }}{% if message.failure_reason %}, {{ message.failure_reason }}{% endif %}.
+{% if message.state == 'failed' and message.failure == 'transient' and message.attempts and message.attempts < 4 %}
+<form method="post" action="{% url 'backoffice:retry-notification' message.pk %}">{% csrf_token %}<input type="hidden" name="attempts" value="{{ message.attempts }}"><button type="submit">Retry this known transient failure</button></form>
+{% endif %}</li>
+{% empty %}<li>No unresolved notifications.</li>{% endfor %}
+</ul>
+<p>Further retries after four attempts are unavailable until independent failure signaling is configured.</p>
+</main></body></html>

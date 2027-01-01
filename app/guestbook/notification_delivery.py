@@ -6,13 +6,17 @@ from django.db import transaction
 from django.utils import timezone
 
 from accounts.notification_recipient import load_account_email
+from backoffice.cases import notification_event
 from core.notification_completion import complete_statement, lock_statement_target
 from core.notification_content import load_moderation_content
+from notifications.models import OutcomeMessage
 from notifications.service import (
     completion_target,
     deliver_one,
+    link_service_case,
     lock_claimed_completion,
     record_completion,
+    reset_transient_for_retry,
 )
 from reports.notification_content import load_notice_delivery
 
@@ -34,8 +38,64 @@ def complete(
         record_completion(
             message, state, occurred_at, withheld_reason, failure, failure_reason
         )
+        if failure == "transient" or message.service_case_id is not None:
+            case_id = notification_event(
+                case_id=message.service_case_id,
+                message_id=message_id,
+                at=occurred_at,
+                action="notification-withheld"
+                if state == "withheld"
+                else "notification-delivery",
+                outcome="failed"
+                if state == "failed"
+                else "succeeded"
+                if state in {"sent", "withheld"}
+                else "pending",
+                actor=None,
+                follow_up=failure_reason if state == "failed" else None,
+                close=state in {"sent", "withheld"},
+            )
+            if message.service_case_id is None:
+                link_service_case(message, case_id)
         if target is not None:
             complete_statement(target, state, occurred_at, withheld_reason)
+
+
+@transaction.atomic
+def retry_transient(
+    message_id: int, actor: str, now: datetime, expected_attempts: int
+) -> None:
+    """Record one deliberate retry; ambiguous and legacy outcomes stay unresolved."""
+    if not actor.strip() or len(actor) > 100:
+        raise ValueError("operator is required")
+    message = OutcomeMessage.objects.select_for_update().get(pk=message_id)
+    if message.attempts != expected_attempts:
+        raise ValueError("notification attempt changed")
+    previous_failure = message.failure_reason
+    previous_at = message.completed_at
+    reset_transient_for_retry(message)
+    case_id = message.service_case_id
+    if case_id is None:
+        assert previous_at is not None
+        case_id = notification_event(
+            case_id=None,
+            message_id=message_id,
+            at=previous_at,
+            action="notification-delivery",
+            outcome="failed",
+            actor=None,
+            follow_up=previous_failure,
+        )
+        link_service_case(message, case_id)
+    notification_event(
+        case_id=case_id,
+        message_id=message_id,
+        at=now,
+        action="notification-retry",
+        outcome="pending",
+        actor=actor,
+    )
+    transaction.on_commit(lambda: dispatch_message(message_id), robust=True)
 
 
 def dispatch_message(message_id: int) -> None:

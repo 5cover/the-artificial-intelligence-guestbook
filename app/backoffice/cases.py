@@ -1,9 +1,9 @@
 """Case-record operations used by domain owners, separate from action dispatch.
 
-Each operation requires the caller's transaction and testimony lock. It takes no
-locks or transaction boundary of its own, so the caller's other writes roll back
-with the case changes. Callers must acquire the testimony lock before invoking
-these operations and keep it through commit.
+Report and review operations require the caller's transaction and testimony
+lock. Notification operations require the caller's transaction and lock an
+existing service case before its outbox message; a new case and message link
+commit together. All writes roll back with the caller's transaction.
 """
 
 from collections.abc import Iterable
@@ -19,9 +19,19 @@ def _require_transaction() -> None:
         raise RuntimeError("case operations require the caller's transaction")
 
 
+def lock_notification_case(case_id: int) -> OperatorCase | None:
+    """Lock an existing service case before its notification message."""
+    _require_transaction()
+    return (
+        OperatorCase.objects.select_for_update()
+        .filter(pk=case_id, kind="service")
+        .first()
+    )
+
+
 def notification_event(
     *,
-    case_id: int | None,
+    case: OperatorCase | None,
     message_id: int,
     at: datetime,
     action: str,
@@ -30,12 +40,11 @@ def notification_event(
     follow_up: str | None = None,
     close: bool = False,
 ) -> int:
-    """Append one notification event while the caller holds its message lock."""
+    """Append under a previously locked case, or create a case in this transaction."""
     _require_transaction()
-    if case_id is None:
+    if case is None:
         case = OperatorCase.objects.create(kind="service", opened_at=at)
     else:
-        case = OperatorCase.objects.select_for_update().get(pk=case_id, kind="service")
         if case.state == "closed":
             raise RuntimeError("notification case is closed")
     CaseEvent.objects.create(

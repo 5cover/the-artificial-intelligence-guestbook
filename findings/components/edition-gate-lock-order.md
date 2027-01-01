@@ -8,7 +8,7 @@ The binding lifecycle lock order ends in the edition gate. The prototype instead
 ## Direct acquisition inventory
 
 {verified: rg -n 'EditionGate.objects.select_for_update' app}
-The search found 29 direct production acquisition sites. The table groups every site by enclosing function. Test-only acquisitions and gate creation migrations are excluded. Explicit row locks are named below; writes and deletes can acquire additional database locks, and this table does not claim to enumerate all implicit PostgreSQL locks.
+The search found 29 direct production acquisition sites. The table groups every site by enclosing function. Test-only acquisitions and gate creation migrations are excluded. Explicit row locks are named below; writes and deletes can acquire additional database locks, and this table does not claim to enumerate all implicit PostgreSQL locks. Notification completion and retry lock existing service cases before outbox rows; guarded case deletion has been tested, but unguarded collector deletion remains unproven and potentially inverted.
 
 {read: ../../app/archive_service/views.py; ../../app/archive_service/capture.py; ../../app/recovery_service/restore.py; ../../app/reports/operations.py; ../../app/accounts/submission_views.py; ../../app/core/moderation.py; ../../app/core/operations.py; ../../app/privacy_service/operations.py; ../../app/privacy_service/parental.py; ../../app/guestbook/parental_expiry.py}
 

@@ -89,6 +89,12 @@ def completion_target(message_id: int) -> int | None:
     )
 
 
+def service_case_target(message_id: int) -> int | None:
+    return OutcomeMessage.objects.values_list("service_case_id", flat=True).get(
+        pk=message_id
+    )
+
+
 def lock_claimed_completion(
     message_id: int, expected_target: int | None
 ) -> OutcomeMessage:
@@ -234,6 +240,8 @@ def deliver_one(
         ).first()
         if message is None:
             return "empty"
+        if message.service_case_id is None and message.attempts != 0:
+            return "blocked"
         message.state = "claimed"
         message.claimed_at = now
         if message.attempts is not None:

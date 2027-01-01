@@ -7,7 +7,7 @@
 <ul>
 {% for message in messages %}
 <li>Message {{ message.pk }}, {{ message.template }}, {{ message.state }}, queued {{ message.created_at }}{% if message.failure_reason %}, {{ message.failure_reason }}{% endif %}.
-{% if message.state == 'failed' and message.failure == 'transient' and message.attempts and message.attempts < 4 %}
+{% if message.state == 'failed' and message.failure == 'transient' and message.service_case_id and message.attempts and message.attempts < 4 %}
 <form method="post" action="{% url 'backoffice:retry-notification' message.pk %}">{% csrf_token %}<input type="hidden" name="attempts" value="{{ message.attempts }}"><button type="submit">Retry this known transient failure</button></form>
 {% endif %}</li>
 {% empty %}<li>No unresolved notifications.</li>{% endfor %}

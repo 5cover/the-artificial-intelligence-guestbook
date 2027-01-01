@@ -208,10 +208,11 @@ def test_notification_retry_requires_private_session_and_records_operator(
 ) -> None:
     from unittest.mock import patch
 
-    from core.models import CaseEvent
+    from core.models import CaseEvent, OperatorCase
     from notifications.models import OutcomeMessage
 
     now = timezone.now()
+    case = OperatorCase.objects.create(kind="service", opened_at=now)
     message = OutcomeMessage.objects.create(
         recipient_kind="account",
         template="parental_expired_edit",
@@ -222,6 +223,7 @@ def test_notification_retry_requires_private_session_and_records_operator(
         attempts=1,
         created_at=now,
         completed_at=now,
+        service_case=case,
     )
     retry_url = reverse("backoffice:retry-notification", args=[message.pk])
     assert client.get(reverse("backoffice:notifications")).status_code == 302

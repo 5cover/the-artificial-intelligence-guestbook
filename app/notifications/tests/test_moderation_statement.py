@@ -201,6 +201,7 @@ def test_completion_does_not_recreate_a_deleted_moderation_record() -> None:
         template="moderation_statement",
         locale="en",
         state="claimed",
+        attempts=1,
         created_at=timezone.now(),
     )
     record.delete()
@@ -225,6 +226,7 @@ def test_changed_completion_target_rolls_back_notification_evidence() -> None:
         template="moderation_statement",
         locale="en",
         state="claimed",
+        attempts=1,
         created_at=timezone.now(),
     )
 
@@ -342,6 +344,7 @@ def test_guarded_deletion_and_completion_keep_their_lock_order(
         template="moderation_statement",
         locale="en",
         state="claimed",
+        attempts=1,
         created_at=timezone.now(),
     )
     first_locked = Event()

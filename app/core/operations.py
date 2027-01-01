@@ -75,6 +75,19 @@ class Submission:
     prediction_horizon: int | None = None
 
 
+def _moderation_notice_visibility(testimony: Testimony) -> bool:
+    from privacy_service.models import WithdrawalRequest
+
+    return (
+        testimony.state == "published"
+        and testimony.contributor_hiding is None
+        and testimony.active_legal_hold_id is None
+        and not WithdrawalRequest.objects.filter(
+            testimony=testimony, blocked=True
+        ).exists()
+    )
+
+
 @lru_cache(maxsize=1)
 def _public_field_validators() -> dict[str, Draft202012Validator]:
     schema_file = (
@@ -532,7 +545,12 @@ def approve_candidate(
     from notifications.service import queue_moderation_statement
 
     assert testimony.account is not None
-    queue_moderation_statement(review, testimony.account, now)
+    queue_moderation_statement(
+        review,
+        testimony.account,
+        now,
+        visible_at_decision=_moderation_notice_visibility(testimony),
+    )
     return public_id
 
 

@@ -5,7 +5,7 @@ import pytest
 from django.core import mail
 from django.utils import timezone
 
-from core.models import Account, ModerationRecord
+from core.models import Account, ModerationRecord, Revision
 from core.moderation import return_candidate
 from core.operations import Submission, submit_testimony
 from notifications.models import OutcomeMessage
@@ -95,3 +95,43 @@ def test_approval_queues_statement_only_after_successful_publication() -> None:
     assert (
         OutcomeMessage.objects.get(moderation_record=record).public_at_decision is True
     )
+
+
+def test_statement_keeps_decision_time_visibility_after_later_hide() -> None:
+    from core.operations import approve_candidate
+
+    EditionGate.objects.get_or_create(pk=1)
+    account = Account.objects.create(email="writer@example.org", locale="en")
+    testimony = submit_testimony(
+        account.pk, Submission("A testimony", "en", "16-or-over", "en")
+    )
+    revision = testimony.revisions.get()
+    with patch("notifications.service.send_mail", side_effect=OSError("uncertain")):
+        approve_candidate(
+            testimony.pk,
+            revision.pk,
+            "moderator",
+            lambda _t, _r: "1",
+            lambda _t, _r, n: n + 1,
+        )
+    message = OutcomeMessage.objects.get(moderation_record__revision=revision)
+    assert message.public_at_decision is True
+    testimony.refresh_from_db()
+    testimony.contributor_hiding = "until-approved"
+    testimony.save(update_fields=["contributor_hiding"])
+    message.refresh_from_db()
+    assert message.public_at_decision is True
+    assert message.state == "ambiguous"
+
+
+def test_enqueue_failure_rolls_back_moderation_decision() -> None:
+    with patch(
+        "notifications.service.queue_moderation_statement",
+        side_effect=OSError("queue unavailable"),
+    ):
+        with pytest.raises(OSError, match="queue unavailable"):
+            decide()
+    assert not ModerationRecord.objects.exists()
+    assert not OutcomeMessage.objects.exists()
+    assert Revision.objects.get().state == "pending"
+    assert not mail.outbox

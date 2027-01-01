@@ -12,7 +12,7 @@ from backoffice.cases import (
     review_request_pending,
 )
 from core.models import ModerationRecord, OperatorCase, ParentalRequest, Testimony
-from core.operations import OperationRefused, _current
+from core.operations import OperationRefused, _current, _moderation_notice_visibility
 from privacy_service.models import EditionGate
 
 
@@ -76,7 +76,12 @@ def return_candidate(
     from notifications.service import queue_moderation_statement
 
     assert testimony.account is not None
-    queue_moderation_statement(record, testimony.account, now)
+    queue_moderation_statement(
+        record,
+        testimony.account,
+        now,
+        visible_at_decision=_moderation_notice_visibility(testimony),
+    )
     return record
 
 
@@ -158,7 +163,12 @@ def schedule_refusal(
     from notifications.service import queue_moderation_statement
 
     assert testimony.account is not None
-    queue_moderation_statement(record, testimony.account, now)
+    queue_moderation_statement(
+        record,
+        testimony.account,
+        now,
+        visible_at_decision=_moderation_notice_visibility(testimony),
+    )
     return record
 
 

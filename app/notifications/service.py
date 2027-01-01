@@ -42,7 +42,11 @@ def queue_outcome(
 
 
 def queue_moderation_statement(
-    record: ModerationRecord, account: Account, now: datetime
+    record: ModerationRecord,
+    account: Account,
+    now: datetime,
+    *,
+    visible_at_decision: bool,
 ) -> OutcomeMessage:
     """Record a decision email and its decision-time visibility atomically.
 
@@ -50,28 +54,17 @@ def queue_moderation_statement(
     the existing contributor-facing decision record is referenced; no testimony
     body, private note or parent address is copied into the delivery queue.
     """
-    from privacy_service.models import WithdrawalRequest
-
     if not connection.in_atomic_block:
         raise RuntimeError("moderation statements require the decision transaction")
     if account.locale not in {"en", "fr"} or record.testimony is None:
         raise ValueError("a recipient and testimony are required")
-    testimony = record.testimony
-    visible = (
-        testimony.state == "published"
-        and testimony.contributor_hiding is None
-        and testimony.active_legal_hold_id is None
-        and not WithdrawalRequest.objects.filter(
-            testimony=testimony, blocked=True
-        ).exists()
-    )
     message = OutcomeMessage.objects.create(
         account=account,
         template="moderation_statement",
         locale=account.locale,
         created_at=now,
         moderation_record=record,
-        public_at_decision=visible,
+        public_at_decision=visible_at_decision,
     )
     transaction.on_commit(
         lambda: deliver_one(timezone.now(), message_id=message.pk), robust=True

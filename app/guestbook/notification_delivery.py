@@ -6,6 +6,7 @@ from django.db import transaction
 from django.utils import timezone
 
 from core.notification_completion import complete_statement, lock_statement_target
+from core.notification_content import load_moderation_content
 from notifications.service import (
     completion_target,
     deliver_one,
@@ -27,8 +28,17 @@ def complete(message_id: int, state: str, occurred_at: datetime) -> None:
 
 
 def dispatch_message(message_id: int) -> None:
-    deliver_one(timezone.now(), complete=complete, message_id=message_id)
+    deliver_one(
+        timezone.now(),
+        complete=complete,
+        load_moderation_content=load_moderation_content,
+        message_id=message_id,
+    )
 
 
 def deliver_pending() -> str:
-    return deliver_one(timezone.now(), complete=complete)
+    return deliver_one(
+        timezone.now(),
+        complete=complete,
+        load_moderation_content=load_moderation_content,
+    )

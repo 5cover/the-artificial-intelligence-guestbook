@@ -548,8 +548,9 @@ def approve_candidate(
 
     assert testimony.account is not None
     queue_moderation_statement(
-        review,
-        testimony.account,
+        review.pk,
+        testimony.account.pk,
+        testimony.account.locale,
         now,
         visible_at_decision=_moderation_notice_visibility(testimony),
         dispatch=dispatch,

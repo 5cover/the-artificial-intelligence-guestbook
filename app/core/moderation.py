@@ -78,8 +78,9 @@ def return_candidate(
 
     assert testimony.account is not None
     queue_moderation_statement(
-        record,
-        testimony.account,
+        record.pk,
+        testimony.account.pk,
+        testimony.account.locale,
         now,
         visible_at_decision=_moderation_notice_visibility(testimony),
         dispatch=dispatch,
@@ -168,8 +169,9 @@ def schedule_refusal(
 
     assert testimony.account is not None
     queue_moderation_statement(
-        record,
-        testimony.account,
+        record.pk,
+        testimony.account.pk,
+        testimony.account.locale,
         now,
         visible_at_decision=_moderation_notice_visibility(testimony),
         dispatch=dispatch,

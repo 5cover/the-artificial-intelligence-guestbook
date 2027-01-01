@@ -7,6 +7,7 @@ from django.utils import timezone
 
 from core.models import Account, ModerationRecord, Revision
 from core.moderation import return_candidate
+from core.notification_content import load_moderation_content
 from core.operations import Submission, submit_testimony
 from guestbook.notification_delivery import complete, dispatch_message
 from notifications.models import OutcomeMessage
@@ -65,7 +66,14 @@ def test_ambiguous_handoff_never_marks_statement_sent_or_retries() -> None:
     assert record.statement_status == "pending"
     assert record.statement_sent_at is None
     assert OutcomeMessage.objects.get(moderation_record=record).state == "ambiguous"
-    assert deliver_one(timezone.now(), complete=complete) == "empty"
+    assert (
+        deliver_one(
+            timezone.now(),
+            complete=complete,
+            load_moderation_content=load_moderation_content,
+        )
+        == "empty"
+    )
 
 
 def test_approval_queues_statement_only_after_successful_publication() -> None:
@@ -156,7 +164,14 @@ def test_completion_failure_after_provider_acceptance_leaves_claim_unresolved() 
     assert message.completed_at is None
     assert record.statement_status == "pending"
     assert record.statement_sent_at is None
-    assert deliver_one(timezone.now(), complete=complete) == "empty"
+    assert (
+        deliver_one(
+            timezone.now(),
+            complete=complete,
+            load_moderation_content=load_moderation_content,
+        )
+        == "empty"
+    )
 
 
 def test_completion_does_not_recreate_a_deleted_moderation_record() -> None:
@@ -214,6 +229,73 @@ def test_changed_completion_target_rolls_back_notification_evidence() -> None:
     assert message.state == "claimed"
     assert message.moderation_record_id == record.pk
     assert record.statement_status == "pending"
+
+
+def test_sender_uses_only_the_supplied_moderation_content() -> None:
+    from notifications.contracts import ModerationNoticeFacts
+
+    account = Account.objects.create(email="recipient@example.org", locale="en")
+    record = ModerationRecord.objects.create(
+        decision="return",
+        actor="moderator",
+        decided_at=timezone.now(),
+        reason="Original reason",
+        note="Private note",
+    )
+    message = OutcomeMessage.objects.create(
+        account=account,
+        moderation_record=record,
+        template="moderation_statement",
+        locale="en",
+        public_at_decision=False,
+        created_at=timezone.now(),
+    )
+    seen: list[int] = []
+
+    def content(record_id: int) -> ModerationNoticeFacts:
+        seen.append(record_id)
+        return ModerationNoticeFacts("return", "Supplied reason", None)
+
+    assert (
+        deliver_one(
+            timezone.now(),
+            complete=complete,
+            load_moderation_content=content,
+            message_id=message.pk,
+        )
+        == "sent"
+    )
+    assert seen == [record.pk]
+    assert "Supplied reason" in mail.outbox[0].body
+    assert "Original reason" not in mail.outbox[0].body
+    assert "Private note" not in mail.outbox[0].body
+
+
+def test_missing_moderation_content_is_not_recreated_or_sent() -> None:
+    account = Account.objects.create(email="recipient@example.org", locale="en")
+    record = ModerationRecord.objects.create(
+        decision="return", actor="moderator", decided_at=timezone.now()
+    )
+    message = OutcomeMessage.objects.create(
+        account=account,
+        moderation_record=record,
+        template="moderation_statement",
+        locale="en",
+        public_at_decision=False,
+        created_at=timezone.now(),
+    )
+    assert (
+        deliver_one(
+            timezone.now(),
+            complete=complete,
+            load_moderation_content=lambda _record_id: None,
+            message_id=message.pk,
+        )
+        == "failed"
+    )
+    message.refresh_from_db()
+    assert message.state == "failed"
+    assert not mail.outbox
 
 
 @pytest.mark.parametrize("deletion_first", [False, True])

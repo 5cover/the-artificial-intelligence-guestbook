@@ -8,6 +8,7 @@ from django.utils import timezone
 
 from core.domain import OperationRefused
 from core.models import Account, ParentalRequest, Revision, Testimony
+from core.notification_content import load_moderation_content
 from guestbook.notification_delivery import complete, dispatch_message
 from notifications.models import OutcomeMessage
 from notifications.parental_expiry import expire_and_notify
@@ -64,7 +65,14 @@ def test_expiry_and_outcome_commit_together_without_parent_address() -> None:
     assert len(mail.outbox) == 1
     assert mail.outbox[0].to == ["child@example.com"]
     assert "expiré" in str(mail.outbox[0].body)
-    assert deliver_one(timezone.now(), complete=complete) == "empty"
+    assert (
+        deliver_one(
+            timezone.now(),
+            complete=complete,
+            load_moderation_content=load_moderation_content,
+        )
+        == "empty"
+    )
 
 
 def test_outcome_enqueue_failure_rolls_back_expiry() -> None:
@@ -106,7 +114,14 @@ def test_failed_provider_handoff_is_ambiguous_and_never_automatically_retried() 
             )
     message.refresh_from_db()
     assert message.state == "ambiguous"
-    assert deliver_one(timezone.now(), complete=complete) == "empty"
+    assert (
+        deliver_one(
+            timezone.now(),
+            complete=complete,
+            load_moderation_content=load_moderation_content,
+        )
+        == "empty"
+    )
 
 
 def test_delivery_follows_commit_and_rollback_sends_nothing() -> None:
@@ -212,7 +227,11 @@ def test_two_workers_do_not_send_the_same_claimed_message() -> None:
 
     def worker() -> str:
         try:
-            return deliver_one(timezone.now(), complete=complete)
+            return deliver_one(
+                timezone.now(),
+                complete=complete,
+                load_moderation_content=load_moderation_content,
+            )
         finally:
             connections.close_all()
 

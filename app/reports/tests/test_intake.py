@@ -5,6 +5,7 @@ from django.utils import timezone
 
 from accounts.rate_limits import RateLimitExceeded
 from archive_service.tests.test_capture import published
+from core.notification_content import load_moderation_content
 from guestbook.notification_delivery import complete, dispatch_message
 from notifications.models import OutcomeMessage
 from reports.models import Notice, PendingReport
@@ -196,7 +197,14 @@ def test_uncertain_alert_is_visible_and_not_automatically_retried(
     )
     effect = OutcomeMessage.objects.get(template="report_urgent_alert")
     assert effect.state == "ambiguous"
-    assert deliver_one(timezone.now(), complete=complete) == "empty"
+    assert (
+        deliver_one(
+            timezone.now(),
+            complete=complete,
+            load_moderation_content=load_moderation_content,
+        )
+        == "empty"
+    )
 
 
 def test_later_urgent_grounds_escalate_existing_report_case() -> None:

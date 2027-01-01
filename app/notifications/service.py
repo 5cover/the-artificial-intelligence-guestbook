@@ -11,7 +11,8 @@ from django.template import TemplateDoesNotExist
 from django.template.loader import render_to_string
 from django.utils import timezone
 
-from core.models import Account, ModerationRecord
+from core.models import Account
+from notifications.contracts import ModerationNoticeFacts
 from notifications.models import OutcomeMessage
 
 OutcomeTemplate = Literal["parental_expired_edit", "parental_expired_submission"]
@@ -45,8 +46,9 @@ def queue_outcome(
 
 
 def queue_moderation_statement(
-    record: ModerationRecord,
-    account: Account,
+    record_id: int,
+    account_id: int,
+    locale: str,
     now: datetime,
     *,
     visible_at_decision: bool,
@@ -60,14 +62,14 @@ def queue_moderation_statement(
     """
     if not connection.in_atomic_block:
         raise RuntimeError("moderation statements require the decision transaction")
-    if account.locale not in {"en", "fr"} or record.testimony is None:
-        raise ValueError("a recipient and testimony are required")
+    if locale not in {"en", "fr"}:
+        raise ValueError("unsupported message locale")
     message = OutcomeMessage.objects.create(
-        account=account,
+        account_id=account_id,
         template="moderation_statement",
-        locale=account.locale,
+        locale=locale,
         created_at=now,
-        moderation_record=record,
+        moderation_record_id=record_id,
         public_at_decision=visible_at_decision,
     )
     transaction.on_commit(lambda: dispatch(message.pk), robust=True)
@@ -133,6 +135,7 @@ def deliver_one(
     now: datetime,
     *,
     complete: Callable[[int, str, datetime], None],
+    load_moderation_content: Callable[[int], ModerationNoticeFacts | None],
     message_id: int | None = None,
     urgent_notice_id: int | None = None,
 ) -> str:
@@ -172,9 +175,9 @@ def deliver_one(
         message.claimed_at = now
         message.save(update_fields=["state", "claimed_at"])
         message_id = message.pk
-    message = OutcomeMessage.objects.select_related(
-        "account", "moderation_record", "notice"
-    ).get(pk=message_id)
+    message = OutcomeMessage.objects.select_related("account", "notice").get(
+        pk=message_id
+    )
     recipient = message.account.email if message.account else None
     if message.template == "report_received":
         recipient = message.notice.notifier_contact if message.notice else None
@@ -189,11 +192,15 @@ def deliver_one(
     if not recipient:
         complete(message_id, "failed", timezone.now())
         return "failed"
-    if message.template == "moderation_statement" and message.moderation_record is None:
-        complete(message_id, "failed", timezone.now())
-        return "failed"
+    decision = None
+    if message.template == "moderation_statement":
+        if message.moderation_record_id is not None:
+            decision = load_moderation_content(message.moderation_record_id)
+        if decision is None:
+            complete(message_id, "failed", timezone.now())
+            return "failed"
     context = {
-        "decision": message.moderation_record,
+        "decision": decision,
         "public_at_decision": message.public_at_decision,
         "notice": message.notice,
     }

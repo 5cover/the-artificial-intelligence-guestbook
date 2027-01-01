@@ -42,6 +42,9 @@ def withdrawal_fixture(now: datetime) -> tuple[Testimony, WithdrawalRequest]:
         verified_at=now,
         blocked=True,
     )
+    from core.protection import set_protection
+
+    set_protection(testimony.pk, "withdrawal", request.pk)
     return testimony, request
 
 

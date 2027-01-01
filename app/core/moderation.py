@@ -13,6 +13,7 @@ from backoffice.cases import (
 )
 from core.models import ModerationRecord, OperatorCase, ParentalRequest, Testimony
 from core.operations import OperationRefused, _current, _moderation_notice_visibility
+from core.protection import is_protected
 from privacy_service.models import EditionGate
 
 
@@ -266,7 +267,6 @@ def apply_due_refusal(
     a separate recovery-journal confirmation; this is not full completion.
     """
     from core.models import ConsentRecord
-    from privacy_service.models import WithdrawalRequest
 
     if timezone.is_naive(now):
         raise OperationRefused("timezone-aware instant required")
@@ -283,10 +283,7 @@ def apply_due_refusal(
         raise OperationRefused("refusal is not due")
     if testimony.state != "submitted" or testimony.public_id is not None:
         raise OperationRefused("not a never-published submission")
-    if (
-        testimony.active_legal_hold_id is not None
-        or WithdrawalRequest.objects.filter(testimony=testimony, blocked=True).exists()
-    ):
+    if testimony.active_legal_hold_id is not None or is_protected(testimony.pk):
         raise OperationRefused("testimony unavailable")
     if review_request_pending(testimony.pk):
         raise OperationRefused("appeal is open")

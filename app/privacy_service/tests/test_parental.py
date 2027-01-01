@@ -109,6 +109,10 @@ def test_self_consented_baseline_stays_public_but_parental_editions_are_blocked(
     assert parent_release.state == "blocked"
     assert self_release.state == "published"
     assert request.verified_at is not None and not request.blocked
+    from core.protection import is_protected
+
+    assert request.testimony_id is not None
+    assert not is_protected(request.testimony_id)
     assert consent.parent_withdrawal_token_hash is None
     with pytest.raises(InvalidConfirmation):
         withdraw_parental_authorization(
@@ -126,6 +130,9 @@ def test_parental_baseline_blocks_testimony_and_all_hosted_editions() -> None:
     assert result.scope == "testimony"
     assert result.edition_ids == ("2026.0", "2027.0")
     assert WithdrawalRequest.objects.get(pk=result.request_id).blocked
+    from core.protection import is_protected
+
+    assert is_protected(result.testimony_id)
     assert (
         EditionRelease.objects.filter(
             pk__in=[parent_release.pk, self_release.pk], state="blocked"

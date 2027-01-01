@@ -1,0 +1,83 @@
+from uuid import uuid4
+
+import pytest
+from django.db import connection, connections
+from django.db.migrations.executor import MigrationExecutor
+from django.utils import timezone
+
+pytestmark = pytest.mark.django_db(transaction=True)
+
+
+def test_blocked_requests_are_backfilled_before_public_view_changes() -> None:
+    with connection.cursor() as cursor:
+        cursor.execute("select current_database()")
+        test_database = cursor.fetchone()[0]
+    assert test_database == connection.settings_dict["NAME"]
+    assert test_database.startswith("test_")
+
+    database_name = f"test_protection_{uuid4().hex[:16]}"
+    quoted_name = connection.ops.quote_name(database_name)
+    original = connections["default"]
+    created = False
+    swapped = False
+
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute(f"create database {quoted_name}")
+        created = True
+        rehearsal = original.copy(alias="default")
+        rehearsal.settings_dict["NAME"] = database_name
+        connections["default"] = rehearsal
+        swapped = True
+        alias = "default"
+        executor = MigrationExecutor(rehearsal)
+        old_targets = [
+            ("core", "0020_publication_protection"),
+            ("privacy_service", "0005_withdrawalconfirmation_account_and_more"),
+            ("archive_service", "0001_public_views"),
+        ]
+        executor.migrate(old_targets)
+        old_apps = executor.loader.project_state(old_targets).apps
+        testimony_model = old_apps.get_model("core", "Testimony")
+        request_model = old_apps.get_model("privacy_service", "WithdrawalRequest")
+        testimony = testimony_model.objects.using(alias).create(state="submitted")
+        now = timezone.now()
+        blocked = request_model.objects.using(alias).create(
+            testimony_id=testimony.pk,
+            scope="testimony",
+            requested_at=now,
+            verified_at=now,
+            blocked=True,
+        )
+        request_model.objects.using(alias).create(
+            testimony_id=testimony.pk, scope="testimony", requested_at=now
+        )
+        request_model.objects.using(alias).create(
+            scope="account", requested_at=now, verified_at=now, blocked=True
+        )
+
+        executor = MigrationExecutor(rehearsal)
+        latest = executor.loader.graph.leaf_nodes()
+        executor.migrate(latest)
+        apps = executor.loader.project_state(latest).apps
+        protection_model = apps.get_model("core", "PublicationProtection")
+        protections = list(
+            protection_model.objects.using(alias).values_list(
+                "testimony_id", "source_kind", "source_id"
+            )
+        )
+        assert protections == [(testimony.pk, "withdrawal", blocked.pk)]
+        with rehearsal.cursor() as cursor:
+            cursor.execute(
+                "select pg_get_viewdef('archive_public_testimony'::regclass)"
+            )
+            view_definition = cursor.fetchone()[0]
+        assert "core_publicationprotection" in view_definition
+        assert "privacy_service_withdrawalrequest" not in view_definition
+    finally:
+        if swapped:
+            rehearsal.close()
+            connections["default"] = original
+        if created:
+            with original.cursor() as cursor:
+                cursor.execute(f"drop database {quoted_name}")

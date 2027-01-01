@@ -144,13 +144,16 @@ def test_waiting_capture_sees_protection_that_committed_first(
                 if monotonic() >= deadline:
                     pytest.fail("capture did not wait for the edition gate")
                 sleep(0.02)
-            WithdrawalRequest.objects.create(
+            request = WithdrawalRequest.objects.create(
                 testimony=testimony,
                 scope="testimony",
                 requested_at=timezone.now(),
                 verified_at=timezone.now(),
                 blocked=True,
             )
+            from core.protection import set_protection
+
+            set_protection(testimony.pk, "withdrawal", request.pk)
         with pytest.raises(CaptureRefused, match="changed before membership"):
             future.result(timeout=5)
     assert not EditionRelease.objects.exists()

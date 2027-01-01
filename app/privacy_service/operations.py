@@ -17,6 +17,7 @@ from core.models import (
     Revision,
     Testimony,
 )
+from core.protection import is_protected, set_protection
 from privacy_service.models import (
     EditionGate,
     EditionRelease,
@@ -198,6 +199,7 @@ def verify_withdrawal(
             raise InvalidConfirmation
         record_restriction(target)
         if testimony is not None:
+            set_protection(testimony.pk, "withdrawal", request.pk)
             EditionRelease.objects.filter(
                 membership__testimony=testimony, state="published"
             ).update(state="blocked")
@@ -486,9 +488,7 @@ def activate_edition(
                 or testimony.active_legal_hold_id is not None
                 or testimony.contributor_hiding is not None
                 or testimony.archived_revision_id != member.revision_id
-                or WithdrawalRequest.objects.filter(
-                    testimony=testimony, blocked=True
-                ).exists()
+                or is_protected(testimony.pk)
             ):
                 raise UnsafeRelease
         artifact = ReleaseArtifact(

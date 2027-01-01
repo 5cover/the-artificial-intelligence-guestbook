@@ -9,6 +9,7 @@ from typing import Literal
 from django.db import transaction
 
 from core.models import ConsentRecord, Testimony
+from core.protection import set_protection
 from privacy_service.models import EditionGate, EditionRelease, WithdrawalRequest
 from privacy_service.operations import ErasureUnavailable, InvalidConfirmation
 
@@ -107,6 +108,8 @@ def withdraw_parental_authorization(
             privacy_request.pk, testimony.pk, baseline.pk, scope, edition_ids
         )
         record_restriction(restriction)
+        if not self_consented:
+            set_protection(testimony.pk, "withdrawal", privacy_request.pk)
         releases.update(state="blocked")
         consent.parent_withdrawal_token_hash = None
         consent.save(update_fields=["parent_withdrawal_token_hash"])

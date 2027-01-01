@@ -35,6 +35,7 @@ from .models import (
     Revision,
     Testimony,
 )
+from .protection import is_protected
 
 
 @dataclass(frozen=True)
@@ -76,15 +77,11 @@ class Submission:
 
 
 def _moderation_notice_visibility(testimony: Testimony) -> bool:
-    from privacy_service.models import WithdrawalRequest
-
     return (
         testimony.state == "published"
         and testimony.contributor_hiding is None
         and testimony.active_legal_hold_id is None
-        and not WithdrawalRequest.objects.filter(
-            testimony=testimony, blocked=True
-        ).exists()
+        and not is_protected(testimony.pk)
     )
 
 
@@ -419,16 +416,13 @@ def submit_testimony(account_id: int, submission: Submission) -> Testimony:
 
 def _current(testimony: Testimony, revision_id: int) -> Revision:
     revision = testimony.revisions.order_by("-sequence").first()
-    from privacy_service.models import WithdrawalRequest
 
     require_current_candidate(
         CandidateFacts(
             selected_revision=revision_id,
             latest_revision=revision.pk if revision else None,
             revision_state=revision.state if revision else None,
-            withdrawal_blocked=WithdrawalRequest.objects.filter(
-                testimony=testimony, blocked=True
-            ).exists(),
+            withdrawal_blocked=is_protected(testimony.pk),
             legal_hold=testimony.active_legal_hold_id is not None,
             testimony_state=testimony.state,
             scheduled_decision=ModerationRecord.objects.filter(
@@ -644,7 +638,7 @@ def set_contributor_hiding(
     assigns its first public revision number only after independent reservation.
     Reservation failure also rolls back the visibility change; gaps are allowed.
     """
-    from privacy_service.models import EditionGate, WithdrawalRequest
+    from privacy_service.models import EditionGate
 
     if mode not in {None, "manual", "until-approved"}:
         raise OperationRefused("invalid contributor hiding")
@@ -655,7 +649,7 @@ def set_contributor_hiding(
         testimony.public_id is None
         or testimony.state not in {"published", "awaiting-edit"}
         or testimony.active_legal_hold_id is not None
-        or WithdrawalRequest.objects.filter(testimony=testimony, blocked=True).exists()
+        or is_protected(testimony.pk)
     ):
         raise OperationRefused("testimony unavailable")
     if mode == "until-approved":
@@ -706,7 +700,7 @@ def submit_edit(
     hide instruction. Failure rolls back the edit; journal acknowledgement
     alone does not establish that the database transaction committed.
     """
-    from privacy_service.models import EditionGate, WithdrawalRequest
+    from privacy_service.models import EditionGate
 
     EditionGate.objects.select_for_update().get(pk=1)
     account = Account.objects.select_for_update().get(pk=account_id)
@@ -715,7 +709,7 @@ def submit_edit(
         account.restricted
         or testimony.active_legal_hold_id is not None
         or testimony.state == "withdrawn"
-        or WithdrawalRequest.objects.filter(testimony=testimony, blocked=True).exists()
+        or is_protected(testimony.pk)
         or ModerationRecord.objects.filter(
             testimony=testimony, state="scheduled"
         ).exists()
@@ -824,13 +818,13 @@ def expire_parental_request(testimony_id: int, request_id: int, now: datetime) -
     A hold or a superseded, redeemed or renewed request is refused. The caller
     must send the contributor notification for a pending or approved candidate.
     """
-    from privacy_service.models import EditionGate, WithdrawalRequest
+    from privacy_service.models import EditionGate
 
     EditionGate.objects.select_for_update().get(pk=1)
     testimony = Testimony.objects.select_for_update().get(pk=testimony_id)
     if (
         testimony.active_legal_hold_id is not None
-        or WithdrawalRequest.objects.filter(testimony=testimony, blocked=True).exists()
+        or is_protected(testimony.pk)
         or ModerationRecord.objects.filter(
             testimony=testimony, state="scheduled"
         ).exists()

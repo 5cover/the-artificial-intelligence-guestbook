@@ -13,7 +13,7 @@ from django.views.decorators.http import require_http_methods
 from accounts.submission_form import SubmissionForm, localize_french
 from accounts.views import _locale, _private
 from core.models import ParentalRequest, Revision
-from privacy_service.models import WithdrawalRequest
+from core.protection import protected_testimony_ids
 
 
 def _current_request(token: str) -> ParentalRequest:
@@ -23,7 +23,7 @@ def _current_request(token: str) -> ParentalRequest:
         .order_by("-sequence")
         .values("pk")[:1]
     )
-    blocked = WithdrawalRequest.objects.filter(blocked=True).values("testimony_id")
+    blocked = protected_testimony_ids()
     parent_request = (
         ParentalRequest.objects.select_related(
             "revision", "revision__testimony", "revision__testimony__account"

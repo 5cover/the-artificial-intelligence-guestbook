@@ -106,6 +106,9 @@ def test_verified_withdrawal_blocks_edition_and_exact_proof_cannot_be_reused() -
     request.refresh_from_db()
     assert release.state == "blocked"
     assert request.blocked and request.verified_at == now
+    from core.protection import is_protected
+
+    assert is_protected(testimony.pk)
     assert calls == [target]
     with pytest.raises(InvalidConfirmation):
         verify_withdrawal(target, "secret", now, calls.append)
@@ -146,6 +149,9 @@ def test_journal_failure_rolls_back_restriction_and_preserves_proof() -> None:
     request.refresh_from_db()
     assert proof.consumed_at is None
     assert request.verified_at is None and not request.blocked
+    from core.protection import is_protected
+
+    assert not is_protected(testimony.pk)
 
 
 @pytest.mark.django_db(transaction=True)
@@ -350,6 +356,9 @@ def test_erasure_journal_failure_after_commit_can_resume_without_erasing_again()
         verified_at=now,
         blocked=True,
     )
+    from core.protection import set_protection
+
+    set_protection(testimony.pk, "withdrawal", request.pk)
     prepared: list[RequestTarget] = []
 
     def fail_confirmation(target: RequestTarget) -> None:
@@ -408,6 +417,9 @@ def test_legal_hold_defers_erasure_without_preparing_journal() -> None:
         verified_at=now,
         blocked=True,
     )
+    from core.protection import set_protection
+
+    set_protection(testimony.pk, "withdrawal", request.pk)
     journal: list[RequestTarget] = []
     with pytest.raises(ErasureUnavailable):
         erase_published_testimony(request.pk, now, journal.append, journal.append)
@@ -444,6 +456,9 @@ def test_erasure_prepare_failure_preserves_private_content_and_prior_block() -> 
         verified_at=now,
         blocked=True,
     )
+    from core.protection import set_protection
+
+    set_protection(testimony.pk, "withdrawal", request.pk)
 
     def fail_prepare(target: RequestTarget) -> None:
         raise OSError("journal unavailable")

@@ -44,6 +44,20 @@ class Testimony(models.Model):
         ]
 
 
+class PublicationProtection(models.Model):
+    testimony = models.ForeignKey(Testimony, on_delete=models.CASCADE)
+    source_kind = models.CharField(max_length=30)
+    source_id = models.PositiveBigIntegerField()
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["testimony", "source_kind", "source_id"],
+                name="publication_protection_source_unique",
+            )
+        ]
+
+
 class Revision(models.Model):
     testimony = models.ForeignKey(
         Testimony, on_delete=models.PROTECT, related_name="revisions"

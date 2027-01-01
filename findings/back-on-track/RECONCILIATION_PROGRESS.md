@@ -15,8 +15,8 @@ This file records the active reconciliation task stack: the work being pursued, 
 {read: docs/memory/component-ownership-baseline.md; findings/components/migration-inventory.md; findings/components/protection-coordination.md}
 
 - **Established:** you approved three ownership directions: lifecycle owns publication protection; case records are separate from action dispatch; notifications own delivery evidence, with lifecycle completion coordinated through a callback. They are recorded in [the ownership baseline](../../docs/memory/component-ownership-baseline.md). Checks run, and the legacy database was inventoried without resetting it.
-- **Partly implemented:** the case-record boundary was extracted in `212f359`; consistent edition capture and a guarded handoff were added in `b0f0fd5`.
-- **Unfinished:** the approved directions are not yet complete working contracts. Publication protection still relies on withdrawal-owned data; notification delivery still crosses lifecycle boundaries; lifecycle extraction and coordination remain incomplete. The [legacy database history](../components/migration-inventory.md) also has a migration discrepancy and unconfirmed data provenance, so it has not been repaired or migrated.
+- **Partly implemented:** the case-record boundary was extracted in `212f359`; consistent edition capture and a guarded handoff were added in `b0f0fd5`. Lifecycle-owned publication-protection records now replace withdrawal-owned flags as the local public-eligibility authority; notification completion and moderation content pass through composition.
+- **Unfinished:** the approved directions are not yet complete working contracts. Protection clearing, recovery integration, other notification dependencies, lifecycle extraction and coordination remain incomplete. The [legacy database history](../components/migration-inventory.md) also has a migration discrepancy and unconfirmed data provenance, so it has not been repaired or migrated.
 
 **Why this matters:** a boundary is useful only if a component can make its decisions without reaching into another component's private tables, while still keeping operations atomic and safe under concurrency.
 
@@ -42,7 +42,7 @@ This file records the active reconciliation task stack: the work being pursued, 
 
 I then proposed moving a visibility calculation out of notifications. That is relevant to M1, but I proposed the code change before establishing its complete transaction and failure contract. You correctly asked me to stop and restore the context.
 
-{verified: uv run --locked --env-file .env pytest -x --tb=short -q --disable-warnings} The last full test run reported 311 passed; it did not prove the missing concurrency protocol, release readiness, or a safe migration of the existing database.
+{verified: uv run --locked --env-file .env pytest -x --tb=short -q --disable-warnings} The last full test run reported 316 passed; it did not prove the missing concurrency protocol, release readiness, or a safe migration of the existing database.
 
 ## Immediate next bounded piece
 
@@ -57,3 +57,9 @@ I then proposed moving a visibility calculation out of notifications. That is re
 It belongs here because the ownership _direction_ is approved, but the plan requires a usable transaction contract before the dependent implementation can be judged safe. This piece does **not** implement leases, change the recovery log, resolve the edition-gate protocol, freeze a component, or constitute a component review. The hosted-edition release path remains a separate later gate, not a prerequisite for initial collection or this notification contract.
 
 {unverified} I cannot reconstruct every decision made during the long session from the current context. The status above is grounded in the cited repository files, commits and your recorded instructions; it is not a comprehensive audit of every commit against every plan criterion.
+
+## 6. M1 dependency: lifecycle-owned publication protection
+
+{read: ../components/protection-coordination.md; ../../docs/memory/component-ownership-baseline.md} The coordinated local cutover introduces lifecycle-owned protection identities, backfills blocked requests, and switches the public view and eligibility readers together. The existing edition gate and the request's own workflow milestone remain. Parental-editions-only restrictions and recovery's manual hiding remain separate protections. The cutover is not a gate-order fix or a completed recovery protocol.
+
+{verified: disposable PostgreSQL migration rehearsal} A synthetic forward migration backfilled blocked requests while leaving nonblocked and account-only requests without testimony unprotected. The local tests cover separate identities, rollback and both orderings against moderation under the existing gate. No protection-clearing operation is supplied yet; future clearing must identify its exact source and satisfy the journal's after-commit rule. Do not apply these migrations to the configured existing database until its history and data provenance have been investigated on a protected copy. A real rollout requires quiescing old writers or a proven compatible cutover.

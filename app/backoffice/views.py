@@ -34,17 +34,14 @@ def queue(request: HttpRequest) -> HttpResponse:
     moderator = moderator_for_session(request.session)
     if moderator is None:
         return redirect("backoffice:login")
-    from django.db.models import Exists, OuterRef, Subquery
+    from django.db.models import OuterRef, Subquery
 
-    from privacy_service.models import WithdrawalRequest
+    from core.protection import protected_testimony_ids
 
     latest = (
         Revision.objects.filter(testimony_id=OuterRef("testimony_id"))
         .order_by("-sequence")
         .values("pk")[:1]
-    )
-    blocked = WithdrawalRequest.objects.filter(
-        testimony_id=OuterRef("testimony_id"), blocked=True
     )
     candidates = (
         Revision.objects.filter(
@@ -52,8 +49,7 @@ def queue(request: HttpRequest) -> HttpResponse:
             testimony__active_legal_hold__isnull=True,
             pk__in=Subquery(latest),
         )
-        .annotate(withdrawal_blocked=Exists(blocked))
-        .filter(withdrawal_blocked=False)
+        .exclude(testimony_id__in=protected_testimony_ids())
         .exclude(testimony__moderationrecord__state="scheduled")
         .select_related("testimony")
         .order_by("submitted_at", "pk")
@@ -102,7 +98,7 @@ def candidate(request: HttpRequest, revision_id: int) -> HttpResponse:
 
     from backoffice.forms import CandidateDecisionForm
     from backoffice.workbench import Intent, stage
-    from privacy_service.models import WithdrawalRequest
+    from core.protection import is_protected
 
     if moderator_for_session(request.session) is None:
         return redirect("backoffice:login")
@@ -118,9 +114,7 @@ def candidate(request: HttpRequest, revision_id: int) -> HttpResponse:
         state="pending",
         testimony__active_legal_hold__isnull=True,
     )
-    if WithdrawalRequest.objects.filter(
-        testimony=revision.testimony, blocked=True
-    ).exists():
+    if is_protected(revision.testimony_id):
         from django.http import Http404
 
         raise Http404

@@ -46,7 +46,9 @@ class RecoveryRecord:
     account_id: int | None = None
     public_id: int | None = None
     revision_number: int | None = None
-    scope: Literal["testimony", "account", "parental-editions-only"] = "testimony"
+    scope: Literal[
+        "testimony", "account", "parental-editions-only", "never-published"
+    ] = "testimony"
     request_id: int | None = None
     edition_ids: tuple[str, ...] = ()
     effective_at: str | None = None
@@ -56,8 +58,25 @@ class RecoveryRecord:
             raise ValueError("operation ID must be a UUID")
         if type(self.order) is not int:
             raise ValueError("ordering position is required")
-        if self.scope not in {"testimony", "account", "parental-editions-only"}:
+        if self.scope not in {
+            "testimony",
+            "account",
+            "parental-editions-only",
+            "never-published",
+        }:
             raise ValueError("unsupported recovery scope")
+        if self.scope == "never-published" and (
+            self.kind != "erasure"
+            or self.testimony_id is None
+            or self.revision_id is None
+            or self.account_id is None
+            or self.public_id is not None
+            or self.revision_number is not None
+            or self.request_id is not None
+            or self.edition_ids
+            or self.effective_at is None
+        ):
+            raise ValueError("never-published erasure requires an exact private target")
         if self.scope == "testimony" and self.testimony_id is None:
             raise ValueError("testimony scope requires a testimony")
         if self.scope == "account" and self.account_id is None:

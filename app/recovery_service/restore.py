@@ -243,6 +243,69 @@ def require_resolved_recovery_cases() -> None:
         raise ValueError("unresolved recovery cases prevent reopening")
 
 
+def stage_never_published_erasures(records: list[RecoveryRecord]) -> dict[str, str]:
+    """Record committed private erasures for manual offline reconciliation.
+
+    Call only after independently loading and authenticating the complete current
+    inventory, with the service isolated. Prepared-only evidence rejects the
+    inventory before any writes. Matching locators are not proof that the restored
+    row is the erased submission or authority to delete it. No content or
+    testimony rows are changed and no tombstone is created. The returned status
+    describes only the restored locators; every new case remains unresolved.
+    """
+    from core.models import Revision, Testimony
+    from recovery_service.models import RecoveryCase
+
+    if not records:
+        raise ValueError("a verified nonempty journal inventory is required")
+    resolved = reconcile_records(records)
+    erasures = [
+        record
+        for record in resolved
+        if record.kind == "erasure" and record.scope == "never-published"
+    ]
+    statuses: dict[str, str] = {}
+    with transaction.atomic():
+        for record in erasures:
+            assert record.testimony_id is not None
+            assert record.revision_id is not None
+            assert record.account_id is not None
+            testimony = Testimony.objects.filter(pk=record.testimony_id).first()
+            if testimony is None:
+                status = "missing"
+            elif testimony.active_legal_hold_id is not None:
+                status = "held"
+            elif (
+                testimony.account_id != record.account_id
+                or testimony.public_id is not None
+                or testimony.state != "submitted"
+                or not Revision.objects.filter(
+                    pk=record.revision_id, testimony_id=record.testimony_id
+                ).exists()
+            ):
+                status = "mismatch"
+            else:
+                status = "matching-locators"
+            expected = {
+                "order": record.order,
+                "scope": "erasure-never-published",
+                "testimony_id": record.testimony_id,
+                "revision_id": record.revision_id,
+                "account_id": record.account_id,
+                "request_id": None,
+                "committed_evidence": True,
+            }
+            case, created = RecoveryCase.objects.get_or_create(
+                operation_id=record.operation_id, defaults=expected
+            )
+            if not created and any(
+                getattr(case, name) != value for name, value in expected.items()
+            ):
+                raise ValueError("recovery case conflicts with erasure evidence")
+            statuses[str(record.operation_id)] = status
+    return statuses
+
+
 def replay_completed_testimony_withdrawals(records: list[RecoveryRecord]) -> set[int]:
     """Replay established full-testimony erasures against an isolated restore.
 

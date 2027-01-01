@@ -37,6 +37,7 @@ def queue(request: HttpRequest) -> HttpResponse:
     from django.db.models import OuterRef, Subquery
 
     from core.protection import protected_testimony_ids
+    from core.review_eligibility import parentally_authorized_candidates
 
     latest = (
         Revision.objects.filter(testimony_id=OuterRef("testimony_id"))
@@ -44,7 +45,8 @@ def queue(request: HttpRequest) -> HttpResponse:
         .values("pk")[:1]
     )
     candidates = (
-        Revision.objects.filter(
+        parentally_authorized_candidates()
+        .filter(
             state="pending",
             testimony__active_legal_hold__isnull=True,
             pk__in=Subquery(latest),
@@ -99,6 +101,7 @@ def candidate(request: HttpRequest, revision_id: int) -> HttpResponse:
     from backoffice.forms import CandidateDecisionForm
     from backoffice.workbench import Intent, stage
     from core.protection import is_protected
+    from core.review_eligibility import parentally_authorized_candidates
 
     if moderator_for_session(request.session) is None:
         return redirect("backoffice:login")
@@ -108,7 +111,9 @@ def candidate(request: HttpRequest, revision_id: int) -> HttpResponse:
         .values("pk")[:1]
     )
     revision = get_object_or_404(
-        Revision.objects.select_related("testimony", "testimony__archived_revision"),
+        parentally_authorized_candidates().select_related(
+            "testimony", "testimony__archived_revision"
+        ),
         pk=revision_id,
         pk__in=Subquery(latest),
         state="pending",

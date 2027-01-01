@@ -40,25 +40,25 @@ def test_two_authorities_and_independent_reservations_compose(client: Client) ->
     )
     revision = testimony.revisions.get()
     assert (
-        approve_candidate(
+        confirm_parental_authorization(
             testimony.pk,
             revision.pk,
-            "moderator",
+            "parent-proof",
+            sha256(b"receipt").hexdigest(),
             journal.reserve_public_id,
             journal.reserve_revision,
-            dispatch=dispatch_message,
         )
         is None
     )
     assert len(writer.calls) == 0
     assert client.get("/data/testimonies/1.json").status_code == 404
-    public_id = confirm_parental_authorization(
+    public_id = approve_candidate(
         testimony.pk,
         revision.pk,
-        "parent-proof",
-        sha256(b"receipt").hexdigest(),
+        "moderator",
         journal.reserve_public_id,
         journal.reserve_revision,
+        dispatch=dispatch_message,
     )
     assert public_id is not None
     assert len(writer.calls) == 2

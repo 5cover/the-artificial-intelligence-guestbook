@@ -9,7 +9,7 @@ from django.utils import timezone
 
 from backoffice.models import ModeratorCredential
 from core.models import Account, ModerationRecord, Revision
-from core.operations import Submission, submit_testimony
+from core.operations import Submission, confirm_parental_authorization, submit_testimony
 from privacy_service.models import EditionGate
 
 pytestmark = pytest.mark.django_db(transaction=True)
@@ -35,7 +35,7 @@ def signed_in(client: Client) -> None:
     assert response.status_code == 302
 
 
-def candidate() -> Revision:
+def candidate(*, confirmed: bool = True) -> Revision:
     EditionGate.objects.get_or_create(pk=1)
     account = Account.objects.create(email="child@example.org")
     testimony = submit_testimony(
@@ -49,7 +49,39 @@ def candidate() -> Revision:
             parent_token_hash=sha256(b"request").hexdigest(),
         ),
     )
-    return testimony.revisions.get()
+    revision = testimony.revisions.get()
+    if confirmed:
+        confirm_parental_authorization(
+            testimony.pk,
+            revision.pk,
+            "request",
+            sha256(b"withdrawal").hexdigest(),
+            lambda _t, _r: "1",
+        )
+    return revision
+
+
+def test_unconfirmed_candidate_is_hidden_until_parent_confirms(client: Client) -> None:
+    revision = candidate(confirmed=False)
+    signed_in(client)
+    candidate_url = reverse("backoffice:candidate", args=[revision.pk])
+    assert candidate_url.encode() not in client.get(reverse("backoffice:queue")).content
+    assert (
+        client.get(reverse("backoffice:candidate", args=[revision.pk])).status_code
+        == 404
+    )
+    confirm_parental_authorization(
+        revision.testimony_id,
+        revision.pk,
+        "request",
+        sha256(b"withdrawal").hexdigest(),
+        lambda _t, _r: "1",
+    )
+    assert (
+        client.get(reverse("backoffice:candidate", args=[revision.pk])).status_code
+        == 200
+    )
+    assert candidate_url.encode() in client.get(reverse("backoffice:queue")).content
 
 
 def test_stage_then_apply_return_with_authenticated_session(client: Client) -> None:

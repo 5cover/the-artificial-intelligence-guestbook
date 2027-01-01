@@ -9,7 +9,7 @@ from accounts.notification_recipient import load_account_email
 from core.models import Account, ModerationRecord, Revision
 from core.moderation import return_candidate
 from core.notification_content import load_moderation_content
-from core.operations import Submission, submit_testimony
+from core.operations import Submission, confirm_parental_authorization, submit_testimony
 from guestbook.notification_delivery import complete, dispatch_message
 from notifications.models import OutcomeMessage
 from notifications.service import deliver_one
@@ -32,6 +32,13 @@ def decide() -> ModerationRecord:
             parent_email="parent@example.org",
             parent_token_hash=sha256(b"request").hexdigest(),
         ),
+    )
+    confirm_parental_authorization(
+        testimony.pk,
+        testimony.revisions.get().pk,
+        "request",
+        sha256(b"withdrawal").hexdigest(),
+        lambda _t, _r: "1",
     )
     return return_candidate(
         testimony.pk,

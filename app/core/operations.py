@@ -36,6 +36,7 @@ from .models import (
     Testimony,
 )
 from .protection import is_protected
+from .review_eligibility import require_review_authorization
 
 
 @dataclass(frozen=True)
@@ -525,6 +526,7 @@ def approve_candidate(
     revision = _current(testimony, revision_id)
     if revision.state != "pending":
         raise OperationRefused("candidate already reviewed")
+    require_review_authorization(revision)
     now = timezone.now()
     revision.state = "approved"
     revision.reviewed_at = now
@@ -564,8 +566,8 @@ def confirm_parental_authorization(
 ) -> str | None:
     """Consume the current, unexpired parent request and record consent once.
 
-    Confirmation and approval serialize on the testimony. The second decision
-    installs the baseline in the same transaction, after identifier reservation.
+    Confirmation makes a pending candidate eligible for later review. An older
+    candidate already approved before confirmation is not installed automatically.
     """
     if not re.fullmatch(r"[0-9a-f]{64}", withdrawal_hash):
         raise OperationRefused("invalid withdrawal token digest")
@@ -604,7 +606,7 @@ def confirm_parental_authorization(
         ]
     )
     request.delete()
-    return _install_if_ready(testimony, revision, reserve, reserve_revision)
+    return None
 
 
 def has_standing_authorization(testimony: Testimony, before_sequence: int) -> bool:

@@ -9,6 +9,7 @@ from core.operations import (
     OperationRefused,
     Submission,
     approve_candidate,
+    confirm_parental_authorization,
     submit_testimony,
 )
 from guestbook.notification_delivery import dispatch_message
@@ -20,7 +21,7 @@ pytestmark = pytest.mark.django_db(transaction=True)
 def candidate() -> Testimony:
     EditionGate.objects.get_or_create(pk=1)
     account = Account.objects.create(email="child@example.org")
-    return submit_testimony(
+    testimony = submit_testimony(
         account.pk,
         Submission(
             body="A testimony",
@@ -31,13 +32,21 @@ def candidate() -> Testimony:
             parent_token_hash=sha256(b"request").hexdigest(),
         ),
     )
+    confirm_parental_authorization(
+        testimony.pk,
+        testimony.revisions.get().pk,
+        "request",
+        sha256(b"withdrawal").hexdigest(),
+        lambda _t, _r: "1",
+    )
+    return testimony
 
 
 def no_hide(testimony_id: int, revision_id: int) -> None:
     raise AssertionError("no baseline is being hidden")
 
 
-def test_return_records_guidance_and_invalidates_parent_request() -> None:
+def test_return_records_guidance_after_parental_confirmation() -> None:
     testimony = candidate()
     revision = testimony.revisions.get()
     record = return_candidate(
@@ -121,7 +130,7 @@ def test_database_rejects_scheduled_decision_without_due_time() -> None:
 def test_return_hiding_requires_instruction_and_keeps_baseline() -> None:
     from django.utils import timezone
 
-    from core.models import Revision
+    from core.models import ConsentRecord, Revision
 
     EditionGate.objects.get_or_create(pk=1)
     account = Account.objects.create(email="owner@example.org")
@@ -145,6 +154,13 @@ def test_return_hiding_requires_instruction_and_keeps_baseline() -> None:
         body="private edit",
         language="en",
         submitted_at=timezone.now(),
+    )
+    ConsentRecord.objects.create(
+        testimony=testimony,
+        revision=revision,
+        declared_age_band="16-or-over",
+        publication_consent_at=timezone.now(),
+        consent_locale="en",
     )
 
     def fail(testimony_id: int, revision_id: int) -> None:

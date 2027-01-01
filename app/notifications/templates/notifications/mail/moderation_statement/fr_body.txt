@@ -1,6 +1,6 @@
 {% autoescape off %}Bonjour,
 
-{% if decision.decision == 'return' %}Votre version vous est retournée pour correction.{% elif decision.decision == 'return-and-hide' %}Votre version vous est retournée pour correction et la version précédente a été masquée.{% elif decision.decision == 'refuse' %}Votre témoignage a été refusé. Sa suppression est prévue le {{ decision.effect_due_at }} ; elle n'a pas encore eu lieu.{% elif decision.decision == 'approve' %}Votre version a été approuvée. Sa publication peut encore dépendre d'une confirmation parentale.{% else %}Une décision de modération a été enregistrée : {{ decision.decision }}.{% endif %}
+{% if decision.decision == 'return' %}Votre version vous est retournée pour correction.{% elif decision.decision == 'return-and-hide' %}Votre version vous est retournée pour correction et la version précédente a été masquée.{% elif decision.decision == 'refuse' %}Votre témoignage a été refusé. Sa suppression est prévue le {{ decision.effect_due_at }} ; elle n'a pas encore eu lieu.{% elif decision.decision == 'approve' %}Votre version a été approuvée.{% else %}Une décision de modération a été enregistrée : {{ decision.decision }}.{% endif %}
 
 {% if decision.reason %}Motif et indications : {{ decision.reason }}
 

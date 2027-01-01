@@ -14,6 +14,7 @@ from backoffice.cases import (
 from core.models import ModerationRecord, OperatorCase, ParentalRequest, Testimony
 from core.operations import OperationRefused, _current, _moderation_notice_visibility
 from core.protection import is_protected
+from core.review_eligibility import require_review_authorization
 from privacy_service.models import EditionGate
 
 
@@ -52,6 +53,7 @@ def return_candidate(
     revision = _current(testimony, revision_id)
     if revision.state != "pending":
         raise OperationRefused("candidate already reviewed")
+    require_review_authorization(revision)
     if hide_baseline and testimony.state != "published":
         raise OperationRefused("no published baseline to hide")
     if hide_baseline:
@@ -152,6 +154,7 @@ def schedule_refusal(
         raise OperationRefused("refusal requires a never-published submission")
     if revision.state != "pending":
         raise OperationRefused("candidate already reviewed")
+    require_review_authorization(revision)
     if ModerationRecord.objects.filter(testimony=testimony, state="scheduled").exists():
         raise OperationRefused("a decision is already scheduled")
     now = timezone.now()

@@ -50,7 +50,7 @@ def test_protection_and_moderation_serialize_on_the_existing_gate(
     from django.utils import timezone
 
     from core.domain import OperationRefused
-    from core.models import Revision
+    from core.models import ConsentRecord, Revision
     from core.moderation import return_candidate
 
     testimony = published()
@@ -62,6 +62,13 @@ def test_protection_and_moderation_serialize_on_the_existing_gate(
         body="pending edit",
         language="en",
         submitted_at=timezone.now(),
+    )
+    ConsentRecord.objects.create(
+        testimony=testimony,
+        revision=revision,
+        declared_age_band="16-or-over",
+        publication_consent_at=timezone.now(),
+        consent_locale="en",
     )
     first_effect = Event()
     second_started = Event()

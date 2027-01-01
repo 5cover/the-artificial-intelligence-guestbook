@@ -1,6 +1,6 @@
 {% autoescape off %}Hello,
 
-{% if decision.decision == 'return' %}Your candidate was returned for correction.{% elif decision.decision == 'return-and-hide' %}Your candidate was returned for correction and the previous version was hidden.{% elif decision.decision == 'refuse' %}Your submission was refused. Its deletion is scheduled for {{ decision.effect_due_at }}; it has not yet been erased.{% elif decision.decision == 'approve' %}Your candidate was approved. Publication may still depend on parental confirmation.{% else %}A moderation decision was recorded: {{ decision.decision }}.{% endif %}
+{% if decision.decision == 'return' %}Your candidate was returned for correction.{% elif decision.decision == 'return-and-hide' %}Your candidate was returned for correction and the previous version was hidden.{% elif decision.decision == 'refuse' %}Your submission was refused. Its deletion is scheduled for {{ decision.effect_due_at }}; it has not yet been erased.{% elif decision.decision == 'approve' %}Your candidate was approved.{% else %}A moderation decision was recorded: {{ decision.decision }}.{% endif %}
 
 {% if decision.reason %}Reason and guidance: {{ decision.reason }}
 

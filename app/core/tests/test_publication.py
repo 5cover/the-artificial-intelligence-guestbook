@@ -86,9 +86,12 @@ def confirm_parental_authorization(
     )
 
 
-def test_approval_then_confirmation(candidate: tuple[Testimony, int]) -> None:
+def test_approval_is_refused_before_parental_confirmation(
+    candidate: tuple[Testimony, int],
+) -> None:
     testimony, revision = candidate
-    assert approve_candidate(testimony.pk, revision, "moderator", reserve) is None
+    with pytest.raises(OperationRefused):
+        approve_candidate(testimony.pk, revision, "moderator", reserve)
     testimony.refresh_from_db()
     assert testimony.public_id is None
     assert (
@@ -99,14 +102,65 @@ def test_approval_then_confirmation(candidate: tuple[Testimony, int]) -> None:
             sha256(b"withdrawal-token").hexdigest(),
             reserve,
         )
-        == "1"
+        is None
     )
     testimony.refresh_from_db()
-    assert testimony.public_id == "1"
+    assert testimony.public_id is None
     assert not ParentalRequest.objects.exists()
     assert (
         ConsentRecord.objects.get(revision_id=revision).parental_consent_at is not None
     )
+    assert approve_candidate(testimony.pk, revision, "moderator", reserve) == "1"
+
+
+def test_return_and_refusal_are_refused_before_parental_confirmation(
+    candidate: tuple[Testimony, int],
+) -> None:
+    from core.moderation import return_candidate, schedule_refusal
+
+    testimony, revision = candidate
+    with pytest.raises(OperationRefused):
+        return_candidate(
+            testimony.pk,
+            revision,
+            "moderator",
+            "Rule 1",
+            None,
+            hide_baseline=False,
+            prepare_hide=lambda _t, _r: None,
+            dispatch=dispatch_message,
+        )
+    with pytest.raises(OperationRefused):
+        schedule_refusal(
+            testimony.pk,
+            revision,
+            "moderator",
+            "Rule 1",
+            None,
+            dispatch=dispatch_message,
+        )
+    assert not ModerationRecord.objects.exists()
+    assert ParentalRequest.objects.filter(revision_id=revision).exists()
+
+
+def test_confirmation_does_not_publish_legacy_preapproved_candidate(
+    candidate: tuple[Testimony, int],
+) -> None:
+    testimony, revision_id = candidate
+    testimony.revisions.filter(pk=revision_id).update(state="approved")
+    assert (
+        confirm_parental_authorization(
+            testimony.pk,
+            revision_id,
+            "request-token",
+            sha256(b"withdrawal-token").hexdigest(),
+            reserve,
+        )
+        is None
+    )
+    testimony.refresh_from_db()
+    assert testimony.public_id is None
+    assert testimony.revisions.get(pk=revision_id).state == "approved"
 
 
 def test_confirmation_then_approval(candidate: tuple[Testimony, int]) -> None:
@@ -185,7 +239,8 @@ def test_conflicting_edit_stays_hidden_until_confirmed_and_approved() -> None:
     testimony.refresh_from_db()
     assert testimony.state == "awaiting-edit"
     assert instructions == [(testimony.pk, initial.pk)]
-    assert approve_candidate(testimony.pk, candidate.pk, "moderator", reserve) is None
+    with pytest.raises(OperationRefused):
+        approve_candidate(testimony.pk, candidate.pk, "moderator", reserve)
     assert testimony.revisions.get(pk=initial.pk).body == "first"
     request = ParentalRequest.objects.get(revision=candidate)
     ParentalRequest.objects.filter(pk=request.pk).update(expires_at=timezone.now())

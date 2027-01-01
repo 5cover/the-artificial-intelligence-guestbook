@@ -72,6 +72,13 @@ def test_return_records_visibility_from_the_decision_transaction(
     candidate = Revision.objects.create(
         testimony=testimony, sequence=2, state="pending", submitted_at=timezone.now()
     )
+    ConsentRecord.objects.create(
+        testimony=testimony,
+        revision=candidate,
+        declared_age_band="16-or-over",
+        publication_consent_at=timezone.now(),
+        consent_locale="en",
+    )
     with patch("notifications.service.transaction.on_commit"):
         record = return_candidate(
             testimony.pk,

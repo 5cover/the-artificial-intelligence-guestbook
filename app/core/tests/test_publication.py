@@ -436,10 +436,103 @@ def test_standing_parental_authorization_covers_later_edit(
         Submission("updated", "en", "under-16", "en"),
         lambda _t, _r: None,
     )
+    from core.domain import decide_edit_supersession
+
+    plan = decide_edit_supersession(
+        current_revision_id=initial,
+        baseline_revision_id=initial,
+        old_request_id=None,
+        proposed_age_band="under-16",
+        standing_authorization=True,
+    )
+    assert plan.clear_revision_id is None and not plan.needs_parental_request
+    assert testimony.revisions.get(pk=initial).body == "Hello"
     assert not ParentalRequest.objects.filter(revision=edit).exists()
     assert (
         approve_candidate(testimony.pk, edit.pk, "moderator", reserve, reserve_next)
         == "1"
+    )
+
+
+def test_unexposed_parent_confirmation_does_not_cover_replacement(
+    candidate: tuple[Testimony, int],
+) -> None:
+    from core.domain import decide_edit_supersession
+    from core.operations import submit_edit
+
+    testimony, initial_id = candidate
+    confirm_parental_authorization(
+        testimony.pk,
+        initial_id,
+        "request-token",
+        sha256(b"withdrawal-token").hexdigest(),
+        reserve,
+    )
+    initial = testimony.revisions.get(pk=initial_id)
+    assert initial.live_at is None and testimony.account_id is not None
+    plan = decide_edit_supersession(
+        current_revision_id=initial.pk,
+        baseline_revision_id=None,
+        old_request_id=None,
+        proposed_age_band="under-16",
+        standing_authorization=False,
+    )
+    with pytest.raises(OperationRefused, match="parental request required"):
+        submit_edit(
+            testimony.account_id,
+            Submission("edit", "en", "under-16", "en"),
+            lambda _t, _r: None,
+        )
+    initial.refresh_from_db()
+    assert initial.body == "Hello" and testimony.revisions.count() == 1
+    replacement = submit_edit(
+        testimony.account_id,
+        Submission(
+            "edit",
+            "en",
+            "under-16",
+            "en",
+            parent_email="parent@example.org",
+            parent_token_hash=sha256(b"new-token").hexdigest(),
+        ),
+        lambda _t, _r: None,
+    )
+    initial.refresh_from_db()
+    assert plan.clear_revision_id == initial.pk and initial.body is None
+    assert (
+        plan.needs_parental_request
+        and ParentalRequest.objects.filter(revision=replacement).exists()
+    )
+
+    old_request = ParentalRequest.objects.get(revision=replacement)
+    replacement_plan = decide_edit_supersession(
+        current_revision_id=replacement.pk,
+        baseline_revision_id=None,
+        old_request_id=old_request.pk,
+        proposed_age_band="under-16",
+        standing_authorization=False,
+    )
+    next_revision = submit_edit(
+        testimony.account_id,
+        Submission(
+            "next",
+            "en",
+            "under-16",
+            "en",
+            parent_token_hash=sha256(b"another-token").hexdigest(),
+        ),
+        lambda _t, _r: None,
+    )
+    replacement.refresh_from_db()
+    assert replacement_plan.delete_request_id == old_request.pk
+    assert not ParentalRequest.objects.filter(pk=old_request.pk).exists()
+    assert (
+        replacement_plan.clear_revision_id == replacement.pk
+        and replacement.body is None
+    )
+    assert (
+        ParentalRequest.objects.get(revision=next_revision).parent_email
+        == "parent@example.org"
     )
 
 

@@ -22,6 +22,7 @@ from backoffice.cases import review_request_pending
 
 from .domain import (
     CandidateFacts,
+    decide_edit_supersession,
     decide_edit_visibility,
     decide_installation,
     require_current_candidate,
@@ -748,11 +749,18 @@ def submit_edit(
     if current is None:
         raise OperationRefused("testimony has no candidate")
     old_request = ParentalRequest.objects.filter(revision=current).first()
-    need_parent = submission.age_band == "under-16" and not has_standing_authorization(
+    standing = submission.age_band == "under-16" and has_standing_authorization(
         testimony, current.sequence + 1
     )
+    supersession = decide_edit_supersession(
+        current_revision_id=current.pk,
+        baseline_revision_id=testimony.archived_revision_id,
+        old_request_id=old_request.pk if old_request is not None else None,
+        proposed_age_band=submission.age_band,
+        standing_authorization=standing,
+    )
     parent_email = old_request.parent_email if old_request else submission.parent_email
-    if need_parent:
+    if supersession.needs_parental_request:
         if not parent_email or not submission.parent_token_hash:
             raise OperationRefused("parental request required")
         parent_email = _parent_address(parent_email, account.email)
@@ -772,9 +780,13 @@ def submit_edit(
     )
     if visibility.prepare_hide_revision_id is not None:
         prepare_hide(testimony.pk, visibility.prepare_hide_revision_id)
-    if old_request:
+    if supersession.delete_request_id is not None:
+        assert (
+            old_request is not None and old_request.pk == supersession.delete_request_id
+        )
         old_request.delete()
-    if current.pk != testimony.archived_revision_id:
+    if supersession.clear_revision_id is not None:
+        assert current.pk == supersession.clear_revision_id
         _clear_revision_payload(current)
     now = timezone.now()
     revision = Revision.objects.create(
@@ -792,7 +804,7 @@ def submit_edit(
         publication_consent_at=now,
         consent_locale=submission.locale,
     )
-    if need_parent:
+    if supersession.needs_parental_request:
         assert parent_email is not None and submission.parent_token_hash is not None
         ParentalRequest.objects.create(
             revision=revision,

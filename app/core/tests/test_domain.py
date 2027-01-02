@@ -6,8 +6,10 @@ import pytest
 
 from core.domain import (
     CandidateFacts,
+    EditSupersessionDecision,
     EditVisibilityDecision,
     OperationRefused,
+    decide_edit_supersession,
     decide_edit_visibility,
     decide_installation,
     require_current_candidate,
@@ -104,6 +106,35 @@ def test_edit_visibility_no_baseline_preserves_existing_behavior() -> None:
         contributor_hiding=None,
         hide_until_approved=True,
     ) == EditVisibilityDecision(None, "submitted", "until-approved")
+
+
+@pytest.mark.parametrize(
+    ("baseline", "old_request", "age", "standing", "expected"),
+    [
+        (5, None, "16-or-over", False, EditSupersessionDecision(None, None, False)),
+        (5, 9, "under-16", False, EditSupersessionDecision(9, 6, True)),
+        (5, 9, "under-16", True, EditSupersessionDecision(9, 6, False)),
+        (5, 9, "16-or-over", False, EditSupersessionDecision(9, 6, False)),
+    ],
+)
+def test_edit_supersession_decisions(
+    baseline: int,
+    old_request: int | None,
+    age: str,
+    standing: bool,
+    expected: EditSupersessionDecision,
+) -> None:
+    current = 5 if old_request is None else 6
+    assert (
+        decide_edit_supersession(
+            current_revision_id=current,
+            baseline_revision_id=baseline,
+            old_request_id=old_request,
+            proposed_age_band=age,
+            standing_authorization=standing,
+        )
+        == expected
+    )
 
 
 def test_approval_and_parent_authority_are_both_required() -> None:

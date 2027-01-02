@@ -52,6 +52,10 @@ This file records the active reconciliation task stack: the work being pursued, 
 
 {read: ../../app/core/domain.py; ../../app/core/operations.py; ../../docs/specs/data-model/Testimony.md} The edit-time baseline and hiding decision is now a pure lifecycle decision with adapter agreement checks. Existing behavior permits `until-approved` hiding for a submitted testimony with no baseline, contrary to the specification's submitted-state table. The extraction preserves and explicitly tests that discrepancy; it must be corrected as lifecycle component work, not treated as specification compliance or an accepted risk. Other lifecycle decisions and M4 coordination remain unfinished.
 
+{read: ../../app/core/domain.py; ../../app/core/operations.py; ../../app/core/tests/test_publication.py} Edit supersession decisions now determine which private candidate and old parental request to retire, and whether a replacement needs parental confirmation. The adapter retains the existing locked standing-authorization lookup; its independent correctness and the complete lifecycle core remain unproven.
+
+{read: ../../app/core/operations.py; ../../docs/specs/data-model/Testimony.md#contributor-hiding} The current contributor-hiding operation refuses changes while a hold or protection is active; the specification permits clearing contributor hiding without overriding a hold. Investigate and reconcile that mismatch during lifecycle completion. A bounded source search found no production caller, so extracting the incomplete operation is not a prerequisite for unrelated structural work.
+
 {read: ../../docs/specs/back-office.md#intake; ../architecture/components-and-contracts.md; ../../app/core/operations.py} First-submission intake control is not implemented. The specification defines a daily limit and manual pause, but the inspected requirements do not define the daily window or time zone; the architecture's counter and lock are a proposal, not an accepted mechanism. Settle the applicable handoff before independent submission completion; it does not block unrelated structural work.
 
 {read: ../../app/backoffice/cases.py; ../../app/core/moderation.py; ../../app/backoffice/workbench.py} Case registration passes an integer case ID through lifecycle to the workbench, rather than exposing the back-office model instance. The back-office and lifecycle/moderation reviews depend on this handoff; check their applicability at their stable handoffs, as described in item 4.
@@ -60,7 +64,7 @@ This file records the active reconciliation task stack: the work being pursued, 
 
 {read: ../../app/backoffice/templates/backoffice/notifications.html; ../../docs/specs/data-model/OutboxMessage.md} Partial manual retry and failure evidence were implemented while working on the seam. Preserve them, but do not require complete notification workflows, independent monitoring, or the fifth-failure rule before advancing unrelated structural work. Those remain unfinished requirements, not accepted risks. The [notification contract](NOTIFICATION_INTERACTION_CONTRACT.md) records the remaining limits.
 
-{verified: uv run --locked --env-file .env pytest -x --tb=short -q --disable-warnings} The last full test run reported 380 passed. It did not prove the missing concurrency protocol, release readiness, deployed role permissions, or a safe migration of the existing database.
+{verified: uv run --locked --env-file .env pytest -x --tb=short -q --disable-warnings} The last full test run reported 385 passed. It did not prove the missing concurrency protocol, release readiness, deployed role permissions, or a safe migration of the existing database.
 
 ## 6. M1 dependency: exact publication-protection clearing
 

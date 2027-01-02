@@ -8,6 +8,33 @@ class OperationRefused(Exception):
 
 
 @dataclass(frozen=True)
+class EditSupersessionDecision:
+    delete_request_id: int | None
+    clear_revision_id: int | None
+    needs_parental_request: bool
+
+
+def decide_edit_supersession(
+    *,
+    current_revision_id: int,
+    baseline_revision_id: int | None,
+    old_request_id: int | None,
+    proposed_age_band: str,
+    standing_authorization: bool,
+) -> EditSupersessionDecision:
+    """Decide which old candidate facts to retire and whether to request consent."""
+    return EditSupersessionDecision(
+        delete_request_id=old_request_id,
+        clear_revision_id=(
+            current_revision_id if current_revision_id != baseline_revision_id else None
+        ),
+        needs_parental_request=(
+            proposed_age_band == "under-16" and not standing_authorization
+        ),
+    )
+
+
+@dataclass(frozen=True)
 class EditVisibilityDecision:
     prepare_hide_revision_id: int | None
     testimony_state: str

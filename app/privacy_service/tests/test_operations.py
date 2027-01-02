@@ -473,3 +473,72 @@ def test_erasure_prepare_failure_preserves_private_content_and_prior_block() -> 
         testimony.state == "published" and testimony.archived_revision_id == revision.pk
     )
     assert revision.body == "retained until safe"
+
+
+@pytest.mark.django_db(transaction=True)
+def test_published_erasure_rolls_back_confirmation_and_snapshot_on_lifecycle_failure() -> (
+    None
+):
+    from unittest.mock import patch
+
+    now = timezone.now()
+    EditionGate.objects.get_or_create(pk=1)
+    account = Account.objects.create(email="rollback@example.test")
+    testimony = Testimony.objects.create(
+        account=account,
+        state="published",
+        public_id="15",
+        received_at=now,
+        published_at=now,
+    )
+    revision = Revision.objects.create(
+        testimony=testimony,
+        sequence=1,
+        state="approved",
+        body="retained",
+        language="en",
+        submitted_at=now,
+    )
+    testimony.archived_revision = revision
+    testimony.save(update_fields=["archived_revision"])
+    request = WithdrawalRequest.objects.create(
+        testimony=testimony,
+        scope="testimony",
+        requested_at=now,
+        verified_at=now,
+        blocked=True,
+    )
+    confirmation = WithdrawalConfirmation.objects.create(
+        request=request,
+        testimony=testimony,
+        scope="testimony",
+        token_hash="a" * 64,
+        expires_at=now,
+    )
+    release = EditionRelease.objects.create(
+        edition_id="2026.8",
+        state="blocked",
+        frozen_snapshot={"testimonies": [{"public_id": "15"}]},
+    )
+    EditionMembership.objects.create(
+        release=release, testimony=testimony, revision=revision, consent_path="self"
+    )
+
+    def fail(_testimony: Testimony, _now: object) -> None:
+        assert not WithdrawalConfirmation.objects.filter(pk=confirmation.pk).exists()
+        raise RuntimeError("lifecycle mutation failed")
+
+    with patch("privacy_service.operations.erase_published_payload", side_effect=fail):
+        with pytest.raises(RuntimeError, match="lifecycle mutation failed"):
+            erase_published_testimony(request.pk, now, lambda _: None, lambda _: None)
+
+    testimony.refresh_from_db()
+    release.refresh_from_db()
+    request.refresh_from_db()
+    assert WithdrawalConfirmation.objects.filter(pk=confirmation.pk).exists()
+    assert release.frozen_snapshot == {"testimonies": [{"public_id": "15"}]}
+    assert (
+        testimony.state == "published" and testimony.archived_revision_id == revision.pk
+    )
+    assert Revision.objects.get(pk=revision.pk).body == "retained"
+    assert request.erasure_committed_at is None

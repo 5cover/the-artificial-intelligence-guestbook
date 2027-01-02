@@ -28,6 +28,8 @@ This file records the active reconciliation task stack: the work being pursued, 
 
 {read: ../components/typed-recovery-log.md#m1-erasure-transaction-handoff} The erasure handoff identifies the sanctioned journal entry points, actual commit boundary, exact target and uncertain confirmation behavior. Withdrawal, recovery and lifecycle reviews must account for it at their stable handoffs; journal coordination and recovery verification remain M4 work.
 
+{read: ../../app/core/erasure.py; ../../app/privacy_service/operations.py; ../../app/recovery_service/restore.py; ../../docs/specs/deletion-lifecycle.md#erase-order} Published-withdrawal testimony, consent and revision mutation now belongs to lifecycle; privacy still owns snapshot and confirmation handling, and recovery still calls the privacy composition. The confirmation deletion moved immediately before lifecycle mutation in the same transaction. The existing code deletes parental requests with revisions after reducing consent, whereas the specification orders parental-request deletion first. Resolve that discrepancy as part of the common erase plan; this separation is not a pure plan or complete recovery proof.
+
 **Why this matters:** recovery must prevent a restored backup from silently undoing known erasures or protections, within the losses and operational burden you explicitly accepted.
 
 ## 4. Second and third requested steps: stabilize, then review components
@@ -64,7 +66,7 @@ This file records the active reconciliation task stack: the work being pursued, 
 
 {read: ../../app/backoffice/templates/backoffice/notifications.html; ../../docs/specs/data-model/OutboxMessage.md} Partial manual retry and failure evidence were implemented while working on the seam. Preserve them, but do not require complete notification workflows, independent monitoring, or the fifth-failure rule before advancing unrelated structural work. Those remain unfinished requirements, not accepted risks. The [notification contract](NOTIFICATION_INTERACTION_CONTRACT.md) records the remaining limits.
 
-{verified: uv run --locked --env-file .env pytest -x --tb=short -q --disable-warnings} The last full test run reported 385 passed. It did not prove the missing concurrency protocol, release readiness, deployed role permissions, or a safe migration of the existing database.
+{verified: uv run --locked --env-file .env pytest -x --tb=short -q --disable-warnings} The last full test run reported 387 passed. It did not prove the missing concurrency protocol, release readiness, deployed role permissions, or a safe migration of the existing database.
 
 ## 6. M1 dependency: exact publication-protection clearing
 

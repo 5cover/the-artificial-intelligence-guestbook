@@ -176,6 +176,37 @@ def test_completed_withdrawal_replays_against_pre_action_snapshot() -> None:
     assert Client().get("/data/testimonies/32.json").status_code == 410
 
 
+def test_completed_withdrawal_erases_older_backup_revision() -> None:
+    from dataclasses import replace
+    from uuid import uuid4
+
+    from recovery_service.journal import RecoveryRecord
+    from recovery_service.restore import replay_completed_testimony_withdrawals
+
+    now = datetime.now(UTC)
+    testimony, request = withdrawal_fixture(now)
+    old_revision_id = testimony.archived_revision_id
+    assert old_revision_id is not None and testimony.account_id is not None
+    record = RecoveryRecord(
+        uuid4(),
+        "erasure",
+        "prepared",
+        123,
+        testimony.pk,
+        revision_id=old_revision_id + 100000,
+        account_id=testimony.account_id,
+        public_id=32,
+        request_id=request.pk,
+        effective_at=now.isoformat(),
+    )
+    assert replay_completed_testimony_withdrawals(
+        [record, replace(record, stage="committed")]
+    ) == {testimony.pk}
+    testimony.refresh_from_db()
+    assert testimony.state == "withdrawn"
+    assert not Revision.objects.filter(testimony=testimony).exists()
+
+
 def test_unconfirmed_erasure_and_active_hold_never_remove_snapshot_content() -> None:
     from dataclasses import replace
     from uuid import uuid4

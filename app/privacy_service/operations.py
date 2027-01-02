@@ -10,6 +10,7 @@ from django.db import transaction
 
 from accounts.authentication import lock_email
 from accounts.models import SignInToken
+from core.erasure import erase_published_payload
 from core.identification import record_identification
 from core.models import (
     Account,
@@ -232,34 +233,8 @@ def _erase_published_payload(testimony: Testimony, now: datetime) -> None:
         ]
         release.frozen_snapshot = snapshot
         release.save(update_fields=["frozen_snapshot"])
-    testimony.state = "withdrawn"
-    testimony.account = None
-    testimony.archived_revision = None
-    testimony.contributor_hiding = None
-    testimony.licence = None
-    testimony.received_at = None
-    testimony.published_at = None
-    testimony.withdrawn_at = now
-    testimony.save(
-        update_fields=[
-            "state",
-            "account",
-            "archived_revision",
-            "contributor_hiding",
-            "licence",
-            "received_at",
-            "published_at",
-            "withdrawn_at",
-        ]
-    )
-    ConsentRecord.objects.filter(testimony=testimony).update(
-        revision=None,
-        declared_age_band=None,
-        consent_locale=None,
-        parent_withdrawal_token_hash=None,
-    )
     WithdrawalConfirmation.objects.filter(testimony=testimony).delete()
-    Revision.objects.filter(testimony=testimony).delete()
+    erase_published_payload(testimony, now)
 
 
 def erase_published_testimony(

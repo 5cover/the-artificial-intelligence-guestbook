@@ -36,15 +36,19 @@ This file records the active reconciliation task stack: the work being pursued, 
 
 **Why the sequence matters:** once the structural baseline is stable, an independent reviewer can judge one component against a known contract without having to reconstruct another implementation agent's reasoning or a moving boundary.
 
+**Handoff approach:** preserve existing reviews without repeatedly updating or redoing them during structural migration. Record the components affected by a boundary change here; after their applicable migration prerequisites are stable, assess each existing review once against the resulting contract and update or redo only what is needed. Functional completion remains subsequent component work unless it blocks a structural acceptance criterion.
+
 ## 5. M1 notification and case boundaries
 
 {read: NOTIFICATION_INTERACTION_CONTRACT.md; ../../app/guestbook/notification_delivery.py; ../../app/notifications/service.py} Lifecycle supplies visibility and moderation content; composition coordinates delivery completion and owner-supplied recipient facts. An import check prevents notification service imports of foreign domain implementations, but physical references, transaction contracts and deletion races still need work. Guarded service-case and moderation-record deletion tests do not establish safety of unguarded Django collector deletion.
+
+{read: ../../app/backoffice/cases.py; ../../app/core/moderation.py; ../../app/backoffice/workbench.py} Case registration passes an integer case ID through lifecycle to the workbench, rather than exposing the back-office model instance. The back-office and lifecycle/moderation reviews depend on this handoff; check their applicability at their stable handoffs, as described in item 4.
 
 {read: ../../app/backoffice/templates/backoffice/notifications.html; ../../docs/specs/data-model/OutboxMessage.md} Partial manual retry and failure evidence were implemented while working on the seam. Preserve them, but do not require complete notification workflows, independent monitoring, or the fifth-failure rule before advancing unrelated structural work. Those remain unfinished requirements, not accepted risks. The [notification contract](NOTIFICATION_INTERACTION_CONTRACT.md) records the remaining limits.
 
 {verified: uv run --locked --env-file .env pytest -x --tb=short -q --disable-warnings} The last full test run reported 367 passed. It did not prove the missing concurrency protocol, release readiness, deployed role permissions, or a safe migration of the existing database.
 
-## 6. Current M1 dependency: exact publication-protection clearing
+## 6. M1 dependency: exact publication-protection clearing
 
 {read: ../components/protection-coordination.md; ../../docs/memory/component-ownership-baseline.md; ../../app/core/protection.py} Lifecycle owns publication-protection identities and supplies set and query operations. Exact-source clearing is not implemented. The [exact-source clearing contract](../components/protection-coordination.md#m1-contract-exact-protection-clearing) states the intended ownership, stale-target, transaction and journal-lift boundaries; no clear operation is implemented.
 

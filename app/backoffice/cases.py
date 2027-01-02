@@ -111,7 +111,7 @@ def register_review_request(
     recorded_at: datetime,
     actor: str,
     reference: str,
-) -> OperatorCase:
+) -> int:
     """Open an appeal and append its receipt event in the caller's transaction."""
     _require_transaction()
     case = OperatorCase.objects.create(
@@ -129,7 +129,7 @@ def register_review_request(
         rule_or_request=reference,
         outcome="succeeded",
     )
-    return case
+    return case.pk
 
 
 def review_request_pending(testimony_id: int) -> bool:

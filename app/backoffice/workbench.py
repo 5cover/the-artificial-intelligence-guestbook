@@ -99,14 +99,14 @@ def apply(intention: Intent, moderator: str, *, dispatch: Callable[[int], None])
         return f"Refusal scheduled for {record.effect_due_at}. A statement is pending; erasure is not complete."
     if intention.action == "appeal":
         assert intention.received_at is not None and intention.decision_id is not None
-        case = register_appeal(
+        case_id = register_appeal(
             intention.testimony_id,
             intention.decision_id,
             moderator,
             datetime.fromisoformat(intention.received_at),
             intention.reason,
         )
-        return f"Review request registered as case {case.pk}; the scheduled effect is suspended."
+        return f"Review request registered as case {case_id}; the scheduled effect is suspended."
     assert intention.action == "cancel" and intention.decision_id is not None
     cancel_scheduled_decision(
         intention.testimony_id, intention.decision_id, moderator, intention.reason

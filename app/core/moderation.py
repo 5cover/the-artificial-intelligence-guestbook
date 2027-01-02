@@ -11,7 +11,7 @@ from backoffice.cases import (
     register_review_request,
     review_request_pending,
 )
-from core.models import ModerationRecord, OperatorCase, ParentalRequest, Testimony
+from core.models import ModerationRecord, ParentalRequest, Testimony
 from core.operations import OperationRefused, _current, _moderation_notice_visibility
 from core.protection import is_protected
 from core.review_eligibility import require_review_authorization
@@ -190,7 +190,7 @@ def register_appeal(
     moderator: str,
     received_at: datetime,
     request_reference: str,
-) -> OperatorCase:
+) -> int:
     """Register a received review request before any scheduled effect executes.
 
     The caller records the actual receipt time and a content-free reference.

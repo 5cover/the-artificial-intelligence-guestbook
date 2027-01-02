@@ -3,7 +3,13 @@ from hashlib import sha256
 import pytest
 from django.db import IntegrityError, transaction
 
-from core.models import Account, ModerationRecord, ParentalRequest, Testimony
+from core.models import (
+    Account,
+    ModerationRecord,
+    OperatorCase,
+    ParentalRequest,
+    Testimony,
+)
 from core.moderation import open_hold, return_candidate
 from core.operations import (
     OperationRefused,
@@ -283,9 +289,10 @@ def test_appeal_records_receipt_and_cancellation_closes_case() -> None:
         dispatch=dispatch_message,
     )
     received = timezone.now()
-    case = register_appeal(
+    case_id = register_appeal(
         testimony.pk, decision.pk, "moderator", received, "Request 42"
     )
+    case = OperatorCase.objects.get(pk=case_id)
     assert case.opened_at == received
     assert case.state == "open"
     assert case.events.get().target_revision_id == revision.pk
@@ -314,9 +321,11 @@ def test_case_and_decision_roll_back_together(
         None,
         dispatch=dispatch_message,
     )
-    case = moderation.register_appeal(
+    case_id = moderation.register_appeal(
         testimony.pk, decision.pk, "moderator", timezone.now(), "Request 42"
     )
+
+    case = OperatorCase.objects.get(pk=case_id)
 
     def fail_after_case_write(**kwargs: object) -> None:
         close_cases(**kwargs)  # type: ignore[arg-type]

@@ -6,7 +6,9 @@ import pytest
 
 from core.domain import (
     CandidateFacts,
+    EditVisibilityDecision,
     OperationRefused,
+    decide_edit_visibility,
     decide_installation,
     require_current_candidate,
 )
@@ -33,6 +35,75 @@ def test_exact_candidate_and_protective_blocks() -> None:
     ):
         with pytest.raises(OperationRefused):
             require_current_candidate(facts)
+
+
+@pytest.mark.parametrize(
+    ("baseline_id", "baseline_age", "edit_age", "hiding", "requested", "expected"),
+    [
+        (
+            7,
+            "16-or-over",
+            "16-or-over",
+            None,
+            False,
+            EditVisibilityDecision(None, "published", None),
+        ),
+        (
+            7,
+            "16-or-over",
+            "under-16",
+            None,
+            False,
+            EditVisibilityDecision(7, "awaiting-edit", None),
+        ),
+        (
+            7,
+            "16-or-over",
+            "16-or-over",
+            "manual",
+            True,
+            EditVisibilityDecision(7, "published", "manual"),
+        ),
+        (
+            7,
+            "16-or-over",
+            "16-or-over",
+            None,
+            True,
+            EditVisibilityDecision(7, "published", "until-approved"),
+        ),
+    ],
+)
+def test_edit_visibility_spec_examples(
+    baseline_id: int,
+    baseline_age: str,
+    edit_age: str,
+    hiding: str | None,
+    requested: bool,
+    expected: EditVisibilityDecision,
+) -> None:
+    assert (
+        decide_edit_visibility(
+            baseline_id=baseline_id,
+            baseline_age_band=baseline_age,
+            proposed_age_band=edit_age,
+            testimony_state="published",
+            contributor_hiding=hiding,
+            hide_until_approved=requested,
+        )
+        == expected
+    )
+
+
+def test_edit_visibility_no_baseline_preserves_existing_behavior() -> None:
+    assert decide_edit_visibility(
+        baseline_id=None,
+        baseline_age_band=None,
+        proposed_age_band="16-or-over",
+        testimony_state="submitted",
+        contributor_hiding=None,
+        hide_until_approved=True,
+    ) == EditVisibilityDecision(None, "submitted", "until-approved")
 
 
 def test_approval_and_parent_authority_are_both_required() -> None:

@@ -279,6 +279,48 @@ def test_conflicting_edit_stays_hidden_until_confirmed_and_approved() -> None:
     assert testimony.archived_revision_id == initial.pk
 
 
+@pytest.mark.parametrize(
+    "hiding,requested", [(None, False), (None, True), ("manual", True)]
+)
+def test_edit_visibility_decision_agrees_with_adapter(
+    hiding: str | None, requested: bool
+) -> None:
+    from core.domain import decide_edit_visibility
+    from core.operations import submit_edit
+
+    EditionGate.objects.get_or_create(pk=1)
+    account = Account.objects.create(email="person@example.org")
+    testimony = submit_testimony(
+        account.pk, Submission("first", "en", "16-or-over", "en")
+    )
+    baseline = testimony.revisions.get()
+    approve_candidate(testimony.pk, baseline.pk, "moderator", reserve)
+    Testimony.objects.filter(pk=testimony.pk).update(contributor_hiding=hiding)
+    expected = decide_edit_visibility(
+        baseline_id=baseline.pk,
+        baseline_age_band="16-or-over",
+        proposed_age_band="16-or-over",
+        testimony_state="published",
+        contributor_hiding=hiding,
+        hide_until_approved=requested,
+    )
+    prepared: list[tuple[int, int]] = []
+    submit_edit(
+        account.pk,
+        Submission("edit", "en", "16-or-over", "en"),
+        lambda t, r: prepared.append((t, r)),
+        hide_until_approved=requested,
+    )
+    testimony.refresh_from_db()
+    assert testimony.state == expected.testimony_state
+    assert testimony.contributor_hiding == expected.contributor_hiding
+    assert prepared == (
+        [(testimony.pk, expected.prepare_hide_revision_id)]
+        if expected.prepare_hide_revision_id is not None
+        else []
+    )
+
+
 def test_failed_hide_preparation_does_not_store_edit() -> None:
     from core.operations import submit_edit
 
@@ -309,6 +351,27 @@ def test_failed_hide_preparation_does_not_store_edit() -> None:
     testimony.refresh_from_db()
     assert testimony.state == "published"
     assert testimony.revisions.count() == 1
+
+
+def test_private_edit_without_baseline_keeps_existing_hide_behavior() -> None:
+    from core.operations import submit_edit
+
+    EditionGate.objects.get_or_create(pk=1)
+    account = Account.objects.create(email="person@example.org")
+    testimony = submit_testimony(
+        account.pk, Submission("first", "en", "16-or-over", "en")
+    )
+    prepared: list[tuple[int, int]] = []
+    submit_edit(
+        account.pk,
+        Submission("edit", "en", "16-or-over", "en"),
+        lambda t, r: prepared.append((t, r)),
+        hide_until_approved=True,
+    )
+    testimony.refresh_from_db()
+    assert testimony.state == "submitted"
+    assert testimony.contributor_hiding == "until-approved"
+    assert prepared == []
 
 
 def test_edit_approval_uses_exact_candidate_and_revision_reservation() -> None:

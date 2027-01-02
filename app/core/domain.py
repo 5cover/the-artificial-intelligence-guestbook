@@ -8,6 +8,41 @@ class OperationRefused(Exception):
 
 
 @dataclass(frozen=True)
+class EditVisibilityDecision:
+    prepare_hide_revision_id: int | None
+    testimony_state: str
+    contributor_hiding: str | None
+
+
+def decide_edit_visibility(
+    *,
+    baseline_id: int | None,
+    baseline_age_band: str | None,
+    proposed_age_band: str,
+    testimony_state: str,
+    contributor_hiding: str | None,
+    hide_until_approved: bool,
+) -> EditVisibilityDecision:
+    """Decide protection and visibility changes for a new edit."""
+    conflicting = (
+        baseline_id is not None
+        and baseline_age_band == "16-or-over"
+        and proposed_age_band == "under-16"
+    )
+    return EditVisibilityDecision(
+        prepare_hide_revision_id=(
+            baseline_id if conflicting or hide_until_approved else None
+        ),
+        testimony_state="awaiting-edit" if conflicting else testimony_state,
+        contributor_hiding=(
+            "until-approved"
+            if hide_until_approved and contributor_hiding != "manual"
+            else contributor_hiding
+        ),
+    )
+
+
+@dataclass(frozen=True)
 class CandidateFacts:
     """Facts reloaded under the testimony lock by the persistence adapter."""
 

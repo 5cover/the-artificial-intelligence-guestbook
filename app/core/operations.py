@@ -22,6 +22,7 @@ from backoffice.cases import review_request_pending
 
 from .domain import (
     CandidateFacts,
+    decide_edit_visibility,
     decide_installation,
     require_current_candidate,
 )
@@ -759,13 +760,18 @@ def submit_edit(
             raise OperationRefused("invalid parental token digest")
         consume_parental_limit(parent_email, timezone.now())
     baseline = testimony.archived_revision
-    conflicting = (
-        baseline is not None
-        and baseline.consent.declared_age_band == "16-or-over"
-        and submission.age_band == "under-16"
+    visibility = decide_edit_visibility(
+        baseline_id=baseline.pk if baseline is not None else None,
+        baseline_age_band=baseline.consent.declared_age_band
+        if baseline is not None
+        else None,
+        proposed_age_band=submission.age_band,
+        testimony_state=testimony.state,
+        contributor_hiding=testimony.contributor_hiding,
+        hide_until_approved=hide_until_approved,
     )
-    if baseline is not None and (conflicting or hide_until_approved):
-        prepare_hide(testimony.pk, baseline.pk)
+    if visibility.prepare_hide_revision_id is not None:
+        prepare_hide(testimony.pk, visibility.prepare_hide_revision_id)
     if old_request:
         old_request.delete()
     if current.pk != testimony.archived_revision_id:
@@ -795,10 +801,8 @@ def submit_edit(
             sent_at=now,
             expires_at=now + timedelta(days=30),
         )
-    if conflicting:
-        testimony.state = "awaiting-edit"
-    if hide_until_approved and testimony.contributor_hiding != "manual":
-        testimony.contributor_hiding = "until-approved"
+    testimony.state = visibility.testimony_state
+    testimony.contributor_hiding = visibility.contributor_hiding
     testimony.save(update_fields=["state", "contributor_hiding"])
     record_identification("edit", account.email, now)
     return revision

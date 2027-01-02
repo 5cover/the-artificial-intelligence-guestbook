@@ -1,6 +1,6 @@
 # Guestbook implementation progress
 
-This is a checkpoint of the application at commit `0d4c281` and the preceding implementation commits. It is not a launch-readiness declaration. The specifications and accepted decisions remain authoritative; this file records implementation progress and known gaps for review.
+This is an implementation checkpoint, not a launch-readiness declaration. The specifications and accepted decisions remain authoritative; the [active reconciliation stack](../findings/back-on-track/RECONCILIATION_PROGRESS.md) records current structural work and its blockers.
 
 ## Implemented
 
@@ -27,16 +27,15 @@ This is a checkpoint of the application at commit `0d4c281` and the preceding im
 - **Localization design:** views and templates branch explicitly on `fr` and `en`, and some forms maintain their own translation mappings. This is inconsistent with Django's normal gettext-based localization and makes a third interface language costly. The owner identified this as a maintainability problem; review the localization approach across the application, not only one view.
 - **Architectural complexity:** the owner questioned whether the implementation contains additional unnecessary gates, labels and complexity. The deleted legal-review flags and hardcoded legal-text versions were examples. The code has not yet had a systematic simplicity and architecture review; passing tests does not answer that concern.
 - **Unsafe appearance of completeness:** 16-or-over first submissions can now be accepted even though subsequent publication and privacy workflows are incomplete. Do not interpret that reachable form as evidence that the application is ready to operate publicly.
-- **Existing local database:** on 2026-12-30, the existing development database was observed to record `reports.0001_initial` before its dependency `core.0018_same_testimony_references`. It was not changed. The successful test run used a fresh isolated database and does not establish that the existing database can migrate. Investigate its history before choosing a repair; do not silently rewrite it.
+- **Database baseline:** the local prototype database is disposable and uses a fresh migration baseline. The baseline does not provide an upgrade path for databases with the previous prototype migration history; deployment with persistent data requires its own rehearsal and cutover plan. See the [database baseline findings](../findings/components/migration-inventory.md).
 - **Legal copy:** the current submission privacy template identifies itself as an incomplete draft. Removing runtime legal-review flags did not complete or review that text.
 
-## Verification at the checkpoint
+## Verification
 
-On 2026-12-30, `uv run --locked pytest -q --tb=short` with the project database settings and a fresh isolated PostgreSQL test database exited 0: 207 passed. `uv run --locked ruff check app`, `uv run --locked ruff format --check app`, `uv run --locked mypy`, `uv run --locked mdlint check .`, `uv run --locked jsonvet fmt --check archive/schema` and Django's `makemigrations --check --dry-run` also exited 0. The suite emitted 202 BagIt dependency deprecation warnings. These checks do not prove the design is coherent, exercise the existing development database, or verify deployed infrastructure and external services.
+`uv run --locked --env-file .env pytest -x --tb=short -q --disable-warnings` exited 0 on a fresh isolated PostgreSQL test database: 389 passed. Ruff lint and format checks, mypy, and Django's `makemigrations --check --dry-run` also exited 0. These checks do not prove the design is coherent or verify deployed infrastructure and external services.
 
 ## Next steps
 
-1. Review the current code with the owner, starting with the domain and application boundaries, unnecessary complexity, and the localization approach. Decide what to retain or rework before expanding implementation.
-2. Resolve the known local migration-history discrepancy without discarding data or rewriting history implicitly.
-3. After the design review, select an end-to-end workflow and finish it across the interface, domain operations, persistence and recovery boundaries. Verify its failure and concurrency behavior against the specifications before extending the same approach.
-4. Work through the remaining launch requirements and operational verification, including the legal review, only after the architecture is understood and accepted.
+1. Follow the [active reconciliation stack](../findings/back-on-track/RECONCILIATION_PROGRESS.md) to establish the structural baseline and component handoffs.
+2. Review and complete components against stable contracts and specifications, including their failure and concurrency behavior.
+3. Work through the remaining launch requirements and operational verification, including the legal review.

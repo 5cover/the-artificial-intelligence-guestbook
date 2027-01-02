@@ -2,8 +2,7 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-    initial = True
-    dependencies: list[tuple[str, str]] = []
+    dependencies = [("recovery_service", "0001_initial")]
     operations = [
         migrations.RunSQL(
             "create sequence recovery_journal_order_seq as bigint",

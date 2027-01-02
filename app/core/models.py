@@ -105,6 +105,9 @@ class Revision(models.Model):
 
     class Meta:
         constraints = [
+            models.UniqueConstraint(
+                fields=["id", "testimony"], name="core_revision_id_testimony_unique"
+            ),
             models.CheckConstraint(
                 condition=models.Q(state__in=["pending", "approved", "returned"]),
                 name="core_revision_state_valid",
@@ -185,6 +188,12 @@ class ModerationRecord(models.Model):
 
     class Meta:
         constraints = [
+            models.UniqueConstraint(
+                fields=["id", "testimony"], name="core_moderation_id_testimony_unique"
+            ),
+            models.UniqueConstraint(
+                fields=["id", "revision"], name="core_moderation_id_revision_unique"
+            ),
             models.UniqueConstraint(
                 fields=["testimony"],
                 condition=models.Q(state="scheduled"),

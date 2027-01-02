@@ -70,7 +70,6 @@ The [decision queue and concluded studies](proposals/README.md) are indexed sepa
 ## Reviews
 
 - [Database integrity from typed records](../findings/DATABASE_INTEGRITY_DESIGN.md): incremental persistence design, revision selection and lifecycle probes; not binding decisions.
-- [Prototype review notes](../findings/REVIEW_NOTES.md): answers to the owner's source-reading questions and recommendations, not binding decisions.
 
 ## Research
 

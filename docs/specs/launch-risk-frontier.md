@@ -23,7 +23,7 @@ This boundary does not accept silently treating an unknown outcome as a successf
 
 ## Accepted launch simplifications
 
-The first release uses individual back-office actions, a separate first-hosted-edition gate, direct parental confirmation before moderation, and two edition-copy sites. Their governing details are in [ADR 0039](../decisions/0039-staged-back-office-work.md), the [roadmap](../roadmap.md#before-the-first-hosted-edition), [ADR 0042](../decisions/0042-parallel-parental-confirmation.md), and [edition copies](archive-format.md#copies-and-fixity). The [launch complexity review](../../findings/LAUNCH_COMPLEXITY_REVIEW.md) preserves the assessment and origins.
+The first release uses individual back-office actions, a separate first-hosted-edition gate, direct parental confirmation before moderation, and two edition-copy sites. Their governing details are in [ADR 0039](../decisions/0039-staged-back-office-work.md), the [roadmap](../roadmap.md#before-the-first-hosted-edition), [ADR 0042](../decisions/0042-parallel-parental-confirmation.md), and [edition copies](archive-format.md#copies-and-fixity).
 
 ## Moderation reconsideration
 

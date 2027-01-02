@@ -26,6 +26,8 @@ This file records the active reconciliation task stack: the work being pursued, 
 
 {read: findings/components/typed-recovery-log.md; findings/back-on-track/APP_RECONCILIATION.md} The implementation is still partial. A never-published erasure record can be staged as an unresolved manual recovery case without deleting content or creating a tombstone; published-withdrawal replay rejects inventories containing that scope until coordinated handling exists. The writer, decision identity, actual removal and reopening procedure remain unfinished. A refusal writer depends on a common journal ordering contract: existing writers use advisory locks prohibited by the concurrency specification, and the withdrawal instruction table cannot safely reuse moderation-decision IDs. A candidate replacement retains the sequence for unique positions and relies on target locks rather than global ordering; account and edition interactions and cutover need proof before implementation. The [typed recovery log assessment](../components/typed-recovery-log.md) describes its limits.
 
+{read: ../components/typed-recovery-log.md#m1-erasure-transaction-handoff} The erasure handoff identifies the sanctioned journal entry points, actual commit boundary, exact target and uncertain confirmation behavior. Withdrawal, recovery and lifecycle reviews must account for it at their stable handoffs; journal coordination and recovery verification remain M4 work.
+
 **Why this matters:** recovery must prevent a restored backup from silently undoing known erasures or protections, within the losses and operational burden you explicitly accepted.
 
 ## 4. Second and third requested steps: stabilize, then review components

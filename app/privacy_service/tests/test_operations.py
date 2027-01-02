@@ -9,6 +9,7 @@ from core.models import (
     ConsentRecord,
     IdentificationRecord,
     ModerationRecord,
+    ParentalRequest,
     Revision,
     Testimony,
 )
@@ -542,3 +543,96 @@ def test_published_erasure_rolls_back_confirmation_and_snapshot_on_lifecycle_fai
     )
     assert Revision.objects.get(pk=revision.pk).body == "retained"
     assert request.erasure_committed_at is None
+
+
+@pytest.mark.django_db(transaction=True)
+@pytest.mark.parametrize("fail_before_consent", [False, True])
+def test_published_erasure_deletes_parent_request_before_consent(
+    fail_before_consent: bool,
+) -> None:
+    from typing import Any
+
+    from django.db import connection
+
+    now = timezone.now()
+    EditionGate.objects.get_or_create(pk=1)
+    account = Account.objects.create(email="order@example.test")
+    testimony = Testimony.objects.create(
+        account=account,
+        state="published",
+        public_id="19",
+        received_at=now,
+        published_at=now,
+    )
+    baseline = Revision.objects.create(
+        testimony=testimony,
+        sequence=1,
+        state="approved",
+        body="baseline",
+        language="en",
+        submitted_at=now,
+    )
+    pending = Revision.objects.create(
+        testimony=testimony, sequence=2, body="pending", language="en", submitted_at=now
+    )
+    testimony.archived_revision = baseline
+    testimony.save(update_fields=["archived_revision"])
+    consent = ConsentRecord.objects.create(
+        testimony=testimony,
+        revision=baseline,
+        declared_age_band="16-or-over",
+        publication_consent_at=now,
+    )
+    parental = ParentalRequest.objects.create(
+        revision=pending,
+        parent_email="parent@example.test",
+        token_hash="b" * 64,
+        sent_at=now,
+        expires_at=now + timedelta(days=1),
+    )
+    request = WithdrawalRequest.objects.create(
+        testimony=testimony,
+        scope="testimony",
+        requested_at=now,
+        verified_at=now,
+        blocked=True,
+    )
+    seen: list[bool] = []
+
+    def observe(execute: Any, sql: str, params: Any, many: bool, context: Any) -> Any:
+        if sql.lower().startswith('update "core_consentrecord"'):
+            assert not ParentalRequest.objects.filter(pk=parental.pk).exists()
+            assert Testimony.objects.get(pk=testimony.pk).archived_revision_id is None
+            seen.append(True)
+            if fail_before_consent:
+                raise RuntimeError("consent reduction failed")
+        return execute(sql, params, many, context)
+
+    with connection.execute_wrapper(observe):
+        if fail_before_consent:
+            with pytest.raises(RuntimeError, match="consent reduction failed"):
+                erase_published_testimony(
+                    request.pk, now, lambda _: None, lambda _: None
+                )
+        else:
+            erase_published_testimony(request.pk, now, lambda _: None, lambda _: None)
+
+    assert seen
+    testimony.refresh_from_db()
+    consent.refresh_from_db()
+    if fail_before_consent:
+        assert (
+            testimony.archived_revision_id == baseline.pk
+            and testimony.state == "published"
+        )
+        assert ParentalRequest.objects.filter(pk=parental.pk).exists()
+        assert (
+            consent.revision_id == baseline.pk
+            and consent.declared_age_band == "16-or-over"
+        )
+        assert Revision.objects.filter(pk=pending.pk).exists()
+    else:
+        assert testimony.state == "withdrawn" and testimony.archived_revision_id is None
+        assert not ParentalRequest.objects.filter(pk=parental.pk).exists()
+        assert consent.revision_id is None and consent.declared_age_band is None
+        assert not Revision.objects.filter(testimony=testimony).exists()

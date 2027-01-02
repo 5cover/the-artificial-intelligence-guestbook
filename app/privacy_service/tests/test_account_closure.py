@@ -13,6 +13,7 @@ from core.models import (
     Account,
     ConsentRecord,
     IdentificationRecord,
+    ParentalRequest,
     Revision,
     Testimony,
 )
@@ -228,6 +229,16 @@ def test_published_closure_leaves_tombstone_and_reduces_consent() -> None:
         publication_consent_at=now,
         consent_locale="en",
     )
+    pending = Revision.objects.create(
+        testimony=testimony, sequence=2, body="pending", language="en", submitted_at=now
+    )
+    parental = ParentalRequest.objects.create(
+        revision=pending,
+        parent_email="parent@example.org",
+        token_hash="a" * 64,
+        sent_at=now,
+        expires_at=now + timedelta(days=1),
+    )
     target, token = request_account_closure(account.pk, now)
     verify_withdrawal(target, token, now + timedelta(seconds=1), lambda _: None)
     close_account(
@@ -239,6 +250,7 @@ def test_published_closure_leaves_tombstone_and_reduces_consent() -> None:
     assert testimony.archived_revision is None and testimony.account is None
     assert testimony.published_at is None and testimony.received_at is None
     assert consent.revision is None and consent.declared_age_band is None
+    assert not ParentalRequest.objects.filter(pk=parental.pk).exists()
     assert not Revision.objects.filter(testimony=testimony).exists()
     assert not Account.objects.filter(pk=account.pk).exists()
     assert set(IdentificationRecord.objects.values_list("kind", flat=True)) == {

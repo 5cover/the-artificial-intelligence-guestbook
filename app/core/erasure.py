@@ -2,7 +2,7 @@
 
 from datetime import datetime
 
-from core.models import ConsentRecord, Revision, Testimony
+from core.models import ConsentRecord, ParentalRequest, Revision, Testimony
 
 
 def erase_published_payload(testimony: Testimony, now: datetime) -> None:
@@ -27,6 +27,7 @@ def erase_published_payload(testimony: Testimony, now: datetime) -> None:
             "withdrawn_at",
         ]
     )
+    ParentalRequest.objects.filter(revision__testimony=testimony).delete()
     ConsentRecord.objects.filter(testimony=testimony).update(
         revision=None,
         declared_age_band=None,

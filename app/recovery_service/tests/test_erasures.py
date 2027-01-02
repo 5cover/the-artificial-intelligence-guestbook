@@ -180,6 +180,7 @@ def test_completed_withdrawal_erases_older_backup_revision() -> None:
     from dataclasses import replace
     from uuid import uuid4
 
+    from core.models import ParentalRequest
     from recovery_service.journal import RecoveryRecord
     from recovery_service.restore import replay_completed_testimony_withdrawals
 
@@ -187,6 +188,16 @@ def test_completed_withdrawal_erases_older_backup_revision() -> None:
     testimony, request = withdrawal_fixture(now)
     old_revision_id = testimony.archived_revision_id
     assert old_revision_id is not None and testimony.account_id is not None
+    pending = Revision.objects.create(
+        testimony=testimony, sequence=2, body="pending", language="en", submitted_at=now
+    )
+    parental = ParentalRequest.objects.create(
+        revision=pending,
+        parent_email="parent@example.org",
+        token_hash="a" * 64,
+        sent_at=now,
+        expires_at=now + timedelta(days=1),
+    )
     record = RecoveryRecord(
         uuid4(),
         "erasure",
@@ -204,6 +215,7 @@ def test_completed_withdrawal_erases_older_backup_revision() -> None:
     ) == {testimony.pk}
     testimony.refresh_from_db()
     assert testimony.state == "withdrawn"
+    assert not ParentalRequest.objects.filter(pk=parental.pk).exists()
     assert not Revision.objects.filter(testimony=testimony).exists()
 
 

@@ -48,11 +48,15 @@ This file records the active reconciliation task stack: the work being pursued, 
 
 {read: ../../app/accounts/submission_views.py; ../../app/core/operations.py} The private-only edit precondition and its transaction now belong to a named lifecycle operation instead of the HTTP adapter. The general edit operation is unchanged. Lifecycle and account/submission reviews are affected and will be checked at their stable handoffs.
 
+{read: ../../app/accounts/retention.py; ../../app/core/operations.py} Lifecycle supplies due parental-expiry candidate IDs and normalizes a disappeared testimony to a refusal; the scheduler no longer traverses lifecycle tables. The locked recheck and existing per-request outcomes remain. Lifecycle and retention/account reviews are affected and will be checked at their stable handoffs.
+
+{read: ../../docs/specs/back-office.md#intake; ../architecture/components-and-contracts.md; ../../app/core/operations.py} First-submission intake control is not implemented. The specification defines a daily limit and manual pause, but the inspected requirements do not define the daily window or time zone; the architecture's counter and lock are a proposal, not an accepted mechanism. Settle the applicable handoff before independent submission completion; it does not block unrelated structural work.
+
 {read: ../../app/backoffice/cases.py; ../../app/core/moderation.py; ../../app/backoffice/workbench.py} Case registration passes an integer case ID through lifecycle to the workbench, rather than exposing the back-office model instance. The back-office and lifecycle/moderation reviews depend on this handoff; check their applicability at their stable handoffs, as described in item 4.
 
 {read: ../../app/backoffice/templates/backoffice/notifications.html; ../../docs/specs/data-model/OutboxMessage.md} Partial manual retry and failure evidence were implemented while working on the seam. Preserve them, but do not require complete notification workflows, independent monitoring, or the fifth-failure rule before advancing unrelated structural work. Those remain unfinished requirements, not accepted risks. The [notification contract](NOTIFICATION_INTERACTION_CONTRACT.md) records the remaining limits.
 
-{verified: uv run --locked --env-file .env pytest -x --tb=short -q --disable-warnings} The last full test run reported 368 passed. It did not prove the missing concurrency protocol, release readiness, deployed role permissions, or a safe migration of the existing database.
+{verified: uv run --locked --env-file .env pytest -x --tb=short -q --disable-warnings} The last full test run reported 369 passed. It did not prove the missing concurrency protocol, release readiness, deployed role permissions, or a safe migration of the existing database.
 
 ## 6. M1 dependency: exact publication-protection clearing
 

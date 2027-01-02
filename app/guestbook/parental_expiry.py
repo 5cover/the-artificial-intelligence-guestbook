@@ -6,8 +6,7 @@ from datetime import datetime
 from django.db import transaction
 
 from core.domain import OperationRefused
-from core.models import Testimony
-from core.operations import expire_parental_request
+from core.operations import expire_parental_request, lock_expiry_testimony
 from notifications.service import queue_outcome
 from privacy_service.models import EditionGate
 
@@ -29,7 +28,7 @@ def expire_and_notify(
     the expiry rolls back too. No parent address or token enters the message.
     """
     EditionGate.objects.select_for_update().get(pk=1)
-    testimony = Testimony.objects.select_for_update().get(pk=testimony_id)
+    testimony = lock_expiry_testimony(testimony_id)
     account = testimony.account
     if account is None:
         raise OperationRefused("contributor unavailable for expiry notification")

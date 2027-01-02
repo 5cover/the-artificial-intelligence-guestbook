@@ -835,6 +835,23 @@ def resend_parental_request(
     return address, token
 
 
+def due_parental_requests(now: datetime) -> list[tuple[int, int]]:
+    """Return candidate identities; expiry rechecks each candidate under lock."""
+    return list(
+        ParentalRequest.objects.filter(expires_at__lte=now).values_list(
+            "revision__testimony_id", "pk"
+        )
+    )
+
+
+def lock_expiry_testimony(testimony_id: int) -> Testimony:
+    """Lock an expiry target or refuse a disappeared testimony."""
+    try:
+        return Testimony.objects.select_for_update().get(pk=testimony_id)
+    except Testimony.DoesNotExist as error:
+        raise OperationRefused("testimony unavailable") from error
+
+
 @transaction.atomic
 def expire_parental_request(testimony_id: int, request_id: int, now: datetime) -> str:
     """Expire only the still-current due request, returning the notification outcome.
@@ -845,7 +862,7 @@ def expire_parental_request(testimony_id: int, request_id: int, now: datetime) -
     from privacy_service.models import EditionGate
 
     EditionGate.objects.select_for_update().get(pk=1)
-    testimony = Testimony.objects.select_for_update().get(pk=testimony_id)
+    testimony = lock_expiry_testimony(testimony_id)
     if (
         testimony.active_legal_hold_id is not None
         or is_protected(testimony.pk)

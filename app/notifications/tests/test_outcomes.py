@@ -7,6 +7,7 @@ from django.db import transaction
 from django.utils import timezone
 
 from accounts.notification_recipient import load_account_email
+from accounts.retention import expire_due_parental_requests
 from core.domain import OperationRefused
 from core.models import Account, ParentalRequest, Revision, Testimony
 from core.notification_content import load_moderation_content
@@ -77,6 +78,31 @@ def test_expiry_and_outcome_commit_together_without_parent_address() -> None:
         )
         == "empty"
     )
+
+
+def test_due_selection_rechecks_stale_and_missing_targets() -> None:
+    testimony, request = due_request()
+    now = timezone.now()
+    ParentalRequest.objects.filter(pk=request.pk).update(
+        expires_at=now + timedelta(days=1)
+    )
+    assert (
+        expire_due_parental_requests(now, expire=lambda *_: "unexpected").expired == 0
+    )
+
+    with patch(
+        "core.operations.due_parental_requests",
+        return_value=[(testimony.pk, request.pk), (testimony.pk + 100000, request.pk)],
+    ):
+        result = expire_due_parental_requests(
+            now,
+            expire=lambda t, r, at: expire_and_notify(
+                t, r, at, dispatch=dispatch_message
+            ),
+        )
+    assert result.expired == 0
+    assert result.deferred == 2
+    assert ParentalRequest.objects.filter(pk=request.pk).exists()
 
 
 def test_outcome_enqueue_failure_rolls_back_expiry() -> None:

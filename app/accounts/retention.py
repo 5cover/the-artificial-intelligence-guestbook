@@ -55,21 +55,17 @@ def expire_due_parental_requests(
     Unexpected failures stop the job rather than claiming the schedule succeeded.
     """
     from core.domain import OperationRefused
-    from core.models import ParentalRequest, Testimony
+    from core.operations import due_parental_requests
 
     if timezone.is_naive(now):
         raise ValueError("a timezone-aware instant is required")
-    due = list(
-        ParentalRequest.objects.filter(expires_at__lte=now).values_list(
-            "revision__testimony_id", "pk"
-        )
-    )
+    due = due_parental_requests(now)
     expired = 0
     deferred = 0
     for testimony_id, request_id in due:
         try:
             expire(testimony_id, request_id, now)
-        except (OperationRefused, Testimony.DoesNotExist):
+        except OperationRefused:
             deferred += 1
         else:
             expired += 1

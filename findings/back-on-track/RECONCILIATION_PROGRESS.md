@@ -54,9 +54,11 @@ This file records the active reconciliation task stack: the work being pursued, 
 
 {read: ../../app/backoffice/cases.py; ../../app/core/moderation.py; ../../app/backoffice/workbench.py} Case registration passes an integer case ID through lifecycle to the workbench, rather than exposing the back-office model instance. The back-office and lifecycle/moderation reviews depend on this handoff; check their applicability at their stable handoffs, as described in item 4.
 
+{read: APP_RECONCILIATION.md#semantic-ownership-and-complete-dependencies; ../../app/core/tests/test_moderation.py} The appeal-case handoff states its transaction, testimony-lock and rollback requirements. Two-connection tests exercise both orderings against the current prototype, which serializes through the shared gate; they do not prove the independent testimony-lock protocol or an M4 gate replacement. The scheduled ordinary-refusal prototype is not the approved launch policy.
+
 {read: ../../app/backoffice/templates/backoffice/notifications.html; ../../docs/specs/data-model/OutboxMessage.md} Partial manual retry and failure evidence were implemented while working on the seam. Preserve them, but do not require complete notification workflows, independent monitoring, or the fifth-failure rule before advancing unrelated structural work. Those remain unfinished requirements, not accepted risks. The [notification contract](NOTIFICATION_INTERACTION_CONTRACT.md) records the remaining limits.
 
-{verified: uv run --locked --env-file .env pytest -x --tb=short -q --disable-warnings} The last full test run reported 369 passed. It did not prove the missing concurrency protocol, release readiness, deployed role permissions, or a safe migration of the existing database.
+{verified: uv run --locked --env-file .env pytest -x --tb=short -q --disable-warnings} The last full test run reported 371 passed. It did not prove the missing concurrency protocol, release readiness, deployed role permissions, or a safe migration of the existing database.
 
 ## 6. M1 dependency: exact publication-protection clearing
 
@@ -65,3 +67,7 @@ This file records the active reconciliation task stack: the work being pursued, 
 {inferred: M1 and M4 acceptance criteria in APP_RECONCILIATION.md (read)} This contract belongs to M1 because the approved ownership direction needs an actionable cross-owner boundary. Next, complete the remaining M1 dependency and transaction contracts before lifecycle extraction. Durable journal implementation, recovery, global gate replacement and their concurrency proof belong to M4. Do not add a public action, automatic recovery, a new risk guarantee, or an existing-database migration as part of this contract. The [protection coordination findings](../components/protection-coordination.md) record the current cutover and its rollout limits.
 
 {read: ../../docs/specs/launch-risk-frontier.md; ../../docs/decisions/0038-defer-irreversible-moderation-effects.md} The accepted launch decisions remain in force. The prototype still schedules ordinary refusal contrary to the current decision; prompt erasure, review after erasure and truthful messages remain a separate coordinated functional task. The never-published recovery staging built during this work is preserved, but is not a prerequisite for describing the M1 clearing contract.
+
+## 7. Current lifecycle extraction: opening a hold
+
+{read: ../../app/core/moderation.py; ../../app/core/domain.py; ../../docs/decisions/0046-pure-lifecycle-core.md} Extract the existing hold-opening decision and its write/effect intent into the pure lifecycle core, while preserving the adapter's transaction, lock order and journal preparation. Check core outcomes against the adapter and the applicable requirements. This is one M3 slice, not completion of the lifecycle core or M4 coordination. Lifecycle and protection reviews are affected and remain deferred until their boundaries are stable.

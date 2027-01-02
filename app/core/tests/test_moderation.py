@@ -411,6 +411,110 @@ def test_due_refusal_waits_for_appeal_and_never_treats_uncertainty_as_complete()
         confirm_refusal_recovery(decision.pk, lambda _t, _d: None)
 
 
+@pytest.mark.parametrize("appeal_first", [True, False])
+def test_appeal_and_due_refusal_serialize(appeal_first: bool) -> None:
+    from concurrent.futures import ThreadPoolExecutor
+    from datetime import timedelta
+    from threading import Event
+
+    from django.db import OperationalError, connection, connections
+    from django.utils import timezone
+
+    from core.moderation import apply_due_refusal, register_appeal, schedule_refusal
+
+    testimony = candidate()
+    revision = testimony.revisions.get()
+    decision = schedule_refusal(
+        testimony.pk,
+        revision.pk,
+        "moderator",
+        "Rule 1",
+        None,
+        dispatch=dispatch_message,
+    )
+    decision.statement_status = "unavailable"
+    decision.statement_sent_at = None
+    decision.save(update_fields=["statement_status", "statement_sent_at"])
+    now = timezone.now()
+    first_done = Event()
+    second_blocked = Event()
+    release = Event()
+    prepared: list[tuple[int, int]] = []
+
+    def perform(appeal: bool, first: bool) -> str:
+        try:
+            if not first:
+                try:
+                    with transaction.atomic():
+                        with connection.cursor() as cursor:
+                            cursor.execute("set local lock_timeout = '250ms'")
+                        if appeal:
+                            register_appeal(
+                                testimony.pk,
+                                decision.pk,
+                                "moderator",
+                                now,
+                                "Request 42",
+                            )
+                        else:
+                            apply_due_refusal(
+                                testimony.pk,
+                                decision.pk,
+                                now + timedelta(days=38),
+                                lambda t, d: prepared.append((t, d)),
+                            )
+                except OperationalError as error:
+                    assert "lock timeout" in str(error)
+                    second_blocked.set()
+                    assert release.wait(timeout=5)
+                else:
+                    raise AssertionError("competing operation did not block")
+            try:
+                with transaction.atomic():
+                    if appeal:
+                        register_appeal(
+                            testimony.pk, decision.pk, "moderator", now, "Request 42"
+                        )
+                    else:
+                        apply_due_refusal(
+                            testimony.pk,
+                            decision.pk,
+                            now + timedelta(days=38),
+                            lambda t, d: prepared.append((t, d)),
+                        )
+                    if first:
+                        first_done.set()
+                        assert release.wait(timeout=5)
+                return "applied"
+            except (OperationRefused, Testimony.DoesNotExist):
+                return "refused"
+        finally:
+            connections.close_all()
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        first = pool.submit(perform, appeal_first, True)
+        assert first_done.wait(timeout=5)
+        second = pool.submit(perform, not appeal_first, False)
+        assert second_blocked.wait(timeout=5)
+        release.set()
+        assert first.result(timeout=8) == "applied"
+        assert second.result(timeout=8) == "refused"
+
+    decision.refresh_from_db()
+    if appeal_first:
+        assert Testimony.objects.filter(pk=testimony.pk).exists()
+        assert OperatorCase.objects.filter(
+            target_testimony_id=testimony.pk, kind="appeal", state="open"
+        ).exists()
+        assert decision.state == "scheduled"
+        assert prepared == []
+    else:
+        assert not Testimony.objects.filter(pk=testimony.pk).exists()
+        assert not OperatorCase.objects.filter(kind="appeal").exists()
+        assert decision.state == "applied"
+        assert prepared == [(testimony.pk, decision.pk)]
+
+
 def test_refusal_preparation_failure_rolls_back_erasure() -> None:
     from datetime import timedelta
 

@@ -690,6 +690,27 @@ def set_contributor_hiding(
 
 
 @transaction.atomic
+def submit_private_edit(
+    account_id: int,
+    submission: Submission,
+    prepare_hide: Callable[[int, int], None],
+    *,
+    hide_until_approved: bool = False,
+) -> Revision:
+    """Submit an edit only while the testimony remains never published."""
+    from privacy_service.models import EditionGate
+
+    EditionGate.objects.select_for_update().get(pk=1)
+    account = Account.objects.select_for_update().get(pk=account_id)
+    testimony = Testimony.objects.select_for_update().get(account=account)
+    if testimony.state != "submitted" or testimony.archived_revision_id is not None:
+        raise OperationRefused("published edit is unavailable")
+    return submit_edit(
+        account_id, submission, prepare_hide, hide_until_approved=hide_until_approved
+    )
+
+
+@transaction.atomic
 def submit_edit(
     account_id: int,
     submission: Submission,

@@ -46,11 +46,13 @@ This file records the active reconciliation task stack: the work being pursued, 
 
 {read: NOTIFICATION_INTERACTION_CONTRACT.md#transactions-ownership-and-failure} The owner-deletion handoff now states the lock and recheck required before a future case or moderation-record deletion. A bounded production-code search found no such direct deletion to patch; guarded tests do not establish unrestricted collector safety. Notification, back-office and lifecycle reviews must account for this boundary at their stable handoffs.
 
+{read: ../../app/accounts/submission_views.py; ../../app/core/operations.py} The private-only edit precondition and its transaction now belong to a named lifecycle operation instead of the HTTP adapter. The general edit operation is unchanged. Lifecycle and account/submission reviews are affected and will be checked at their stable handoffs.
+
 {read: ../../app/backoffice/cases.py; ../../app/core/moderation.py; ../../app/backoffice/workbench.py} Case registration passes an integer case ID through lifecycle to the workbench, rather than exposing the back-office model instance. The back-office and lifecycle/moderation reviews depend on this handoff; check their applicability at their stable handoffs, as described in item 4.
 
 {read: ../../app/backoffice/templates/backoffice/notifications.html; ../../docs/specs/data-model/OutboxMessage.md} Partial manual retry and failure evidence were implemented while working on the seam. Preserve them, but do not require complete notification workflows, independent monitoring, or the fifth-failure rule before advancing unrelated structural work. Those remain unfinished requirements, not accepted risks. The [notification contract](NOTIFICATION_INTERACTION_CONTRACT.md) records the remaining limits.
 
-{verified: uv run --locked --env-file .env pytest -x --tb=short -q --disable-warnings} The last full test run reported 367 passed. It did not prove the missing concurrency protocol, release readiness, deployed role permissions, or a safe migration of the existing database.
+{verified: uv run --locked --env-file .env pytest -x --tb=short -q --disable-warnings} The last full test run reported 368 passed. It did not prove the missing concurrency protocol, release readiness, deployed role permissions, or a safe migration of the existing database.
 
 ## 6. M1 dependency: exact publication-protection clearing
 

@@ -217,6 +217,32 @@ def test_expired_parent_request_does_not_confirm(
     assert ParentalRequest.objects.exists()
 
 
+def test_private_edit_rejects_published_testimony_without_writes() -> None:
+    from core.operations import submit_private_edit
+
+    EditionGate.objects.get_or_create(pk=1)
+    account = Account.objects.create(email="person@example.org")
+    testimony = submit_testimony(
+        account.pk, Submission("first", "en", "16-or-over", "en")
+    )
+    initial = testimony.revisions.get()
+    approve_candidate(testimony.pk, initial.pk, "moderator", reserve)
+    instructions: list[tuple[int, int]] = []
+
+    with pytest.raises(OperationRefused, match="published edit is unavailable"):
+        submit_private_edit(
+            account.pk,
+            Submission("edited", "en", "16-or-over", "en"),
+            lambda t, r: instructions.append((t, r)),
+            hide_until_approved=True,
+        )
+
+    assert not instructions
+    assert testimony.revisions.count() == 1
+    initial.refresh_from_db()
+    assert initial.body == "first"
+
+
 def test_conflicting_edit_stays_hidden_until_confirmed_and_approved() -> None:
     from core.operations import expire_parental_request, submit_edit
 

@@ -14,7 +14,7 @@ rendering|Nothing|CommonMark source to sanitized HTML, plain text and search tex
 identity|Account, SignInToken, rate-limit counters, moderator credentials, keyed hashing, restricted identification store|Sign-in, sessions, request verification, account state, restriction primitive|notifications, shared
 notifications|Message catalogue, outbox rows ([OutboxMessage](../../docs/specs/data-model/OutboxMessage.md)), delivery status|Named bilingual messages, outbox writes, post-commit attempts and manual retries|shared
 recovery-journal|The independent recovery log|Typed records of erased targets, restrictions, and allocation floors; durable writes; verified load|shared
-reporting|Notice|Report intake, email confirmation, priority from reason, urgent alerts|lifecycle, identity, notifications, back-office case primitive
+reporting|Notice, PendingReport|Report intake, email confirmation, priority from reason, urgent alerts|lifecycle, identity, notifications, back-office case primitive
 back-office|OperatorCase, CaseEvent, task lists|Individually confirmed actions dispatched to owners, result display|All operation entry points
 context|Context and reference sources in the repository|Validation and publication of context pages and reference records|rendering, archive record builders
 composition|Nothing|Settings, routes, management commands, systemd timers, logging configuration|Everything, through entry points only
@@ -189,7 +189,7 @@ Each specification states what must be known before implementation can start. In
 ### reporting
 
 - Purpose: report intake and triage.
-- Owns: Notice.
+- Owns: Notice and PendingReport.
 - Must enforce: I24.
 - Must not: hide or hold anything automatically. An urgent report alerts the custodian only.
 - Needed before starting: the [reports specification](../../docs/specs/reports.md).

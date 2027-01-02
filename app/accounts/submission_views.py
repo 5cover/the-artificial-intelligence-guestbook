@@ -2,7 +2,6 @@
 
 from typing import Literal, cast
 
-from django.db import transaction
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
 from django.views.decorators.cache import never_cache
@@ -12,7 +11,7 @@ from accounts.submission_form import SubmissionForm, localize_french
 from accounts.views import _locale, _private
 from core.domain import OperationRefused
 from core.models import Account, Testimony
-from core.operations import Submission, submit_testimony
+from core.operations import submit_private_edit, submit_testimony
 
 
 @never_cache
@@ -83,27 +82,6 @@ def _hide_unavailable(testimony_id: int, revision_id: int) -> None:
     raise OSError("independent hide journal unavailable")
 
 
-@transaction.atomic
-def _submit_private_edit(
-    account_id: int, submission: Submission, hide_until_approved: bool
-) -> None:
-    """Lock in domain order and refuse if concurrent moderation published first."""
-    from core.operations import submit_edit
-    from privacy_service.models import EditionGate
-
-    EditionGate.objects.select_for_update().get(pk=1)
-    account = Account.objects.select_for_update().get(pk=account_id)
-    testimony = Testimony.objects.select_for_update().get(account=account)
-    if testimony.state != "submitted" or testimony.archived_revision_id is not None:
-        raise OperationRefused("published edit is unavailable")
-    submit_edit(
-        account_id,
-        submission,
-        _hide_unavailable,
-        hide_until_approved=hide_until_approved,
-    )
-
-
 @never_cache
 @require_http_methods(["GET", "POST"])
 def edit(request: HttpRequest, locale: str) -> HttpResponse:
@@ -162,8 +140,11 @@ def edit(request: HttpRequest, locale: str) -> HttpResponse:
             parent_token_hash=None,
         )
         try:
-            _submit_private_edit(
-                account.pk, submission, form.cleaned_data["hide_until_approved"]
+            submit_private_edit(
+                account.pk,
+                submission,
+                _hide_unavailable,
+                hide_until_approved=form.cleaned_data["hide_until_approved"],
             )
         except OperationRefused:
             form.add_error(
